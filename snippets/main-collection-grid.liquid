@@ -1,0 +1,199 @@
+{% assign display-total-collection-products-number-rows = desktop_products_per_row %}
+{% assign display-total-collection-products-per-row = products_per_page %}
+
+{% assign display-total-collection-products-total = 25 %}
+{% paginate collection.products by display-total-collection-products-total %}
+
+  {% capture paginate_style %}
+    {% if paginate.pages > 1 %}
+      {% if pagination_options == 'pagination_infinite_scrolling' %}
+        <div style="display: none" class="pagination-loading">
+          {% liquid 
+            assign icon_fill = 'rgba(' | append: settings.color_primary_button_text.rgba | append: ')'
+          %}
+          {% render 'theme-icon' with icon, icon: 'circle-notch', iconClasses: 'spin flex-full', icon_fill: icon_fill, iconSize: '20' %}
+          <span class="sr-only">{{ 'collections.paginate.load_more' | t }}</span>
+        </div>
+      {% endif %}
+
+      <div
+        class="pagination{% if pagination_options == 'pagination_infinite_scrolling' %} pagination-infinite{% elsif pagination_options == 'pagination_load_more' %} pagination--load-more{% endif %}"
+        data-paginate-items="{{ paginate.items }}"
+        data-paginate-offset="{{ paginate.current_offset }}"
+        data-paginate-size="{{ paginate.page_size }}"
+      >
+        {% render 'pagination', paginate: paginate %}
+      </div>
+    {% endif %}
+  {% endcapture %}
+
+{% case desktop_products_per_row %}
+  {% when 2 %}
+    {% assign desktop_item_width = 'large--one-half' %}
+  {% when 3 %}
+    {% assign desktop_item_width = 'large--one-third' %}
+  {% when 4 %}
+    {% assign desktop_item_width = 'large--one-quarter' %}
+  {% when 5 %}
+    {% assign desktop_item_width = 'large--one-fifth' %}
+  {% when 6 %}
+    {% assign desktop_item_width = 'large--one-sixth' %}
+{% endcase %}
+
+{% assign tablet_item_width = 'medium--one-half' %}
+
+{% case mobile_products_per_row %}
+  {% when "1" %}
+    {% assign mobile_item_width = 'small--one-whole' %}
+  {% when "2" %}
+    {% assign mobile_item_width = 'small--one-half' %}
+{% endcase %}
+
+{%- assign grid_item_width = desktop_item_width | append: ' ' | append: tablet_item_width | append: ' ' | append: mobile_item_width -%}
+
+  <div
+    id="CollectionProductGrid"
+    data-section-id="{{ section.id }}"
+    data-wetheme-section-type="template--collection"
+    data-wetheme-section-id="{{ section.id }}"
+  >
+    
+    
+    <div class="collection-style--grid">
+      <div class="collection-main-body grid-uniform">
+
+        <input type="hidden" id="grid_item_width_classes" value="{{ grid_item_width }}" />
+
+        <div
+          class="collection-main-body-inner product-grid--wrapper {% if enable_list_view == true %}grid-list-view{% endif %}"
+          data-grid-id="{{ section.id }}"
+          id="template--collection"
+        >
+          {%- comment %}<locksmith:7c8b>{% endcomment -%}
+            {%- assign locksmith_803d_forloop__size = 0 %}{% for product in collection.products %}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, subject_parent: collection, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_803d_forloop__size = locksmith_803d_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_803d_forloop__index = nil -%}
+          {%- comment %}</locksmith:7c8b>{% endcomment -%}
+          {% for product in collection.products %}
+            {%- comment %}<locksmith:372b>{% endcomment -%}
+              {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, subject_parent: collection, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_803d_forloop__index == nil %}{% assign locksmith_803d_forloop__index = 1 %}{% assign locksmith_803d_forloop__index0 = 0 %}{% else %}{% assign locksmith_803d_forloop__index = locksmith_803d_forloop__index | plus: 1 %}{% assign locksmith_803d_forloop__index0 = locksmith_803d_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_803d_forloop__index == 1 %}{% assign locksmith_803d_forloop__first = true %}{% else %}{% assign locksmith_803d_forloop__first = false %}{% endif %}{% if locksmith_803d_forloop__index == locksmith_803d_forloop__size %}{% assign locksmith_803d_forloop__last = true %}{% else %}{% assign locksmith_803d_forloop__last = false %}{% endif %}{% assign locksmith_803d_forloop__rindex = locksmith_803d_forloop__size | minus: locksmith_803d_forloop__index | minus: 1 %}{% assign locksmith_803d_forloop__rindex0 = locksmith_803d_forloop__size | minus: locksmith_803d_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
+            {%- comment %}</locksmith:372b>{% endcomment -%}
+            <div class="grid__item {{ grid_item_width }} show-on-scroll1">
+              {%- liquid
+                assign loading = 'lazy'
+                if locksmith_803d_forloop__index <= desktop_products_per_row
+                  assign loading = 'eager'
+                endif
+
+                assign animate_order = locksmith_803d_forloop__index | modulo: desktop_products_per_row
+                if animate_order == 0
+                  assign animate_order = desktop_products_per_row
+                endif
+                assign badge_anim_order = animate_order | plus: 2
+
+                assign animate_order_ipad = locksmith_803d_forloop__index | modulo: 2
+                if animate_order_ipad == 0
+                  assign animate_order_ipad = 2
+                endif
+                assign badge_anim_order_ipad = animate_order_ipad | plus: 2
+
+                assign animate_order_mobile = locksmith_803d_forloop__index | modulo: mobile_products_per_row
+                if animate_order_mobile == 0
+                  assign animate_order_mobile = mobile_products_per_row
+                endif
+                assign badge_anim_order_mobile = animate_order_mobile | plus: 2
+              -%}
+{% render 'grid-view-item', product: product, collection: collection %}
+</div>
+
+{% assign global_product_index = paginate.current_offset | plus: locksmith_803d_forloop__index %}
+
+{% for promo_number in (1..20) %}
+  {% assign image_key = 'promo_card_' | append: promo_number | append: '_image' %}
+  {% assign mobile_image_key = 'promo_card_' | append: promo_number | append: '_mobile_image' %}
+  {% assign link_key = 'promo_card_' | append: promo_number | append: '_link' %}
+  {% assign position_key = 'promo_card_' | append: promo_number | append: '_position' %}
+
+  {% assign promo_image_dynamic = collection.metafields.custom[image_key].value %}
+  {% assign promo_mobile_image_dynamic = collection.metafields.custom[mobile_image_key].value %}
+  {% assign promo_link_dynamic = collection.metafields.custom[link_key].value %}
+  {% assign promo_position_dynamic = collection.metafields.custom[position_key].value %}
+
+  
+{% if promo_image_dynamic != blank and promo_position_dynamic == global_product_index %}
+  <div class="grid__item {{ grid_item_width }} gp-promo-grid-item">
+    {% if promo_link_dynamic != blank %}
+      <a href="{{ promo_link_dynamic }}" style="display:block;">
+    {% endif %}
+
+    <picture
+      style="
+        display:block;
+        width:100%;
+        border:1px solid #000;
+        overflow:hidden;
+      "
+    >
+
+  {% if promo_mobile_image_dynamic != blank %}
+    <source
+      media="(max-width: 749px)"
+      srcset="{{ promo_mobile_image_dynamic | image_url: width: 1200 }}"
+    >
+  {% endif %}
+
+  <img
+    src="{{ promo_image_dynamic | image_url: width: 1200 }}"
+    alt="{{ promo_image_dynamic.alt | default: 'Learn more' | escape }}"
+    width="{{ promo_image_dynamic.width }}"
+    height="{{ promo_image_dynamic.height }}"
+    loading="lazy"
+    style="display:block; width:100%; height:auto;"
+  >
+</picture>
+
+
+      {% if promo_link_dynamic != blank %}
+        </a>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endfor %}
+          {% else %}
+            {% if collection.handle == 'alls' and collection.all_vendors.size == 0 and collection.all_types.size == 0 %}
+              {% for i in (1..display-total-collection-products-total) %}
+                {% capture svg_index %}{% cycle 1, 2, 3, 4, 5, 6 %}{% endcapture %}
+                {% capture svg_index_reversed %}{% cycle 6, 5, 4, 3, 2, 1 %}{% endcapture %}
+                <div class="grid__item {{ grid_item_width }}">
+                  {% render 'grid-view-item-placeholder', svg_index: svg_index, svg_index_reversed: svg_index_reversed %}
+                </div>
+              {% endfor %}
+            {% else %}
+              {% comment %}
+                If collection exists but is empty, display message
+              {% endcomment %}
+              <div class="grid__item">
+                <p>{{ 'collections.general.no_matches' | t }}</p>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    {{ paginate_style }}
+  </div>
+
+{% endpaginate %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'theme-icon' with icon: 'circle-notch', iconClasses: 'spin flex-full',
+    icon_fill: icon_fill, iconSize: '20' %}"
+  to: "{% render 'theme-icon' with icon, icon: 'circle-notch', iconClasses: 'spin
+    flex-full', icon_fill: icon_fill, iconSize: '20' %}"
+  position: 641..767
+- from: "{% render 'grid-view-item', product: product, collection: collection, ...
+    %}"
+  to: "{% render 'grid-view-item', product: product, collection: collection %}"
+  position: 5856..5927
+{%- endcomment -%}

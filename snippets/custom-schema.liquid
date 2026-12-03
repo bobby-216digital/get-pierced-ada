@@ -1,0 +1,170 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": {{ shop.name | json }},
+  "url": {{ shop.url | append: '/' | json }},
+  "logo": {{ shop.metafields.global.logo_url | default: 'https://www.getpiercedco.com/cdn/shop/files/logo.svg?v=1753767546' | json }},
+  "description": {{ shop.description | default: 'Get Pierced Co. offers ASTM-F136 implant-grade titanium flat back studs, hoops, necklaces, and hypoallergenic jewelry designed for everyday comfort and safe wear.' | strip_html | strip_newlines | json }},
+  "email": {{ shop.email | json }},
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": {{ shop.address.address1 | append: ' ' | append: shop.address.address2 | strip | json }},
+    "addressLocality": {{ shop.address.city | json }},
+    "addressRegion": {{ shop.address.province_code | default: shop.address.province | json }},
+    "postalCode": {{ shop.address.zip | json }},
+    "addressCountry": {{ shop.address.country_code | json }}
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "Customer Service",
+    "email": {{ shop.email | json }}
+  },
+  "sameAs": [
+    "https://www.instagram.com/getpiercedco/",
+    "https://www.facebook.com/p/Get-Pierced-Co-61556199883436/",
+    "https://www.tiktok.com/@getpiercedco"
+  ],
+
+  "hasShippingService": [
+    {
+      "@type": "ShippingService",
+      "name": "US Standard Shipping",
+      "description": "Free shipping on all US orders over $75. Ships via USPS Ground Advantage.",
+      "fulfillmentType": "https://schema.org/FulfillmentTypeDelivery",
+      "shippingConditions": {
+        "@type": "ShippingConditions",
+        "shippingOrigin": {
+          "@type": "DefinedRegion",
+          "addressCountry": {{ shop.address.country_code | json }}
+        },
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "US"
+        },
+        "shippingRate": {
+          "@type": "ShippingRateSettings",
+          "freeShippingThreshold": {
+            "@type": "MonetaryAmount",
+            "value": "75.00",
+            "currency": {{ shop.currency | json }}
+          }
+        }
+      }
+    },
+    {
+      "@type": "ShippingService",
+      "name": "Canada Shipping",
+      "description": "Flat rate shipping to Canada.",
+      "fulfillmentType": "https://schema.org/FulfillmentTypeDelivery",
+      "shippingConditions": {
+        "@type": "ShippingConditions",
+        "shippingOrigin": {
+          "@type": "DefinedRegion",
+          "addressCountry": {{ shop.address.country_code | json }}
+        },
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "CA"
+        },
+        "shippingRate": {
+          "@type": "MonetaryAmount",
+          "value": "20.00",
+          "currency": {{ shop.currency | json }}
+        }
+      }
+    }
+  ],
+  "hasMerchantReturnPolicy": {
+    "@type": "MerchantReturnPolicy",
+    "applicableCountry": ["US", "CA"],
+    "returnPolicyCountry": {{ shop.address.country_code | json }},
+    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+    "merchantReturnDays": 14,
+    "returnMethod": "https://schema.org/ReturnByMail",
+    "returnFees": "https://schema.org/ReturnShippingFees",
+    "refundType": "https://schema.org/ExchangeRefund"
+  }
+}
+</script>
+
+
+{% if template contains 'product' %}
+  {% assign current_variant = product.selected_or_first_available_variant %}
+  <script type="application/ld+json" id="schematag">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": {{ canonical_url | append: '#product' | json }},
+    "name": {{ product.title | json }},
+    "url": {{ shop.url | append: product.url | json }},
+
+    {% if product.featured_image %}
+    "image": [{{ product.featured_image | image_url: width: 1200 | json }}],
+    {% endif %}
+
+    "description": {{ product.description | strip_html | strip_newlines | default: product.title | json }},
+
+    {% if current_variant.sku != blank %}
+    "sku": {{ current_variant.sku | json }},
+    {% endif %}
+
+    {% if current_variant.barcode != blank %}
+    "gtin": {{ current_variant.barcode | json }},
+    {% endif %}
+
+    "brand": {
+      "@type": "Brand",
+      "name": {{ product.vendor | json }}
+    },
+    "weight": {
+      "@type": "QuantitativeValue",
+      "value": "{{ current_variant.weight }}",
+      "unitCode": "GRM"
+    },
+
+    "offers": [
+      {% for variant in product.variants %}
+      {
+        "@type": "Offer",
+        "url": {{ shop.url | append: variant.url | json }},
+        "priceCurrency": {{ localization.country.currency.iso_code | json }},
+        "price": {{ variant.price | divided_by: 100.0 | json }},
+        "priceValidUntil": "{{ 'now' | date: '%s' | plus: 31536000 | date: '%Y-%m-%d' }}",
+        "availability": "https://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+        "itemCondition": "https://schema.org/NewCondition",
+
+        {% if variant.sku != blank %}
+        "sku": {{ variant.sku | json }},
+        {% endif %}
+
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": ["US", "CA"],
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 30,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/FreeReturn",
+          "refundType": "https://schema.org/FullRefund"
+        }
+      }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+
+    {% if product.metafields.judgeme.badge %}
+      {% assign jm_badge = product.metafields.judgeme.badge | strip %}
+      {% assign jm_rating = jm_badge | split: "data-average-rating='" | last | split: "'" | first %}
+      {% assign jm_count = jm_badge | split: "data-number-of-reviews='" | last | split: "'" | first | plus: 0 %}
+
+      {% if jm_count >= 1 %}
+      ,
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": {{ jm_rating | json }},
+        "reviewCount": {{ jm_count }}
+      }
+      {% endif %}
+    {% endif %}
+  }
+  </script>
+{% endif %}

@@ -1,0 +1,287 @@
+{{ 'section-accordion.min.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="{{ section.settings.class }} wrapper-spacing--v wrapper-spacing--h color-scheme--{{ section.settings.colors }}{% if request.visual_preview_mode %} section-preview{% else %} show-on-scroll{% endif %}"
+  data-wetheme-section-type="accordion--faq"
+  data-wetheme-section-id="{{ section.id }}"
+  style="--padding-section-top: {{ section.settings.section_padding_top }}px; --padding-section-bottom: {{ section.settings.section_padding_bottom }}px;"
+>
+  {% comment %} Section title and description {% endcomment %}
+  {% render 'dynamic-section-header' with section_title, section_title: section.settings.title, section_description: section.settings.description %}
+
+<div{% unless section.settings.section_width == 'full-width' %} class="width--{{ section.settings.section_width }}"{% endunless %}>
+  {% for block in section.blocks %}
+    {% assign content = block.settings.text %}
+    {% if block.settings.page.content %}
+      {% assign content = content | append: block.settings.page.content %}
+    {% endif %}   
+
+    {% assign show_faq_block = false %}
+    {% for selected_collection in block.settings.show_for_collections %}
+        {%- comment %}<locksmith:f597>{% endcomment -%}
+          {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: selected_collection, subject_parent: block.settings, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+        {%- comment %}</locksmith:f597>{% endcomment -%}
+        {% assign show_faq_block = selected_collection.products | where: 'id', product.id %}
+          {% if show_faq_block.size > 0 %}
+          {% break %}
+          {% endif %}
+    {% endfor %}                   
+
+    {%  if block.settings.show_for_collections != blank %}
+      {% if show_faq_block != false and show_faq_block.size > 0 and content != blank  %}     
+        <div
+          class="accordion-content"
+          data-animate
+          data-animate-order="{% render 'block-animation-offset', 
+            title: section.settings.title, 
+            description: section.settings.description, 
+            base: forloop.index 
+          %}"
+          {{ block.shopify_attributes }}
+        >
+          {% render 'collapsible-tab', 
+            icon: 'none', 
+            custom_icon: false, 
+            heading: block.settings.question, 
+            content: content, 
+            open_close_icon: section.settings.faq_icon, 
+            open_by_default: block.settings.open_by_default, 
+            block_id: block.id 
+          %}
+        </div>
+      {% endif %}
+    {% else  %}
+      {% if content != blank  %}    
+      <div
+          class="accordion-content"
+          data-animate
+          data-animate-order="{% render 'block-animation-offset', 
+            title: section.settings.title, 
+            description: section.settings.description, 
+            base: forloop.index 
+          %}"
+          {{ block.shopify_attributes }}
+        >
+          {% render 'collapsible-tab', 
+            icon: 'none', 
+            custom_icon: false, 
+            heading: block.settings.question, 
+            content: content, 
+            open_close_icon: section.settings.faq_icon, 
+            open_by_default: block.settings.open_by_default, 
+            block_id: block.id 
+          %}
+        </div>
+        {% endif %}
+    {% endif %}
+  {% endfor %}
+</div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.accordion.name",
+  "class": "accordion-faq",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:all.section_heading"
+    },
+    {
+      "type": "text",
+      "id": "class",
+      "label": "class"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "t:all.Heading",
+      "default": "Frequently asked questions"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:all.Description"
+    },
+    {
+      "type": "header",
+      "content": "t:all.Content"
+    },
+    {
+      "type": "radio",
+      "id": "faq_icon",
+      "label": "t:all.Open_Close_icon_style",
+      "options": [
+        {
+          "value": "plus_minus",
+          "label": "t:all.Plus_minus"
+        },
+        {
+          "value": "caret",
+          "label": "t:all.Caret"
+        }
+      ],
+      "default": "plus_minus"
+    },
+    {
+      "type": "header",
+      "content": "t:all.Layout"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:all.Width",
+      "options": [
+        {
+          "value": "narrow",
+          "label": "t:all.Narrow"
+        },
+        {
+          "value": "content",
+          "label": "t:all.Content_width"
+        },
+        {
+          "value": "full-width",
+          "label": "t:all.Full_width"
+        }
+      ],
+      "default": "narrow"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "t:all.Spacing_top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "t:all.px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "t:all.Spacing_bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "t:all.px",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "t:all.Color"
+    },
+    {
+      "type": "select",
+      "id": "colors",
+      "label": "t:all.Color_scheme",
+      "default": "white",
+      "options": [
+        {
+          "value": "white",
+          "label": "t:all.Default"
+        },
+        {
+          "value": "light",
+          "label": "t:all.First"
+        },
+        {
+          "value": "accent",
+          "label": "t:all.Second"
+        },
+        {
+          "value": "dark",
+          "label": "t:all.Third"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab_content",
+      "name": "t:sections.accordion.blocks.tab_content.name",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.template--product.blocks.collapsible-tab.settings.info.content"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.template--product.blocks.collapsible-tab.settings.tab_heading.label"
+        },
+        {
+          "type": "text",
+          "id": "question",
+          "label": "t:all.Heading",
+          "default": "Place your question or heading here"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "label": "t:sections.template--product.blocks.collapsible-tab.settings.open_by_default.label",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "t:all.Content"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:all.Text",
+          "default": "<p>Here you can place an explanation or answer to the question.</p>"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "t:all.Page"
+        },
+         {
+          "type": "collection_list",
+          "id": "show_for_collections",
+          "label": "Collection"
+        },
+            {
+          "type": "checkbox",
+          "id": "hide_block",
+          "label": "Hide this FAQ",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.accordion.presets.name",
+      "blocks": [
+        {
+          "type": "tab_content"
+        },
+        {
+          "type": "tab_content"
+        },
+        {
+          "type": "tab_content"
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "custom.overlay"
+    ]
+  }
+}
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'dynamic-section-header' with section_title: section.settings.title,
+    section_description: section.settings.description %}"
+  to: "{% render 'dynamic-section-header' with section_title, section_title: section.settings.title,
+    section_description: section.settings.description %}"
+  position: 593..739
+{%- endcomment -%}

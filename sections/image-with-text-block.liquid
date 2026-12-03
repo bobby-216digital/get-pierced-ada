@@ -1,0 +1,492 @@
+{{ 'section-image-with-text.min.css' | asset_url | stylesheet_tag }}
+
+{% case section.settings.colors %}
+  {% when 'white' %}
+    {%- assign color_scheme = 'color-scheme--white' -%}
+  {% when 'light' %}
+    {%- assign color_scheme = 'color-scheme--light' -%}
+  {% when 'accent' %}
+    {%- assign color_scheme = 'color-scheme--accent' -%}
+  {% when 'dark' %}
+    {%- assign color_scheme = 'color-scheme--dark' -%}
+{% endcase %}
+
+{% case section.settings.bg_color %}
+  {% when 'none' %}
+    {%- assign box_color_scheme = '' -%}
+  {% when 'white' %}
+    {%- assign box_color_scheme = 'color-scheme--white' -%}
+  {% when 'light' %}
+    {%- assign box_color_scheme = 'color-scheme--light' -%}
+  {% when 'accent' %}
+    {%- assign box_color_scheme = 'color-scheme--accent' -%}
+  {% when 'dark' %}
+    {%- assign box_color_scheme = 'color-scheme--dark' -%}
+{% endcase %}
+
+{% assign animation_offset = 2 %}
+{% assign animation_order = 1 %}
+
+<div
+  class="membership-benefits wrapper-spacing--v{% if section.settings.section-width == 'content' %} wrapper-spacing--h{% endif %} {{ color_scheme }} image-with-text__container{% unless section.settings.text_overlapping_image %} feature-row--no-overlapping{% else %} feature-row--overlapping{% endunless %} {{ section.settings.class }}"
+  data-wetheme-section-type="image--image-with-text"
+  data-wetheme-section-id="{{ section.id }}"
+  style="--padding-section-top: {{ section.settings.section_padding_top }}px; --padding-section-bottom: {{ section.settings.section_padding_bottom }}px;"
+>
+
+  {% capture image_layout %}
+    <div class="grid__item homepage-content--image homepage-content--{{ section.id }}{% if section.settings.text_overlapping_image %} overlapping-text{% else %} large--one-half{% endif %}{% if section.settings.section-width == 'content' %} block-radius{% endif %}">
+      <div>
+        {% if section.settings.title != blank
+            or section.settings.text != blank
+            or section.settings.button_label != blank
+        %}
+            <div class="sitewide--title-wrapper">                  
+                {% if section.settings.show_line %}
+                    <span class="icon-with-line">{% render 'icon-with-line' %}</span>
+                {% endif %}               
+                <h2 class="homepage-sections--title">
+                    <span class="homepage-sections--subtitle {% if section.settings.style == 'outline' %} outline{% endif %}">
+                        {{ section.settings.subtitle }}
+                    </span>
+                    {{ section.settings.title }}
+                </h2>
+            </div>
+            {% if section.settings.text != blank %}
+            <div class="rte featured-row__subtext textarea text-link-animated richtext-block">
+                {{ section.settings.text }}
+            </div>
+            {% endif %}
+            {% if section.settings.button_label != blank %}
+                {% if section.settings.override_button_colors %}
+                    {% render 'button-color-overrides' with id, id: section.id, style: section.settings.buttons_style, text_color: section.settings.button_text_color, background_color: section.settings.button_background_color %}
+                {% endif %}
+
+                {% capture button_attr %}
+                    data-animate
+                    data-animate-order="{{ animation_order | plus: animation_offset }}"
+                    {% endcapture %}
+
+                {% render 'dynamic-section-button' with id, id: section.id, link: section.settings.button_link, label: section.settings.button_label, style: section.settings.buttons_style, div_classes: 'clearfix', a_classes: 'homepage-featured-box-btn', attributes: button_attr %}
+            {% endif %}
+            
+
+        {% endif %}
+
+        {% if section.settings.image != blank %}
+          <div id="image-with-text--{{ section.id }}" class="img">
+            {% render 'responsive-image' with section.settings.image, sizes: '100vw', allow_stretch: true %}
+          </div>
+        {% else %}
+          <div id="image-with-text--{{ section.id }}" class="placeholder-background img">
+            {{ 'collection-4' | placeholder_svg_tag: 'icon icon--placeholder' }}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  {% endcapture %}
+
+  {% if section.settings['section-width'] == 'content' %}
+    <div class="width--content">
+  {% endif %}
+
+  <div class="homepage-indiv-section-wrapper homepage-featured-content-wrapper feature-row__text--{{ section.settings.layout }} feature-row__text-alignment--{{ section.settings.text_alignment }} {{ box_color_scheme }}">
+    
+    {{ image_layout }}
+
+    <div class="feature_row__image_wrapper{% if section.settings.text_overlapping_image %} homepage-featured-content-box{% else %} large--one-half{% endif %}">
+      
+      {% unless section.settings.text_overlapping_image %}
+      <div class="no-overlap-content-box">
+      {% endunless %}
+
+      <div class="homepage-featured-content-box-inner{% if request.visual_preview_mode %} section-preview{% else %} show-on-scroll{% endif %}">
+
+          {% for block in section.blocks %}               
+          
+              {% if block.settings.title != blank %}
+                  <div
+                  class="sitewide--title-wrapper"
+                  data-animate
+                  data-animate-order="{{ animation_order | plus: animation_offset }}"
+                  > 
+                  {% if block.settings.show_line %}
+                      <span class="icon-with-line">{% render 'icon-with-line' %}</span>
+                  {% endif %} 
+                  <h4>{{ block.settings.title }}</h4>
+                  </div>
+                  {% assign animation_order = animation_order | plus: 1 %}
+              {% endif %}
+
+              {% if block.settings.content != blank %}
+                  <div
+                  class="rte featured-row__subtext textarea text-link-animated richtext-block"
+                  data-animate
+                  data-animate-order="{{ animation_order | plus: animation_offset }}"
+                  >
+                  {{ block.settings.content }}
+                  </div>
+                  {% assign animation_order = animation_order | plus: 1 %}
+              {% endif %}                
+          {% endfor %}
+      </div>
+
+      {% unless section.settings.text_overlapping_image %}
+        </div>
+      {% endunless %}
+      
+    </div>
+  </div>
+
+  {% if section.settings['section-width'] == 'content' %}
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Image With Text Block",
+  "class": "image-with-text-wrapper image-text-block-wrapper",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:all.Image"
+    },
+    {
+      "type": "text",
+      "id": "class",
+      "label": "Class"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:all.Image",
+      "info": "t:sections.image--image-with-text.settings.image.info"
+    },
+    {
+      "type": "radio",
+      "id": "layout",
+      "label": "t:all.image_position_desktop",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:all.Left"
+        },
+        {
+          "value": "right",
+          "label": "t:all.Right"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:all.Content"
+    },
+    {
+      "type": "select",
+      "id": "bg_color",
+      "label": "Box Color Scheme",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "white",
+          "label": "t:all.Default"
+        },
+        {
+          "value": "light",
+          "label": "t:all.First"
+        },
+        {
+          "value": "accent",
+          "label": "t:all.Second"
+        },
+        {
+          "value": "dark",
+          "label": "t:all.Third"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_line",
+      "label": "Show Line",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_bedge",
+      "label": "Show Bedge",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_icon",
+      "label": "Show Icon",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_img_on_text",
+      "label": "Show Image On Text",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "txt_image",
+      "label": "t:all.Image",
+      "info": "t:sections.image--image-with-text.settings.image.info"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Sub Heading",
+      "default": "t:sections.image--image-with-text.name"
+    },
+    {
+      "type": "radio",
+      "id": "style",
+      "label": "t:all.Style",
+      "default": "fill",
+      "options": [
+        {
+          "value": "fill",
+          "label": "t:all.fill"
+        },
+        {
+          "value": "outline",
+          "label": "t:all.outline"
+        }
+      ]
+    },
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "t:all.Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:all.Text",
+      "default": "<p>Pair large text with an image to give focus to your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "t:all.Alignment_desktop",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:all.Left"
+        },
+        {
+          "value": "center",
+          "label": "t:all.Centered"
+        },
+        {
+          "value": "right",
+          "label": "t:all.Right"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "text_overlapping_image",
+      "label": "t:sections.image--image-with-text.settings.text_overlapping_image.label",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:all.Button"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:all.Button_link"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:all.Button_label"
+    },
+    {
+      "type": "select",
+      "id": "buttons_style",
+      "label": "t:all.button_style",
+      "default": "filled",
+      "options": [
+        {
+          "value": "filled",
+          "label": "t:all.Filled"
+        },
+        {
+          "value": "outlined",
+          "label": "t:all.Outlined"
+        },
+        {
+          "value": "underlined",
+          "label": "t:all.underlined"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "override_button_colors",
+      "label": "t:all.Button_color_override",
+      "default": false,
+      "info": "t:all.Button_color_override_info"
+    },
+    {
+      "type": "color",
+      "id": "button_background_color",
+      "label": "t:all.Primary_color",
+      "default": "#E68819"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "t:all.Secondary_color",
+      "default": "#ffffff",
+      "info": "t:all.Secondary_button_color_info"
+    },
+    {
+      "type": "header",
+      "content": "t:all.Layout"
+    },
+    {
+      "type": "select",
+      "id": "section-width",
+      "label": "t:all.Width",
+      "default": "full",
+      "options": [
+        {
+          "value": "content",
+          "label": "t:all.Content_width"
+        },
+        {
+          "value": "full",
+          "label": "t:all.Full_width"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "t:all.Spacing_top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "t:all.px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "t:all.Spacing_bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "t:all.px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:all.Color"
+    },
+    {
+      "type": "select",
+      "id": "colors",
+      "label": "t:all.Color_scheme",
+      "default": "light",
+      "options": [
+        {
+          "value": "white",
+          "label": "t:all.Default"
+        },
+        {
+          "value": "light",
+          "label": "t:all.First"
+        },
+        {
+          "value": "accent",
+          "label": "t:all.Second"
+        },
+        {
+          "value": "dark",
+          "label": "t:all.Third"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Block",
+      "settings": [
+        {
+        "type": "checkbox",
+        "id": "show_line",
+        "label": "Show Line",
+        "default": true
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Lorem Ipsum"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. </p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image With Text Block"
+    }
+  ]
+}
+{% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: |-
+    {%
+                            render 'button-color-overrides' with
+                            id: section.id,
+                            style: section.settings.buttons_style,
+                            text_color: section.settings.button_text_color,
+                            background_color: section.settings.button_background_color
+                        %}
+  to: "{% render 'button-color-overrides' with id, id: section.id, style: section.settings.buttons_style,
+    text_color: section.settings.button_text_color, background_color: section.settings.button_background_color
+    %}"
+  position: 2976..3184
+- from: |-
+    {%
+                        render 'dynamic-section-button' with
+                        id: section.id,
+                        link: section.settings.button_link,
+                        label: section.settings.button_label,
+                        style: section.settings.buttons_style,
+                        div_classes: 'clearfix',
+                        a_classes: 'homepage-featured-box-btn',
+                        attributes: button_attr
+                    %}
+  to: "{% render 'dynamic-section-button' with id, id: section.id, link: section.settings.button_link,
+    label: section.settings.button_label, style: section.settings.buttons_style, div_classes:
+    'clearfix', a_classes: 'homepage-featured-box-btn', attributes: button_attr %}"
+  position: 3431..3695
+{% endcomment %}

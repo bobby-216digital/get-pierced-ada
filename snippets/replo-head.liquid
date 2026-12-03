@@ -1,0 +1,32 @@
+    {% if request.page_type == "page" and page.metafields.replo.page_featured_image != blank %}
+      {%- comment %}<locksmith:8ec8>{% endcomment -%}
+        {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:image" content="{{ page.metafields.replo.page_featured_image }}"/>{% endif -%}
+        {%- comment %}original: <meta property="og:image" content="{{ page.metafields.replo.page_featured_image }}"/>{%- endcomment %}
+      {%- comment %}</locksmith:8ec8>{% endcomment -%}
+      {%- comment %}<locksmith:0910>{% endcomment -%}
+        {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:image:secure_url" content="{{ page.metafields.replo.page_featured_image }}"/>{% endif -%}
+        {%- comment %}original: <meta property="og:image:secure_url" content="{{ page.metafields.replo.page_featured_image }}"/>{%- endcomment %}
+      {%- comment %}</locksmith:0910>{% endcomment -%}
+      <meta property="twitter:image" content="{{ page.metafields.replo.page_featured_image }}"/>
+    {% endif %}
+    {% # theme-check-disable %}
+    {% assign request_object = self[request.page_type] %}
+    {% # theme-check-enable %}
+    {% if request_object %}
+      {% if request_object.metafields.replo.before_head_end_content != blank %}
+        {{ request_object.metafields.replo.before_head_end_content }}
+      {% endif %}
+      {% if request_object.metafields.replo.before_head_end_styles != blank %}
+        {{ request_object.metafields.replo.before_head_end_styles }}
+      {% endif %}
+    {% endif %}
+  {%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% assign request_object = [request.page_type] %}"
+  to: "{% assign request_object = self[request.page_type] %}"
+  position: 1249..1302
+{%- endcomment -%}

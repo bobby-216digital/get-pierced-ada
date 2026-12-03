@@ -1,0 +1,671 @@
+<style>
+    .free-gift-grid-custom {
+      background: #F4F2EB;
+      padding: 15px 12px;
+      margin-bottom: 24px;
+    }
+    .free-gift-grid-custom h2.label-font {
+      font-size: var(--h7-size);
+      font-weight: var(--font-weight-bold);
+    }
+    .free-gift-grid-custom .grid {
+      display: flex;
+      flex-wrap: wrap;
+      margin: 0;
+    }
+    .free-gift-grid-custom .up-to-off {
+      background: #1C1C1C;
+      color: #FFE381;
+      font-size: 12px;
+      font-weight: 900;
+      min-height: 24px;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      line-height: normal;
+    }
+    body .free-gift-grid-custom .product-form-block > .grid {
+      justify-content: space-between;
+      align-items: center;
+    }
+    .free-gift-grid-custom .product-form-block > .grid .small--four-twelfths {
+      margin-left: auto;
+      width: auto;
+  }
+    .free-gift-grid-custom .product-form-block > .grid .large--eight-twelfths_1 {
+      width: auto;
+    }
+    {% comment %} .free-gift-grid-custom .wrapper_block {
+      background: #FFFFFF;
+      border: 1px solid #1C1C1C4D;
+      height: 100%;
+      padding: 14px;
+    } {% endcomment %}
+    .free-gift-grid-custom .wrapper_block {
+        background: #FFFFFF;
+        border: 1px solid #1C1C1C4D;
+        height: 100%;
+        padding: 14px 10px;
+        {% comment %} display: flex; {% endcomment %}
+        flex-direction: column;
+        gap: 12px;
+        justify-content: space-between;
+        /* flex-direction: column-reverse; */
+    }
+    .free-gift-grid-custom .image-offer-container {
+      order: 2;
+    }
+    .free-gift-grid-custom .image-offer-container img {
+      width: 100%;
+      display: block;
+      object-fit: contain !important;
+      height: 36px;
+    }
+    .free-gift-grid-custom .wrapper_block .label-font {
+      font-size: 10.6px;
+      line-height: 1.4;
+      display: inline-block;
+      max-width: 115px;
+      width: 100%;
+      margin-top: 5px;
+      font-weight: 700;
+    }
+    .free-gift-grid-custom .wrapper_block span.label-font-desc {
+      font-size: 10px;
+      line-height: normal;
+      display: block;
+      margin-top: 3px;
+    }
+
+    .free-gift-grid-custom .text-center {
+      text-align: center;
+      line-height: normal;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .free-gift-grid-custom .text-right {
+      text-align: right;
+    }
+
+    .free-gift-grid-custom  .product-form-block >  .grid {
+        align-items: start;
+    }
+    .free-gift-grid-custom .product-form-block > .grid h2.label-font {
+        margin-bottom: 0;
+    }
+    .free-gift-grid-custom .up-to-off {
+      float: right;
+    }
+    .product-section .free-gift-grid-custom > .product-form-block {
+      margin-bottom: 10px;
+    }
+
+    {% comment %} .free-gift-grid-custom  .discount-badge {
+      display: flex;
+      justify-content: end;
+      align-items: center;
+      gap: 10px;
+    } {% endcomment %}
+    .free-gift-grid-custom .discount-badge .up-to-off > img {
+        width: 20px;
+        margin-right: 5px;
+    }
+  .fg-terms-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 9px;
+    text-decoration: underline;
+    color: rgb(214, 94, 147);
+    cursor: pointer;
+    margin: 1px 0 0;
+    font-weight: 600;
+  }
+  .fg-terms-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+  }
+  .fg-terms-modal.is-open {
+    display: block;
+  }
+  .fg-terms-modal__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+  }
+  .fg-terms-modal__content {
+    position: relative;
+    max-width: 560px;
+    margin: 10vh auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 4px;
+    max-height: 70vh;
+    overflow-y: auto;
+    width: 90%;
+    position: absolute;
+    margin: 0;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .fg-terms-modal__close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    background: none;
+    border: none;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .fg-terms-modal__content .fg-terms-modal__body.rte {
+    font-size: 16px;
+    line-height: normal;
+    margin: 0;
+  }
+  .fg-terms-modal__content .fg-terms-modal__body.rte p>strong {
+    padding-bottom: 8px;
+    display: block;
+  }
+  .fg-terms-modal__content .fg-terms-modal__body.rte p:last-child {
+    margin: 0;
+  }
+  .fg-terms-modal__content .fg-terms-modal__body.rte p a {
+    color: rgb(214, 94, 147);
+    text-decoration: underline;
+  }
+
+
+  .free-gift-grid-custom > .grid {
+        column-gap: 1rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+    body .free-gift-grid-custom > .grid > .product-form-block{width: 100%!important;}
+
+    @media screen and (min-width: 1200px) {
+      .free-gift-grid-custom > .grid .large--three-twelfths:not(:last-child ) {
+          width: calc(25% - 8px);
+      }
+      .free-gift-grid-custom > .grid {
+       column-gap: 8px;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+
+
+    
+
+    }
+
+    @media screen and (min-width: 768px) and (max-width: 1200px) {
+      .free-gift-grid-custom > .grid .large--three-twelfths {
+          width: calc(50% - 4px);
+      }
+      .free-gift-grid-custom > .grid {
+       column-gap: 8px;
+       row-gap: 8px;
+    }
+    {% comment %} .free-gift-grid-custom > .grid {
+       column-gap: 8px;
+    } {% endcomment %}
+    }
+
+    @media screen and (max-width: 991px) {
+      .free-gift-grid-custom > .grid {
+          column-gap: 1rem;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          row-gap: 1rem;
+      }
+    }
+
+    @media screen and (max-width: 767px) {
+      .free-gift-grid-custom .up-to-off {
+        font-size: 11px;
+      }
+
+
+      
+    }
+</style>
+
+<div
+  class="free-gift-grid-custom {{ spacing_classes }}"
+  style="--custom-margin-bottom: {{ block.settings.margin_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  {% if block.settings.heading != blank or block.settings.badge_text != blank %}
+    <div class="product-form-block">
+      <div class="grid">
+        {% if block.settings.heading != blank %}
+          <div class="large--eight-twelfths_1 medium--eight-twelfths small--eight-twelfths">
+            <h2 class="label-font">
+              {{ block.settings.heading }}
+            </h2>
+          </div>
+        {% endif %}
+
+        {% if block.settings.badge_text != blank %}
+          <div class="large--four-twelfths_1 medium--four-twelfths small--four-twelfths">
+            <div class="text-right discount-badge">
+              <span class="label-font up-to-off">
+                <img
+                  src="{{ block.settings.badge_icon | img_url:'master' }}"
+                  alt="discount_icon"
+                  width="30"
+                  height="30"
+                />
+                {{ block.settings.badge_text }}
+              </span>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="grid">
+    {% if block.settings.gift_1_image != blank or block.settings.gift_1_title != blank %}
+      <div class="large--three-twelfths medium--six-twelfths small--six-twelfths product-form-block">
+        <div class="wrapper_block">
+          {% if block.settings.gift_1_image != blank %}
+            <div class="image-offer-container">
+              {% render 'responsive-image' with block.settings.gift_1_image, class: 'block-radius' %}
+            </div>
+          {% endif %}
+
+          {% if block.settings.gift_1_title != blank %}
+            <div class="text-center">
+              <span class="label-font">
+                {{ block.settings.gift_1_title }}
+              </span>
+              {% if block.settings.gift_1_info != blank %}
+                <span class="label-font-desc">
+                  {{ block.settings.gift_1_info }}
+                </span>
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if block.settings.gift_2_image != blank or block.settings.gift_2_title != blank %}
+      <div class="large--three-twelfths medium--six-twelfths small--six-twelfths product-form-block">
+        <div class="wrapper_block">
+          {% if block.settings.gift_2_image != blank %}
+            <div class="image-offer-container">
+              {% render 'responsive-image' with block.settings.gift_2_image, class: 'block-radius' %}
+            </div>
+          {% endif %}
+
+          {% if block.settings.gift_2_title != blank %}
+            <div class="text-center">
+              <span class="label-font">
+                {{ block.settings.gift_2_title }}
+              </span>
+              {% if block.settings.gift_2_info != blank %}
+                <span class="label-font-desc">
+                  {{ block.settings.gift_2_info }}
+                </span>
+              {% endif %}
+            </div>
+          {% endif %}
+          {% if block.settings.terms_title != blank %}
+            <div class="text-center">
+              <button type="button" class="fg-terms-link" data-fg-terms-open="{{ block.id }}">
+                {{ block.settings.terms_title }}
+              </button>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if block.settings.gift_3_image != blank or block.settings.gift_3_title != blank %}
+      <div class="large--three-twelfths medium--six-twelfths small--six-twelfths product-form-block">
+        <div class="wrapper_block">
+          {% if block.settings.gift_3_image != blank %}
+            <div class="image-offer-container">
+              {% render 'responsive-image' with block.settings.gift_3_image, class: 'block-radius' %}
+            </div>
+          {% endif %}
+
+          {% if block.settings.gift_3_title != blank %}
+            <div class="text-center">
+              <span class="label-font">
+                {{ block.settings.gift_3_title }}
+              </span>
+              {% if block.settings.gift_3_info != blank %}
+                <span class="label-font-desc">
+                  {{ block.settings.gift_3_info }}
+                </span>
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if block.settings.gift_4_image != blank or block.settings.gift_4_title != blank %}
+      <div class="large--three-twelfths medium--six-twelfths small--six-twelfths product-form-block">
+        <div class="wrapper_block">
+          {% if block.settings.gift_4_image != blank %}
+            <div class="image-offer-container">
+              {% render 'responsive-image' with block.settings.gift_4_image, class: 'block-radius' %}
+            </div>
+          {% endif %}
+
+          {% if block.settings.gift_4_title != blank %}
+            <div class="text-center">
+              <span class="label-font">
+                {{ block.settings.gift_4_title }}
+              </span>
+              {% if block.settings.gift_4_info != blank %}
+                <span class="label-font-desc">
+                  {{ block.settings.gift_4_info }}
+                </span>
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+    {% if block.settings.gift_5_image != blank or block.settings.gift_5_title != blank %}
+      <div class="large--three-twelfths medium--six-twelfths small--six-twelfths product-form-block">
+        <div class="wrapper_block">
+          {% if block.settings.gift_5_image != blank %}
+            <div class="image-offer-container">
+              {% render 'responsive-image' with block.settings.gift_5_image, class: 'block-radius' %}
+            </div>
+          {% endif %}
+
+          {% if block.settings.gift_5_title != blank %}
+            <div class="text-center">
+              <span class="label-font">
+                {{ block.settings.gift_5_title }}
+              </span>
+              {% if block.settings.gift_5_info != blank %}
+                <span class="label-font-desc">
+                  {{ block.settings.gift_5_info }}
+                </span>
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+  {% if block.settings.terms_title != blank and block.settings.terms_content != blank %}
+    <div class="fg-terms-modal" data-fg-terms-modal="{{ block.id }}" aria-hidden="true">
+      <div class="fg-terms-modal__overlay" data-fg-terms-close></div>
+      <div class="fg-terms-modal__content">
+        <button type="button" class="fg-terms-modal__close" data-fg-terms-close aria-label="Close">&times;</button>
+        <div class="fg-terms-modal__body rte">
+          {{ block.settings.terms_content }}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+{% assign insertion_tool = block.settings.insertion_tool_pro %}
+{% assign digital_guide = block.settings.digital_guide_pro %}
+{% assign gift_guide = block.settings.gift_card_pro %}
+
+{% if insertion_tool and digital_guide and gift_guide %}
+<script>
+  (function () {
+    if (window.__coreBundleFreeInit) return;
+    window.__coreBundleFreeInit = true;
+
+    var PARENT_BUNDLE = 'The Core Collection Bundle';
+    var IDS = [
+      {{ gift_guide.selected_or_first_available_variant.id }},
+      {{ digital_guide.selected_or_first_available_variant.id }},
+      {{ insertion_tool.selected_or_first_available_variant.id }}
+    ];
+
+    var CHECKOUT_SELECTOR = [
+      '.rebuy-cart__checkout-button',
+      '[data-rebuy-component="checkout-area"] button',
+      '[name="checkout"]',
+      'a[href*="/checkout"]',
+      '[data-cart-checkout]'
+    ].join(',');
+
+    var CLOSE_SELECTOR = [
+      '[data-cart-drawer-close]',
+      '.cart-drawer__close',
+      '.cart-drawer__overlay',
+      '.cart-drawer-overlay',
+      '[class*="drawer"][class*="close"]',
+      '[class*="drawer"][class*="overlay"]',
+      '.rebuy-cart__flyout-close',
+      '.rebuy-cart__flyout-overlay',
+      '[class*="rebuy-cart"][class*="close"]',
+      '[class*="rebuy-cart"][class*="overlay"]',
+      '[aria-label="Close"]',
+      '[aria-label="Close cart"]'
+    ].join(',');
+
+    var nativeFetch = window.fetch.bind(window);
+    var syncing = false;
+    var pending = false;
+    var clearing = false;
+    var goingToCheckout = false;
+    var timer = null;
+    var timer2 = null;
+    var closeTimer = null;
+    var checkoutResetTimer = null;
+
+    function isFree(i) {
+      var p = i.properties || {};
+      return IDS.indexOf(i.variant_id) !== -1 || p._bundle === 'free products';
+    }
+
+    function isParent(i) {
+      var p = i.properties || {};
+      return !isFree(i) && p.Bundle === PARENT_BUNDLE;
+    }
+
+    function post(url, body) {
+      return nativeFetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body || {})
+      });
+    }
+
+    function refreshRebuy() {
+      try {
+        if (window.Rebuy && Rebuy.Cart && typeof Rebuy.Cart.fetchCart === 'function') {
+          Rebuy.Cart.fetchCart();
+        }
+      } catch (e) {}
+    }
+
+    function markCheckout() {
+      goingToCheckout = true;
+      clearTimeout(closeTimer);
+      clearTimeout(checkoutResetTimer);
+      checkoutResetTimer = setTimeout(function () {
+        goingToCheckout = false;
+      }, 15000);
+    }
+
+    async function clearIfBundle() {
+      if (clearing || goingToCheckout) return;
+      clearing = true;
+      try {
+        var cart = await (await nativeFetch('/cart.js')).json();
+        var found = cart.items.some(function (i) {
+          var pr = i.properties || {};
+          return pr.Bundle === PARENT_BUNDLE || pr._bundle === 'free products';
+        });
+        if (found && !goingToCheckout) {
+          await post('/cart/clear.js');
+          document.dispatchEvent(new CustomEvent('cart:refresh'));
+          refreshRebuy();
+        }
+      } catch (e) {
+      } finally {
+        clearing = false;
+      }
+    }
+
+    async function sync() {
+      if (clearing) return;
+      if (syncing) { pending = true; return; }
+      syncing = true;
+      try {
+        var cart = await (await nativeFetch('/cart.js')).json();
+        var parents = cart.items.filter(isParent);
+        var free = cart.items.filter(isFree);
+        var changed = false;
+
+        if (!parents.length) {
+          if (free.length) {
+            var updates = {};
+            free.forEach(function (i) { updates[i.key] = 0; });
+            await post('/cart/update.js', { updates: updates });
+            changed = true;
+          }
+        } else {
+          var have = free.map(function (i) { return i.variant_id; });
+          var toAdd = IDS.filter(function (id) { return have.indexOf(id) === -1; })
+            .map(function (id) {
+              return {
+                id: id,
+                quantity: 1,
+                properties: { _bundle: 'free products' }
+              };
+            });
+          if (toAdd.length) {
+            var res = await post('/cart/add.js', { items: toAdd });
+            if (!res.ok) {
+              console.error('Free gift add failed', res.status);
+              pending = true;
+            } else {
+              console.log('Free gifts added successfully:', toAdd);
+              changed = true;
+            }
+          }
+        }
+        if (changed) {
+          document.dispatchEvent(new CustomEvent('cart:refresh'));
+          refreshRebuy();
+        }
+      } catch (e) {
+        console.error('Free product error:', e);
+      } finally {
+        syncing = false;
+        if (pending) {
+          pending = false;
+          schedule();
+        }
+      }
+    }
+
+    function schedule() {
+      clearTimeout(timer);
+      clearTimeout(timer2);
+      timer = setTimeout(sync, 300);
+      timer2 = setTimeout(sync, 1500);
+    }
+
+    function onDrawerClose() {
+      if (goingToCheckout) return;
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(function () {
+        if (goingToCheckout) return;
+        clearIfBundle();
+      }, 600);
+    }
+
+    window.fetch = function (input) {
+      var url = typeof input === 'string' ? input : (input && input.url) || '';
+      if (/\/checkout/.test(url)) markCheckout();
+      var p = nativeFetch.apply(window, arguments);
+      if (/\/cart\/(add|change|update|clear)/.test(url)) {
+        p.then(function (r) { if (r.ok) schedule(); }).catch(function () {});
+      }
+      return p;
+    };
+
+    var oldOpen = XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open = function (m, url) {
+      if (/\/checkout/.test(url || '')) markCheckout();
+      if (/\/cart\/(add|change|update|clear)/.test(url || '')) {
+        this.addEventListener('load', schedule);
+      }
+      return oldOpen.apply(this, arguments);
+    };
+
+    ['rebuy:cart.add', 'rebuy:cart.change', 'rebuy:cart.ready'].forEach(function (name) {
+      document.addEventListener(name, schedule);
+    });
+
+    ['rebuy:cart.checkout', 'rebuy:checkout', 'cart:checkout'].forEach(function (name) {
+      document.addEventListener(name, markCheckout);
+    });
+
+    ['mousedown', 'touchstart', 'pointerdown', 'click'].forEach(function (evt) {
+      document.addEventListener(evt, function (e) {
+        var t = e.target;
+        if (!t || !t.closest) return;
+        if (t.closest(CHECKOUT_SELECTOR)) markCheckout();
+      }, true);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        var t = e.target;
+        if (t && t.closest && t.closest(CHECKOUT_SELECTOR)) markCheckout();
+      }
+    }, true);
+
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest(CHECKOUT_SELECTOR)) return;
+      if (t.closest(CLOSE_SELECTOR)) onDrawerClose();
+    }, true);
+
+    document.addEventListener('submit', function (e) {
+      var f = e.target;
+      if (!f) return;
+      var action = (f.getAttribute && f.getAttribute('action')) || '';
+      var sub = e.submitter && e.submitter.name;
+      if (sub === 'checkout' || /\/checkout/.test(action)) markCheckout();
+    }, true);
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') onDrawerClose();
+    });
+
+    ['rebuy:smartcart.hide', 'rebuy:cart.hide', 'cart-drawer:close', 'cart:close', 'drawer:close'].forEach(function (name) {
+      document.addEventListener(name, onDrawerClose);
+    });
+
+    window.addEventListener('pagehide', function () {
+      if (goingToCheckout) clearTimeout(closeTimer);
+    });
+
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) {
+        goingToCheckout = false;
+        clearIfBundle();
+      }
+    });
+
+    clearIfBundle();
+  })();
+</script>
+{% endif %}

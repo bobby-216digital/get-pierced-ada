@@ -1,0 +1,846 @@
+{% doc %}
+  @prompt
+    Section to highlight rewards program. Highlight perks, add two CTA buttons (one to join, one to login) , can you make it half as tall? We can combine details side by side instead of all up and down., split the program into sections, make section more compact. , have two perks side by side with separation
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-rewards-program-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+  }
+
+  .ai-rewards-section-{{ ai_gen_id }} {
+    padding: {{ block.settings.section_padding }}px;
+    border-radius: {{ block.settings.border_radius }}px;
+    margin-bottom: {{ block.settings.section_spacing }}px;
+  }
+
+  .ai-rewards-section-{{ ai_gen_id }}:last-child {
+    margin-bottom: 0;
+  }
+
+  .ai-rewards-header-section-{{ ai_gen_id }} {
+    background-color: {{ block.settings.header_background_color }};
+    text-align: {{ block.settings.text_alignment }};
+  }
+
+  .ai-rewards-title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.heading_size }}px;
+    color: {{ block.settings.header_text_color }};
+    margin: 0 0 6px;
+    font-weight: 700;
+    text-transform: {{ block.settings.heading_case }};
+  }
+
+  .ai-rewards-description-{{ ai_gen_id }} {
+    font-size: {{ block.settings.description_size }}px;
+    color: {{ block.settings.header_text_color }};
+    margin: 0;
+    opacity: 0.9;
+  }
+
+  .ai-rewards-perks-section-{{ ai_gen_id }} {
+    background-color: {{ block.settings.perks_background_color }};
+  }
+
+  .ai-rewards-perks-container-{{ ai_gen_id }} {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .ai-rewards-perks-grid-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: {{ block.settings.perks_spacing }}px;
+  }
+
+  .ai-rewards-perk-{{ ai_gen_id }} {
+    background-color: {{ block.settings.perk_card_background }};
+    padding: {{ block.settings.perk_padding }}px;
+    border-radius: {{ block.settings.perk_border_radius }}px;
+    display: flex;
+    align-items: center;
+    gap: {{ block.settings.perk_content_gap }}px;
+    text-align: left;
+    position: relative;
+  }
+
+  .ai-rewards-perk-{{ ai_gen_id }}::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: {{ block.settings.separator_width }}px;
+    height: {{ block.settings.separator_height }}%;
+    background-color: {{ block.settings.separator_color }};
+  }
+
+  .ai-rewards-perk-{{ ai_gen_id }}:nth-child(even)::after {
+    display: none;
+  }
+
+  .ai-rewards-perk-icon-{{ ai_gen_id }} {
+    width: {{ block.settings.icon_size }}px;
+    height: {{ block.settings.icon_size }}px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: {{ block.settings.icon_background_color }};
+    border-radius: 50%;
+  }
+
+  .ai-rewards-perk-icon-{{ ai_gen_id }} svg {
+    width: calc({{ block.settings.icon_size }}px * 0.5);
+    height: calc({{ block.settings.icon_size }}px * 0.5);
+    fill: {{ block.settings.icon_color }};
+  }
+
+  .ai-rewards-perk-content-{{ ai_gen_id }} {
+    flex: 1;
+  }
+
+  .ai-rewards-perk-title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.perk_title_size }}px;
+    color: {{ block.settings.perks_text_color }};
+    margin: 0 0 4px;
+    font-weight: 600;
+  }
+
+  .ai-rewards-perk-description-{{ ai_gen_id }} {
+    font-size: {{ block.settings.perk_description_size }}px;
+    color: {{ block.settings.perks_text_color }};
+    margin: 0;
+    opacity: 0.85;
+    line-height: 1.3;
+  }
+
+  .ai-rewards-cta-section-{{ ai_gen_id }} {
+    background-color: {{ block.settings.cta_background_color }};
+    text-align: center;
+  }
+
+  .ai-rewards-cta-container-{{ ai_gen_id }} {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .ai-rewards-button-{{ ai_gen_id }} {
+    padding: {{ block.settings.button_padding }}px {{ block.settings.button_padding | times: 2 }}px;
+    font-size: {{ block.settings.button_font_size }}px;
+    text-decoration: none;
+    border-radius: {{ block.settings.button_border_radius }}px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-block;
+    border: 2px solid transparent;
+    font-weight: 600;
+    text-transform: {{ block.settings.button_text_case }};
+  }
+
+  .ai-rewards-button-primary-{{ ai_gen_id }} {
+    background-color: {{ block.settings.primary_button_bg }};
+    color: {{ block.settings.primary_button_text_color }};
+    border-color: {{ block.settings.primary_button_bg }};
+  }
+
+  .ai-rewards-button-primary-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.primary_button_bg_hover }};
+    border-color: {{ block.settings.primary_button_bg_hover }};
+    color: {{ block.settings.primary_button_text_color }};
+  }
+
+  .ai-rewards-button-secondary-{{ ai_gen_id }} {
+    background-color: {{ block.settings.secondary_button_bg }};
+    color: {{ block.settings.secondary_button_text_color }};
+    border-color: {{ block.settings.secondary_button_border }};
+  }
+
+  .ai-rewards-button-secondary-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.secondary_button_bg_hover }};
+    border-color: {{ block.settings.secondary_button_border_hover }};
+    color: {{ block.settings.secondary_button_text_color }};
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-rewards-section-{{ ai_gen_id }} {
+      padding: {{ block.settings.section_padding | times: 0.6 }}px;
+      margin-bottom: {{ block.settings.section_spacing | times: 0.6 }}px;
+    }
+
+    .ai-rewards-title-{{ ai_gen_id }} {
+      font-size: {{ block.settings.heading_size | times: 0.7 }}px;
+    }
+
+    .ai-rewards-perks-grid-{{ ai_gen_id }} {
+      grid-template-columns: 1fr;
+      gap: {{ block.settings.perks_spacing | times: 0.8 }}px;
+    }
+
+    .ai-rewards-perk-{{ ai_gen_id }}::after {
+      display: none;
+    }
+
+    .ai-rewards-cta-container-{{ ai_gen_id }} {
+      flex-direction: column;
+    }
+
+    .ai-rewards-button-{{ ai_gen_id }} {
+      width: 100%;
+      text-align: center;
+    }
+  }
+{% endstyle %}
+
+<rewards-program-{{ ai_gen_id }}
+  class="ai-rewards-program-{{ ai_gen_id }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="ai-rewards-section-{{ ai_gen_id }} ai-rewards-header-section-{{ ai_gen_id }}">
+    {% if block.settings.heading != blank %}
+      <h2 class="ai-rewards-title-{{ ai_gen_id }}">{{ block.settings.heading }}</h2>
+    {% endif %}
+    {% if block.settings.description != blank %}
+      <div class="ai-rewards-description-{{ ai_gen_id }}">{{ block.settings.description }}</div>
+    {% endif %}
+  </div>
+
+  <div class="ai-rewards-section-{{ ai_gen_id }} ai-rewards-perks-section-{{ ai_gen_id }}">
+    <div class="ai-rewards-perks-container-{{ ai_gen_id }}">
+      <div class="ai-rewards-perks-grid-{{ ai_gen_id }}">
+        {% if block.settings.perk_1_enabled %}
+          <div class="ai-rewards-perk-{{ ai_gen_id }}">
+            <div class="ai-rewards-perk-icon-{{ ai_gen_id }}">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+              </svg>
+            </div>
+            <div class="ai-rewards-perk-content-{{ ai_gen_id }}">
+              {% if block.settings.perk_1_title != blank %}
+                <h3 class="ai-rewards-perk-title-{{ ai_gen_id }}">{{ block.settings.perk_1_title }}</h3>
+              {% endif %}
+              {% if block.settings.perk_1_description != blank %}
+                <p class="ai-rewards-perk-description-{{ ai_gen_id }}">{{ block.settings.perk_1_description }}</p>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+
+        {% if block.settings.perk_2_enabled %}
+          <div class="ai-rewards-perk-{{ ai_gen_id }}">
+            <div class="ai-rewards-perk-icon-{{ ai_gen_id }}">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M20 6H16V4C16 2.89 15.11 2 14 2H10C8.89 2 8 2.89 8 4V6H4C2.89 6 2.01 6.89 2.01 8L2 19C2 20.11 2.89 21 4 21H20C21.11 21 22 20.11 22 19V8C22 6.89 21.11 6 20 6ZM10 4H14V6H10V4ZM12 17L7 12L8.41 10.59L12 14.17L15.59 10.59L17 12L12 17Z"/>
+              </svg>
+            </div>
+            <div class="ai-rewards-perk-content-{{ ai_gen_id }}">
+              {% if block.settings.perk_2_title != blank %}
+                <h3 class="ai-rewards-perk-title-{{ ai_gen_id }}">{{ block.settings.perk_2_title }}</h3>
+              {% endif %}
+              {% if block.settings.perk_2_description != blank %}
+                <p class="ai-rewards-perk-description-{{ ai_gen_id }}">{{ block.settings.perk_2_description }}</p>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+
+        {% if block.settings.perk_3_enabled %}
+          <div class="ai-rewards-perk-{{ ai_gen_id }}">
+            <div class="ai-rewards-perk-icon-{{ ai_gen_id }}">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M12 22C6.49 22 2 17.51 2 12S6.49 2 12 2 22 6.49 22 12 17.51 22 12 22ZM12 20C16.42 20 20 16.42 20 12S16.42 4 12 4 4 7.58 4 12 7.58 20 12 20ZM13 12V7H11V14H17V12H13Z"/>
+              </svg>
+            </div>
+            <div class="ai-rewards-perk-content-{{ ai_gen_id }}">
+              {% if block.settings.perk_3_title != blank %}
+                <h3 class="ai-rewards-perk-title-{{ ai_gen_id }}">{{ block.settings.perk_3_title }}</h3>
+              {% endif %}
+              {% if block.settings.perk_3_description != blank %}
+                <p class="ai-rewards-perk-description-{{ ai_gen_id }}">{{ block.settings.perk_3_description }}</p>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+
+        {% if block.settings.perk_4_enabled %}
+          <div class="ai-rewards-perk-{{ ai_gen_id }}">
+            <div class="ai-rewards-perk-icon-{{ ai_gen_id }}">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM10 17L5 12L6.41 10.59L10 14.17L17.59 6.58L19 8L10 17Z"/>
+              </svg>
+            </div>
+            <div class="ai-rewards-perk-content-{{ ai_gen_id }}">
+              {% if block.settings.perk_4_title != blank %}
+                <h3 class="ai-rewards-perk-title-{{ ai_gen_id }}">{{ block.settings.perk_4_title }}</h3>
+              {% endif %}
+              {% if block.settings.perk_4_description != blank %}
+                <p class="ai-rewards-perk-description-{{ ai_gen_id }}">{{ block.settings.perk_4_description }}</p>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="ai-rewards-section-{{ ai_gen_id }} ai-rewards-cta-section-{{ ai_gen_id }}">
+    <div class="ai-rewards-cta-container-{{ ai_gen_id }}">
+      {% if block.settings.join_button_label != blank %}
+        <a
+          href="{{ block.settings.join_button_link }}"
+          class="ai-rewards-button-{{ ai_gen_id }} ai-rewards-button-primary-{{ ai_gen_id }}"
+        >
+          {{ block.settings.join_button_label }}
+        </a>
+      {% endif %}
+
+      {% if block.settings.login_button_label != blank %}
+        <a
+          href="{{ block.settings.login_button_link }}"
+          class="ai-rewards-button-{{ ai_gen_id }} ai-rewards-button-secondary-{{ ai_gen_id }}"
+        >
+          {{ block.settings.login_button_label }}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</rewards-program-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class RewardsProgram{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+      }
+
+      connectedCallback() {
+        this.style.display = 'block';
+      }
+    }
+
+    customElements.define('rewards-program-{{ ai_gen_id }}', RewardsProgram{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Rewards program",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header section"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Join Our Rewards Program"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "Earn points with every purchase and unlock exclusive perks"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color",
+      "id": "header_background_color",
+      "label": "Background",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "header_text_color",
+      "label": "Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Perks section"
+    },
+    {
+      "type": "color",
+      "id": "perks_background_color",
+      "label": "Background",
+      "default": "#fcf9f6"
+    },
+    {
+      "type": "color",
+      "id": "perks_text_color",
+      "label": "Text",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "perk_card_background",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Separator"
+    },
+    {
+      "type": "color",
+      "id": "separator_color",
+      "label": "Color",
+      "default": "#e0e0e0"
+    },
+    {
+      "type": "range",
+      "id": "separator_width",
+      "label": "Width",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "separator_height",
+      "label": "Height",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Perk 1"
+    },
+    {
+      "type": "checkbox",
+      "id": "perk_1_enabled",
+      "label": "Enable perk 1",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "perk_1_title",
+      "label": "Title",
+      "default": "Earn Points"
+    },
+    {
+      "type": "textarea",
+      "id": "perk_1_description",
+      "label": "Description",
+      "default": "Get 1 point for every dollar spent"
+    },
+    {
+      "type": "header",
+      "content": "Perk 2"
+    },
+    {
+      "type": "checkbox",
+      "id": "perk_2_enabled",
+      "label": "Enable perk 2",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "perk_2_title",
+      "label": "Title",
+      "default": "Exclusive Discounts"
+    },
+    {
+      "type": "textarea",
+      "id": "perk_2_description",
+      "label": "Description",
+      "default": "Redeem points for special discounts"
+    },
+    {
+      "type": "header",
+      "content": "Perk 3"
+    },
+    {
+      "type": "checkbox",
+      "id": "perk_3_enabled",
+      "label": "Enable perk 3",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "perk_3_title",
+      "label": "Title",
+      "default": "Early Access"
+    },
+    {
+      "type": "textarea",
+      "id": "perk_3_description",
+      "label": "Description",
+      "default": "Shop new arrivals before anyone else"
+    },
+    {
+      "type": "header",
+      "content": "Perk 4"
+    },
+    {
+      "type": "checkbox",
+      "id": "perk_4_enabled",
+      "label": "Enable perk 4",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "perk_4_title",
+      "label": "Title",
+      "default": "Birthday Rewards"
+    },
+    {
+      "type": "textarea",
+      "id": "perk_4_description",
+      "label": "Description",
+      "default": "Receive a special gift on your birthday"
+    },
+    {
+      "type": "header",
+      "content": "CTA section"
+    },
+    {
+      "type": "color",
+      "id": "cta_background_color",
+      "label": "Background",
+      "default": "#ebe8dd"
+    },
+    {
+      "type": "text",
+      "id": "join_button_label",
+      "label": "Join button label",
+      "default": "Join Now"
+    },
+    {
+      "type": "url",
+      "id": "join_button_link",
+      "label": "Join button link"
+    },
+    {
+      "type": "text",
+      "id": "login_button_label",
+      "label": "Login button label",
+      "default": "Login"
+    },
+    {
+      "type": "url",
+      "id": "login_button_link",
+      "label": "Login button link"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "label": "Section padding",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "section_spacing",
+      "label": "Section spacing",
+      "min": 0,
+      "max": 30,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "perks_spacing",
+      "label": "Perks spacing",
+      "min": 5,
+      "max": 30,
+      "step": 5,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "perk_padding",
+      "label": "Perk padding",
+      "min": 10,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "perk_content_gap",
+      "label": "Perk content gap",
+      "min": 10,
+      "max": 30,
+      "step": 5,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Icon style"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Icon size",
+      "min": 30,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 45
+    },
+    {
+      "type": "color",
+      "id": "icon_background_color",
+      "label": "Icon background",
+      "default": "#ffd4eb"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "header",
+      "content": "Primary button colors"
+    },
+    {
+      "type": "color",
+      "id": "primary_button_bg",
+      "label": "Background",
+      "default": "#ffd4eb"
+    },
+    {
+      "type": "color",
+      "id": "primary_button_text_color",
+      "label": "Text",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "primary_button_bg_hover",
+      "label": "Hover background",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "header",
+      "content": "Secondary button colors"
+    },
+    {
+      "type": "color",
+      "id": "secondary_button_bg",
+      "label": "Background",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "color",
+      "id": "secondary_button_text_color",
+      "label": "Text",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "secondary_button_border",
+      "label": "Border",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "secondary_button_bg_hover",
+      "label": "Hover background",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "secondary_button_border_hover",
+      "label": "Hover border",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "select",
+      "id": "heading_case",
+      "label": "Heading case",
+      "options": [
+        {
+          "value": "none",
+          "label": "Normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "label": "Description size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "perk_title_size",
+      "label": "Perk title size",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "perk_description_size",
+      "label": "Perk description size",
+      "min": 11,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Button style"
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "label": "Font size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "button_text_case",
+      "label": "Text case",
+      "options": [
+        {
+          "value": "none",
+          "label": "Normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "range",
+      "id": "button_padding",
+      "label": "Padding",
+      "min": 6,
+      "max": 18,
+      "step": 2,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Section border radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "perk_border_radius",
+      "label": "Perk border radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rewards program"
+    }
+  ]
+}
+{% endschema %}

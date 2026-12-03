@@ -1,0 +1,808 @@
+{% doc %}
+  @prompt
+    a section highlighting that we do wholesale if they are a studio looking for the gold standard of aftercare. Highlight two products, a section highlighting that we do wholesale if they are a studio looking for the gold standard of aftercare. Highlight two products
+    
+    
+    Can you make it so I can edit the left side? Gold standard quality, bulk pricing available, and studio partnership, edit icons
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-wholesale-section-{{ ai_gen_id }} {
+    padding: 60px 20px;
+    background-color: {{ block.settings.background_color }};
+    color: {{ block.settings.text_color }};
+  }
+
+  .ai-wholesale-container-{{ ai_gen_id }} {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .ai-wholesale-header-{{ ai_gen_id }} {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .ai-wholesale-title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.heading_size }}px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 20px;
+    color: {{ block.settings.heading_color }};
+    font-family: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
+  }
+
+  .ai-wholesale-subtitle-{{ ai_gen_id }} {
+    font-size: {{ block.settings.subtitle_size }}px;
+    font-weight: 600;
+    margin: 0 0 15px;
+    color: {{ block.settings.subtitle_color }};
+  }
+
+  .ai-wholesale-description-{{ ai_gen_id }} {
+    font-size: {{ block.settings.text_size }}px;
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .ai-wholesale-content-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .ai-wholesale-info-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .ai-wholesale-feature-{{ ai_gen_id }} {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .ai-wholesale-feature-icon-{{ ai_gen_id }} {
+    width: 40px;
+    height: 40px;
+    background-color: {{ block.settings.accent_color }};
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+
+  .ai-wholesale-feature-icon-{{ ai_gen_id }} svg {
+    width: 20px;
+    height: 20px;
+    fill: {{ block.settings.icon_color }};
+    stroke: {{ block.settings.icon_color }};
+  }
+
+  .ai-wholesale-feature-content-{{ ai_gen_id }} h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    color: {{ block.settings.feature_heading_color }};
+  }
+
+  .ai-wholesale-feature-content-{{ ai_gen_id }} p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0;
+    color: {{ block.settings.text_color }};
+  }
+
+  .ai-wholesale-cta-{{ ai_gen_id }} {
+    margin-top: 30px;
+  }
+
+  .ai-wholesale-button-{{ ai_gen_id }} {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 30px;
+    background-color: {{ block.settings.button_color }};
+    color: {{ block.settings.button_text_color }};
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: {{ block.settings.button_border_radius }}px;
+    transition: all 0.3s ease;
+    font-size: 16px;
+  }
+
+  .ai-wholesale-button-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.button_hover_color }};
+    color: {{ block.settings.button_hover_text_color }};
+    transform: translateY(-2px);
+  }
+
+  .ai-wholesale-products-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .ai-wholesale-product-{{ ai_gen_id }} {
+    background-color: {{ block.settings.product_card_bg }};
+    border-radius: {{ block.settings.card_border_radius }}px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .ai-wholesale-product-{{ ai_gen_id }}:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  .ai-wholesale-product-content-{{ ai_gen_id }} {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .ai-wholesale-product-image-{{ ai_gen_id }} {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .ai-wholesale-product-image-{{ ai_gen_id }} img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ai-wholesale-product-placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    background-color: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-wholesale-product-placeholder-{{ ai_gen_id }} svg {
+    width: 40px;
+    height: 40px;
+    fill: #ccc;
+  }
+
+  .ai-wholesale-product-info-{{ ai_gen_id }} {
+    flex-grow: 1;
+  }
+
+  .ai-wholesale-product-title-{{ ai_gen_id }} {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    color: {{ block.settings.product_title_color }};
+  }
+
+  .ai-wholesale-product-description-{{ ai_gen_id }} {
+    font-size: 14px;
+    line-height: 1.4;
+    margin: 0 0 10px;
+    color: {{ block.settings.text_color }};
+  }
+
+  .ai-wholesale-product-price-{{ ai_gen_id }} {
+    font-size: 18px;
+    font-weight: 700;
+    color: {{ block.settings.price_color }};
+  }
+
+  .ai-wholesale-badge-{{ ai_gen_id }} {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background-color: {{ block.settings.accent_color }};
+    color: {{ block.settings.icon_color }};
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .ai-wholesale-product-{{ ai_gen_id }} {
+    position: relative;
+  }
+
+  @media screen and (max-width: 768px) {
+    .ai-wholesale-section-{{ ai_gen_id }} {
+      padding: 40px 15px;
+    }
+
+    .ai-wholesale-content-{{ ai_gen_id }} {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .ai-wholesale-title-{{ ai_gen_id }} {
+      font-size: {{ block.settings.heading_size | times: 0.8 }}px;
+    }
+
+    .ai-wholesale-product-content-{{ ai_gen_id }} {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .ai-wholesale-product-image-{{ ai_gen_id }} {
+      width: 80px;
+      height: 80px;
+    }
+  }
+{% endstyle %}
+
+<div class="ai-wholesale-section-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-wholesale-container-{{ ai_gen_id }}">
+    <div class="ai-wholesale-header-{{ ai_gen_id }}">
+      {% if block.settings.heading != blank %}
+        <h2 class="ai-wholesale-title-{{ ai_gen_id }}">{{ block.settings.heading }}</h2>
+      {% endif %}
+      
+      {% if block.settings.subtitle != blank %}
+        <h3 class="ai-wholesale-subtitle-{{ ai_gen_id }}">{{ block.settings.subtitle }}</h3>
+      {% endif %}
+      
+      {% if block.settings.description != blank %}
+        <div class="ai-wholesale-description-{{ ai_gen_id }}">{{ block.settings.description }}</div>
+      {% endif %}
+    </div>
+
+    <div class="ai-wholesale-content-{{ ai_gen_id }}">
+      <div class="ai-wholesale-info-{{ ai_gen_id }}">
+        {% if block.settings.feature_1_title != blank %}
+          <div class="ai-wholesale-feature-{{ ai_gen_id }}">
+            <div class="ai-wholesale-feature-icon-{{ ai_gen_id }}">
+              {% case block.settings.feature_1_icon %}
+                {% when 'star' %}
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                  </svg>
+                {% when 'diamond' %}
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 3H18L22 9L12 21L2 9L6 3Z"/>
+                  </svg>
+                {% when 'award' %}
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="8" r="7"/>
+                    <path d="M8.21 13.89L7 23L12 20L17 23L15.79 13.88"/>
+                  </svg>
+                {% when 'shield' %}
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 22S4 18 4 12V6L12 2L20 6V12C20 18 12 22 12 22Z"/>
+                  </svg>
+                {% when 'heart' %}
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20.84 4.61C20.3292 4.099 19.7228 3.69364 19.0554 3.41708C18.3879 3.14052 17.6725 2.99817 16.95 2.99817C16.2275 2.99817 15.5121 3.14052 14.8446 3.41708C14.1772 3.69364 13.5708 4.099 13.06 4.61L12 5.67L10.94 4.61C9.9083 3.5783 8.50903 2.9987 7.05 2.9987C5.59096 2.9987 4.19169 3.5783 3.16 4.61C2.1283 5.6417 1.5487 7.04097 1.5487 8.5C1.5487 9.95903 2.1283 11.3583 3.16 12.39L12 21.23L20.84 12.39C21.351 11.8792 21.7563 11.2728 22.0329 10.6053C22.3095 9.93789 22.4518 9.22248 22.4518 8.5C22.4518 7.77752 22.3095 7.06211 22.0329 6.39467C21.7563 5.72723 21.351 5.1208 20.84 4.61V4.61Z"/>
+                  </svg>
+                {% else %}
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+              {% endcase %}
+            </div>
+            <div class="ai-wholesale-feature-content-{{ ai_gen_id }}">
+              <h3>{{ block.settings.feature_1_title }}</h3>
+              {% if block.settings.feature_1_description != blank %}
+                <p>{{ block.settings.feature_1_description }}</p>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+
+        {% if block.settings.feature_2_title != blank %}
+          <div class="ai-wholesale-feature-{{ ai_gen_id }}">
+            <div class="ai-wholesale-feature-icon-{{ ai_gen_id }}">
+              {% case block.settings.feature_2_icon %}
+                {% when 'dollar' %}
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="12" y1="1" x2="12" y2="23"/>
+                    <path d="M17 5H9.5A3.5 3.5 0 0 0 9.5 12H14.5A3.5 3.5 0 0 1 14.5 19H6"/>
+                  </svg>
+                {% when 'percent' %}
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="19" y1="5" x2="5" y2="19"/>
+                    <circle cx="6.5" cy="6.5" r="2.5"/>
+                    <circle cx="17.5" cy="17.5" r="2.5"/>
+                  </svg>
+                {% when 'tag' %}
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20.59 13.41L13.42 20.58C13.2343 20.766 13.0137 20.9135 12.7709 21.0141C12.5281 21.1148 12.2678 21.1666 12.005 21.1666C11.7422 21.1666 11.4819 21.1148 11.2391 21.0141C10.9963 20.9135 10.7757 20.766 10.59 20.58L2 12V2H12L20.59 10.59C20.9625 10.9647 21.1716 11.4716 21.1716 12C21.1716 12.5284 20.9625 13.0353 20.59 13.41V13.41Z"/>
+                    <circle cx="7" cy="7" r="1"/>
+                  </svg>
+                {% when 'trending' %}
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <polyline points="23,6 13.5,15.5 8.5,10.5 1,18"/>
+                    <polyline points="17,6 23,6 23,12"/>
+                  </svg>
+                {% else %}
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z"/>
+                  </svg>
+              {% endcase %}
+            </div>
+            <div class="ai-wholesale-feature-content-{{ ai_gen_id }}">
+              <h3>{{ block.settings.feature_2_title }}</h3>
+              {% if block.settings.feature_2_description != blank %}
+                <p>{{ block.settings.feature_2_description }}</p>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+
+        {% if block.settings.feature_3_title != blank %}
+          <div class="ai-wholesale-feature-{{ ai_gen_id }}">
+            <div class="ai-wholesale-feature-icon-{{ ai_gen_id }}">
+              {% case block.settings.feature_3_icon %}
+                {% when 'users' %}
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21V19C22.9993 18.1137 22.7044 17.2528 22.1614 16.5523C21.6184 15.8519 20.8581 15.3516 20 15.13"/>
+                    <path d="M16 3.13C16.8604 3.35031 17.623 3.85071 18.1676 4.55232C18.7122 5.25392 19.0078 6.11683 19.0078 7.005C19.0078 7.89317 18.7122 8.75608 18.1676 9.45768C17.623 10.1593 16.8604 10.6597 16 10.88"/>
+                  </svg>
+                {% when 'handshake' %}
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M11 17A4 4 0 0 1 8 13V7A4 4 0 0 1 16 7V13A4 4 0 0 1 13 17"/>
+                    <path d="M16 17L18 19L22 15"/>
+                    <path d="M8 17L6 19L2 15"/>
+                  </svg>
+                {% when 'building' %}
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 22V4A2 2 0 0 1 8 2H16A2 2 0 0 1 18 4V22H6Z"/>
+                    <line x1="6" y1="12" x2="18" y2="12"/>
+                    <line x1="6" y1="16" x2="18" y2="16"/>
+                    <line x1="10" y1="6" x2="14" y2="6"/>
+                    <line x1="10" y1="10" x2="14" y2="10"/>
+                  </svg>
+                {% when 'network' %}
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M12 1V9"/>
+                    <path d="M21 12H15"/>
+                    <path d="M12 15V23"/>
+                    <path d="M4.22 17.78L9.88 12.12"/>
+                    <path d="M14.12 9.88L19.78 4.22"/>
+                    <path d="M9.88 14.12L4.22 19.78"/>
+                    <path d="M14.12 12.12L19.78 17.78"/>
+                  </svg>
+                {% else %}
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21M23 21V19C22.9993 18.1137 22.7044 17.2528 22.1614 16.5523C21.6184 15.8519 20.8581 15.3516 20 15.13M16 3.13C16.8604 3.35031 17.623 3.85071 18.1676 4.55232C18.7122 5.25392 19.0078 6.11683 19.0078 7.005C19.0078 7.89317 18.7122 8.75608 18.1676 9.45768C17.623 10.1593 16.8604 10.6597 16 10.88M13 7C13 9.20914 11.2091 11 9 11C6.79086 11 5 9.20914 5 7C5 4.79086 6.79086 3 9 3C11.2091 3 13 4.79086 13 7Z"/>
+                  </svg>
+              {% endcase %}
+            </div>
+            <div class="ai-wholesale-feature-content-{{ ai_gen_id }}">
+              <h3>{{ block.settings.feature_3_title }}</h3>
+              {% if block.settings.feature_3_description != blank %}
+                <p>{{ block.settings.feature_3_description }}</p>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+
+        <div class="ai-wholesale-cta-{{ ai_gen_id }}">
+          {% if block.settings.button_link != blank and block.settings.button_text != blank %}
+            <a href="{{ block.settings.button_link }}" class="ai-wholesale-button-{{ ai_gen_id }}">
+              {{ block.settings.button_text }}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="ai-wholesale-products-{{ ai_gen_id }}">
+        {% for i in (1..2) %}
+          {% liquid
+            assign product_key = 'featured_product_' | append: i
+            assign product = block.settings[product_key]
+          %}
+          
+          <div class="ai-wholesale-product-{{ ai_gen_id }}">
+            {% if i == 1 %}
+              <div class="ai-wholesale-badge-{{ ai_gen_id }}">Featured</div>
+            {% endif %}
+            
+            <div class="ai-wholesale-product-content-{{ ai_gen_id }}">
+              <div class="ai-wholesale-product-image-{{ ai_gen_id }}">
+                {% if product != blank and product.featured_image %}
+                  <img
+                    src="{{ product.featured_image | image_url: width: 200 }}"
+                    alt="{{ product.featured_image.alt | escape }}"
+                    loading="lazy"
+                    width="200"
+                    height="200"
+                  >
+                {% else %}
+                  <div class="ai-wholesale-product-placeholder-{{ ai_gen_id }}">
+                    {{ 'product-apparel-1' | placeholder_svg_tag }}
+                  </div>
+                {% endif %}
+              </div>
+              
+              <div class="ai-wholesale-product-info-{{ ai_gen_id }}">
+                {% if product != blank %}
+                  <h4 class="ai-wholesale-product-title-{{ ai_gen_id }}">{{ product.title }}</h4>
+                  {% if product.description != blank %}
+                    <p class="ai-wholesale-product-description-{{ ai_gen_id }}">
+                      {{ product.description | strip_html | truncate: 100 }}
+                    </p>
+                  {% endif %}
+                  <div class="ai-wholesale-product-price-{{ ai_gen_id }}">
+                    {%- comment %}<locksmith-lean:da0d>{% endcomment -%}{% capture var %}{% render 'locksmith-variables', variable: 'hide_price', scope: 'subject', subject: product %}{% endcapture %}{% unless var == 'true' %}{%- comment %}</locksmith-lean:da0d>{% endcomment -%}{{ product.price | money }}{%- comment %}<locksmith-lean:6498>{% endcomment -%}{% endunless %}{%- comment %}</locksmith-lean:6498>{% endcomment -%}
+                  </div>
+                {% else %}
+                  <h4 class="ai-wholesale-product-title-{{ ai_gen_id }}">Featured Product {{ i }}</h4>
+                  <p class="ai-wholesale-product-description-{{ ai_gen_id }}">
+                    Select a product to showcase your premium aftercare solutions for professional studios.
+                  </p>
+                  <div class="ai-wholesale-product-price-{{ ai_gen_id }}">$0.00</div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Wholesale studio section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Wholesale for Studios"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "The Gold Standard of Aftercare"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Partner with us to provide your clients with premium aftercare products that ensure optimal healing and customer satisfaction.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Get Wholesale Pricing"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Feature 1"
+    },
+    {
+      "type": "text",
+      "id": "feature_1_title",
+      "label": "Title",
+      "default": "Gold Standard Quality"
+    },
+    {
+      "type": "textarea",
+      "id": "feature_1_description",
+      "label": "Description",
+      "default": "Premium aftercare products trusted by professional piercing studios worldwide for optimal healing results."
+    },
+    {
+      "type": "select",
+      "id": "feature_1_icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "checkmark",
+          "label": "Checkmark"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "diamond",
+          "label": "Diamond"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        }
+      ],
+      "default": "star"
+    },
+    {
+      "type": "header",
+      "content": "Feature 2"
+    },
+    {
+      "type": "text",
+      "id": "feature_2_title",
+      "label": "Title",
+      "default": "Bulk Pricing Available"
+    },
+    {
+      "type": "textarea",
+      "id": "feature_2_description",
+      "label": "Description",
+      "default": "Competitive wholesale rates for studios looking to stock the best aftercare products for their clients."
+    },
+    {
+      "type": "select",
+      "id": "feature_2_icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "lightning",
+          "label": "Lightning"
+        },
+        {
+          "value": "dollar",
+          "label": "Dollar"
+        },
+        {
+          "value": "percent",
+          "label": "Percent"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "trending",
+          "label": "Trending"
+        }
+      ],
+      "default": "dollar"
+    },
+    {
+      "type": "header",
+      "content": "Feature 3"
+    },
+    {
+      "type": "text",
+      "id": "feature_3_title",
+      "label": "Title",
+      "default": "Studio Partnership"
+    },
+    {
+      "type": "textarea",
+      "id": "feature_3_description",
+      "label": "Description",
+      "default": "Join our network of professional studios and provide your clients with the aftercare they deserve."
+    },
+    {
+      "type": "select",
+      "id": "feature_3_icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "handshake",
+          "label": "Handshake"
+        },
+        {
+          "value": "building",
+          "label": "Building"
+        },
+        {
+          "value": "network",
+          "label": "Network"
+        }
+      ],
+      "default": "users"
+    },
+    {
+      "type": "header",
+      "content": "Featured products"
+    },
+    {
+      "type": "product",
+      "id": "featured_product_1",
+      "label": "Featured product 1"
+    },
+    {
+      "type": "product",
+      "id": "featured_product_2",
+      "label": "Featured product 2"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#fcf9f6"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle color",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#ffd4eb"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon color",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "feature_heading_color",
+      "label": "Feature heading color",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "product_card_bg",
+      "label": "Product card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "product_title_color",
+      "label": "Product title color",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "price_color",
+      "label": "Price color",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "header",
+      "content": "Button style"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button background",
+      "default": "#ffd4eb"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_color",
+      "label": "Button hover background",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_text_color",
+      "label": "Button hover text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Button border radius",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size",
+      "min": 16,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "label": "Subtitle size",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Text size",
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Card border radius",
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wholesale studio section"
+    }
+  ]
+}
+{% endschema %}

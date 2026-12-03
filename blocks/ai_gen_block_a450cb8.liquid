@@ -1,0 +1,87 @@
+{% doc %}
+  @prompt
+    area for black friday graphic
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-bf-graphic-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  .ai-bf-graphic-{{ ai_gen_id }}__link {
+    display: block;
+    width: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+  .ai-bf-graphic-{{ ai_gen_id }}__image-wrap {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    background: #fcf9f6;
+  }
+  .ai-bf-graphic-{{ ai_gen_id }}__image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .ai-bf-graphic-{{ ai_gen_id }}__placeholder {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    background: #fcf9f6;
+  }
+  .ai-bf-graphic-{{ ai_gen_id }}__placeholder svg {
+    display: block;
+    width: 100%;
+    max-height: 480px;
+    color: #1c1c1c;
+  }
+  .ai-bf-graphic-{{ ai_gen_id }}__empty {
+    position: absolute;
+    bottom: 16px;
+    left: 12px;
+    right: 12px;
+    color: #1c1c1c;
+    font: 14px/1.4 Arial, sans-serif;
+    text-align: center;
+  }
+  @media screen and (max-width: 749px) {
+    .ai-bf-graphic-{{ ai_gen_id }} { width: 100%; }
+  }
+{% endstyle %}
+
+<div class="ai-bf-graphic-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  {% if block.settings.graphic_link != blank %}<a class="ai-bf-graphic-{{ ai_gen_id }}__link" href="{{ block.settings.graphic_link }}" aria-label="{{ block.settings.image_alt | default: 'Black Friday offer' | escape }}">{% endif %}
+    <div class="ai-bf-graphic-{{ ai_gen_id }}__image-wrap">
+      {% if block.settings.graphic_image != blank %}
+        <img class="ai-bf-graphic-{{ ai_gen_id }}__image" src="{{ block.settings.graphic_image | image_url: width: 2000 }}" alt="{{ block.settings.image_alt | escape }}" loading="lazy" width="{{ block.settings.graphic_image.width }}" height="{{ block.settings.graphic_image.height }}">
+      {% else %}
+        <div class="ai-bf-graphic-{{ ai_gen_id }}__placeholder">
+          {{ 'image' | placeholder_svg_tag }}
+          <div class="ai-bf-graphic-{{ ai_gen_id }}__empty">Add your Black Friday graphic in the block settings.</div>
+        </div>
+      {% endif %}
+    </div>
+  {% if block.settings.graphic_link != blank %}</a>{% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Black Friday graphic",
+  "settings": [
+    { "type": "image_picker", "id": "graphic_image", "label": "Graphic image" },
+    { "type": "text", "id": "image_alt", "label": "Image description", "default": "Black Friday offer" },
+    { "type": "url", "id": "graphic_link", "label": "Graphic link" },
+    { "type": "range", "id": "desktop_width_percent", "label": "Desktop width", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 100 }
+  ],
+  "presets": [{ "name": "Black Friday graphic" }],
+  "tag": null,
+  "class": "black-friday-graphic"
+}
+{% endschema %}

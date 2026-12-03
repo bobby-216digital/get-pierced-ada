@@ -1,0 +1,517 @@
+{% case section.settings.colors %}
+  {% when 'white' %}
+    {%- assign color_scheme = 'color-scheme--white' -%}
+  {% when 'light' %}
+    {%- assign color_scheme = 'color-scheme--light' -%}
+  {% when 'accent' %}
+    {%- assign color_scheme = 'color-scheme--accent' -%}
+  {% when 'dark' %}
+    {%- assign color_scheme = 'color-scheme--dark' -%}
+{% endcase %}
+
+<div class="bought-together-wrapper wrapper-spacing--v{% if section.settings.section-width == 'content' %} wrapper-spacing--h{% endif %} {{ color_scheme }}"
+  style="--padding-section-top: {{ section.settings.section_padding_top }}px; --padding-section-bottom: {{ section.settings.section_padding_bottom }}px;"
+>
+  <div class="bought-together-inner">
+    <div class="section-title--wrapper">
+      <h2 class="section-title">{{ section.settings.heading }}<em>.</em></h2>
+    </div>
+    <div class="fbt-products-wrap" style="--image_height: 0px">
+      <div class="fbt-products">
+        {% assign current_product = product %}       
+        {% if product.metafields.custom.frequently_bought_together.value != blank  %}          
+         {% for prod_bought_together in product.metafields.custom.frequently_bought_together.value %}
+  {%- assign hide_handles = 'free-slim-clicker-hoops-insertion-tool-1' | split: ',' -%}
+  {%- if hide_handles contains prod_bought_together.handle -%}
+    {%- continue -%}
+  {%- endif -%}
+
+                   
+            {% if prod_bought_together %}              
+                <div class="fbt-item" data-variant-id="{{ prod_bought_together.selected_or_first_available_variant.id }}">
+                  {% if prod_bought_together.selected_or_first_available_variant.available == false %}
+                    <span class="fbt-item-soldout sold-out-badge badge">{{ 'products.product.sold_out' | t }}</span>
+                  {% endif %}
+                  <div class="fbt-item-checkbox">                
+                    <input type="checkbox" class="fbt-checkbox" data-price="{{ prod_bought_together.selected_or_first_available_variant.price | divided_by: 100 }}" id="{{ prod_bought_together.selected_or_first_available_variant.id }}" {% if prod_bought_together.selected_or_first_available_variant.available == true %} checked{% else %} disabled{% endif %}>
+                    <label for="{{ prod_bought_together.selected_or_first_available_variant.id }}">
+                      <svg width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.2071 1.03125L5.14876 8.08958L1.94043 4.88125" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </label>
+                  </div>
+                  <div class="fbt-img-wrap">
+                    <a href="{{ prod_bought_together.url }}"><img src="{{ prod_bought_together.featured_image | img_url: '800x' }}" alt="{{ prod_bought_together.title }}" height="" width=""></a>
+                  </div>
+                  <div class="fbt-item-bot">
+                    <p><a href="{{ prod_bought_together.url }}">{{ prod_bought_together.title }}</a></p>                                 
+                    {% if prod_bought_together.selected_or_first_available_variant.compare_at_price > prod_bought_together.selected_or_first_available_variant.price %}
+                      <span class="price-line-through price--compare">{%- comment %}<locksmith-lean:73ce>{% endcomment -%}{% capture var %}{% render 'locksmith-variables', variable: 'hide_price', scope: 'subject', subject: product %}{% endcapture %}{% unless var == 'true' %}{%- comment %}</locksmith-lean:73ce>{% endcomment -%}{{ prod_bought_together.selected_or_first_available_variant.compare_at_price | money }}{%- comment %}<locksmith-lean:ad53>{% endcomment -%}{% endunless %}{%- comment %}</locksmith-lean:ad53>{% endcomment -%}</span>
+                    {% endif %}
+                    <span class="price--current">{%- comment %}<locksmith-lean:9129>{% endcomment -%}{% capture var %}{% render 'locksmith-variables', variable: 'hide_price', scope: 'subject', subject: product %}{% endcapture %}{% unless var == 'true' %}{%- comment %}</locksmith-lean:9129>{% endcomment -%}{{ prod_bought_together.selected_or_first_available_variant.price | money }}{%- comment %}<locksmith-lean:7b0e>{% endcomment -%}{% endunless %}{%- comment %}</locksmith-lean:7b0e>{% endcomment -%}</span>
+                    {% comment %} <span>{%- comment %}<locksmith-lean:6dc0>{% endcomment -%}{% capture var %}{% render 'locksmith-variables', variable: 'hide_price', scope: 'subject', subject: product %}{% endcapture %}{% unless var == 'true' %}{%- comment %}</locksmith-lean:6dc0>{% endcomment -%}{{ prod_bought_together.selected_or_first_available_variant.price | money }}{%- comment %}<locksmith-lean:cf21>{% endcomment -%}{% endunless %}{%- comment %}</locksmith-lean:cf21>{% endcomment -%}</span> {% endcomment %} 
+                    
+                  </div>
+                </div>
+                {% unless forloop.index > 2  %}
+                  <span class="plus"><svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.03705 0.605469C7.68261 0.605469 7.34268 0.74627 7.09206 0.996896C6.84143 1.24752 6.70063 1.58744 6.70063 1.94188V7.28755H1.35497C1.00053 7.28755 0.660608 7.42835 0.409982 7.67897C0.159355 7.9296 0.0185547 8.26952 0.0185547 8.62396C0.0185547 8.9784 0.159355 9.31832 0.409982 9.56895C0.660608 9.81958 1.00053 9.96038 1.35497 9.96038H6.70063V15.306C6.70063 15.6605 6.84143 16.0004 7.09206 16.251C7.34268 16.5017 7.68261 16.6425 8.03705 16.6425C8.39149 16.6425 8.73141 16.5017 8.98203 16.251C9.23266 16.0004 9.37346 15.6605 9.37346 15.306V9.96038H14.7191C15.0736 9.96038 15.4135 9.81958 15.6641 9.56895C15.9147 9.31832 16.0555 8.9784 16.0555 8.62396C16.0555 8.26952 15.9147 7.9296 15.6641 7.67897C15.4135 7.42835 15.0736 7.28755 14.7191 7.28755H9.37346V1.94188C9.37346 1.58744 9.23266 1.24752 8.98203 0.996896C8.73141 0.74627 8.39149 0.605469 8.03705 0.605469Z" fill="#414141"/></svg></span>
+                {% endunless %}
+              
+            {% endif %}
+          {% endfor %}
+        {% else %}
+          {%- comment %}<locksmith:637a>{% endcomment -%}
+            {%- assign locksmith_6995_forloop__size = 0 %}{% for block in section.blocks %}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: block.settings.product, subject_parent: section, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_6995_forloop__size = locksmith_6995_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_6995_forloop__index = nil -%}
+          {%- comment %}</locksmith:637a>{% endcomment -%}
+          {% for block in section.blocks %}
+            {%- comment %}<locksmith:03ec>{% endcomment -%}
+              {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: block.settings.product, subject_parent: section, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_6995_forloop__index == nil %}{% assign locksmith_6995_forloop__index = 1 %}{% assign locksmith_6995_forloop__index0 = 0 %}{% else %}{% assign locksmith_6995_forloop__index = locksmith_6995_forloop__index | plus: 1 %}{% assign locksmith_6995_forloop__index0 = locksmith_6995_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_6995_forloop__index == 1 %}{% assign locksmith_6995_forloop__first = true %}{% else %}{% assign locksmith_6995_forloop__first = false %}{% endif %}{% if locksmith_6995_forloop__index == locksmith_6995_forloop__size %}{% assign locksmith_6995_forloop__last = true %}{% else %}{% assign locksmith_6995_forloop__last = false %}{% endif %}{% assign locksmith_6995_forloop__rindex = locksmith_6995_forloop__size | minus: locksmith_6995_forloop__index | minus: 1 %}{% assign locksmith_6995_forloop__rindex0 = locksmith_6995_forloop__size | minus: locksmith_6995_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
+            {%- comment %}</locksmith:03ec>{% endcomment -%}
+            {% liquid
+              assign block_product = nil
+
+              if block.settings.show_product
+                assign block_product = current_product  
+              elsif block.settings.product != blank
+                assign block_product = all_products[block.settings.product]
+              endif
+            %}        
+            {% if block_product %}
+              <div class="fbt-item" data-variant-id="{{ block_product.selected_or_first_available_variant.id }}">
+                {% if block_product.selected_or_first_available_variant.available == false %}
+                  <span class="fbt-item-soldout sold-out-badge badge">{{ 'products.product.sold_out' | t }}</span>
+                {% endif %}
+                <div class="fbt-item-checkbox">                
+                  <input type="checkbox" class="fbt-checkbox" data-price="{{ block_product.selected_or_first_available_variant.price | divided_by: 100 }}" id="{{ block_product.selected_or_first_available_variant.id }}" {% if block_product.selected_or_first_available_variant.available == true %} checked{% else %} disabled{% endif %}>
+                  <label for="{{ block_product.selected_or_first_available_variant.id }}">
+                    <svg width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.2071 1.03125L5.14876 8.08958L1.94043 4.88125" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </label>
+                </div>
+                <div class="fbt-img-wrap">
+                  <a href="{{ block_product.url }}"><img src="{{ block_product.featured_image | img_url: '800x' }}" alt="{{ block_product.title }}" height="" width=""></a>
+                </div>
+                <div class="fbt-item-bot">
+                  <p><a href="{{ block_product.url }}">{{ block_product.title }}</a></p>                                 
+                  {% if block_product.selected_or_first_available_variant.compare_at_price > block_product.selected_or_first_available_variant.price %}
+                    <span class="price-line-through price--compare">{%- comment %}<locksmith-lean:07e8>{% endcomment -%}{% capture var %}{% render 'locksmith-variables', variable: 'hide_price', scope: 'subject', subject: product %}{% endcapture %}{% unless var == 'true' %}{%- comment %}</locksmith-lean:07e8>{% endcomment -%}{{ block_product.selected_or_first_available_variant.compare_at_price | money }}{%- comment %}<locksmith-lean:fe46>{% endcomment -%}{% endunless %}{%- comment %}</locksmith-lean:fe46>{% endcomment -%}</span>
+                  {% endif %}
+                  <span class="price--current">{%- comment %}<locksmith-lean:d987>{% endcomment -%}{% capture var %}{% render 'locksmith-variables', variable: 'hide_price', scope: 'subject', subject: product %}{% endcapture %}{% unless var == 'true' %}{%- comment %}</locksmith-lean:d987>{% endcomment -%}{{ block_product.selected_or_first_available_variant.price | money }}{%- comment %}<locksmith-lean:db99>{% endcomment -%}{% endunless %}{%- comment %}</locksmith-lean:db99>{% endcomment -%}</span>
+                  {% comment %} <span>{%- comment %}<locksmith-lean:689e>{% endcomment -%}{% capture var %}{% render 'locksmith-variables', variable: 'hide_price', scope: 'subject', subject: product %}{% endcapture %}{% unless var == 'true' %}{%- comment %}</locksmith-lean:689e>{% endcomment -%}{{ block_product.selected_or_first_available_variant.price | money }}{%- comment %}<locksmith-lean:7fe9>{% endcomment -%}{% endunless %}{%- comment %}</locksmith-lean:7fe9>{% endcomment -%}</span> {% endcomment %} 
+                  
+                </div>
+              </div>
+              {% unless locksmith_6995_forloop__last %}
+                <span class="plus"><svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.03705 0.605469C7.68261 0.605469 7.34268 0.74627 7.09206 0.996896C6.84143 1.24752 6.70063 1.58744 6.70063 1.94188V7.28755H1.35497C1.00053 7.28755 0.660608 7.42835 0.409982 7.67897C0.159355 7.9296 0.0185547 8.26952 0.0185547 8.62396C0.0185547 8.9784 0.159355 9.31832 0.409982 9.56895C0.660608 9.81958 1.00053 9.96038 1.35497 9.96038H6.70063V15.306C6.70063 15.6605 6.84143 16.0004 7.09206 16.251C7.34268 16.5017 7.68261 16.6425 8.03705 16.6425C8.39149 16.6425 8.73141 16.5017 8.98203 16.251C9.23266 16.0004 9.37346 15.6605 9.37346 15.306V9.96038H14.7191C15.0736 9.96038 15.4135 9.81958 15.6641 9.56895C15.9147 9.31832 16.0555 8.9784 16.0555 8.62396C16.0555 8.26952 15.9147 7.9296 15.6641 7.67897C15.4135 7.42835 15.0736 7.28755 14.7191 7.28755H9.37346V1.94188C9.37346 1.58744 9.23266 1.24752 8.98203 0.996896C8.73141 0.74627 8.39149 0.605469 8.03705 0.605469Z" fill="#414141"/></svg></span>
+              {% endunless %}
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+      </div>
+
+      <div class="fbt-total">
+        <div class="fbt-total-wrap">
+          <div class="fbt-total-price">Total Price: <span id="fbt-total"></span></div>
+          <button id="add-all-to-cart" class="fbt-btn btn homepage-section-btn" data-alt="{{ section.settings.button_text }}">{{ section.settings.button_text }}</button>
+        </div>  
+      </div>  
+    </div>
+  </div>
+
+</div>
+
+
+<style>
+  .fbt-products-wrap {
+    display: flex;  
+    gap: 70px;
+  }
+  .fbt-products {
+    display: flex;
+    gap: 3%;
+    width: 67%;
+  }
+  .fbt-item {
+    width: 100%;
+    position: relative;
+  }
+  .fbt-item .fbt-checkbox {
+    display: none;
+  }
+  .fbt-item-checkbox {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    z-index: 1;
+  }
+  .fbt-item-checkbox label {
+    width: 21px;
+    height: 21px;
+    border: 1px solid var(--header-border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    background-color: var(--color-scheme-background-color);
+  }
+  .fbt-item-checkbox label svg {
+    margin-top: 1px;
+  }
+  .fbt-item .fbt-checkbox:checked + label {
+    background-color: var(--clr_primary);
+    border-color: var(--clr_primary);
+  }
+  .fbt-img-wrap {
+    background-color: var(--clr_product_bg);
+  }
+  .fbt-item img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background-color: #FCF9F6;
+    mix-blend-mode: multiply;
+  }
+  .fbt-item-bot p {
+    margin-top: 15px;
+    font-family: var(--font_heading);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .fbt-item-bot > span {
+    font-family: var(--font_heading);
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 1.2;
+    color: var(--clr_text);
+  }
+  .fbt-products .plus svg {
+    margin-top: calc(var(--image_height) / 2);
+    transform: translateY(-50%);
+  }
+  .fbt-total {
+    width: 33%;
+    font-weight: bold;
+  }
+  .fbt-total-wrap {
+    width: 100%;
+    text-align: center;
+  }
+  .fbt-total-price {
+    margin-bottom: 24px;
+    font-family: var(--font_heading);
+    font-weight: 500;
+    font-size: 18px;
+    color: var(--clr_text);
+  }
+  .fbt-total-price span {
+    font-weight: 700;
+    color: var(--cart-drawer-text-color);
+  }
+  .fbt-btn {
+    padding-block: 14px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 0;
+  }
+  .fbt-products-wrap:not(:has(input:checked)) .fbt-btn {
+    opacity: 0.75;
+    pointer-events: none;
+  }
+
+  @media only screen and (width >= 992px) {
+    .fbt-total-wrap {
+      margin-top: calc(var(--image_height) / 2);
+      transform: translateY(-50%);
+      max-width: 290px;
+    }
+  }
+  @media only screen and (width < 1200px) {
+    .fbt-products-wrap {
+      gap: 40px;
+    }
+    .fbt-item-checkbox {
+      right: 10px;
+      top: 10px;
+    }
+  }
+  @media only screen and (width < 992px) {
+    .fbt-products-wrap {
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .fbt-products {
+      width: 100%;
+    }
+    .fbt-total {
+      width: 100%;
+    }
+    .fbt-item-bot > span, 
+    .fbt-item-bot p {
+      font-size: 16px;
+    }
+    .fbt-total-wrap {
+      max-width: 400px;
+      margin-inline: auto;
+    }
+  }
+  @media only screen and (width < 768px) {
+    .fbt-products .plus svg {
+      max-width: 10px;
+    }
+    .fbt-btn {
+      padding-block: 9px;
+    }
+    .fbt-total-price {
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+    .fbt-item-bot > span, .fbt-item-bot p {
+      font-size: 14px;
+      line-height: 1.2;
+    }
+  }
+  @media only screen and (width < 575px) {
+    .fbt-products {
+      flex-wrap: wrap;
+      row-gap: 16px;
+    }
+    .fbt-products .plus {
+      height: auto;
+      line-height: 0;
+      width: 100%;
+      text-align: center;
+    }
+    .fbt-products .plus svg {
+      max-width: 14px;
+      margin-top: 0;
+      transform: none;
+    }
+    .fbt-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .fbt-item-checkbox {
+      right: auto;
+      left: 120px;
+    }
+    .fbt-img-wrap {
+      width: 150px;
+      height: 150px;
+      min-width: 150px;
+    }
+    .fbt-item-bot p {
+      margin-top: 0;
+    }
+  }
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const checkboxes = document.querySelectorAll(".fbt-checkbox");
+  const totalEl = document.getElementById("fbt-total");
+  const addBtn = document.getElementById("add-all-to-cart");  
+
+  function updateTotal() {
+    let total = 0;
+    checkboxes.forEach(cb => {      
+      if (cb.checked) total += parseFloat(cb.dataset.price);
+    });
+    totalEl.innerText = "$" + total.toFixed(2);
+    const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+    if(checkedCount > 1){
+      addBtn.innerText = "Add all "+ checkedCount +" to cart";
+    }else{
+      addBtn.innerText = "{{ section.settings.button_text }}";
+    }
+  }
+
+  updateTotal();
+  checkboxes.forEach(cb => cb.addEventListener("change", updateTotal));
+
+  addBtn.addEventListener("click", function() {    
+    let items = [];
+    checkboxes.forEach(cb => {
+      if (cb.checked) {
+        items.push({
+          id: cb.closest(".fbt-item").dataset.variantId,
+          quantity: 1
+        });
+      }
+    });
+
+    fetch("/cart/add.js", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ items })
+    })
+      .then(res => res.json())
+      .then((addedItems) => {
+        monster_refresh(true, openCart);
+        // Fetch updated cart drawer section HTML
+        {% comment %} fetch("/?sections=cart-drawer")
+          .then(res => res.json())
+          .then((sections) => {            
+            window.eventBus.emit('update:cart:drawer', {
+              items: Array.isArray(addedItems) ? addedItems : [addedItems]
+            });            
+            window.eventBus.emit('render:cart:drawer', {
+              html: sections['cart-drawer']
+            });
+            
+            window.eventBus.emit('open:cart:drawer');
+          }); {% endcomment %}
+      });
+    
+  });
+});
+
+
+$(function () {
+  var $wrap = $('.fbt-products-wrap');
+  var $imgs = $wrap.find('.fbt-item img');
+
+  function setImgHeight() {
+    if ($imgs.length) {
+      var h = $imgs.first().height();
+      $wrap.css('--image_height', h + 'px');
+    }
+  }
+
+  $imgs.on('load', setImgHeight);
+
+  if ($imgs[0].complete) {
+    setImgHeight();
+  }
+
+  $(window).on('resize', setImgHeight);
+});
+
+</script>
+
+
+{% schema %}
+{
+  "name": "Bought Together",
+  "class": "section--frequently-bought-together",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Frequently bought together"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "ADD ALL TO CART"
+    },
+    {
+      "type": "header",
+      "content": "t:all.Layout"
+    },
+    {
+      "type": "select",
+      "id": "section-width",
+      "label": "t:all.Width",
+      "default": "full",
+      "options": [
+        {
+          "value": "content",
+          "label": "t:all.Content_width"
+        },
+        {
+          "value": "full",
+          "label": "t:all.Full_width"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "t:all.Spacing_top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "t:all.px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "t:all.Spacing_bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "t:all.px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:all.Color"
+    },
+    {
+      "type": "select",
+      "id": "colors",
+      "label": "t:all.Color_scheme",
+      "default": "light",
+      "options": [
+        {
+          "value": "white",
+          "label": "t:all.Default"
+        },
+        {
+          "value": "light",
+          "label": "t:all.First"
+        },
+        {
+          "value": "accent",
+          "label": "t:all.Second"
+        },
+        {
+          "value": "dark",
+          "label": "t:all.Third"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_product",
+          "label": "Add Default Product",
+          "default": false
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "Bought Together",
+      "category": "Product",
+      "blocks": [
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

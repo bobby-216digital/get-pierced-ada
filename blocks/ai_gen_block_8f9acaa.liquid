@@ -1,0 +1,109 @@
+{% doc %}
+  @prompt
+    a section that highlights our certifications (we have two), allow formatting (bold, italics, linking, etc0. , can we add a logo for each company that gave us our certification? 
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-certifications-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 36px 24px;
+    background: {{ block.settings.background_color }};
+    color: {{ block.settings.text_color }};
+    text-align: center;
+  }
+  .ai-certifications-{{ ai_gen_id }}__inner { max-width: 1000px; margin: 0 auto; }
+  .ai-certifications-{{ ai_gen_id }}__heading { margin: 0 0 10px; color: inherit; font-size: clamp(22px, 3vw, 32px); line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; }
+  .ai-certifications-{{ ai_gen_id }}__intro { margin: 0 auto 26px; max-width: 640px; color: inherit; font-size: 15px; line-height: 1.6; }
+  .ai-certifications-{{ ai_gen_id }}__intro p, .ai-certifications-{{ ai_gen_id }}__description p { margin: 0; }
+  .ai-certifications-{{ ai_gen_id }}__intro a, .ai-certifications-{{ ai_gen_id }}__description a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .ai-certifications-{{ ai_gen_id }}__intro a:focus-visible, .ai-certifications-{{ ai_gen_id }}__description a:focus-visible, .ai-certifications-{{ ai_gen_id }}__link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .ai-certifications-{{ ai_gen_id }}__items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; text-align: left; }
+  .ai-certifications-{{ ai_gen_id }}__item { height: 100%; box-sizing: border-box; padding: 24px; border: 1px solid {{ block.settings.border_color }}; background: {{ block.settings.card_color }}; }
+  .ai-certifications-{{ ai_gen_id }}__logo-wrap { display: flex; align-items: center; justify-content: center; min-height: 90px; margin: 0 0 18px; }
+  .ai-certifications-{{ ai_gen_id }}__logo { display: block; width: auto; max-width: min(100%, {{ block.settings.logo_width }}px); height: auto; max-height: 90px; object-fit: contain; }
+  .ai-certifications-{{ ai_gen_id }}__placeholder { width: 100%; height: 90px; display: flex; justify-content: center; align-items: center; background: {{ block.settings.placeholder_color }}; }
+  .ai-certifications-{{ ai_gen_id }}__placeholder svg { width: 100%; height: 100%; max-width: 180px; color: {{ block.settings.text_color }}; }
+  .ai-certifications-{{ ai_gen_id }}__name { margin: 0 0 8px; color: inherit; font-size: 18px; line-height: 1.35; letter-spacing: 0.025em; }
+  .ai-certifications-{{ ai_gen_id }}__description { color: inherit; font-size: 14px; line-height: 1.6; }
+  .ai-certifications-{{ ai_gen_id }}__link { display: inline-block; margin-top: 14px; color: inherit; font-size: 13px; font-weight: 600; text-underline-offset: 3px; }
+  @media screen and (max-width: 600px) {
+    .ai-certifications-{{ ai_gen_id }} { padding: 28px 18px; }
+    .ai-certifications-{{ ai_gen_id }}__items { grid-template-columns: 1fr; gap: 14px; }
+    .ai-certifications-{{ ai_gen_id }}__item { padding: 20px; }
+  }
+{% endstyle %}
+
+<section class="ai-certifications-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-certifications-{{ ai_gen_id }}__inner">
+    {% if block.settings.heading != blank %}<h2 class="ai-certifications-{{ ai_gen_id }}__heading">{{ block.settings.heading | escape }}</h2>{% endif %}
+    {% if block.settings.intro != blank %}<div class="ai-certifications-{{ ai_gen_id }}__intro">{{ block.settings.intro }}</div>{% endif %}
+    <div class="ai-certifications-{{ ai_gen_id }}__items">
+      {% for i in (1..2) %}
+        {% liquid
+          assign name_key = 'cert_' | append: i | append: '_name'
+          assign description_key = 'cert_' | append: i | append: '_description'
+          assign link_label_key = 'cert_' | append: i | append: '_link_label'
+          assign link_url_key = 'cert_' | append: i | append: '_link'
+          assign logo_key = 'cert_' | append: i | append: '_logo'
+          assign name = block.settings[name_key]
+          assign description = block.settings[description_key]
+          assign link_label = block.settings[link_label_key]
+          assign link_url = block.settings[link_url_key]
+          assign logo = block.settings[logo_key]
+        %}
+        {% if name != blank or description != blank or logo != blank %}
+          <article class="ai-certifications-{{ ai_gen_id }}__item">
+            <div class="ai-certifications-{{ ai_gen_id }}__logo-wrap">
+              {% if logo != blank %}
+                <img class="ai-certifications-{{ ai_gen_id }}__logo" src="{{ logo | image_url: width: 600 }}" alt="{{ logo.alt | default: name | escape }}" width="{{ logo.width }}" height="{{ logo.height }}" loading="lazy">
+              {% else %}
+                <div class="ai-certifications-{{ ai_gen_id }}__placeholder">{{ 'image' | placeholder_svg_tag }}</div>
+              {% endif %}
+            </div>
+            {% if name != blank %}<h3 class="ai-certifications-{{ ai_gen_id }}__name">{{ name | escape }}</h3>{% endif %}
+            {% if description != blank %}<div class="ai-certifications-{{ ai_gen_id }}__description">{{ description }}</div>{% endif %}
+            {% if link_url != blank and link_label != blank %}<a class="ai-certifications-{{ ai_gen_id }}__link" href="{{ link_url }}">{{ link_label | escape }}</a>{% endif %}
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Certifications",
+  "settings": [
+    { "type": "header", "content": "Section content" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Our certifications" },
+    { "type": "richtext", "id": "intro", "label": "Introductory text", "default": "<p>Learn more about the standards and credentials behind our products.</p>" },
+    { "type": "range", "id": "desktop_width_percent", "label": "Desktop width", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 100 },
+    { "type": "range", "id": "logo_width", "label": "Logo maximum width", "min": 80, "max": 300, "step": 10, "unit": "px", "default": 180 },
+    { "type": "header", "content": "First certification" },
+    { "type": "image_picker", "id": "cert_1_logo", "label": "Company logo" },
+    { "type": "text", "id": "cert_1_name", "label": "Name", "default": "Certification one" },
+    { "type": "richtext", "id": "cert_1_description", "label": "Description", "default": "<p>Add a concise explanation of what this certification means.</p>" },
+    { "type": "text", "id": "cert_1_link_label", "label": "Link label", "default": "Learn more" },
+    { "type": "url", "id": "cert_1_link", "label": "Link" },
+    { "type": "header", "content": "Second certification" },
+    { "type": "image_picker", "id": "cert_2_logo", "label": "Company logo" },
+    { "type": "text", "id": "cert_2_name", "label": "Name", "default": "Certification two" },
+    { "type": "richtext", "id": "cert_2_description", "label": "Description", "default": "<p>Add a concise explanation of what this certification means.</p>" },
+    { "type": "text", "id": "cert_2_link_label", "label": "Link label", "default": "Learn more" },
+    { "type": "url", "id": "cert_2_link", "label": "Link" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#FCF9F6" },
+    { "type": "color", "id": "card_color", "label": "Card background", "default": "#FFFFFF" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#1C1C1C" },
+    { "type": "color", "id": "border_color", "label": "Border", "default": "#D8D4CF" },
+    { "type": "color", "id": "placeholder_color", "label": "Logo placeholder", "default": "#F9F8F4" }
+  ],
+  "presets": [{ "name": "Certifications" }],
+  "tag": null,
+  "class": "certifications-block"
+}
+{% endschema %}

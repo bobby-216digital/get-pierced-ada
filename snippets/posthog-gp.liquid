@@ -1,0 +1,609 @@
+{% comment %}
+  PostHog for unpublished theme "POSTHOG TEST - Live copy - Nov 23" only.
+  Do not copy this into the live theme without approval.
+  URL flags:
+    ?ph_replay=off disables session recording
+    ?ph_replay=on forces recording on for tests
+    ?ph_test=1 enables opt_out_useragent_filter for automated QA only
+{% endcomment %}
+<script>
+  window.__gpPosthogMeta = {
+    token: "phc_numgfCTeDGaCHZzR3LWCZ7nAbC8bZb6D3ynsLKgr2sfj",
+    api_host: "https://us.i.posthog.com",
+    theme_id: {{ theme.id | json }},
+    theme_name: {{ theme.name | json }},
+    template: {{ template | json }},
+    page_type: {{ request.page_type | json }},
+    path: {{ request.path | json }},
+    customer_id: {% if customer %}{{ customer.id | json }}{% else %}null{% endif %},
+    currency: {{ cart.currency.iso_code | json }},
+    product: {% if template.name == 'product' and product %}{
+      product_id: {{ product.id | json }},
+      product_title: {{ product.title | json }},
+      variant_id: {{ product.selected_or_first_available_variant.id | json }},
+      variant_title: {{ product.selected_or_first_available_variant.title | json }},
+      price: {{ product.selected_or_first_available_variant.price | divided_by: 100.0 }},
+      vendor: {{ product.vendor | json }},
+      product_handle: {{ product.handle | json }},
+      collection: {% if product.collections.first %}{{ product.collections.first.title | json }}{% else %}null{% endif %}
+    }{% else %}null{% endif %},
+    collection: {% if template.name == 'collection' and collection %}{
+      collection_id: {{ collection.id | json }},
+      collection_title: {{ collection.title | json }},
+      collection_handle: {{ collection.handle | json }},
+      product_count: {{ collection.products_count | json }}
+    }{% else %}null{% endif %}
+  };
+</script>
+<script>
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  (function () {
+    try {
+      var meta = window.__gpPosthogMeta || {};
+      var replayOff = false;
+      var replayForce = false;
+      var qaTest = false;
+      try {
+        var params = new URLSearchParams(window.location.search);
+        replayOff = params.get("ph_replay") === "off";
+        replayForce = params.get("ph_replay") === "on";
+        qaTest = params.get("ph_test") === "1";
+      } catch (e1) {}
+
+      function writeDistinctCookie(ph) {
+        try {
+          if (!ph || typeof ph.get_distinct_id !== "function") return;
+          var id = ph.get_distinct_id();
+          if (!id) return;
+          document.cookie = "ph_distinct_id=" + encodeURIComponent(String(id)) + "; path=/; max-age=31536000; SameSite=Lax";
+        } catch (e2) {}
+      }
+
+      function phCapture(eventName, props) {
+        try {
+          if (window.posthog && typeof window.posthog.capture === "function") {
+            window.posthog.capture(eventName, props || {});
+          }
+        } catch (e3) {}
+      }
+
+      function fireTemplateEvents(ph) {
+        try {
+          var cap = (ph && typeof ph.capture === "function") ? ph.capture.bind(ph) : phCapture;
+          if (meta.product && !window.__gpPhProductViewed) {
+            window.__gpPhProductViewed = true;
+            cap("product_viewed", {
+              product_id: meta.product.product_id,
+              product_title: meta.product.product_title,
+              variant_id: meta.product.variant_id,
+              variant_title: meta.product.variant_title,
+              price: meta.product.price,
+              currency: meta.currency,
+              vendor: meta.product.vendor,
+              collection: meta.product.collection,
+              product_handle: meta.product.product_handle
+            });
+          }
+          if (meta.collection && !window.__gpPhCollectionViewed) {
+            window.__gpPhCollectionViewed = true;
+            cap("collection_viewed", {
+              collection_id: meta.collection.collection_id,
+              collection_title: meta.collection.collection_title,
+              collection_handle: meta.collection.collection_handle,
+              product_count: meta.collection.product_count
+            });
+          }
+          var isCartPage = meta.page_type === "cart" || meta.path === "/cart";
+          if (isCartPage && !window.__gpPhCartViewed) {
+            window.__gpPhCartViewed = true;
+            cap("cart_viewed", { source: "cart_page" });
+          }
+        } catch (e4) {}
+      }
+
+      var initCfg = {
+        api_host: meta.api_host || "https://us.i.posthog.com",
+        defaults: "2026-08-30",
+        person_profiles: "identified_only",
+        autocapture: true,
+        capture_pageview: true,
+        capture_pageleave: true,
+        capture_exceptions: true,
+        capture_dead_clicks: true,
+        capture_performance: { web_vitals: true, network_timing: true },
+        disable_surveys: true,
+        disable_session_recording: replayOff,
+        session_recording: {
+          maskAllInputs: true,
+          maskInputOptions: { password: true, email: true, tel: true }
+        },
+        loaded: function (ph) {
+          try {
+            if (replayForce && ph && typeof ph.startSessionRecording === "function") {
+              ph.startSessionRecording();
+            }
+            writeDistinctCookie(ph);
+            fireTemplateEvents(ph);
+          } catch (e5) {}
+        }
+      };
+      if (qaTest) initCfg.opt_out_useragent_filter = true;
+
+      posthog.init(meta.token, initCfg);
+
+      try {
+        posthog.register({
+          shopify_theme_id: meta.theme_id,
+          theme_name: meta.theme_name,
+          template: meta.template,
+          page_type: meta.page_type,
+          viewport_width: window.innerWidth,
+          viewport_height: window.innerHeight,
+          device_pixel_ratio: window.devicePixelRatio || 1,
+          is_touch: !!(navigator.maxTouchPoints || "ontouchstart" in window)
+        });
+      } catch (e6) {}
+
+      if (meta.customer_id) {
+        try { posthog.identify(String(meta.customer_id)); } catch (e7) {}
+      }
+
+      /* Only fire in loaded() (or if already loaded). Firing on the stub sets
+         once-flags so loaded() becomes a no-op, and events flushed after
+         array.js replaces capture can be missed by wrappers. */
+      if (posthog && posthog.__loaded) fireTemplateEvents(posthog);
+
+      function cartAddUrl(input) {
+        try {
+          if (typeof input === "string") return input;
+          if (input && typeof input.url === "string") return input.url;
+          if (typeof URL !== "undefined" && input instanceof URL) return String(input);
+        } catch (e8) {}
+        return "";
+      }
+      function isCartAdd(url) {
+        return /\/cart\/add(\.js)?(\?|$|\/)/i.test(String(url || ""));
+      }
+      function sourceRank(source) {
+        if (source === "fetch" || source === "xhr") return 3;
+        if (String(source || "").indexOf("rebuy") !== -1) return 2;
+        return 1;
+      }
+
+      var pendingAdds = {};
+      var lastSentAdds = {};
+      var ADD_DEDUPE_MS = 2000;
+      function firstItem(body) {
+        if (!body) return null;
+        if (Array.isArray(body)) return body[0] || null;
+        if (body.items && body.items[0]) return body.items[0];
+        if (body.item) return body.item;
+        if (body.product) return body.product;
+        if (body.detail) return firstItem(body.detail);
+        return body;
+      }
+      function addDedupeKey(props) {
+        if (props && props.variant_id) return "v:" + String(props.variant_id);
+        if (props && props.product_id) return "p:" + String(props.product_id);
+        return "unknown";
+      }
+      function recentPending(now) {
+        var best = null;
+        for (var k in pendingAdds) {
+          if (!Object.prototype.hasOwnProperty.call(pendingAdds, k)) continue;
+          var rec = pendingAdds[k];
+          if (!rec || rec.flushed || now - rec.start >= ADD_DEDUPE_MS) continue;
+          if (!best || rec.start > best.start) best = rec;
+        }
+        return best;
+      }
+      function recentLastSent(now, key) {
+        if (key && key !== "unknown" && lastSentAdds[key] && now - lastSentAdds[key] < ADD_DEDUPE_MS) return true;
+        if (key && key !== "unknown") return false;
+        for (var k in lastSentAdds) {
+          if (!Object.prototype.hasOwnProperty.call(lastSentAdds, k)) continue;
+          if (now - lastSentAdds[k] < ADD_DEDUPE_MS) return true;
+        }
+        return false;
+      }
+      function copyAddIds(from, to) {
+        if (from && to) {
+          if (!to.variant_id && from.variant_id) to.variant_id = from.variant_id;
+          if (!to.product_id && from.product_id) to.product_id = from.product_id;
+          if (!to.product_title && from.product_title) to.product_title = from.product_title;
+        }
+      }
+      function adoptPending(slot, props, rank) {
+        copyAddIds(slot.props, props);
+        copyAddIds(props, slot.props);
+        if (rank >= slot.rank) {
+          slot.props = props;
+          slot.rank = rank;
+        }
+        var newKey = addDedupeKey(slot.props);
+        if (newKey !== "unknown" && newKey !== slot.key) {
+          var old = slot.key;
+          slot.key = newKey;
+          pendingAdds[newKey] = slot;
+          if (old && pendingAdds[old] === slot) delete pendingAdds[old];
+        }
+      }
+      function flushAdd(slot) {
+        if (!slot || slot.flushed) return;
+        slot.flushed = true;
+        if (pendingAdds[slot.key] === slot) delete pendingAdds[slot.key];
+        var sentKey = addDedupeKey(slot.props);
+        if (sentKey === "unknown") sentKey = slot.key || "unknown";
+        lastSentAdds[sentKey] = Date.now();
+        phCapture("add_to_cart", slot.props);
+      }
+      function captureAddToCart(source, body, url) {
+        try {
+          var props = { source: source };
+          if (url) props.endpoint = String(url).split("?")[0];
+          var item = firstItem(body);
+          if (item) {
+            if (item.product_id || item.productId) props.product_id = item.product_id || item.productId;
+            if (item.variant_id || item.variantId) props.variant_id = item.variant_id || item.variantId;
+            else if (item.id) props.variant_id = item.id;
+            if (item.variant && (item.variant.id || item.variant.variant_id)) props.variant_id = item.variant.id || item.variant.variant_id;
+            if (item.title) props.product_title = item.title;
+            if (item.product_title) props.product_title = item.product_title;
+            if (item.variant_title) props.variant_title = item.variant_title;
+            if (item.quantity) props.quantity = item.quantity;
+            if (item.vendor) props.vendor = item.vendor;
+            if (item.sku) props.sku = item.sku;
+            if (typeof item.price !== "undefined") {
+              var priceNum = Number(item.price);
+              props.price = (priceNum >= 100) ? priceNum / 100 : priceNum;
+            }
+          }
+          var key = addDedupeKey(props);
+          var now = Date.now();
+          var rank = sourceRank(source);
+          if (recentLastSent(now, key)) return;
+          var rec = (key !== "unknown" && pendingAdds[key]) ? pendingAdds[key] : null;
+          if (rec && !rec.flushed && now - rec.start < ADD_DEDUPE_MS) {
+            adoptPending(rec, props, rank);
+            return;
+          }
+          var pending = recentPending(now);
+          if (pending && (key === "unknown" || pending.key === "unknown" || pending.key === key)) {
+            adoptPending(pending, props, rank);
+            return;
+          }
+          var slot = { props: props, rank: rank, start: now, key: key, flushed: false };
+          pendingAdds[key] = slot;
+          setTimeout(function () {
+            try { flushAdd(slot); } catch (e9) {}
+          }, 1000);
+        } catch (e10) {}
+      }
+
+      try {
+        if (typeof window.fetch === "function" && !window.fetch.__gpPhWrapped) {
+          var origFetch = window.fetch;
+          window.fetch = function () {
+            var args = arguments;
+            var pending;
+            try { pending = origFetch.apply(this, args); }
+            catch (fetchErr) { throw fetchErr; }
+            try {
+              var url = cartAddUrl(args[0]);
+              if (isCartAdd(url) && pending && typeof pending.then === "function") {
+                pending.then(function (res) {
+                  try {
+                    if (res && res.ok) {
+                      if (typeof res.clone === "function") {
+                        try {
+                          res.clone().json().then(function (body) {
+                            captureAddToCart("fetch", body, url);
+                          }).catch(function () {
+                            captureAddToCart("fetch", null, url);
+                          });
+                        } catch (e11) {
+                          captureAddToCart("fetch", null, url);
+                        }
+                      } else {
+                        captureAddToCart("fetch", null, url);
+                      }
+                    }
+                  } catch (e12) {}
+                  return res;
+                });
+              }
+            } catch (e13) {}
+            return pending;
+          };
+          window.fetch.__gpPhWrapped = true;
+        }
+      } catch (e14) {}
+
+      try {
+        if (window.XMLHttpRequest && XMLHttpRequest.prototype && !XMLHttpRequest.prototype.open.__gpPhWrapped) {
+          var origOpen = XMLHttpRequest.prototype.open;
+          var origSend = XMLHttpRequest.prototype.send;
+          XMLHttpRequest.prototype.open = function (method, url) {
+            try { this.__gpPhUrl = url; } catch (e15) {}
+            return origOpen.apply(this, arguments);
+          };
+          XMLHttpRequest.prototype.send = function () {
+            try {
+              this.addEventListener("load", function () {
+                try {
+                  if (this.status >= 200 && this.status < 300 && isCartAdd(this.__gpPhUrl)) {
+                    var parsed = null;
+                    try { parsed = JSON.parse(this.responseText); } catch (e16) {}
+                    captureAddToCart("xhr", parsed, this.__gpPhUrl);
+                  }
+                } catch (e17) {}
+              });
+            } catch (e18) {}
+            return origSend.apply(this, arguments);
+          };
+          XMLHttpRequest.prototype.open.__gpPhWrapped = true;
+        }
+      } catch (e19) {}
+
+      document.addEventListener("submit", function (event) {
+        try {
+          var form = event.target;
+          if (!form || !form.getAttribute) return;
+          var action = form.getAttribute("action") || form.action || "";
+          if (isCartAdd(action)) {
+            var fd = null;
+            try { fd = new FormData(form); } catch (e20) {}
+            var formBody = null;
+            if (fd) {
+              formBody = {
+                id: fd.get("id") || fd.get("product-id"),
+                product_id: fd.get("product-id"),
+                quantity: fd.get("quantity")
+              };
+            }
+            captureAddToCart("form", formBody, action);
+          }
+          if (/\/search(\?|$|\/)/i.test(String(action)) || (form.getAttribute("role") === "search")) {
+            var q = "";
+            try {
+              var fd2 = new FormData(form);
+              q = fd2.get("q") || fd2.get("query") || fd2.get("search") || "";
+            } catch (e21) {}
+            if (!q) {
+              var input = form.querySelector('input[type="search"], input[name="q"], input[name="query"]');
+              if (input) q = input.value || "";
+            }
+            if (q) phCapture("search_performed", { query: String(q).slice(0, 200) });
+          }
+        } catch (e22) {}
+      }, true);
+
+      function classString(el) {
+        try {
+          var c = el && el.className;
+          if (!c) return "";
+          return String(c.baseVal || c || "");
+        } catch (e23) { return ""; }
+      }
+      function isOnScreen(el) {
+        try {
+          var r = el.getBoundingClientRect();
+          var vw = window.innerWidth || 0;
+          var vh = window.innerHeight || 0;
+          return r.width > 40 && r.height > 80 && r.left < vw - 24 && r.right > 24 && r.top < vh - 10 && r.bottom > 10;
+        } catch (e24) { return false; }
+      }
+      function hasOpenSignal(el) {
+        try {
+          var cls = classString(el) + " " + classString(el.parentElement) + " " + classString(document.body) + " " + classString(document.documentElement);
+          if (/(?:^|\s)(is-open|is-visible|is-active|active|open|visible|rebuy-cart--visible|rebuy-cart--open|rebuy-cart-visible|rebuy-cart-open|rebuy-open|rebuy-cart__flyout--visible|rebuy-cart__flyout--open)(?:\s|$)/i.test(cls)) return true;
+          if (el.getAttribute("aria-hidden") === "false") return true;
+          if (el.parentElement && el.parentElement.getAttribute("aria-hidden") === "false") return true;
+          if (el.hasAttribute("open")) return true;
+        } catch (e25) {}
+        return false;
+      }
+      function isHidden(el) {
+        try {
+          var style = window.getComputedStyle(el);
+          if (style.display === "none" || style.visibility === "hidden" || Number(style.opacity) === 0) return true;
+          if (el.getAttribute("aria-hidden") === "true") return true;
+        } catch (e26) {}
+        return false;
+      }
+      function isCartDrawerOpen() {
+        try {
+          var selectors = [
+            ".rebuy-cart__flyout",
+            "#rebuy-cart",
+            ".rebuy-cart",
+            "rebuy-smartcart",
+            "#CartDrawer",
+            "cart-drawer",
+            ".cart-drawer"
+          ];
+          var bodyCls = classString(document.body) + " " + classString(document.documentElement);
+          if (/(rebuy-cart--visible|rebuy-cart--open|rebuy-cart-visible|rebuy-cart-open|rebuy-open)/i.test(bodyCls)) {
+            var fly = document.querySelector(".rebuy-cart__flyout") || document.querySelector(".rebuy-cart");
+            if (fly && !isHidden(fly) && isOnScreen(fly)) return true;
+            if (!fly) return true;
+          }
+          for (var i = 0; i < selectors.length; i++) {
+            var el = document.querySelector(selectors[i]);
+            if (!el || isHidden(el)) continue;
+            /* Flyout stays in the DOM when closed (off-canvas). Require on-screen plus an open signal, or on-screen for known open classes. */
+            var onScreen = isOnScreen(el);
+            if (!onScreen) continue;
+            if (hasOpenSignal(el) || hasOpenSignal(el.parentElement) || /rebuy-cart__flyout/.test(selectors[i]) === false && hasOpenSignal(el)) return true;
+            if (/rebuy-cart__flyout/.test(selectors[i]) && onScreen && hasOpenSignal(el)) return true;
+            /* If the flyout is on-screen covering a typical drawer width, treat as open even if class names differ. */
+            if (/rebuy-cart__flyout/.test(selectors[i]) && onScreen) {
+              var r = el.getBoundingClientRect();
+              var vw = window.innerWidth || 0;
+              /* Closed off-canvas flyouts can still have a box, but sit at or past the viewport edge. */
+              if (r.left < vw - 40 && r.width >= Math.min(280, vw * 0.5)) return true;
+            }
+            if (!/rebuy-cart__flyout/.test(selectors[i]) && onScreen && hasOpenSignal(el)) return true;
+          }
+        } catch (e27) {}
+        return false;
+      }
+
+      var drawerWasOpen = false;
+      var lastDrawerEventAt = 0;
+      function onDrawerState(source) {
+        try {
+          var open = isCartDrawerOpen();
+          if (open && !drawerWasOpen) {
+            drawerWasOpen = true;
+            var now = Date.now();
+            if (now - lastDrawerEventAt < 1000) return;
+            lastDrawerEventAt = now;
+            phCapture("cart_drawer_opened", { source: source || "unknown" });
+            if (!window.__gpPhCartViewed) {
+              window.__gpPhCartViewed = true;
+              phCapture("cart_viewed", { source: source || "unknown" });
+            }
+          } else if (!open) {
+            drawerWasOpen = false;
+          }
+        } catch (e28) {}
+      }
+
+      var CART_OPEN_EVENTS = [
+        "rebuy:smartcart.show",
+        "rebuy:smartcart.opened",
+        "rebuy:cart.show",
+        "rebuy:cart.opened",
+        "cart:open",
+        "cart:opened",
+        "drawer:open",
+        "ajaxCart:open"
+      ];
+      var CART_CLOSE_EVENTS = [
+        "rebuy:smartcart.hide",
+        "rebuy:smartcart.closed",
+        "rebuy:cart.hide",
+        "rebuy:cart.closed",
+        "cart:close",
+        "cart:closed"
+      ];
+      var CART_ADD_EVENTS = [
+        "rebuy:cart.add",
+        "rebuy.add",
+        "rebuy:cart.added",
+        "product:added",
+        "ajaxCart:added"
+      ];
+      function onCustomEvent(ev) {
+        try {
+          var type = ev && ev.type ? String(ev.type) : "";
+          if (CART_OPEN_EVENTS.indexOf(type) !== -1) onDrawerState(type);
+          if (CART_CLOSE_EVENTS.indexOf(type) !== -1) { drawerWasOpen = false; }
+          if (CART_ADD_EVENTS.indexOf(type) !== -1) {
+            captureAddToCart("rebuy_or_theme_event:" + type, ev.detail || null, "");
+          }
+        } catch (e29) {}
+      }
+      CART_OPEN_EVENTS.concat(CART_CLOSE_EVENTS).concat(CART_ADD_EVENTS).forEach(function (name) {
+        try {
+          document.addEventListener(name, onCustomEvent, true);
+          window.addEventListener(name, onCustomEvent, true);
+        } catch (e30) {}
+      });
+
+      try {
+        var observer = new MutationObserver(function () {
+          onDrawerState("mutation");
+        });
+        observer.observe(document.documentElement, {
+          subtree: true,
+          childList: true,
+          attributes: true,
+          attributeFilter: ["class", "style", "aria-hidden", "open"]
+        });
+        if (document.readyState !== "loading") onDrawerState("init");
+        else document.addEventListener("DOMContentLoaded", function () { onDrawerState("init"); });
+      } catch (e31) {}
+
+      function checkoutNode(start) {
+        try {
+          if (!start) return null;
+          var el = start.nodeType === 1 ? start : start.parentElement;
+          if (!el || !el.closest) return null;
+          return el.closest(
+            "a, button, input[type='submit'], input[name='checkout'], redo-shopify-toggle, .rebuy-cart__checkout-button, [name='checkout'], form[action*='/checkout']"
+          );
+        } catch (e32) { return null; }
+      }
+      function isCheckoutControl(node) {
+        if (!node) return false;
+        var href = "";
+        var action = "";
+        var text = "";
+        var nameAttr = "";
+        var className = "";
+        var tag = (node.tagName || "").toLowerCase();
+        try { href = node.getAttribute("href") || node.href || ""; } catch (e33) {}
+        try { action = node.getAttribute("action") || node.action || ""; } catch (e34) {}
+        try { text = ((node.innerText || node.value || node.getAttribute("aria-label") || "") + "").replace(/\s+/g, " ").trim(); } catch (e35) {}
+        try { nameAttr = node.getAttribute("name") || node.getAttribute("id") || ""; } catch (e36) {}
+        try { className = classString(node); } catch (e37) {}
+        if (node.matches && node.matches(".rebuy-cart__checkout-button, .rebuy-button.rebuy-cart__checkout-button")) return true;
+        if (node.closest && node.closest(".rebuy-cart__checkout-button")) return true;
+        if (tag === "form" && /\/checkout/i.test(String(action))) return true;
+        if (node.getAttribute && node.tagName === "FORM") return /\/checkout/i.test(String(action));
+        return /\/checkout(\?|$|\/)/i.test(String(href) + " " + String(action)) ||
+          /check\s*out|complete your order|complete order/i.test(text) ||
+          /checkout/i.test(nameAttr) ||
+          tag === "redo-shopify-toggle" ||
+          (node.closest && node.closest("redo-shopify-toggle")) ||
+          /rebuy-cart__checkout-button/i.test(className);
+      }
+      function checkoutApp(node) {
+        var app = "theme";
+        try {
+          var tag = (node.tagName || "").toLowerCase();
+          var className = classString(node);
+          var text = ((node.innerText || node.value || "") + "");
+          if (tag === "redo-shopify-toggle" || (node.closest && node.closest("redo-shopify-toggle, [class*='redo']"))) app = "redo";
+          else if ((node.closest && node.closest(".rebuy-cart__checkout-button, [class*='rebuy'], #rebuy-cart, .rebuy-cart, rebuy-smartcart")) || /rebuy/i.test(className) || /rebuy/i.test(text)) app = "rebuy";
+        } catch (e38) {}
+        return app;
+      }
+      var lastCheckoutClickAt = 0;
+      function onCheckoutIntent(event) {
+        try {
+          var node = checkoutNode(event.target);
+          if (!node || !isCheckoutControl(node)) return;
+          var now = Date.now();
+          if (now - lastCheckoutClickAt < 1000) return;
+          lastCheckoutClickAt = now;
+          var href = "";
+          var text = "";
+          try { href = node.getAttribute("href") || node.getAttribute("action") || node.href || ""; } catch (e39) {}
+          try { text = ((node.innerText || node.value || node.getAttribute("aria-label") || "") + "").replace(/\s+/g, " ").trim(); } catch (e40) {}
+          phCapture("checkout_button_clicked", {
+            app: checkoutApp(node),
+            element_tag: (node.tagName || "").toLowerCase(),
+            element_text: text.slice(0, 80),
+            element_class: classString(node).slice(0, 120),
+            href: String(href).slice(0, 200)
+          });
+        } catch (e41) {}
+      }
+      document.addEventListener("click", onCheckoutIntent, true);
+      document.addEventListener("pointerdown", onCheckoutIntent, true);
+      document.addEventListener("submit", function (event) {
+        try {
+          var form = event.target;
+          if (!form) return;
+          var action = (form.getAttribute && (form.getAttribute("action") || form.action)) || "";
+          if (/\/checkout/i.test(String(action)) || (form.querySelector && form.querySelector("[name='checkout']"))) {
+            onCheckoutIntent({ target: form });
+          }
+        } catch (e42) {}
+      }, true);
+    } catch (err) {}
+  })();
+</script>

@@ -1,0 +1,54 @@
+{% doc %}
+  @prompt
+    Create a customizable “How It Works” section for this Shopify bundle page.
+    
+    The section should have a clean, modern ecommerce design with a centered heading:
+    
+    HOW IT WORKS
+    
+    Under the heading, create 3 equal columns on desktop and stack them vertically on mobile.
+    
+    Each column should include:
+    
+    a large editable number: 01, 02, 03
+    an editable bold heading
+    editable supporting text
+    
+    Use this default content:
+    
+    01 — PICK YOUR FAVORITES
+    Mix & match your favorite birthstone flat backs and hoops.
+    
+    02 — BUILD YOUR STACK
+    Flat backs are sold individually. Hoops are sold as pairs.
+    
+    03 — SAVE AS YOU BUILD
+    Get 10% off 3–4 items or 15% off 5+ items.
+    
+    Keep the overall design simple, bold, and consistent with a modern jewelry brand. Do not use cartoon-style icons or decorative graphics.
+    
+    Use a white background by default with black text and subtle accents in our brand pink #D65E93. The numbers can use the pink accent color.
+    
+    Add comfortable spacing between each step and make the typography easy to scan.
+    
+    On mobile, stack the three steps vertically with good spacing and keep everything centered.
+    
+    In the Shopify theme editor, please make all of the following customizable:
+    
+    section heading
+    each step number
+    each step heading
+    each step description
+    background color
+    text color
+    accent color
+    heading font size
+    body font size
+    top and bottom padding
+    
+    Also include an option to add or remove steps so the section is reusable elsewhere on the site.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+{% style %}.ai-how-it-works-{{ ai_gen_id }}{display:block;width:{{ block.settings.desktop_width_percent }}%;max-width:100%;padding:{{ block.settings.padding_top }}px 24px {{ block.settings.padding_bottom }}px;background:{{ block.settings.background_color }};color:{{ block.settings.text_color }};box-sizing:border-box}.ai-how-it-works__inner-{{ ai_gen_id }}{max-width:1180px;margin:0 auto}.ai-how-it-works__title-{{ ai_gen_id }}{margin:0 0 52px;color:{{ block.settings.text_color }};font-size:{{ block.settings.heading_font_size }}px;line-height:1.1;font-weight:800;letter-spacing:.08em;text-align:center;text-transform:uppercase}.ai-how-it-works__steps-{{ ai_gen_id }}{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px}.ai-how-it-works__step-{{ ai_gen_id }}{text-align:center}.ai-how-it-works__number-{{ ai_gen_id }}{display:block;margin:0 0 18px;color:{{ block.settings.accent_color }};font-size:clamp(36px,5vw,64px);line-height:1;font-weight:800;letter-spacing:-.04em}.ai-how-it-works__heading-{{ ai_gen_id }}{margin:0 0 14px;color:{{ block.settings.text_color }};font-size:18px;line-height:1.25;font-weight:800;letter-spacing:.04em;text-transform:uppercase}.ai-how-it-works__description-{{ ai_gen_id }}{max-width:300px;margin:0 auto;color:{{ block.settings.text_color }};font-size:{{ block.settings.body_font_size }}px;line-height:1.55}@media screen and (max-width:749px){.ai-how-it-works-{{ ai_gen_id }}{padding-right:20px;padding-left:20px}.ai-how-it-works__title-{{ ai_gen_id }}{margin-bottom:42px}.ai-how-it-works__steps-{{ ai_gen_id }}{grid-template-columns:1fr;gap:42px}}{% endstyle %}
+<section class="ai-how-it-works-{{ ai_gen_id }}" {{ block.shopify_attributes }}><div class="ai-how-it-works__inner-{{ ai_gen_id }}">{% if block.settings.section_heading != blank %}<h2 class="ai-how-it-works__title-{{ ai_gen_id }}">{{ block.settings.section_heading | escape }}</h2>{% endif %}<div class="ai-how-it-works__steps-{{ ai_gen_id }}">{% for i in (1..3) %}{% assign enabled_key = 'step_' | append: i | append: '_enabled' %}{% assign number_key = 'step_' | append: i | append: '_number' %}{% assign heading_key = 'step_' | append: i | append: '_heading' %}{% assign description_key = 'step_' | append: i | append: '_description' %}{% if block.settings[enabled_key] %}<article class="ai-how-it-works__step-{{ ai_gen_id }}"><span class="ai-how-it-works__number-{{ ai_gen_id }}">{{ block.settings[number_key] | escape }}</span><h3 class="ai-how-it-works__heading-{{ ai_gen_id }}">{{ block.settings[heading_key] | escape }}</h3><p class="ai-how-it-works__description-{{ ai_gen_id }}">{{ block.settings[description_key] | escape }}</p></article>{% endif %}{% endfor %}</div></div></section>
+{% schema %}{"name":"How it works","settings":[{"type":"header","content":"Content"},{"type":"text","id":"section_heading","label":"Section heading","default":"HOW IT WORKS"},{"type":"header","content":"Step 1"},{"type":"checkbox","id":"step_1_enabled","label":"Show step 1","default":true},{"type":"text","id":"step_1_number","label":"Number","default":"01"},{"type":"text","id":"step_1_heading","label":"Heading","default":"PICK YOUR FAVORITES"},{"type":"textarea","id":"step_1_description","label":"Description","default":"Mix & match your favorite birthstone flat backs and hoops."},{"type":"header","content":"Step 2"},{"type":"checkbox","id":"step_2_enabled","label":"Show step 2","default":true},{"type":"text","id":"step_2_number","label":"Number","default":"02"},{"type":"text","id":"step_2_heading","label":"Heading","default":"BUILD YOUR STACK"},{"type":"textarea","id":"step_2_description","label":"Description","default":"Flat backs are sold individually. Hoops are sold as pairs."},{"type":"header","content":"Step 3"},{"type":"checkbox","id":"step_3_enabled","label":"Show step 3","default":true},{"type":"text","id":"step_3_number","label":"Number","default":"03"},{"type":"text","id":"step_3_heading","label":"Heading","default":"SAVE AS YOU BUILD"},{"type":"textarea","id":"step_3_description","label":"Description","default":"Get 10% off 3–4 items or 15% off 5+ items."},{"type":"header","content":"Colors"},{"type":"color","id":"background_color","label":"Background","default":"#FFFFFF"},{"type":"color","id":"text_color","label":"Text","default":"#1C1C1C"},{"type":"color","id":"accent_color","label":"Accent","default":"#D65E93"},{"type":"header","content":"Layout"},{"type":"range","id":"desktop_width_percent","label":"Desktop width","min":50,"max":100,"step":5,"unit":"%","default":100},{"type":"range","id":"heading_font_size","label":"Heading size","min":20,"max":60,"step":2,"unit":"px","default":32},{"type":"range","id":"body_font_size","label":"Body size","min":12,"max":24,"step":1,"unit":"px","default":16},{"type":"range","id":"padding_top","label":"Top padding","min":20,"max":120,"step":10,"unit":"px","default":70},{"type":"range","id":"padding_bottom","label":"Bottom padding","min":20,"max":120,"step":10,"unit":"px","default":70}],"presets":[{"name":"How it works"}],"tag":null,"class":"how-it-works-block"}{% endschema %}

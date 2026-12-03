@@ -1,0 +1,192 @@
+{% doc %}
+  @prompt
+    Create a responsive partnership opportunities section with four editable cards: Affiliate Program, UGC Team, Ambassador Program, and Creator Partnerships.
+    
+    On mobile, display all four cards in one vertical list. Each card should have a small square image on the left, approximately 80–90px wide, with the program heading, a short description, and a text link on the right. Keep the cards compact, with consistent spacing and subtle borders. Allow text to wrap naturally without truncation.
+    
+    On desktop, display the cards in a two-column grid. Keep images small so the text and application links remain the focus.
+    
+    Use bold black headings, white backgrounds, and #D65E93 accents. Use black, underlined links for readability. Make each entire card clickable with a visible keyboard focus state.
+    
+    Include editable fields for each card’s image, heading, description, link label, and destination URL. Do not use a carousel, horizontal scrolling, large portrait images, or expandable accordions., Change this section to a two-column card grid on mobile and four columns on desktop.
+    
+    Each card should contain, in this order:
+    - A full-width square image.
+    - A bold heading on its own line, 18px on mobile.
+    - A short description on its own line, 15–16px.
+    - A clearly separated, black underlined application link.
+    Use 16px outer margins and 12px gaps on mobile. Align all text left. Let card heights grow naturally without cutting off text. Keep images consistently sized and make their crop position editable. Do not place headings, descriptions, or links inline with each other.
+    
+    Use these shorter headings: Affiliates, UGC Team, Ambassadors, Creator Partnerships.
+    
+    Keep all four cards visible in the page flow, with no carousel or horizontal scrolling., Change desktop to a two-column, two-row grid. Keep the existing two-column grid on mobile.
+    
+    Make the cards feel more substantial:
+    - Use bold headings: 24–28px on desktop and 20–22px on mobile.
+    - Use 16px descriptions on mobile and 18px on desktop.
+    - Keep square images, with no padding between the image and the card edges.
+    - Remove the thin card borders and divider lines.
+    - Add 12–16px padding around the text.
+    - Replace the long application links with “Apply Now →” on the first three cards and “Let’s Talk →” on Creator Partnerships. Put each link on its own line with generous spacing above it.
+    - Use 12px gaps on mobile and 24px gaps on desktop.
+    - Limit the desktop section width to approximately 1200px and center it.
+    Allow headings to wrap naturally without shrinking the font., Redesign this section for three partnership options.
+    
+    Mobile: Stack three full-width horizontal cards. Each card should have an image occupying approximately 40% of the width on the left, with text on the right. Target an image height of 180–200px, but allow the card to grow when text needs more room. Use object-fit cover and editable image focal points.
+    
+    Use bold 22px headings, 16px descriptions, and a clearly separated “Apply Now →” link. Keep descriptions to one short sentence. Use 16px outer margins, 16px between cards, and comfortable spacing between the image and text.
+    
+    Desktop: Show three equal columns with images above the text, within a centered section approximately 1200px wide. Use consistent image proportions.
+    
+    Use white backgrounds, black text, and #D65E93 accents. Avoid heavy borders, oversized padding, carousels, and text truncation. Make all images, headings, descriptions, and links editable., Remove the 1200px maximum-width restriction from this section and its inner wrapper. Match the content width and side margins of the “Find your kind of collab” section below.
+    
+    Add an editable heading and description above the cards, matching the typography, alignment, and pink punctuation of that section:
+    
+    Heading: FIND YOUR KIND OF COLLAB.
+    
+    Description: From creating content to sharing your favorites, there’s a way to get involved. Find your fit below.
+    
+    Keep the heading and description left-aligned and full-width above the grid. Use comfortable spacing without excessive blank space.
+    
+    Keep three equal columns on desktop with 24px gaps. On mobile, keep three stacked horizontal cards with images on the left and text on the right, with 16px page margins. Prevent horizontal overflow.
+    
+    Make the heading, description, images, card copy, and application links editable., Add top padding inside the partnership section: 40px on mobile and 64px on desktop, between the hero image and the heading.
+    
+    Increase “Find your kind of collab” to 36px on mobile and 52px on desktop, using the theme’s bold heading font with a line-height of 1.1. Let it wrap naturally and retain the pink period.
+    
+    Add 16px between the heading and description, and 28px between the description and the first card. Keep the existing card layout and section width. Make the heading size and section padding adjustable in the editor., Match the “Find your kind of collab” heading to the original heading in the section directly below. Use its exact font family, weight, letter spacing, and styling—not a similar font or a generic bold fallback.
+    
+    Keep the larger heading size and the new section spacing. Preserve the pink period. Apply these changes only to this section’s main heading. Do not change the card headings or body text., On desktop, display each card’s complete image at its natural aspect ratio using width: 100% and height: auto. Remove fixed image heights and cropping. Preserve the mobile image layout.
+    
+    Change each option’s Description field to rich text so I can add multiple paragraphs and a bold “Best for:” line before its application link.
+    
+    Allow cards to grow with their content, without clipping or truncating text. On desktop, align application links at the bottom of each row. On mobile, let card height expand with the copy., Fix mobile only. Keep the desktop layout unchanged.
+    
+    Keep the image on the left and text on the right, but stop the image from stretching to match the text height. Set the mobile image to its own fixed frame, approximately 180–200px tall, with object-fit: cover. Align it to the top of the card.
+    
+    Let longer descriptions continue naturally below the image by wrapping the remaining text across the full card width. Keep the application link after all the copy. Do not truncate text, shrink fonts, or stretch images., Adjust image sizing and content placement:
+    
+    Desktop
+    - Keep three equal columns.
+    - Give every image the same frame, approximately 360px tall.
+    - Use object-fit: contain to show the entire image without cropping or distortion. Center it within the frame.
+    - Keep headings and descriptions directly below the image frames.
+    Mobile
+    - Create a top row with a photo on the left, approximately 38% wide and 180px tall.
+    - Put both the card heading AND the first description paragraph on the right, aligned to the top.
+    - Place the “Best for” paragraph below this row, spanning the full card width, followed by the application link.
+    - Use separate editable rich-text fields for the main description and “Best for” content.
+    - Use 16px between the top row and additional text, and 28px between cards.
+    - Let longer text expand the row without stretching the photo.
+    Preserve the section heading, fonts, page width, and top padding.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+{% style %}
+  .ai-partnership-{{ ai_gen_id }}{display:block;width:{{ block.settings.desktop_width_percent }}%;max-width:100%;margin:0 auto;padding-top:{{ block.settings.padding_mobile }}px;color:#000;}
+  .ai-partnership-{{ ai_gen_id }}__intro{width:100%;padding:0 16px;margin:0 0 28px;text-align:left}
+  .ai-partnership-{{ ai_gen_id }}__title{margin:0 0 16px;color:#000;font-family:{{ settings.type_header_font.family }},{{ settings.type_header_font.fallback_families }};font-size:{{ block.settings.heading_size_mobile }}px;font-weight:{{ settings.type_header_font.weight }};font-style:{{ settings.type_header_font.style }};line-height:1.1;letter-spacing:{{ settings.heading_spacing }}px;text-transform:{{ settings.heading_font_case }}}
+  .ai-partnership-{{ ai_gen_id }}__period{color:#D65E93}
+  .ai-partnership-{{ ai_gen_id }}__intro-text{margin:0;color:#1c1c1c;font-size:16px;line-height:1.5}
+  .ai-partnership-{{ ai_gen_id }}__grid{display:grid;grid-template-columns:1fr;gap:28px;padding:0 16px}
+  .ai-partnership-{{ ai_gen_id }}__card{display:grid;grid-template-columns:38% minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:12px;align-items:start;min-width:0;color:#000;background:#fff;text-decoration:none}
+  .ai-partnership-{{ ai_gen_id }}__card:focus-visible{outline:3px solid #D65E93;outline-offset:4px}
+  .ai-partnership-{{ ai_gen_id }}__image{display:block;grid-column:1;grid-row:1;align-self:start;width:100%;height:180px;overflow:hidden;background:#f8f3f5}
+  .ai-partnership-{{ ai_gen_id }}__image img,.ai-partnership-{{ ai_gen_id }}__image svg{display:block;width:100%;height:100%;object-fit:cover}
+  .ai-partnership-{{ ai_gen_id }}__image div{width:100%;height:100%}
+  .ai-partnership-{{ ai_gen_id }}__title-card{grid-column:2;grid-row:1;margin:0;padding:8px 0 0;color:#000;font-size:22px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+  .ai-partnership-{{ ai_gen_id }}__main-description{grid-column:2;grid-row:1;margin:42px 0 0;color:#242424;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+  .ai-partnership-{{ ai_gen_id }}__main-description p,.ai-partnership-{{ ai_gen_id }}__best-for p{margin:0 0 10px}
+  .ai-partnership-{{ ai_gen_id }}__main-description p:last-child,.ai-partnership-{{ ai_gen_id }}__best-for p:last-child{margin-bottom:0}
+  .ai-partnership-{{ ai_gen_id }}__best-for{grid-column:1/-1;grid-row:2;margin-top:16px;color:#242424;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+  .ai-partnership-{{ ai_gen_id }}__link{grid-column:1/-1;grid-row:3;justify-self:start;display:inline-block;margin-top:14px;color:#000;font-size:16px;font-weight:600;line-height:1.4;text-decoration:underline;text-decoration-color:#D65E93;text-underline-offset:4px}
+  @media screen and (min-width:750px){
+    .ai-partnership-{{ ai_gen_id }}{padding-top:{{ block.settings.padding_desktop }}px}
+    .ai-partnership-{{ ai_gen_id }}__intro{padding:0;margin-bottom:28px}
+    .ai-partnership-{{ ai_gen_id }}__title{font-size:{{ block.settings.heading_size_desktop }}px}
+    .ai-partnership-{{ ai_gen_id }}__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:0;align-items:stretch}
+    .ai-partnership-{{ ai_gen_id }}__card{display:flex;flex-direction:column;height:100%;gap:0}
+    .ai-partnership-{{ ai_gen_id }}__image{width:100%;height:360px;align-self:center;display:flex;align-items:center;justify-content:center;background:#fff}
+    .ai-partnership-{{ ai_gen_id }}__image img{width:100%;height:100%;object-fit:contain;object-position:center}
+    .ai-partnership-{{ ai_gen_id }}__image svg{width:100%;height:100%;object-fit:contain}
+    .ai-partnership-{{ ai_gen_id }}__title-card{margin:16px 0 0;padding:0;font-size:26px}
+    .ai-partnership-{{ ai_gen_id }}__main-description{margin:12px 0 0;font-size:18px}
+    .ai-partnership-{{ ai_gen_id }}__best-for{margin-top:12px;font-size:18px}
+    .ai-partnership-{{ ai_gen_id }}__link{margin-top:auto;padding-top:18px}
+  }
+{% endstyle %}
+<div class="ai-partnership-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-partnership-{{ ai_gen_id }}__intro">
+    <h2 class="ai-partnership-{{ ai_gen_id }}__title">{{ block.settings.section_heading | escape }}<span class="ai-partnership-{{ ai_gen_id }}__period">.</span></h2>
+    {% if block.settings.section_description != blank %}<p class="ai-partnership-{{ ai_gen_id }}__intro-text">{{ block.settings.section_description | escape }}</p>{% endif %}
+  </div>
+  <div class="ai-partnership-{{ ai_gen_id }}__grid">
+    {% for i in (1..3) %}
+      {% liquid
+        assign image_key = 'option_' | append: i | append: '_image'
+        assign focus_key = 'option_' | append: i | append: '_focus'
+        assign heading_key = 'option_' | append: i | append: '_heading'
+        assign main_key = 'option_' | append: i | append: '_description'
+        assign best_key = 'option_' | append: i | append: '_best_for'
+        assign label_key = 'option_' | append: i | append: '_link_label'
+        assign url_key = 'option_' | append: i | append: '_url'
+        assign option_image = block.settings[image_key]
+        assign option_focus = block.settings[focus_key]
+        assign option_heading = block.settings[heading_key]
+        assign option_main = block.settings[main_key]
+        assign option_best = block.settings[best_key]
+        assign option_label = block.settings[label_key]
+        assign option_url = block.settings[url_key]
+      %}
+      <a class="ai-partnership-{{ ai_gen_id }}__card" href="{{ option_url | default: '#' }}" {% if option_url == blank %}aria-disabled="true"{% endif %}>
+        <span class="ai-partnership-{{ ai_gen_id }}__image" aria-hidden="true">
+          {% if option_image != blank %}<img src="{{ option_image | image_url: width: 1400 }}" alt="" loading="lazy" width="{{ option_image.width }}" height="{{ option_image.height }}" style="object-position:{{ option_focus }};">{% else %}<div>{{ 'image' | placeholder_svg_tag }}</div>{% endif %}
+        </span>
+        <span class="ai-partnership-{{ ai_gen_id }}__title-card">{{ option_heading | escape }}</span>
+        <span class="ai-partnership-{{ ai_gen_id }}__main-description">{{ option_main }}</span>
+        <span class="ai-partnership-{{ ai_gen_id }}__best-for">{{ option_best }}</span>
+        <span class="ai-partnership-{{ ai_gen_id }}__link">{{ option_label | escape }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</div>
+{% schema %}
+{
+  "name":"Partnership options",
+  "settings":[
+    {"type":"range","id":"desktop_width_percent","label":"Desktop width","min":50,"max":100,"step":5,"unit":"%","default":100},
+    {"type":"range","id":"padding_mobile","label":"Mobile top padding","min":0,"max":100,"step":4,"unit":"px","default":40},
+    {"type":"range","id":"padding_desktop","label":"Desktop top padding","min":0,"max":120,"step":4,"unit":"px","default":64},
+    {"type":"range","id":"heading_size_mobile","label":"Mobile heading size","min":24,"max":60,"step":1,"unit":"px","default":36},
+    {"type":"range","id":"heading_size_desktop","label":"Desktop heading size","min":24,"max":72,"step":1,"unit":"px","default":52},
+    {"type":"text","id":"section_heading","label":"Section heading","default":"FIND YOUR KIND OF COLLAB"},
+    {"type":"textarea","id":"section_description","label":"Section description","default":"From creating content to sharing your favorites, there’s a way to get involved. Find your fit below."},
+    {"type":"header","content":"Option 1"},
+    {"type":"image_picker","id":"option_1_image","label":"Image"},
+    {"type":"select","id":"option_1_focus","label":"Image focal point","options":[{"value":"center center","label":"Center"},{"value":"center top","label":"Top"},{"value":"center bottom","label":"Bottom"},{"value":"left center","label":"Left"},{"value":"right center","label":"Right"}],"default":"center center"},
+    {"type":"text","id":"option_1_heading","label":"Heading","default":"Affiliates"},
+    {"type":"richtext","id":"option_1_description","label":"Main description","default":"<p>Earn commission by sharing jewelry you love.</p>"},
+    {"type":"richtext","id":"option_1_best_for","label":"Best for content","default":"<p><strong>Best for:</strong> Creators who love making product recommendations.</p>"},
+    {"type":"text","id":"option_1_link_label","label":"Link label","default":"Apply Now →"},
+    {"type":"url","id":"option_1_url","label":"Destination URL"},
+    {"type":"header","content":"Option 2"},
+    {"type":"image_picker","id":"option_2_image","label":"Image"},
+    {"type":"select","id":"option_2_focus","label":"Image focal point","options":[{"value":"center center","label":"Center"},{"value":"center top","label":"Top"},{"value":"center bottom","label":"Bottom"},{"value":"left center","label":"Left"},{"value":"right center","label":"Right"}],"default":"center center"},
+    {"type":"text","id":"option_2_heading","label":"Heading","default":"UGC Team"},
+    {"type":"richtext","id":"option_2_description","label":"Main description","default":"<p>Create authentic content featuring jewelry you love.</p>"},
+    {"type":"richtext","id":"option_2_best_for","label":"Best for content","default":"<p><strong>Best for:</strong> Creators who enjoy producing short-form content.</p>"},
+    {"type":"text","id":"option_2_link_label","label":"Link label","default":"Apply Now →"},
+    {"type":"url","id":"option_2_url","label":"Destination URL"},
+    {"type":"header","content":"Option 3"},
+    {"type":"image_picker","id":"option_3_image","label":"Image"},
+    {"type":"select","id":"option_3_focus","label":"Image focal point","options":[{"value":"center center","label":"Center"},{"value":"center top","label":"Top"},{"value":"center bottom","label":"Bottom"},{"value":"left center","label":"Left"},{"value":"right center","label":"Right"}],"default":"center center"},
+    {"type":"text","id":"option_3_heading","label":"Heading","default":"Ambassadors"},
+    {"type":"richtext","id":"option_3_description","label":"Main description","default":"<p>Represent our community and share your personal style.</p>"},
+    {"type":"richtext","id":"option_3_best_for","label":"Best for content","default":"<p><strong>Best for:</strong> Jewelry fans excited to share their favorites.</p>"},
+    {"type":"text","id":"option_3_link_label","label":"Link label","default":"Apply Now →"},
+    {"type":"url","id":"option_3_url","label":"Destination URL"}
+  ],
+  "presets":[{"name":"Partnership options"}],
+  "tag":null,
+  "class":"partnership-options"
+}
+{% endschema %}

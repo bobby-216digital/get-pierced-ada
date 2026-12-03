@@ -1,0 +1,105 @@
+{% comment %}
+  Fetched in product context using the Section Rendering API. Purchase options
+  and product photos are returned. Locksmith checks also run here.
+{% endcomment %}
+{% capture gp_hide_add %}{% render 'locksmith-variables', variable: 'hide_add_to_cart', scope: 'subject', subject: product %}{% endcapture %}
+{% capture gp_access %}{% render 'locksmith-variables', variable: 'access_granted', scope: 'subject', subject: product %}{% endcapture %}
+{% capture gp_excluded %}{% render 'gp-quick-add-excluded', quick_add_product: product %}{% endcapture %}
+{% assign gp_excluded = gp_excluded | strip %}
+{% if product != blank and gp_hide_add != 'true' and gp_access != 'false' %}
+  {% liquid
+    assign gp_pairs = false
+    if product.metafields.custom.show_quantity_single_pair.value == true
+      assign gp_pairs = true
+    endif
+    assign gp_redirect = false
+    assign gp_bundle = false
+    assign gp_product_type = product.type | downcase
+ if product.tags contains 'rebuy-bundle'
+  assign gp_bundle = true
+endif
+    if gp_excluded == 'true'
+      assign gp_redirect = true
+    endif
+    if product.gift_card or product.template_suffix contains 'gift-card-pro'
+      assign gp_redirect = true
+    endif
+    if product.variants_count > 250
+      assign gp_redirect = true
+    endif
+    assign gp_preorder = false
+    assign gp_preorder_label = 'products.product.preorder' | t | downcase
+    for tag in product.tags
+      assign gp_tag = tag | downcase
+      if gp_tag contains gp_preorder_label
+        assign gp_preorder = true
+      endif
+    endfor
+  %}
+  {% capture gp_data %}
+    {
+      "id": {{ product.id | json }},
+      "title": {{ product.title | json }},
+      "url": {{ product.url | json }},
+      "available": {{ product.available | json }},
+      "pairs": {{ gp_pairs | json }},
+      "redirectRequired": {{ gp_redirect | json }},
+      "bundle": {{ gp_bundle | json }},
+      "bundleWidgetIds": {{ settings.gp_quick_add_bundle_widget_ids | default: '248191,265710' | remove: ' ' | split: ',' | json }},
+      "preorder": {{ gp_preorder | json }},
+      "currency": {{ cart.currency.iso_code | default: shop.currency | json }},
+      "locale": {{ request.locale.iso_code | json }},
+      "requiresSellingPlan": {{ product.requires_selling_plan | json }},
+      "featuredImageId": {{ product.featured_image.id | json }},
+      "images": [{% for image in product.images %}
+        {
+          "id": {{ image.id | json }},
+          "alt": {{ image.alt | default: product.title | json }},
+          "thumbnail": {{ image | image_url: width: 240 | json }},
+          "preview": {{ image | image_url: width: 600 | json }},
+          "src": {{ image | image_url: width: 1600 | json }},
+          "variant": {{ image.attached_to_variant? | default: false | json }}
+        }{% unless forloop.last %},{% endunless %}
+      {% endfor %}],
+      "options": [
+        {% for option in product.options_with_values %}
+          {"name": {{ option.name | json }}, "values": [
+            {% for value in option.values %}{{ value.name | default: value | json }}{% unless forloop.last %},{% endunless %}{% endfor %}
+          ]}{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ],
+      "variants": [
+        {% for variant in product.variants %}
+          {
+            "id": {{ variant.id | json }}, "available": {{ variant.available | json }},
+            "options": {{ variant.options | json }}, "price": {{ variant.price | json }},
+            "imageId": {{ variant.featured_image.id | json }},
+            "min": {{ variant.quantity_rule.min | default: 1 | json }},
+            "max": {{ variant.quantity_rule.max | json }},
+            "increment": {{ variant.quantity_rule.increment | default: 1 | json }},
+            "plans": [{% for allocation in variant.selling_plan_allocations %}
+              {"id": {{ allocation.selling_plan.id | json }}, "price": {{ allocation.price | json }}}
+              {% unless forloop.last %},{% endunless %}
+            {% endfor %}]
+          }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ],
+      "plans": [{% for group in product.selling_plan_groups %}{% assign gp_group_last = forloop.last %}{% for plan in group.selling_plans %}
+        {"id": {{ plan.id | json }}, "name": {{ plan.name | json }}}{% unless forloop.last and gp_group_last %},{% endunless %}
+      {% endfor %}{% endfor %}],
+      "labels": {
+        "quantity": {{ 'products.product.quantity' | t | json }},
+        "add": {{ 'products.product.add_to_cart' | t | json }},
+        "preorder": {{ 'products.product.preorder' | t | json }},
+        "soldOut": {{ 'products.product.sold_out' | t | json }}
+      }
+    }
+  {% endcapture %}
+  <div data-gp-purchase data-gp-product="{{ gp_data | strip | escape }}"></div>
+{% else %}
+  <div data-gp-purchase-blocked></div>
+{% endif %}
+
+{% schema %}
+{"name":"GP quick-add data","settings":[]}
+{% endschema %}

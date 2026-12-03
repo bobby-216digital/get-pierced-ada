@@ -1,0 +1,21 @@
+{% if settings.gp_quick_add_enabled != false %}
+  {{ 'gp-quick-add.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'gp-quick-add-bundles.js' | asset_url }}" defer></script>
+  <script src="{{ 'gp-quick-add-groups.js' | asset_url }}" defer></script>
+  <script src="{{ 'gp-quick-add.js' | asset_url }}" defer></script>
+  <dialog id="GPQuickAddDialog" class="gp-quick-add-dialog" aria-labelledby="GPQuickAddTitle" data-gp-restock-company="Rufb2X">
+    <div class="gp-quick-add-panel">
+      <h2 id="GPQuickAddTitle" class="gp-quick-add-sr">Choose product options</h2>
+      <div class="gp-quick-add-tools">
+        <button type="button" data-gp-minimize aria-label="Minimize quick add"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 13h12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <button type="button" data-gp-close aria-label="Close quick add"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      </div>
+      <div data-gp-content class="gp-quick-add-content"></div>
+    </div>
+  </dialog>
+  <div class="gp-quick-add-dock" data-gp-dock hidden>
+    <button type="button" data-gp-resume>Continue quick add <span aria-hidden="true">+</span></button>
+    <button type="button" data-gp-dismiss aria-label="Dismiss quick add">×</button>
+  </div>
+  <div class="gp-quick-add-sr" data-gp-announcement role="status" aria-live="polite"></div>
+{% endif %}

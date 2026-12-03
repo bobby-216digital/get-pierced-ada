@@ -1,0 +1,112 @@
+{% doc %}
+  @prompt
+    Create a brand-new reusable Shopify section called Bundle FAQ.
+    
+    Use this heading:
+    
+    BUNDLE FAQ
+    
+    Use these FAQ items as editable accordion blocks:
+    
+    Are flat backs sold individually?
+    Yes. Each flat back stud is sold individually, so you can build your stack exactly how you want it.
+    
+    How do I order a matching pair of flat backs?
+    Choose the same style and variant and add 2 of that flat back to your bundle.
+    
+    Are the hoops sold individually or as a pair?
+    Our birthstone hoops are sold as a pair. One hoop item equals one matching pair.
+    
+    Can I mix flat backs and hoops in the same bundle?
+    Yes! Mix and match eligible birthstone flat backs and hoops however you’d like.
+    
+    How does the bundle discount work?
+    Add 3–4 eligible items to save 10%. Add 5 or more eligible items to save 15%.
+    
+    Does the discount apply automatically?
+    Yes. Your eligible bundle discount will automatically update as you add items.
+    
+    Design requirements:
+    
+    Background color: #F4F2EC
+    Text color: black
+    Accent color: #D65E93
+    Maximum content width around 1160px on desktop
+    Center the section heading
+    Keep FAQ rows left aligned
+    Use thin, subtle divider lines between rows
+    Use simple pink plus/minus icons
+    No heavy boxes or card borders
+    
+    Heading typography must use the EXACT SAME styling as the Bundle Guidance section:
+    
+    font-family: inherit
+    font-size: 36px
+    font-weight: 800
+    line-height: 1.1
+    letter-spacing: 0
+    text-transform: uppercase
+    text-align: center
+    
+    On mobile under 768px:
+    
+    heading font-size: 32px
+    
+    Add the SAME pink underline beneath the heading:
+    
+    color: #D65E93
+    thickness: 2px
+    approximately 10px spacing below the heading
+    underline width should match the heading text width
+    
+    FAQ question typography:
+    
+    font-family: inherit
+    font-size: 18px
+    font-weight: 600
+    line-height: 1.35
+    
+    On mobile:
+    
+    question font-size: 17px
+    
+    FAQ answer typography:
+    
+    inherit the site body font
+    normal font weight
+    comfortable line-height
+    
+    Accordion functionality:
+    
+    entire question row clickable
+    only one item open at a time
+    smooth open/close animation
+    plus icon changes to minus when open
+    keyboard accessible
+    proper ARIA attributes
+    
+    Do not import fonts.
+    Do not define custom font families.
+    Do not use default browser h1/h2/h3 styling.
+    Do not create font controls in the theme editor.
+    
+    Make these editable:
+    
+    section heading
+    FAQ questions
+    FAQ answers
+    add/remove/reorder FAQ blocks
+    background color
+    text color
+    accent color
+    top padding
+    bottom padding
+    maximum content width
+    
+    Build this as a reusable Shopify section using blocks.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+{% style %}.bundle-faq-{{ ai_gen_id }}{display:block;width:100%;background:{{ block.settings.background_color }};color:{{ block.settings.text_color }};padding:{{ block.settings.top_padding }}px 20px {{ block.settings.bottom_padding }}px}.bundle-faq-{{ ai_gen_id }}__inner{width:{{ block.settings.max_width }}px;max-width:100%;margin:0 auto}.bundle-faq-{{ ai_gen_id }}__heading{margin:0 0 34px;font-family:inherit;font-size:36px;font-weight:800;line-height:1.1;letter-spacing:0;text-transform:uppercase;text-align:center}.bundle-faq-{{ ai_gen_id }}__heading:after{content:'';display:block;width:100%;max-width:max-content;height:2px;margin:10px auto 0;background:{{ block.settings.accent_color }}}.bundle-faq-{{ ai_gen_id }}__list{border-top:1px solid rgba(0,0,0,.18)}.bundle-faq-{{ ai_gen_id }}__item{border-bottom:1px solid rgba(0,0,0,.18)}.bundle-faq-{{ ai_gen_id }}__trigger{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;padding:22px 0;border:0;background:transparent;color:inherit;font:600 18px/1.35 inherit;text-align:left;cursor:pointer}.bundle-faq-{{ ai_gen_id }}__trigger:focus-visible{outline:2px solid {{ block.settings.accent_color }};outline-offset:4px}.bundle-faq-{{ ai_gen_id }}__icon{position:relative;flex:0 0 18px;width:18px;height:18px;color:{{ block.settings.accent_color }}}.bundle-faq-{{ ai_gen_id }}__icon:before,.bundle-faq-{{ ai_gen_id }}__icon:after{content:'';position:absolute;top:50%;left:50%;width:16px;height:2px;background:currentColor;transform:translate(-50%,-50%)}.bundle-faq-{{ ai_gen_id }}__icon:after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .22s ease}.bundle-faq-{{ ai_gen_id }}__trigger[aria-expanded=true] .bundle-faq-{{ ai_gen_id }}__icon:after{transform:translate(-50%,-50%)}.bundle-faq-{{ ai_gen_id }}__answer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .22s ease}.bundle-faq-{{ ai_gen_id }}__answer[aria-hidden=false]{grid-template-rows:1fr}.bundle-faq-{{ ai_gen_id }}__answer-inner{overflow:hidden;font:400 inherit/1.6 inherit}.bundle-faq-{{ ai_gen_id }}__answer-inner p{margin:0 0 22px}@media(max-width:767px){.bundle-faq-{{ ai_gen_id }}{padding-right:16px;padding-left:16px}.bundle-faq-{{ ai_gen_id }}__heading{font-size:32px;margin-bottom:28px}.bundle-faq-{{ ai_gen_id }}__trigger{padding:19px 0;font-size:17px}}{% endstyle %}
+<bundle-faq-{{ ai_gen_id }} class="bundle-faq-{{ ai_gen_id }}" {{ block.shopify_attributes }}><div class="bundle-faq-{{ ai_gen_id }}__inner"><h2 class="bundle-faq-{{ ai_gen_id }}__heading">{{ block.settings.heading | escape }}</h2><div class="bundle-faq-{{ ai_gen_id }}__list">{% for i in (1..6) %}{% assign enabled_key = 'faq_' | append: i | append: '_enabled' %}{% assign question_key = 'faq_' | append: i | append: '_question' %}{% assign answer_key = 'faq_' | append: i | append: '_answer' %}{% assign item_id = 'bundle-faq-' | append: ai_gen_id | append: '-' | append: i %}{% if block.settings[enabled_key] and block.settings[question_key] != blank %}<div class="bundle-faq-{{ ai_gen_id }}__item"><button class="bundle-faq-{{ ai_gen_id }}__trigger" type="button" aria-expanded="false" aria-controls="{{ item_id }}-answer"><span>{{ block.settings[question_key] | escape }}</span><span class="bundle-faq-{{ ai_gen_id }}__icon" aria-hidden="true"></span></button><div id="{{ item_id }}-answer" class="bundle-faq-{{ ai_gen_id }}__answer" aria-hidden="true" role="region"><div class="bundle-faq-{{ ai_gen_id }}__answer-inner">{{ block.settings[answer_key] }}</div></div></div>{% endif %}{% endfor %}</div></div></bundle-faq-{{ ai_gen_id }}>
+<script>(()=>{class BundleFaq{{ ai_gen_id }} extends HTMLElement{connectedCallback(){this.triggers=[...this.querySelectorAll('.bundle-faq-{{ ai_gen_id }}__trigger')];this.triggers.forEach(t=>t.addEventListener('click',()=>this.toggle(t)))}toggle(active){this.triggers.forEach(t=>{const a=this.querySelector('#'+t.getAttribute('aria-controls')),open=t===active&&t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',open);a.setAttribute('aria-hidden',!open)})}}if(!customElements.get('bundle-faq-{{ ai_gen_id }}'))customElements.define('bundle-faq-{{ ai_gen_id }}',BundleFaq{{ ai_gen_id }})})();</script>
+{% schema %}{"name":"Bundle FAQ","settings":[{"type":"text","id":"heading","label":"Heading","default":"BUNDLE FAQ"},{"type":"color","id":"background_color","label":"Background","default":"#F4F2EC"},{"type":"color","id":"text_color","label":"Text","default":"#000000"},{"type":"color","id":"accent_color","label":"Accent","default":"#D65E93"},{"type":"range","id":"top_padding","label":"Top padding","min":0,"max":120,"step":5,"unit":"px","default":65},{"type":"range","id":"bottom_padding","label":"Bottom padding","min":0,"max":120,"step":5,"unit":"px","default":65},{"type":"range","id":"max_width","label":"Maximum width","min":600,"max":1400,"step":20,"unit":"px","default":1160},{"type":"header","content":"FAQ items"},{"type":"checkbox","id":"faq_1_enabled","label":"Show item 1","default":true},{"type":"text","id":"faq_1_question","label":"Question 1","default":"Are flat backs sold individually?"},{"type":"richtext","id":"faq_1_answer","label":"Answer 1","default":"<p>Yes. Each flat back stud is sold individually, so you can build your stack exactly how you want it.</p>"},{"type":"checkbox","id":"faq_2_enabled","label":"Show item 2","default":true},{"type":"text","id":"faq_2_question","label":"Question 2","default":"How do I order a matching pair of flat backs?"},{"type":"richtext","id":"faq_2_answer","label":"Answer 2","default":"<p>Choose the same style and variant and add 2 of that flat back to your bundle.</p>"},{"type":"checkbox","id":"faq_3_enabled","label":"Show item 3","default":true},{"type":"text","id":"faq_3_question","label":"Question 3","default":"Are the hoops sold individually or as a pair?"},{"type":"richtext","id":"faq_3_answer","label":"Answer 3","default":"<p>Our birthstone hoops are sold as a pair. One hoop item equals one matching pair.</p>"},{"type":"checkbox","id":"faq_4_enabled","label":"Show item 4","default":true},{"type":"text","id":"faq_4_question","label":"Question 4","default":"Can I mix flat backs and hoops in the same bundle?"},{"type":"richtext","id":"faq_4_answer","label":"Answer 4","default":"<p>Yes! Mix and match eligible birthstone flat backs and hoops however you’d like.</p>"},{"type":"checkbox","id":"faq_5_enabled","label":"Show item 5","default":true},{"type":"text","id":"faq_5_question","label":"Question 5","default":"How does the bundle discount work?"},{"type":"richtext","id":"faq_5_answer","label":"Answer 5","default":"<p>Add 3–4 eligible items to save 10%. Add 5 or more eligible items to save 15%.</p>"},{"type":"checkbox","id":"faq_6_enabled","label":"Show item 6","default":true},{"type":"text","id":"faq_6_question","label":"Question 6","default":"Does the discount apply automatically?"},{"type":"richtext","id":"faq_6_answer","label":"Answer 6","default":"<p>Yes. Your eligible bundle discount will automatically update as you add items.</p>"}],"presets":[{"name":"Bundle FAQ"}],"tag":null,"class":"bundle-faq-block"}{% endschema %}

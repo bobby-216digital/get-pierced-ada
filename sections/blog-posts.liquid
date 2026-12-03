@@ -1,0 +1,555 @@
+{{ 'section-blog-blog-posts.min.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="wrapper-spacing--v wrapper-spacing--h color-scheme--{{ section.settings.colors }}{% if request.visual_preview_mode %} section-preview{% else %} show-on-scroll{% endif %}"
+  data-wetheme-section-type="blog--blog-posts"
+  data-wetheme-section-id="{{ section.id }}"
+  style="--padding-section-top: {{ section.settings.section_padding_top }}px; --padding-section-bottom: {{ section.settings.section_padding_bottom }}px;"
+>
+
+  {% comment %} Section title and description {% endcomment %}
+  {% render 'dynamic-section-header' with section_title, section_title: section.settings.title, section_description: section.settings.description %}
+
+  <div class="width--content">
+
+    <div class="homepage-indiv-section-wrapper">
+
+      {% case section.settings.post_limit %}
+        {% when 1 %}
+          {% assign size = "large--one-half push--large--one-quarter" %}
+        {% when 2 %}
+          {% assign size = "large--one-half" %}
+        {% when 3 %}
+          {% assign size = "large--one-third" %}
+        {% when 4 %}
+          {% assign size = "large--one-quarter" %}
+      {% endcase %}
+
+
+      {% comment %} vvvvv START PLACEHOLDER vvvvv {% endcomment %}
+      {% unless section.blocks.first %}
+        <div class="grid medium--hide small--hide">
+          <div class="row">
+            {% for i in (1..section.settings.post_limit) limit: section.settings.post_limit %}
+              <div
+                class="grid__item {{ size }}"
+                data-animate
+                data-animate-order="{% render 'block-animation-offset', 
+                  title: section.settings.title, 
+                  description: section.settings.description, 
+                  base: forloop.index
+                %}"
+              >
+                <div class="article-image" data-animate-hover-zoom>
+                  {{ 'image' | placeholder_svg_tag: 'icon icon--placeholder block-radius' }}
+                </div>
+
+                <div class="blog-title-wrapper{% unless article.image %} no-article-image-in-header{% endunless %}">
+                  {% if section.settings.blog_show_date %}
+                    <time class="homepage-blog--date" datetime="{{ "2024-12-25" | date: '%Y-%m-%d' }}">{{ "2024-12-25" | time_tag: format: 'date' }}</time>
+                  {% endif %}
+
+                  <h5 class="homepage-blog--title">{{ 'general.onboarding.blog_title' | t }}</h5>
+                </div>
+
+                <div class="rte home-blog-excerpt">
+                  {{ 'general.onboarding.blog_excerpt' | t }}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div
+          class="homepage-blog-mobile swiper large--hide"
+          data-animate
+          data-animate-order="{% render 'block-animation-offset', 
+            title: section.settings.title, 
+            description: section.settings.description, 
+            base: 1 
+          %}"
+        >
+          <div class="swiper-wrapper">
+            {% for i in (1..section.settings.post_limit) limit: section.settings.post_limit %}
+              <div class="swiper-slide">
+                <div class="grid__item">
+                  <div class="article-image">
+                    {{ 'image' | placeholder_svg_tag: 'icon icon--placeholder block-radius' }}
+                  </div>
+
+                  <div class="blog-title-wrapper{% unless article.image %} no-article-image-in-header{% endunless %}{% unless section.settings.blog_show_date %} individual-article--no-date{% endunless %}">
+                    {% if section.settings.blog_show_date %}
+                      <time class="homepage-blog--date" datetime="{{ "2024-12-25" | date: '%Y-%m-%d' }}">{{ "2024-12-25" | time_tag: format: 'date' }}</time>
+                    {% endif %}
+                    <h5 class="homepage-blog--title">{{ 'general.onboarding.blog_title' | t }}</h5>
+                  </div>
+
+                  <div class="rte home-blog-excerpt">
+                    {{ 'general.onboarding.blog_excerpt' | t }}
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+      {% endunless %}
+      {% comment %} ^^^^^ END PLACEHOLDER ^^^^^ {% endcomment %}
+
+
+
+      {% assign block = section.blocks.first %}
+
+        {% case block.type %}
+
+          {% when "article" %}
+
+              <div class="grid medium--hide small--hide" {{ block.shopify_attributes }}>
+                  <div class="row">
+
+                    {% for i in (1..section.settings.post_limit) limit: section.settings.post_limit %}
+                      {% assign blog_post_setting_id = 'blog_post_' | append: i %}
+                      {% assign blog_post_handle = block.settings[blog_post_setting_id] %}
+                      {% assign current_post = articles[blog_post_handle] %}
+
+                        <div
+                          class="grid__item {{ size }}"
+                          data-animate
+                          data-animate-order="{% render 'block-animation-offset', 
+                            title: section.settings.title, 
+                            description: section.settings.description, 
+                            base: forloop.index
+                          %}"
+                        >
+
+                          {% unless current_post == empty %}
+                            {% render 'blog-post-card',
+                              post: current_post,
+                              show_date: section.settings.blog_show_date,
+                              show_image: true,
+                              show_excerpt: true,
+                              image_shape: 'original',
+                              show_read_more: false,
+                              heading_font: 'heading',
+                              alignment: 'left',
+                              show_author: false,
+                              show_tags: false
+                            %}
+
+                          {% else %}
+
+                            <div class="article-image" data-animate-hover-zoom>
+                              {{ 'image' | placeholder_svg_tag: 'icon icon--placeholder block-radius' }}
+                            </div>
+
+                            <div class="blog-title-wrapper{% unless article.image %} no-article-image-in-header{% endunless %}{% unless section.settings.blog_show_date %} individual-article--no-date{% endunless %}">
+                              {% if section.settings.blog_show_date %}
+                                <time class="homepage-blog--date" datetime="{{ "2024-12-25" | date: '%Y-%m-%d' }}">{{ "2024-12-25" | time_tag: format: 'date' }}</time>
+                              {% endif %}
+                              <h5 class="homepage-blog--title">{{ 'general.onboarding.blog_title' | t }}</h5>
+                            </div>
+
+                            <div class="rte home-blog-excerpt">
+                              {{ 'general.onboarding.blog_excerpt' | t }}
+                            </div>
+
+                          {% endunless %}
+
+                        </div>
+
+                    {% endfor %}
+
+                  </div>
+              </div>
+
+              <div
+                class="homepage-blog-mobile swiper large--hide"
+                data-animate
+                data-animate-order="{% render 'block-animation-offset', 
+                  title: section.settings.title, 
+                  description: section.settings.description, 
+                  base: 1 
+                %}"
+              >
+                <div class="swiper-wrapper">
+
+                    {% for i in (1..section.settings.post_limit) limit: section.settings.post_limit %}
+                      {% assign mobile_blog_post_setting_id = 'blog_post_' | append: i %}
+                      {% assign mobile_blog_post_handle = block.settings[mobile_blog_post_setting_id] %}
+                      {% assign mobile_current_post = articles[mobile_blog_post_handle] %}
+
+                          {% unless mobile_current_post == empty %}
+
+                              <div class="swiper-slide">
+                                <div class="grid__item">
+
+                                  {% render 'blog-post-card',
+                                    post: mobile_current_post,
+                                    show_date: section.settings.blog_show_date,
+                                    show_image: true,
+                                    show_excerpt: true,
+                                    image_shape: 'original',
+                                    show_read_more: false,
+                                    heading_font: 'heading',
+                                    alignment: 'left',
+                                    show_author: false,
+                                    show_tags: false
+                                  %}
+
+                                </div>
+                              </div>
+
+                          {% else %}
+
+                              <div class="swiper-slide">
+                                <div class="grid__item">
+
+                                  <div class="article-image">
+                                    {{ 'image' | placeholder_svg_tag: 'icon icon--placeholder block-radius' }}
+                                  </div>
+
+                                  <div class="blog-title-wrapper{% unless article.image %} no-article-image-in-header{% endunless %}{% unless section.settings.blog_show_date %} individual-article--no-date{% endunless %}">
+                                    {% if section.settings.blog_show_date %}
+                                      <time class="homepage-blog--date" datetime="{{ "2024-12-25" | date: '%Y-%m-%d' }}">{{ "2024-12-25" | time_tag: format: 'date' }}</time>
+                                    {% endif %}
+                                    <h5 class="homepage-blog--title">{{ 'general.onboarding.blog_title' | t }}</h5>
+                                  </div>
+
+                                  <div class="rte home-blog-excerpt">
+                                    {{ 'general.onboarding.blog_excerpt' | t }}
+                                  </div>
+
+                                </div>
+                              </div>
+
+                          {% endunless %}
+
+                    {% endfor %}
+
+                </div>
+                <div class="swiper-pagination"></div>
+              </div>
+
+
+          {% when "blog" %}
+
+            {% assign selected_blog = blogs[block.settings.blog] %}
+
+            <div class="grid medium--hide small--hide" {{ block.shopify_attributes }}>
+                <div class="row">
+
+                  {% unless selected_blog.articles == empty %}
+                    {% for article in selected_blog.articles limit: section.settings.post_limit %}
+
+                      <div
+                        class="grid__item {{ size }}"
+                        data-animate
+                        data-animate-order="{% render 'block-animation-offset', 
+                          title: section.settings.title, 
+                          description: section.settings.description, 
+                          base: forloop.index
+                        %}"
+                      >
+
+                        {% render 'blog-post-card',
+                          post: article,
+                          show_date: section.settings.blog_show_date,
+                          show_image: true,
+                          show_excerpt: true,
+                          image_shape: 'original',
+                          show_read_more: false,
+                          heading_font: 'heading',
+                          alignment: 'left',
+                          show_author: false,
+                          show_tags: false
+                        %}
+
+                      </div>
+                    {% endfor %}
+
+                  {% else %}
+
+                    {% for i in (1..section.settings.post_limit) limit: section.settings.post_limit %}
+                      <div
+                        class="grid__item {{ size }}"
+                        data-animate
+                        data-animate-order="{% render 'block-animation-offset', 
+                          title: section.settings.title, 
+                          description: section.settings.description, 
+                          base: forloop.index
+                        %}"
+                      >
+                          <div class="article-image" data-animate-hover-zoom>
+                            {{ 'image' | placeholder_svg_tag: 'icon icon--placeholder block-radius' }}
+                          </div>
+
+                          <div class="blog-title-wrapper{% unless article.image %} no-article-image-in-header{% endunless %}{% unless section.settings.blog_show_date %} individual-article--no-date{% endunless %}">
+                            {% if section.settings.blog_show_date %}
+                              <time class="homepage-blog--date" datetime="{{ "2024-12-25" | date: '%Y-%m-%d' }}">{{ "2024-12-25" | time_tag: format: 'date' }}</time>
+                            {% endif %}
+                            <h5 class="homepage-blog--title">{{ 'general.onboarding.blog_title' | t }}</h5>
+                          </div>
+
+                          <div class="rte home-blog-excerpt">
+                            {{ 'general.onboarding.blog_excerpt' | t }}
+                          </div>
+                      </div>
+                    {% endfor %}
+
+                  {% endunless %}
+
+                </div>
+            </div>
+
+            <div
+              class="homepage-blog-mobile swiper large--hide"
+              data-animate
+              data-animate-order="{% render 'block-animation-offset', 
+                title: section.settings.title, 
+                description: section.settings.description, 
+                base: 1 
+              %}"
+            >
+              <div class="swiper-wrapper">
+
+                {% unless selected_blog.articles == empty %}
+
+                  {% for article in selected_blog.articles limit: section.settings.post_limit %}
+                    <div class="swiper-slide">
+                      <div class="grid__item">
+                        {% render 'blog-post-card',
+                          post: article,
+                          show_date: section.settings.blog_show_date,
+                          show_image: true,
+                          show_excerpt: true,
+                          image_shape: 'original',
+                          show_read_more: false,
+                          heading_font: 'heading',
+                          alignment: 'left',
+                          show_author: false,
+                          show_tags: false
+                        %}
+                      </div>
+                    </div>
+                  {% endfor %}
+
+                {% else %}
+
+                  {% for i in (1..section.settings.post_limit) limit: section.settings.post_limit %}
+                    <div class="swiper-slide">
+                      <div class="grid__item">
+
+                        <div class="article-image">
+                          {{ 'image' | placeholder_svg_tag: 'icon icon--placeholder block-radius' }}
+                        </div>
+
+                        <div class="blog-title-wrapper{% unless article.image %} no-article-image-in-header{% endunless %}{% unless section.settings.blog_show_date %} individual-article--no-date{% endunless %}">
+                          {% if section.settings.blog_show_date %}
+                            <time class="homepage-blog--date" datetime="{{ "2024-12-25" | date: '%Y-%m-%d' }}">{{ "2024-12-25" | time_tag: format: 'date' }}</time>
+                          {% endif %}
+                          <h5 class="homepage-blog--title">{{ 'general.onboarding.blog_title' | t }}</h5>
+                        </div>
+
+                        <div class="rte home-blog-excerpt">
+                          {{ 'general.onboarding.blog_excerpt' | t }}
+                        </div>
+
+                      </div>
+                    </div>
+                  {% endfor %}
+
+                {% endunless %}
+
+              </div>
+              <div class="swiper-pagination"></div>
+            </div>
+
+        {% endcase %}
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.blog--blog-posts.name",
+  "class": "blog-posts",
+  "max_blocks": 1,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:all.section_heading"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "t:all.Heading",
+      "default": "From the blog"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:all.Description"
+    },
+    {
+      "type": "header",
+      "content": "t:all.Content"
+    },
+    {
+      "type": "checkbox",
+      "id": "blog_show_date",
+      "label": "t:all.Show_dates",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "post_limit",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "label": "t:sections.blog--blog-posts.settings.post_limit.label",
+      "default": 3
+    },
+    {
+      "type": "header",
+      "content": "t:all.Layout"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "t:all.Spacing_top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "t:all.px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "t:all.Spacing_bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "t:all.px",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "t:all.Color"
+    },
+    {
+      "type": "select",
+      "id": "colors",
+      "label": "t:all.Color_scheme",
+      "default": "white",
+      "options": [
+        {
+          "value": "white",
+          "label": "t:all.Default"
+        },
+        {
+          "value": "light",
+          "label": "t:all.First"
+        },
+        {
+          "value": "accent",
+          "label": "t:all.Second"
+        },
+        {
+          "value": "dark",
+          "label": "t:all.Third"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "article",
+      "name": "t:all.Selected_blog_posts",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.blog--blog-posts.blocks.article.settings.header-0.info"
+        },
+        {
+          "type": "article",
+          "id": "blog_post_1",
+          "label": "t:sections.blog--blog-posts.blocks.article.settings.blog_post_1.label"
+        },
+        {
+          "type": "article",
+          "id": "blog_post_2",
+          "label": "t:sections.blog--blog-posts.blocks.article.settings.blog_post_2.label"
+        },
+        {
+          "type": "article",
+          "id": "blog_post_3",
+          "label": "t:sections.blog--blog-posts.blocks.article.settings.blog_post_3.label"
+        },
+        {
+          "type": "article",
+          "id": "blog_post_4",
+          "label": "t:sections.blog--blog-posts.blocks.article.settings.blog_post_4.label"
+        }
+      ]
+    },
+    {
+      "type": "blog",
+      "name": "t:all.Selected_blog",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.blog--blog-posts.blocks.blog.settings.header-0.info"
+        },
+        {
+          "type": "blog",
+          "id": "blog",
+          "label": "t:sections.blog--blog-posts.blocks.blog.settings.blog.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.blog--blog-posts.presets.name",
+      "settings": {
+      },
+      "blocks": [
+        {
+          "type": "blog",
+          "settings": {
+            "blog": "News"
+          }
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "404",
+      "article",
+      "cart",
+      "collection",
+      "list-collections",
+      "index",
+      "page",
+      "password",
+      "product",
+      "search"
+    ]
+  }
+}
+{% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'dynamic-section-header' with section_title: section.settings.title,
+    section_description: section.settings.description %}"
+  to: "{% render 'dynamic-section-header' with section_title, section_title: section.settings.title,
+    section_description: section.settings.description %}"
+  position: 569..715
+{% endcomment %}

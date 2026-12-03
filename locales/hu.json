@@ -1,0 +1,651 @@
+{
+  "general": {
+    "404": {
+      "title": "404 Oldal nem található",
+      "subtext_html": "Az általad keresett oldal nem létezik."
+    },
+    "meta": {
+      "tags": "Címkék: \"{{ tags }}\"",
+      "page": "Oldal {{ page }}"
+    },
+    "forms": {
+      "required_input_error": "Kérjük, töltse ki ezt a mezőt.",
+      "required_input_error_with_label": "Kérjük, töltse ki a \"{{ label }}\" mezőt.",
+      "required_upload_error": "Kérjük, töltsön fel egy fájlt.",
+      "required_upload_error_with_label": "Kérjük, töltsön fel egy fájlt a \"{{ label }}\" mezőhöz.",
+      "required_checkbox_error": "Kérjük, jelölje be ezt a négyzetet, ha folytatni kívánja.",
+      "required_checkbox_error_with_label": "Ha folytatni szeretné, jelölje be a \"{{ label }}\" négyzetet.",
+      "required_dropdown_error": "Kérjük, válasszon egy lehetőséget a legördülő menüből.",
+      "required_dropdown_error_with_label": "Kérjük, válasszon egy lehetőséget a \"{{ label }}\" legördülő menüből.",
+      "max_filesize_20mb": "Maximális fájlméret: 20 MB.",
+      "max_filesize_error": "Ez a fájl túl nagy. A maximális fájlméret 20 MB.",
+      "quantity_max_error": "A {{ variant }} összes elérhető készlete hozzáadva a kosárhoz.",
+      "choose_an_option": "Válassz egy lehetőséget",
+      "form_input": "Űrlap bevitel",
+      "email_must_be_formatted_as_an_email": "Az e-mailt e-mailként kell formázni."
+    },
+    "continue_shopping": "Vásárlás folytatása",
+    "breadcrumbs": {
+      "home": "Kezdőlap",
+      "home_link_title": "Vissza a kezdőlapra",
+      "shop": "Bolt"
+    },
+    "newsletter_form": {
+      "newsletter_email": "email@example.com",
+      "submit": "Feliratkozás",
+      "confirmation": "Köszönjük az előfizetést"
+    },
+    "newsletter_form_section": {
+      "header": "Csatlakozz hírlevelünkhöz",
+      "header_text": "E-mail cím:",
+      "newsletter_text": "Add meg az e-mail címed",
+      "submit": "Csatlakozás",
+      "thanks": "Köszönjük az előfizetést",
+      "newsletter_email": "Vásárló e-mail",
+      "already_subscribed": "Az e-mail már feliratkozott"
+    },
+    "search": {
+      "no_results_html": "A \"{{ terms }}\" keresésed nem hozott eredményt.",
+      "results_for_html": "A \"{{ terms }}\" keresés eredményei:",
+      "title": "Keresés",
+      "submit": "Keresés",
+      "products": "Termékek",
+      "articles": "Cikkek",
+      "suggestions": "Javaslatok",
+      "pages": "Oldalak",
+      "collections": "Kollekciók",
+      "results": "Eredmények",
+      "view_all": "Összes eredmény megtekintése",
+      "clear": "Törlés",
+      "no_results": "Nincs találat. Kérjük, próbálja újra egy másik lekérdezéssel.",
+      "other": "Más",
+      "read_more": "Olvass tovább"
+    },
+    "social": {
+      "share_the_love": "Oszd meg a szeretetet"
+    },
+    "onboarding": {
+      "modal_title": "Majdnem kész...",
+      "no_products_html": "Nincsenek termékeid a kezdőlap kollekciójában. Ez a helyőrző megjelenik, amíg hozzá nem <a href=\"/admin/collections?tutorial=Frontpage\">adsz egy terméket ehhez a kollekcióhoz</a>.",
+      "add_product": "Termék hozzáadása",
+      "product_title": "Termékcím",
+      "product_description": "Ez a terület a terméked részleteinek leírására szolgál. Mesélj a termék kinézetéről, anyagáról, méretéről, és arról, hol készült.",
+      "no_collections_html": "Nincsenek kollekcióid, amiket itt meg lehetne jeleníteni. <a href=\"/admin/custom_collections\">Adj hozzá néhány kollekciót</a> az alapértelmezett kezdőlap mellé.",
+      "add_collection": "Kollekció hozzáadása",
+      "collection_title": "Kollekció cím",
+      "blog_title": "Bejegyzés címe",
+      "blog_post": "Blogbejegyzés",
+      "featured_blog_posts": "Kiemelt blogbejegyzések",
+      "blog_excerpt": "A blogon új termékbevezetésekről, tippekről vagy egyéb hírekről beszélhet, amelyeket meg szeretne osztani ügyfeleivel. A Shopify e-kereskedelmi blogjában inspirációt és tanácsokat találhat saját üzletéhez és blogjához.",
+      "blog_excerpt_alt": "Mutasson be kiemelt blogtartalmakat, hogy új termékek bevezetését, tippjeit vagy egyéb híreket osszon meg ügyfeleivel.",
+      "blog_tag_1": "Tippek",
+      "blog_tag_2": "Hír",
+      "blog_author": "Szerző",
+      "no_content": "Ez a szakasz jelenleg nem tartalmaz semmilyen tartalmat. Adj hozzá tartalmat ehhez a szakaszhoz az oldalsáv segítségével."
+    },
+    "verification_popup": {
+      "return_text": "Vissza"
+    },
+    "video_popup": {
+      "replay": "Visszajátszás"
+    },
+    "localization": {
+      "country_label": "Ország/régió",
+      "language_label": "Nyelv",
+      "update_language": "Nyelv frissítése",
+      "update_country": "Ország/régió frissítése"
+    },
+    "accessibility": {
+      "skip_to_content": "Ugrás a tartalomhoz",
+      "back_to_top": {
+        "scroll_to_top": "Ugrás a lap tetejére"
+      },
+      "3d_model": {
+        "load_3d_model": "3D modell betöltése"
+      },
+      "play_icon": {
+        "play_media": "Média lejátszása"
+      },
+      "quantity": {
+        "increase_quantity": "Mennyiség növelése",
+        "decrease_quantity": "Mennyiség csökkentése"
+      },
+      "social_media": {
+        "facebook": "Facebook",
+        "x": "X",
+        "instagram": "Instagram",
+        "tumblr": "Tumblr",
+        "pinterest": "Pinterest",
+        "youtube": "YouTube",
+        "vimeo": "Vimeo",
+        "flickr": "Flickr",
+        "snapchat": "Snapchat",
+        "houzz": "Houzz",
+        "linkedin": "LinkedIn",
+        "tiktok": "TikTok"
+      },
+      "dismiss": {
+        "close": "Bezárás"
+      },
+      "contact_form": {
+        "submit": "Küldés"
+      },
+      "pagination": {
+        "page": "Ugrás a(z) {{ page }} oldalra",
+        "previous": "Ugrás az előző oldalra",
+        "next": "Ugrás a következő oldalra"
+      },
+      "navigation": {
+        "go_to_item": "Ugrás a tételhez {{ number }}"
+      },
+      "video_popup": {
+        "name": "Videó előugró ablak",
+        "play_video": "Videó lejátszása: {{ videó }}",
+        "replay": "Videó lejátszása"
+      },
+      "remove_filter": "Szűrő eltávolítása {{ filter }}",
+      "clear_all_filters": "Törölje az összes szűrőt",
+      "copy": "Másolat"
+    },
+    "time": {
+      "days": "Napok",
+      "hours": "Órák",
+      "minutes": "Percek",
+      "seconds": "Másodpercek"
+    },
+    "numbers": {
+      "number_1": "Egy",
+      "number_2": "Kettő",
+      "number_3": "Három",
+      "number_4": "Négy",
+      "number_5": "Öt",
+      "number_6": "Hat",
+      "number_7": "Hét",
+      "number_8": "Nyolc",
+      "number_9": "Kilenc",
+      "number_10": "Tíz",
+      "number_11": "Tizenegy",
+      "number_12": "Tizenkettő"
+    }
+  },
+  "blogs": {
+    "article": {
+      "author_on_date_html": "Közzétette: {{ author }} - {{ date }}",
+      "older_post": "Régebbi bejegyzés",
+      "newer_post": "Újabb bejegyzés",
+      "tags": "Címkék",
+      "all": "Minden",
+      "comment_meta_html": "{{ author }} - {{ date }}",
+      "read_more": "További információ"
+    },
+    "comments": {
+      "title": "Hagyj egy hozzászólást",
+      "name": "Név",
+      "email": "E-mail",
+      "message": "Üzenet",
+      "post": "Hozzászólás küldése",
+      "moderated": "Kérjük, vedd figyelembe, hogy a hozzászólások jóváhagyást igényelnek, mielőtt közzétesszük őket.",
+      "success_moderated": "A hozzászólásod sikeresen közzétételre került. Egy kis idő múlva megjelentetjük, mivel a blogunk moderált.",
+      "success": "A hozzászólásod sikeresen közzétételre került! Köszönjük!",
+      "with_count": {
+        "one": "{{ count }} hozzászólás",
+        "other": "{{ count }} hozzászólás"
+      }
+    },
+    "sidebar": {
+      "recent_articles": "Legutóbbi bejegyzések",
+      "popular_articles": "Népszerű cikkek",
+      "categories": "Kategóriák"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Kosár",
+      "remove": "Eltávolítás",
+      "note": "Rendelési megjegyzés",
+      "add_note": "Rendelési megjegyzés hozzáadása",
+      "edit_note": "Rendelési megjegyzés szerkesztése",
+      "save_note": "Rendelési megjegyzés mentése",
+      "add_gift_note": "Adjon hozzá ajándék üzenetet",
+      "edit_gift_note": "Az ajándéküzenet szerkesztése",
+      "save_gift_note": "Ajándék üzenet mentése",
+      "save": "Megtakarítás",
+      "see_more": "További információ",
+      "subtotal": "Részösszeg",
+      "regular_subtotal": "Szokásos részösszeg",
+      "sale_subtotal": "Eladás részösszeg",
+      "taxes_and_shipping_at_checkout": "Adók és szállítás a fizetéskor kerül kiszámításra",
+      "taxes_and_shipping_policy_at_checkout_html": "Adók és <a href=\"{{ link }}\">szállítás</a> a fizetéskor kerül kiszámításra",
+      "taxes_included_but_shipping_at_checkout": "Az ár tartalmazza az adót, a szállítás a fizetéskor kerül kiszámításra",
+      "taxes_included_and_shipping_policy_html": "Az ár tartalmazza az adót. A <a href=\"{{ link }}\">szállítás</a> a fizetéskor kerül kiszámításra.",
+      "update": "Kosár frissítése",
+      "checkout": "Fizetés",
+      "empty": "A kosarad jelenleg üres.",
+      "close_cart": "Kosár bezárása",
+      "view_cart": "Kosár megtekintése",
+      "savings_html": "Megtakarítás: {{ price }}",
+      "return_to_shop": "Vissza a boltba"
+    },
+    "label": {
+      "product": "Termék",
+      "price": "Ár",
+      "quantity": "Mennyiség",
+      "total": "Összesen"
+    }
+  },
+  "collections": {
+    "general": {
+      "all_of_collection": "Minden {{ collection }}",
+      "product_collections": "Termék kollekciók",
+      "no_matches": "Sajnáljuk, nincsenek termékek ebben a kollekcióban",
+      "link_title": "Böngéssz a {{ title }} kollekcióban",
+      "see_more": "Továbbiak megtekintése",
+      "grid_view": "Rács nézet",
+      "list_view": "Lista nézet",
+      "view_all": "Összes megtekintése",
+      "view_all_label": "Összes termék megtekintése a {{ collection_name }} kollekcióban",
+      "items_with_count": {
+        "one": "{{ count }} termék",
+        "other": "{{ count }} termék"
+      }
+    },
+    "sidebar": {
+      "tags": "Címkék"
+    },
+    "sorting": {
+      "title": "Rendezés",
+      "featured": "Kiemelt",
+      "best_selling": "Legjobban eladott",
+      "az": "ABC sorrendben, A-tól Z-ig",
+      "za": "ABC sorrendben, Z-től A-ig",
+      "price_ascending": "Ár, növekvő sorrendben",
+      "price_descending": "Ár, csökkenő sorrendben",
+      "date_descending": "Dátum, újabbtól régebbiig",
+      "date_ascending": "Dátum, régebbtől újabbig"
+    },
+    "filters": {
+      "title_tags": "Szűrés",
+      "all_tags": "Minden termék",
+      "clear_all": "Minden szűrés törlése"
+    },
+    "onboarding": {
+      "modal_title": "Ezen az oldalon láthatod az összes áruházad termékét",
+      "no_products_html": "Még nincsenek termékek, de amint hozzáadsz néhányat, megjelennek itt, függetlenül attól, hogy egy kollekcióban vannak-e.",
+      "add_product": "Termék hozzáadása"
+    },
+    "paginate": {
+      "youve_viewed": "Megtekintetted a {{ x }} termékből {{ y }}-t",
+      "loading": "betöltés...",
+      "load_more": "Továbbiak betöltése"
+    }
+  },
+  "sections": {
+    "collection_template": {
+      "new_color_selected": "Új szín kiválasztva",
+      "color_label": "Szín név",
+      "apply": "Alkalmaz",
+      "clear": "Törlés",
+      "clear_all": "Minden szűrés törlése",
+      "empty": "Nincsenek találatok",
+      "from": "Tól",
+      "filter_and_sort": "Szűrés/Rendezés",
+      "filter_by_label": "Szűrés",
+      "filter_button": "Szűrés",
+      "filters_selected": {
+        "one": "{{ count }} kiválasztva",
+        "other": "{{ count }} kiválasztva"
+      },
+      "max_price": "A legmagasabb ár: {{ price }}",
+      "product_count": {
+        "one": "Megjelenítve: {{ product_count }} a {{ count }} termékből",
+        "other": "Megjelenítve: {{ product_count }} a {{ count }} termékből"
+      },
+      "reset": "Visszaállítás",
+      "sort_button": "Rendezés",
+      "sort_by_label": "Rendezés",
+      "title": "Kollekció",
+      "to": "Ig",
+      "use_fewer_filters_html": "Kevesebb szűrés használata vagy <a class=\"{{ class }}\" href=\"{{ link }}\">minden törlése</a>"
+    },
+    "events_calendar": {
+      "tbc_text": "TBC (További információk később)"
+    },
+    "map": {
+      "address_error": "Hiba történt a cím keresésekor",
+      "address_no_results": "Nincs eredmény erre a címre",
+      "address_query_limit_html": "Túllépted a felhasználható Google API-k számát. Érdemes lehet <a href=\"https://developers.google.com/maps/premium/usage-limits\">prémium csomagra</a> váltanod.",
+      "auth_error_html": "Hiba történt a Google Térkép API-kulcs hitelesítésekor."
+    },
+    "shop_the_look": {
+      "view_products": "Termékek megtekintése",
+      "product_one": "Termék egy",
+      "product_two": "Termék kettő",
+      "product_three": "Termék három",
+      "product_four": "Termék négy"
+    }
+  },
+  "contact": {
+    "form": {
+      "name": "Név",
+      "email": "Email",
+      "phone": "Telefonszám",
+      "message": "Üzenet",
+      "send": "Elküld",
+      "post_success": "Köszönjük, hogy felvette velünk a kapcsolatot. A lehető leghamarabb visszatérünk Önhöz."
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Saját fiókom",
+      "details": "Fiók részletek",
+      "view_addresses": "Címek megtekintése",
+      "return": "Vissza a fiók részletekhez"
+    },
+    "activate_account": {
+      "title": "Fiók aktiválása",
+      "subtext": "Hozz létre jelszót a fiókod aktiválásához.",
+      "password": "Jelszó",
+      "password_confirm": "Jelszó megerősítése",
+      "submit": "Fiók aktiválása",
+      "cancel": "Meghívás elutasítása"
+    },
+    "addresses": {
+      "title": "Címeid",
+      "default": "Alapértelmezett",
+      "add_new": "Új cím hozzáadása",
+      "edit_address": "Cím szerkesztése",
+      "first_name": "Keresztnév",
+      "last_name": "Vezetéknév",
+      "company": "Cég",
+      "address1": "Cím 1",
+      "address2": "Cím 2",
+      "city": "Város",
+      "country": "Ország",
+      "province": "Megye",
+      "zip": "Irányítószám",
+      "phone": "Telefonszám",
+      "set_default": "Beállítás alapértelmezett címként",
+      "add": "Cím hozzáadása",
+      "update": "Cím frissítése",
+      "cancel": "Mégse",
+      "edit": "Szerkesztés",
+      "delete": "Törlés"
+    },
+    "login": {
+      "title": "Bejelentkezés",
+      "email": "E-mail",
+      "password": "Jelszó",
+      "forgot_password": "Elfelejtetted a jelszavad?",
+      "sign_in": "Bejelentkezés",
+      "cancel": "Vissza a boltba",
+      "guest_title": "Folytatás vendégként",
+      "guest_continue": "Folytatás",
+      "alternate_provider_separator": "vagy"
+    },
+    "orders": {
+      "title": "Rendelési előzmények",
+      "order_number": "Rendelés száma",
+      "date": "Dátum",
+      "payment_status": "Fizetési állapot",
+      "fulfillment_status": "Kiszállítás állapota",
+      "total": "Összesen",
+      "none": "Még nem rendeltél egyetlen terméket sem."
+    },
+    "order": {
+      "title": "Rendelés {{ name }}",
+      "date": "Rendelés dátuma: {{ date }}",
+      "cancelled": "Rendelés lemondva {{ date }}",
+      "cancelled_reason": "Indok: {{ reason }}",
+      "billing_address": "Számlázási cím",
+      "payment_status": "Fizetési állapot",
+      "shipping_address": "Szállítási cím",
+      "fulfillment_status": "Kiszállítás állapota",
+      "discount": "Kedvezmény",
+      "shipping": "Szállítás",
+      "tax": "Adó",
+      "product": "Termék",
+      "sku": "Raktári szám",
+      "price": "Ár",
+      "quantity": "Mennyiség",
+      "total": "Összesen",
+      "fulfilled_at_html": "Kiszállítva: {{ date }}",
+      "subtotal": "Részösszeg"
+    },
+    "recover_password": {
+      "title": "Jelszó visszaállítása",
+      "email": "E-mail",
+      "submit": "Elküldés",
+      "cancel": "Mégse",
+      "subtext": "E-mailt küldünk a jelszavad visszaállításához.",
+      "success": "Elküldtünk neked egy e-mailt a jelszavad frissítéséhez."
+    },
+    "reset_password": {
+      "title": "Fiók jelszó visszaállítása",
+      "subtext": "Adj meg egy új jelszót a következő e-mail címhez: {{ email }}",
+      "password": "Jelszó",
+      "password_confirm": "Jelszó megerősítése",
+      "submit": "Jelszó visszaállítása"
+    },
+    "register": {
+      "title": "Fiók létrehozása",
+      "first_name": "Keresztnév",
+      "last_name": "Vezetéknév",
+      "email": "E-mail",
+      "password": "Jelszó",
+      "submit": "Létrehozás",
+      "cancel": "Vissza a boltba"
+    }
+  },
+  "homepage": {
+    "sections": {
+      "frontpage_title": "Főoldal kollekció",
+      "featured_title": "Kiemelt kollekciók",
+      "news_title": "Legfrissebb hírek"
+    },
+    "onboarding": {
+      "modal_title": "Majdnem kész...",
+      "no_products_html": "Ez a helykitöltő addig fog megjelenni, amíg hozzá nem adsz egy terméket ehhez a kollekcióhoz.",
+      "add_product": "Termék hozzáadása",
+      "product_title": "Terméknév",
+      "product_vendor": "Szállító",
+      "no_collections_html": "Nincsenek kollekcióid, amiket itt meg lehetne jeleníteni. <a href=\"/admin/custom_collections\">Adj hozzá néhány kollekciót</a> az alapértelmezett Főoldalhoz.",
+      "add_collection": "Kollekció hozzáadása",
+      "collection_title": "Kollekció címe",
+      "no_content": "Ez a szakasz jelenleg nem tartalmaz semmilyen tartalmat. Adj hozzá tartalmat ehhez a szakaszhoz az oldalsávon."
+    }
+  },
+  "layout": {
+    "navigation": {
+      "menu": "Navigáció"
+    },
+    "drawers": {
+      "browse": "Böngészés",
+      "close_menu": "Menü bezárása",
+      "close": "Bezárás"
+    },
+    "cart": {
+      "title": "Kosár",
+      "items_count": {
+        "one": "tétel",
+        "other": "tételek"
+      }
+    },
+    "customer": {
+      "account": "Fiók",
+      "logged_in_as_html": "Bejelentkezve mint {{ first_name }}",
+      "log_out": "Kijelentkezés",
+      "log_in": "Bejelentkezés",
+      "create_account": "Fiók létrehozása"
+    },
+    "header": {
+      "search": "Keresés",
+      "account": "Fiók",
+      "your_cart": "Kosarad",
+      "offers_drawer": "Fiókot kínál",
+      "currency": "Pénznem",
+      "language": "Nyelv",
+      "mega_menu_empty": "Ebben a mega menüben jelenleg nincs tartalom. Adjon hozzá tartalmat a mega menühöz a Shopify adminban: Online áruház > Menü."
+    }
+  },
+  "products": {
+    "general": {
+      "previous_product_html": "&larr; Előző termék",
+      "next_product_html": "Következő termék &rarr;",
+      "from_text": "Tól",
+      "sale_price": "Akciós ár",
+      "regular_price": "Rendszeres ár",
+      "product_reviews": "Termékértékelések",
+      "yes": "Igen",
+      "giftwrap_label": "Ajándékcsomagolás",
+      "giftwrap_note": "Ajándékszöveg",
+      "giftwrap_note_placeholder": "Add meg az ajándékszöveget itt",
+      "from_text_html": "Tól {{ price }}",
+      "file_upload_html": "A feltöltéshez húzza át vagy <a aria-label=\"browse\" href=\"#\" onclick=\"event.preventDefault();\">böngéssze</a> a fájlokat",
+      "file_upload_browse_html": "<a aria-label=\"Browse\" href=\"#\" onclick=\"event.preventDefault();\">Böngésszen</a> a feltöltendő fájlok között",
+      "add_product_to_cart": "Tedd a kosárba {{terméket }}",
+      "product_added_to_cart": "{{ termék }} hozzáadva a kosárhoz",
+      "preorder_product": "Előrendelés {{ termék }}",
+      "view_options_for_product": "A(z) {{ termék }} opcióinak megtekintése",
+      "view_details": "Részletek megtekintése"
+    },
+    "product": {
+      "sold_out": "Elfogyott",
+      "preorder": "Előrendelés",
+      "on_sale": "Akciós",
+      "on_sale_from_html": "Akciós áron: {{ price }}",
+      "sale": "Akció",
+      "unavailable": "Nem elérhető",
+      "compare_at": "Ár összehasonlítása",
+      "quantity": "Mennyiség",
+      "add_to_cart": "Kosárba",
+      "view_options": "Nézetek",
+      "added": "Hozzáadva",
+      "add": "Hozzáad",
+      "loading": "Betöltés",
+      "choose_option": "Válassz opciót",
+      "is_not_available": "nem elérhető",
+      "quick_shop": "Gyorsnézet",
+      "size_guide": "Mérettáblázat",
+      "tags": "Címkék",
+      "category": "Kategória",
+      "type": "Típus",
+      "include_taxes": "Az ár tartalmazza az adót.",
+      "shipping_policy_html": "<a href=\"{{ link }}\">Szállítás</a> a pénztárnál kerül kiszámításra.",
+      "quote": "Idézet",
+      "preorder_today": "Előrendelés még ma",
+      "in_stock": "Készleten",
+      "low_stock": "Alacsony készlet",
+      "out_of_stock": "Kifogyott",
+      "stock_left": "maradt",
+      "out_of_stock_html": "Kattints <a href=\"#\"><strong>ide</strong></a>, hogy értesítést kapj e-mailben, amikor a {{ product }} - {{ variant }} újra elérhető lesz.",
+      "wrong_email": "Kérjük, adj meg egy érvényes e-mail címet.",
+      "out_of_stock_success": "Köszönjük! Értesíteni fogunk, amikor ez a termék újra elérhető lesz!",
+      "read_more_html": "Továbbiak megtekintése",
+      "read_less_html": "Kevesebb megjelenítése",
+      "view_in_space": "Megtekintés a térben",
+      "view_in_space_label": "Megtekintés a térben, az augmetált valóság ablakban történő elembetöltés",
+      "video_thumbnail_alt": "Videó betöltése és lejátszása a Galéria nézegetőben, {{ imageAlt }}",
+      "model_thumbnail_alt": "3D modell betöltése a Galéria nézegetőben, {{ imageAlt }}",
+      "reviews_rating": "Értékelések pontszáma - {{ value }} a {{ max }} csillagból",
+      "reviews": "értékelés",
+      "review": "felülvizsgálat",
+      "no_reviews": "Nincsenek értékelések"
+    }
+  },
+  "store_availability": {
+    "general": {
+      "view_store_info": "Áruház információk megtekintése",
+      "check_other_stores": "Ellenőrizze a rendelkezésre állást más áruházakban",
+      "pickup_availability": "Átvételi lehetőség",
+      "pick_up_available": "Átvétel elérhető",
+      "pick_up_currently_unavailable": "Átvétel jelenleg nem elérhető",
+      "pick_up_available_at_html": "Átvétel elérhető itt: {{ location_name }}",
+      "pick_up_unavailable_at_html": "Átvétel jelenleg nem elérhető itt: {{ location_name }}"
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "heading": "Íme az ajándékutalványod!",
+      "heading_guest": "Íme az ajándékutalványod {{ ügyfél }}!",
+      "heading_print": "Íme az ajándékutalványod a következőhöz: {{ shop_name }}!",
+      "disabled": "Letiltva",
+      "expired": "Lejárt",
+      "expires": "Lejár",
+      "redeem": "Ezzel a kóddal válthatja be ajándékutalványát a pénztárnál",
+      "shop_link": "Vásárlás megkezdése",
+      "print": "Nyomtatás",
+      "add_to_apple_wallet": "Hozzáadás az Apple Wallethez",
+      "balance": "Egyensúly",
+      "copy": "Másolat",
+      "placeholder_expiry_date": "12.3.28",
+      "qr_code_text": "vagy QR kód az üzletben:",
+      "qr_image_alt": "QR-kód – szkennelje be az ajándékutalvány beváltásához"
+    },
+    "recipient": {
+      "checkbox": "Ezt ajándékként szeretném küldeni",
+      "email_label": "Címzett e-mail",
+      "name_label": "Címzett neve (nem kötelező)",
+      "message_label": "Üzenet (nem kötelező)",
+      "max_characters": "Maximálisan {{ max }} karakter"
+    }
+  },
+  "coming_soon": {
+    "general": {
+      "title": "Kérjük, jelentkezzen be",
+      "opening_soon": "Hamarosan nyitunk...",
+      "thanks_mailing": "Köszönjük a feliratkozást!",
+      "find_out": "Tudja meg, mikor nyitunk",
+      "password": "Áruház megnyitása jelszóval",
+      "enter_password": "Adja meg a jelszót",
+      "store_owner": "Az áruház tulajdonosa?",
+      "store_owner_html": "<a href=\"/admin\">Bejelentkezés itt</a>",
+      "continue": "Folytatás",
+      "powered_by_html": "Ezt az áruházat <a href=\"http://www.shopify.com\">Shopify</a> szolgáltatja"
+    }
+  },
+  "pagefly": {
+    "products": {
+      "product": {
+        "regular_price": "Regular price",
+        "sold_out": "Sold out",
+        "unavailable": "Unavailable",
+        "on_sale": "Sale",
+        "quantity": "Quantity",
+        "add_to_cart": "Add to cart",
+        "back_to_collection": "Back to {{ title }}",
+        "view_details": "View details"
+      }
+    },
+    "article": {
+      "tags": "Tags:",
+      "all_topics": "All topics",
+      "by_author": "by {{ author }}",
+      "posted_in": "Posted in",
+      "read_more": "Read more",
+      "back_to_blog": "Back to {{ title }}"
+    },
+    "comments": {
+      "title": "Leave a comment",
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "post": "Post comment",
+      "moderated": "Please note, comments must be approved before they are published",
+      "success_moderated": "Your comment was posted successfully. We will publish it in a little while, as our blog is moderated.",
+      "success": "Your comment was posted successfully! Thank you!",
+      "comments_with_count": {
+        "one": "{{ count }} comment",
+        "other": "{{ count }} comments"
+      }
+    },
+    "password_page": {
+      "login_form_message": "Enter store using password:",
+      "login_form_password_label": "Password",
+      "login_form_password_placeholder": "Your password",
+      "login_form_submit": "Enter",
+      "signup_form_email_label": "Email",
+      "signup_form_success": "We will send you an email right before we open!",
+      "password_link": "Enter using password"
+    }
+  }
+}

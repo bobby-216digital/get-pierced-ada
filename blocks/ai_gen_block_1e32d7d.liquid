@@ -1,0 +1,206 @@
+{% doc %}
+  @prompt
+    Create a fun, polished Shopify homepage section for Get Pierced Co. highlighting our new gift box bundles. Each featured bundle should link directly to its product page.
+    
+    Copy
+    
+    Heading: “Curated bundles. Gifting, handled.”
+    
+    Subheading: “We picked the pieces. You pick their favorite.”
+    
+    Button on each bundle: “Shop this bundle”
+    
+    Design
+    
+    Match my existing theme’s fonts and overall style.
+    
+    Use a soft blush background with pink accents (#D65E93).
+    
+    Make it playful with subtle bow or sparkle details, rounded cards, and gentle hover effects. Keep the jewelry photography the focus.
+    
+    Feature large product photos with room to show the jewelry and gift box without cropping.
+    
+    Display three cards across on desktop and a swipeable carousel on mobile, with part of the next card visible.
+    
+    Keep spacing compact so the section feels connected to the rest of the homepage.
+    
+    Each bundle card
+    
+    An editable image, bundle name, short description, optional badge, and button.
+    
+    Make the image and button link to that bundle’s product page.
+    
+    Pull the title, price, and product link from the selected Shopify product, with an optional custom display title.
+    
+    Allow badges such as “New,” “For the sparkle lover,” or “An easy little gift.”
+    
+    Theme editor controls
+    
+    Add, remove, and reorder bundle cards.
+    
+    Select a product and optional custom image for each card.
+    
+    Edit all text, colors, image proportions, and section padding.
+    
+    Include an optional “Shop all bundles” link beneath the cards.
+    
+    Support keyboard navigation and accessible mobile swipe controls., Make stars be the same (bolded, left star) , LOVE this. Don't change anything! Just remove the star from right before 'curated' , Update this section with these changes:
+    
+    - Remove prices from every bundle card, including the space reserved for them.
+    - Change bundle titles to the theme’s default body font, using medium weight and normal capitalization instead of the current heavy, uppercase heading style. Keep the main section heading unchanged.
+    - Make images fill the card’s available width while showing the entire uploaded image. Preserve the original aspect ratio without cropping, stretching, or excessive padding. These images already contain text, so they need to display large enough to read.
+    - Keep buttons aligned across the cards on desktop and make sure images fit properly on mobile.
+    - Fix the “Unknown SVG placeholder 'product'” Liquid error. When no product or image is selected, show a simple, clean placeholder without an error message.
+    
+    Keep the existing colors, copy, and product links., Add a button at the very bottom that says "Shop All Gift Bundles" with a link to the entire collection. 
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+{% style %}
+  .ai-gift-bundles-{{ ai_gen_id }} { display:block; width:{{ block.settings.desktop_width_percent }}%; max-width:100%; margin:0 auto; padding:{{ block.settings.padding_top }}px 0 {{ block.settings.padding_bottom }}px; background:{{ block.settings.background_color }}; color:{{ block.settings.text_color }}; }
+  .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__inner { width:100%; padding:0 20px; }
+  .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__heading { margin:0; text-align:center; font-family:{{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }}; font-size:clamp(25px, 3vw, 40px); line-height:1.15; }
+  .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__subheading { margin:9px 0 22px; text-align:center; font-family:{{ settings.type_base_font.family }}, {{ settings.type_base_font.fallback_families }}; font-size:16px; }
+  .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__track { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:18px; align-items:stretch; }
+  .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__card { min-width:0; overflow:hidden; display:flex; flex-direction:column; border-radius:{{ block.settings.card_radius }}px; background:{{ block.settings.card_color }}; box-shadow:0 4px 18px rgba(62,31,42,.08); transition:transform .2s ease, box-shadow .2s ease; }
+  .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__card:hover { transform:translateY(-3px); box-shadow:0 8px 22px rgba(62,31,42,.13); }
+  .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__image-link { position:relative; display:block; width:100%; background:#fff; }
+  .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__image-link img { width:100%; height:auto; display:block; object-fit:contain; }
+  .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__placeholder { width:100%; min-height:220px; aspect-ratio:{{ block.settings.image_ratio }}; display:flex; align-items:center; justify-content:center; background:#f7f3f4; }
+  .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__placeholder svg { width:42%; height:auto; color:#d5c5ca; }
+  .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__badge { position:absolute; top:12px; left:12px; padding:6px 10px; border-radius:999px; background:{{ block.settings.accent_color }}; color:#fff; font-size:12px; font-weight:700; }
+  .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__details { padding:15px 16px 18px; display:flex; flex:1; flex-direction:column; align-items:stretch; }
+  .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__title { margin:0 0 6px; font-family:{{ settings.type_base_font.family }}, {{ settings.type_base_font.fallback_families }}; font-size:18px; font-weight:500; text-transform:none; line-height:1.3; }
+  .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__description { margin:0 0 14px; font-size:14px; line-height:1.45; }
+  .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__button { display:flex; min-height:44px; align-items:center; justify-content:center; width:100%; margin-top:auto; padding:10px 14px; border-radius:999px; background:{{ block.settings.accent_color }}; color:#fff; font:inherit; font-weight:700; text-align:center; text-decoration:none; transition:background .2s ease, color .2s ease; }
+  .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__button:hover { background:#a93c6c; color:#fff; }
+  .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__button:focus-visible, .ai-gift-bundles-{{ ai_gen_id }} a:focus-visible, .ai-gift-bundles-{{ ai_gen_id }} button:focus-visible { outline:3px solid #242424; outline-offset:3px; }
+  .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__footer { display:flex; justify-content:center; align-items:center; gap:14px; margin-top:16px; }
+  .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__nav { display:none; width:40px; height:40px; align-items:center; justify-content:center; border:1px solid {{ block.settings.accent_color }}; border-radius:50%; background:transparent; color:#74334f; font-size:20px; cursor:pointer; }
+  .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__all { color:#74334f; font-weight:700; text-underline-offset:4px; }
+  .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__all-button { display:inline-flex; justify-content:center; align-items:center; min-height:48px; padding:12px 26px; border-radius:999px; background:{{ block.settings.accent_color }}; color:#fff; font-weight:700; text-decoration:none; transition:background .2s ease; }
+  .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__all-button:hover { background:#a93c6c; color:#fff; }
+  @media(max-width:749px) {
+    .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__inner { padding:0 15px; }
+    .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__track { display:flex; align-items:stretch; overflow-x:auto; scroll-snap-type:x mandatory; gap:13px; padding:2px 2px 12px; scrollbar-width:thin; }
+    .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__card { flex:0 0 84%; scroll-snap-align:start; }
+    .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__nav { display:inline-flex; }
+    .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__heading { font-size:28px; }
+    .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__subheading { margin-bottom:16px; }
+    .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__placeholder { min-height:190px; }
+  }
+  @media(prefers-reduced-motion:reduce) { .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__card, .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__button, .ai-gift-bundles-{{ ai_gen_id }} .ai-gift-bundles__all-button { transition:none; } }
+{% endstyle %}
+<gift-bundles-{{ ai_gen_id }} class="ai-gift-bundles-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-gift-bundles__inner">
+    <h2 class="ai-gift-bundles__heading">{{ block.settings.heading | escape }}</h2>
+    <p class="ai-gift-bundles__subheading">{{ block.settings.subheading | escape }}</p>
+    <div class="ai-gift-bundles__track" id="GiftBundlesTrack-{{ ai_gen_id }}" tabindex="0" aria-label="Gift box bundles">
+      {% for i in (1..3) %}
+        {% liquid
+          assign enabled_key = 'bundle_' | append: i | append: '_enabled'
+          assign product_key = 'bundle_' | append: i | append: '_product'
+          assign image_key = 'bundle_' | append: i | append: '_image'
+          assign title_key = 'bundle_' | append: i | append: '_title'
+          assign description_key = 'bundle_' | append: i | append: '_description'
+          assign badge_key = 'bundle_' | append: i | append: '_badge'
+          assign enabled = block.settings[enabled_key]
+          assign bundle_product = block.settings[product_key]
+          assign bundle_image = block.settings[image_key]
+          assign bundle_title = block.settings[title_key]
+          assign bundle_description = block.settings[description_key]
+          assign bundle_badge = block.settings[badge_key]
+          assign image_to_show = bundle_image | default: bundle_product.featured_image
+        %}
+        {% if enabled %}
+          <article class="ai-gift-bundles__card">
+            {% if bundle_product != blank %}<a class="ai-gift-bundles__image-link" href="{{ bundle_product.url }}" aria-label="Shop {{ bundle_product.title | escape }}">{% else %}<div class="ai-gift-bundles__image-link">{% endif %}
+              {% if bundle_badge != blank %}<span class="ai-gift-bundles__badge">{{ bundle_badge | escape }}</span>{% endif %}
+              {% if image_to_show != blank %}<img src="{{ image_to_show | image_url: width: 1200 }}" alt="{{ image_to_show.alt | default: bundle_product.title | escape }}" loading="lazy" width="{{ image_to_show.width }}" height="{{ image_to_show.height }}">{% else %}<div class="ai-gift-bundles__placeholder" aria-hidden="true"><svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg" fill="none"><rect x="20" y="17" width="80" height="57" rx="5" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="43" r="13" stroke="currentColor" stroke-width="3"/><path d="M27 67l18-17 12 11 12-13 24 24" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>{% endif %}
+            {% if bundle_product != blank %}</a>{% else %}</div>{% endif %}
+            <div class="ai-gift-bundles__details">
+              <h3 class="ai-gift-bundles__title">{% if bundle_title != blank %}{{ bundle_title | escape }}{% elsif bundle_product != blank %}{{ bundle_product.title | escape }}{% else %}Bundle {{ i }}{% endif %}</h3>
+              {% if bundle_description != blank %}<p class="ai-gift-bundles__description">{{ bundle_description | escape }}</p>{% endif %}
+              {% if bundle_product != blank %}<a class="ai-gift-bundles__button" href="{{ bundle_product.url }}">{{ block.settings.button_label | escape }}</a>{% endif %}
+            </div>
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <div class="ai-gift-bundles__footer">
+      <button class="ai-gift-bundles__nav" type="button" data-direction="previous" aria-label="Show previous bundle">‹</button>
+      {% if block.settings.show_all_link and block.settings.all_link != blank %}<a class="ai-gift-bundles__all" href="{{ block.settings.all_link }}">{{ block.settings.all_label | escape }}</a>{% endif %}
+      <button class="ai-gift-bundles__nav" type="button" data-direction="next" aria-label="Show next bundle">›</button>
+    </div>
+    {% if block.settings.all_collection != blank %}<div class="ai-gift-bundles__footer"><a class="ai-gift-bundles__all-button" href="{{ block.settings.all_collection.url }}">Shop All Gift Bundles</a></div>{% endif %}
+  </div>
+</gift-bundles-{{ ai_gen_id }}>
+<script>
+  (function() {
+    var tagName = 'gift-bundles-{{ ai_gen_id }}';
+    if (customElements.get(tagName)) return;
+    class GiftBundles extends HTMLElement {
+      connectedCallback() {
+        this.track = this.querySelector('.ai-gift-bundles__track');
+        this.querySelectorAll('.ai-gift-bundles__nav').forEach((button) => {
+          button.addEventListener('click', () => {
+            var card = this.track.querySelector('.ai-gift-bundles__card');
+            if (!card) return;
+            var direction = button.dataset.direction === 'next' ? 1 : -1;
+            this.track.scrollBy({ left: direction * (card.getBoundingClientRect().width + 13), behavior: 'smooth' });
+            this.track.focus({ preventScroll: true });
+          });
+        });
+      }
+    }
+    customElements.define(tagName, GiftBundles);
+  })();
+</script>
+{% schema %}
+{
+  "name": "Gift box bundles",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Curated bundles. Gifting, handled." },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "We picked the pieces. You pick their favorite." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop this bundle" },
+    { "type": "range", "id": "desktop_width_percent", "label": "Desktop width", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 100 },
+    { "type": "header", "content": "Bundle one" },
+    { "type": "checkbox", "id": "bundle_1_enabled", "label": "Show bundle one", "default": true },
+    { "type": "product", "id": "bundle_1_product", "label": "Product" },
+    { "type": "image_picker", "id": "bundle_1_image", "label": "Custom image" },
+    { "type": "text", "id": "bundle_1_title", "label": "Custom title" },
+    { "type": "text", "id": "bundle_1_description", "label": "Description", "default": "A thoughtful pairing, ready to gift." },
+    { "type": "text", "id": "bundle_1_badge", "label": "Badge", "default": "New" },
+    { "type": "header", "content": "Bundle two" },
+    { "type": "checkbox", "id": "bundle_2_enabled", "label": "Show bundle two", "default": true },
+    { "type": "product", "id": "bundle_2_product", "label": "Product" },
+    { "type": "image_picker", "id": "bundle_2_image", "label": "Custom image" },
+    { "type": "text", "id": "bundle_2_title", "label": "Custom title" },
+    { "type": "text", "id": "bundle_2_description", "label": "Description", "default": "A little sparkle for their everyday." },
+    { "type": "text", "id": "bundle_2_badge", "label": "Badge", "default": "For the sparkle lover" },
+    { "type": "header", "content": "Bundle three" },
+    { "type": "checkbox", "id": "bundle_3_enabled", "label": "Show bundle three", "default": true },
+    { "type": "product", "id": "bundle_3_product", "label": "Product" },
+    { "type": "image_picker", "id": "bundle_3_image", "label": "Custom image" },
+    { "type": "text", "id": "bundle_3_title", "label": "Custom title" },
+    { "type": "text", "id": "bundle_3_description", "label": "Description", "default": "An easy little gift, beautifully chosen." },
+    { "type": "text", "id": "bundle_3_badge", "label": "Badge", "default": "An easy little gift" },
+    { "type": "header", "content": "Section style" },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#FCEEF4" },
+    { "type": "color", "id": "card_color", "label": "Card background", "default": "#FFFFFF" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#242424" },
+    { "type": "color", "id": "accent_color", "label": "Pink accent", "default": "#D65E93" },
+    { "type": "select", "id": "image_ratio", "label": "Image proportions", "options": [{ "value": "1 / 1", "label": "Square" }, { "value": "4 / 3", "label": "Landscape" }, { "value": "3 / 4", "label": "Portrait" }], "default": "4 / 3" },
+    { "type": "range", "id": "card_radius", "label": "Card corner radius", "min": 0, "max": 30, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 60, "step": 5, "unit": "px", "default": 20 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 60, "step": 5, "unit": "px", "default": 20 },
+    { "type": "header", "content": "Shop all link" },
+    { "type": "checkbox", "id": "show_all_link", "label": "Show shop all link", "default": true },
+    { "type": "text", "id": "all_label", "label": "Link label", "default": "Shop all bundles" },
+    { "type": "url", "id": "all_link", "label": "Link" },
+    { "type": "collection", "id": "all_collection", "label": "Gift bundles collection" }
+  ],
+  "presets": [{ "name": "Gift box bundles" }],
+  "tag": null,
+  "class": "gift-box-bundles"
+}
+{% endschema %}

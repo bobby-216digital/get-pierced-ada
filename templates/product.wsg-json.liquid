@@ -1,0 +1,53 @@
+{% layout none %}
+
+{% assign product_handle = canonical_url | split: '/' | last %}    
+{% capture handle_decoded %}{{ product_handle | url_decode }}{% endcapture %}
+
+{
+"handle": "{{ handle_decoded }}",
+"collectionIds": [
+{%- comment %}<locksmith:f66c>{% endcomment -%}
+  {%- assign locksmith_c9bd_forloop__size = 0 %}{% for collection in all_products[handle_decoded].collections %}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: collection, subject_parent: all_products[handle_decoded], variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_c9bd_forloop__size = locksmith_c9bd_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_c9bd_forloop__index = nil -%}
+{%- comment %}</locksmith:f66c>{% endcomment -%}
+{% for collection in all_products[handle_decoded].collections %}
+{%- comment %}<locksmith:c76d>{% endcomment -%}
+  {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: collection, subject_parent: all_products[handle_decoded], variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_c9bd_forloop__index == nil %}{% assign locksmith_c9bd_forloop__index = 1 %}{% assign locksmith_c9bd_forloop__index0 = 0 %}{% else %}{% assign locksmith_c9bd_forloop__index = locksmith_c9bd_forloop__index | plus: 1 %}{% assign locksmith_c9bd_forloop__index0 = locksmith_c9bd_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_c9bd_forloop__index == 1 %}{% assign locksmith_c9bd_forloop__first = true %}{% else %}{% assign locksmith_c9bd_forloop__first = false %}{% endif %}{% if locksmith_c9bd_forloop__index == locksmith_c9bd_forloop__size %}{% assign locksmith_c9bd_forloop__last = true %}{% else %}{% assign locksmith_c9bd_forloop__last = false %}{% endif %}{% assign locksmith_c9bd_forloop__rindex = locksmith_c9bd_forloop__size | minus: locksmith_c9bd_forloop__index | minus: 1 %}{% assign locksmith_c9bd_forloop__rindex0 = locksmith_c9bd_forloop__size | minus: locksmith_c9bd_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
+{%- comment %}</locksmith:c76d>{% endcomment -%}
+{{ collection.id }}{%- if locksmith_c9bd_forloop__last == false -%},{% endif %}
+{% endfor %}
+],
+"id": {{ all_products[handle_decoded].id}},
+"productPrice": {{ all_products[handle_decoded].price}},
+"variants": [
+{%- comment %}<locksmith:ff27>{% endcomment -%}
+  {%- assign locksmith_073b_forloop__size = 0 %}{% for variant in all_products[handle_decoded].variants %}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: variant, subject_parent: all_products[handle_decoded], variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_073b_forloop__size = locksmith_073b_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_073b_forloop__index = nil -%}
+{%- comment %}</locksmith:ff27>{% endcomment -%}
+{% for variant in all_products[handle_decoded].variants %}
+{%- comment %}<locksmith:8f16>{% endcomment -%}
+  {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: variant, subject_parent: all_products[handle_decoded], variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_073b_forloop__index == nil %}{% assign locksmith_073b_forloop__index = 1 %}{% assign locksmith_073b_forloop__index0 = 0 %}{% else %}{% assign locksmith_073b_forloop__index = locksmith_073b_forloop__index | plus: 1 %}{% assign locksmith_073b_forloop__index0 = locksmith_073b_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_073b_forloop__index == 1 %}{% assign locksmith_073b_forloop__first = true %}{% else %}{% assign locksmith_073b_forloop__first = false %}{% endif %}{% if locksmith_073b_forloop__index == locksmith_073b_forloop__size %}{% assign locksmith_073b_forloop__last = true %}{% else %}{% assign locksmith_073b_forloop__last = false %}{% endif %}{% assign locksmith_073b_forloop__rindex = locksmith_073b_forloop__size | minus: locksmith_073b_forloop__index | minus: 1 %}{% assign locksmith_073b_forloop__rindex0 = locksmith_073b_forloop__size | minus: locksmith_073b_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
+{%- comment %}</locksmith:8f16>{% endcomment -%}
+{
+"id": "{{ variant.id}}",
+"available": "{{variant.available}}",
+"title": {{variant.title | json}},
+"option1": {{variant.option1 | json}},
+"option2": {{variant.option2 | json}},
+"option3": {{variant.option3 | json}},
+"price": {{variant.price}},
+"public_title": {{variant.title | json}},
+"sku": {{variant.sku | json}},
+"taxable": "{{variant.taxable}}"{% if variant.unit_price_measurement %},
+"unit_price_measurement": {
+"measured_type": {{ variant.unit_price_measurement.measured_type | json }},
+"quantity_value": {{ variant.unit_price_measurement.quantity_value | json }},
+"quantity_unit": {{ variant.unit_price_measurement.quantity_unit | json }},
+"reference_unit": {{ variant.unit_price_measurement.reference_unit | json }},
+"reference_value": {{ variant.unit_price_measurement.reference_value | json }}
+}
+{% endif %}
+
+}{% if locksmith_073b_forloop__last == false %},{% endif %}
+{% endfor %}],
+"productTags":  {{ all_products[handle_decoded].tags | json }}, 
+"productOptions": {{product.options | json }}
+}

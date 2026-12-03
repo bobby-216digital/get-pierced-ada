@@ -1,0 +1,651 @@
+{
+  "general": {
+    "404": {
+      "title": "404 Страницата не е намерена",
+      "subtext_html": "Страницата, която търсите, не съществува."
+    },
+    "meta": {
+      "tags": "Етикети: \"{{ tags }}\"",
+      "page": "Страница {{ page }}"
+    },
+    "forms": {
+      "required_input_error": "Моля, попълнете това поле.",
+      "required_input_error_with_label": "Моля, попълнете полето „{{ label }}“.",
+      "required_upload_error": "Моля, качете файл.",
+      "required_upload_error_with_label": "Моля, качете файл за полето „{{ label }}“.",
+      "required_checkbox_error": "Моля, отметнете това поле, ако искате да продължите.",
+      "required_checkbox_error_with_label": "Моля, поставете отметка в квадратчето „{{ label }}“, ако искате да продължите.",
+      "required_dropdown_error": "Моля, изберете опция от падащото меню.",
+      "required_dropdown_error_with_label": "Моля, изберете опция от падащото меню „{{ label }}“.",
+      "max_filesize_20mb": "Максимален размер на файла: 20 MB.",
+      "max_filesize_error": "Този файл е твърде голям. Максималният размер на файла е 20 MB.",
+      "quantity_max_error": "Цялата налична инвентаризация за {{ variant }} беше добавена към количката.",
+      "choose_an_option": "Избери опция",
+      "form_input": "Въвеждане на формуляр",
+      "email_must_be_formatted_as_an_email": "Имейлът трябва да бъде форматиран като имейл."
+    },
+    "continue_shopping": "Продължи пазаруването",
+    "breadcrumbs": {
+      "home": "Начало",
+      "home_link_title": "Обратно към началната страница",
+      "shop": "Магазин"
+    },
+    "newsletter_form": {
+      "newsletter_email": "email@example.com",
+      "submit": "Абонирай се",
+      "confirmation": "Благодаря, че се абонирахте"
+    },
+    "newsletter_form_section": {
+      "header": "Присъединете се към нашия списък с абонати",
+      "header_text": "Имейл адрес:",
+      "newsletter_text": "Въведете имейл",
+      "submit": "Присъедини се",
+      "thanks": "Благодаря, че се абонирахте",
+      "newsletter_email": "Електронна поща на клиента",
+      "already_subscribed": "Имейлът вече е абониран"
+    },
+    "search": {
+      "no_results_html": "Вашият търсен обект \"{{ terms }}\" не доведе до резултати.",
+      "results_for_html": "Вашето търсене на \"{{ terms }}\" даде следното:",
+      "title": "Търсене",
+      "submit": "Търсене",
+      "products": "Продукти",
+      "articles": "Статии",
+      "suggestions": "Препоръки",
+      "pages": "Страници",
+      "collections": "Колекции",
+      "results": "Резултати",
+      "view_all": "Виж всички резултати",
+      "clear": "Изчисти",
+      "no_results": "Няма намерени резултати. Моля, опитайте отново с друга заявка.",
+      "other": "други",
+      "read_more": "Прочетете повече"
+    },
+    "social": {
+      "share_the_love": "Споделете любовта"
+    },
+    "onboarding": {
+      "modal_title": "Почти сте там...",
+      "no_products_html": "Нямате продукти в началната си страница. Този заместител ще се появи, докато <a href=\"/admin/collections?tutorial=Frontpage\">добавите продукт към тази колекция</a>.",
+      "add_product": "Добави продукт",
+      "product_title": "Заглавие на продукта",
+      "product_description": "Този раздел се използва, за да опишете подробностите на вашия продукт. Разкажете на клиентите за външния вид, усещането и стила на продукта. Добавете детайли относно цвета, използваните материали, размерите и откъде е направен.",
+      "no_collections_html": "Нямате колекции, които да покажете тук. <a href=\"/admin/custom_collections\">Добавете някои колекции</a>, заедно с началната страница по подразбиране.",
+      "add_collection": "Добави колекция",
+      "collection_title": "Заглавие на колекцията",
+      "blog_title": "Заглавие на вашата публикация",
+      "blog_post": "Публикация в блога",
+      "featured_blog_posts": "Представени публикации в блогове",
+      "blog_excerpt": "Блогът може да се използва за обсъждане на пускането на нови продукти, съвети или други новини, които искате да споделите с клиентите си. Можете да разгледате блога за електронна търговия на Shopify за вдъхновение и съвети за вашия собствен магазин и блог.",
+      "blog_excerpt_alt": "Покажете представено съдържание в блога, за да споделите нови продукти, съвети или други новини с вашите клиенти.",
+      "blog_tag_1": "Съвети",
+      "blog_tag_2": "Новини",
+      "blog_author": "Автор",
+      "no_content": "Този раздел понастоящем не съдържа съдържание. Добавете съдържание в този раздел, използвайки страничната лента."
+    },
+    "verification_popup": {
+      "return_text": "Обратно"
+    },
+    "video_popup": {
+      "replay": "Повторение"
+    },
+    "localization": {
+      "country_label": "Държава/регион",
+      "language_label": "Език",
+      "update_language": "Обнови езика",
+      "update_country": "Обнови държава/регион"
+    },
+    "accessibility": {
+      "skip_to_content": "Преминете към съдържанието",
+      "back_to_top": {
+        "scroll_to_top": "Превъртете до началото на страницата"
+      },
+      "3d_model": {
+        "load_3d_model": "Заредете 3D модел"
+      },
+      "play_icon": {
+        "play_media": "Пусни медия"
+      },
+      "quantity": {
+        "increase_quantity": "Увеличи количеството",
+        "decrease_quantity": "Намали количеството"
+      },
+      "social_media": {
+        "facebook": "Facebook",
+        "x": "X",
+        "instagram": "Instagram",
+        "tumblr": "Tumblr",
+        "pinterest": "Pinterest",
+        "youtube": "YouTube",
+        "vimeo": "Vimeo",
+        "flickr": "Flickr",
+        "snapchat": "Snapchat",
+        "houzz": "Houzz",
+        "linkedin": "LinkedIn",
+        "tiktok": "TikTok"
+      },
+      "dismiss": {
+        "close": "Затвори"
+      },
+      "contact_form": {
+        "submit": "Изпрати"
+      },
+      "pagination": {
+        "page": "Отидете на страница {{ page }}",
+        "previous": "Отидете на предишната страница",
+        "next": "Отидете на следващата страница"
+      },
+      "navigation": {
+        "go_to_item": "Отиди до артикула {{ number }}"
+      },
+      "video_popup": {
+        "name": "Изскачащ прозорец за видео",
+        "play_video": "Пускане на видео: {{ video }}",
+        "replay": "Възпроизвеждане на видео"
+      },
+      "remove_filter": "Премахване на филтър {{ филтър }}",
+      "clear_all_filters": "Изчистете всички филтри",
+      "copy": "копие"
+    },
+    "time": {
+      "days": "Дни",
+      "hours": "Часове",
+      "minutes": "Минути",
+      "seconds": "Секунди"
+    },
+    "numbers": {
+      "number_1": "Eдин",
+      "number_2": "Два",
+      "number_3": "Три",
+      "number_4": "Четири",
+      "number_5": "Пет",
+      "number_6": "Шест",
+      "number_7": "Седем",
+      "number_8": "Осем",
+      "number_9": "Девет",
+      "number_10": "Десет",
+      "number_11": "Единадесет",
+      "number_12": "Дванадесет"
+    }
+  },
+  "blogs": {
+    "article": {
+      "author_on_date_html": "Публикувано от {{ author }} на {{ date }}",
+      "older_post": "По-стара публикация",
+      "newer_post": "По-нова публикация",
+      "tags": "Етикети",
+      "all": "Всички",
+      "comment_meta_html": "{{ author }} на {{ date }}",
+      "read_more": "Прочети още"
+    },
+    "comments": {
+      "title": "Остави коментар",
+      "name": "Име",
+      "email": "Имейл",
+      "message": "Съобщение",
+      "post": "Публикувай коментар",
+      "moderated": "Моля, обърнете внимание, че коментарите трябва да бъдат одобрени, преди да бъдат публикувани",
+      "success_moderated": "Вашият коментар беше успешно публикуван. Ще го публикуваме скоро, тъй като нашият блог е подлежащ на модерация.",
+      "success": "Вашият коментар беше успешно публикуван! Благодарим ви!",
+      "with_count": {
+        "one": "{{ count }} коментар",
+        "other": "{{ count }} коментара"
+      }
+    },
+    "sidebar": {
+      "recent_articles": "Скорошни статии",
+      "popular_articles": "Популярни статии",
+      "categories": "Категории"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Количка за пазаруване",
+      "remove": "Премахни",
+      "note": "Бележка за поръчката",
+      "add_note": "Добавете бележка за поръчката",
+      "edit_note": "Редактиране на бележката за поръчката",
+      "save_note": "Запазете бележката за поръчката",
+      "add_gift_note": "Добавете съобщение за подарък",
+      "edit_gift_note": "Редактиране на съобщение за подарък",
+      "save_gift_note": "Запазете съобщение за подарък",
+      "save": "Запазване",
+      "see_more": "Виж още",
+      "subtotal": "Междинна сума",
+      "regular_subtotal": "Редовна междинна сума",
+      "sale_subtotal": "Междинна сума за продажба",
+      "taxes_and_shipping_at_checkout": "Данъци и доставка се изчисляват при проверка",
+      "taxes_and_shipping_policy_at_checkout_html": "Данъци и <a href=\"{{ link }}\">доставка</a> се изчисляват при проверка",
+      "taxes_included_but_shipping_at_checkout": "В цената са включени данъци и доставка се изчислява при проверка",
+      "taxes_included_and_shipping_policy_html": "В цената са включени данъци. <a href=\"{{ link }}\">Доставка</a> се изчислява при проверка.",
+      "update": "Актуализирай количката",
+      "checkout": "Плащане",
+      "empty": "Вашата количка е в момента празна.",
+      "close_cart": "Затвори количката",
+      "view_cart": "Вижте количката",
+      "savings_html": "Изберете {{ price }} и спестете",
+      "return_to_shop": "Върнете се в магазина"
+    },
+    "label": {
+      "product": "Продукт",
+      "price": "Цена",
+      "quantity": "Количество",
+      "total": "Общо"
+    }
+  },
+  "collections": {
+    "general": {
+      "all_of_collection": "Всички {{ collection }}",
+      "product_collections": "Колекции на продукти",
+      "no_matches": "Съжаляваме, няма продукти в тази колекция",
+      "link_title": "Разгледайте нашата колекция {{ title }}",
+      "see_more": "Виж още",
+      "grid_view": "Изглед в решетка",
+      "list_view": "Изглед в списък",
+      "view_all": "Прегледай всички",
+      "view_all_label": "Преглед на всички продукти в колекцията {{ collection_name }}",
+      "items_with_count": {
+        "one": "{{ count }} артикул",
+        "other": "{{ count }} артикула"
+      }
+    },
+    "sidebar": {
+      "tags": "Етикети"
+    },
+    "sorting": {
+      "title": "Сортиране по",
+      "featured": "Избрани",
+      "best_selling": "Най-продавани",
+      "az": "По азбучен ред, А-Я",
+      "za": "По азбучен ред, Я-А",
+      "price_ascending": "Цена, ниска към висока",
+      "price_descending": "Цена, висока към ниска",
+      "date_descending": "Дата, нови към стари",
+      "date_ascending": "Дата, стари към нови"
+    },
+    "filters": {
+      "title_tags": "Филтриране",
+      "all_tags": "Всички продукти",
+      "clear_all": "Изчисти всичко"
+    },
+    "onboarding": {
+      "modal_title": "Тази страница ще покаже всички продукти във вашия магазин",
+      "no_products_html": "Все още няма продукти, но след като започнете да ги добавяте, те ще се появят тук, независимо дали са в колекция или не.",
+      "add_product": "Добави продукт"
+    },
+    "paginate": {
+      "youve_viewed": "Изгледахте {{ x }} от {{ y }} продукта",
+      "loading": "зареждане...",
+      "load_more": "Зареди още"
+    }
+  },
+  "sections": {
+    "collection_template": {
+      "new_color_selected": "Нов цвят е избран",
+      "color_label": "Цветно име",
+      "apply": "Приложи",
+      "clear": "Изчисти",
+      "clear_all": "Изчисти всичко",
+      "empty": "Не са намерени продукти",
+      "from": "От",
+      "filter_and_sort": "Филтриране/Сортиране",
+      "filter_by_label": "Филтриране по",
+      "filter_button": "Филтър",
+      "filters_selected": {
+        "one": "{{ count }} избран",
+        "other": "{{ count }} избрани"
+      },
+      "max_price": "Най-високата цена е {{ price }}",
+      "product_count": {
+        "one": "Показване на {{ product_count }} от {{ count }} продукт",
+        "other": "Показване на {{ product_count }} от {{ count }} продукта"
+      },
+      "reset": "Нулиране",
+      "sort_button": "Сортиране",
+      "sort_by_label": "Сортиране по",
+      "title": "Колекция",
+      "to": "До",
+      "use_fewer_filters_html": "Използвайте по-малко филтри или <a class=\"{{ class }}\" href=\"{{ link }}\">изчистете всички</a>"
+    },
+    "events_calendar": {
+      "tbc_text": "TBC"
+    },
+    "map": {
+      "address_error": "Грешка при търсенето на този адрес",
+      "address_no_results": "За този адрес няма резултати",
+      "address_query_limit_html": "Превишихте ограничението за използване на Google API. Помислете за надграждане до <a href=\"https://developers.google.com/maps/premium/usage-limits\">план Premium</a>.",
+      "auth_error_html": "Възникна проблем при удостоверяването на вашия API ключ за Google Карти."
+    },
+    "shop_the_look": {
+      "view_products": "Преглед на продуктите",
+      "product_one": "Продукт едно",
+      "product_two": "Продукт две",
+      "product_three": "Продукт три",
+      "product_four": "Продукт четири"
+    }
+  },
+  "contact": {
+    "form": {
+      "name": "Име",
+      "email": "Имейл",
+      "phone": "телефонен номер",
+      "message": "Съобщение",
+      "send": "Изпратете",
+      "post_success": "Благодаря, че се свързахте с нас. Ще се свържем с вас възможно най-скоро."
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Моят профил",
+      "details": "Детайли за профила",
+      "view_addresses": "Преглед на адресите",
+      "return": "Връщане към профилните данни"
+    },
+    "activate_account": {
+      "title": "Активиране на профила",
+      "subtext": "Създайте парола, за да активирате вашия профил.",
+      "password": "Парола",
+      "password_confirm": "Потвърдете паролата",
+      "submit": "Активиране на профила",
+      "cancel": "Отхвърляне на поканата"
+    },
+    "addresses": {
+      "title": "Вашите адреси",
+      "default": "По подразбиране",
+      "add_new": "Добавяне на нов адрес",
+      "edit_address": "Редакция на адрес",
+      "first_name": "Име",
+      "last_name": "Фамилия",
+      "company": "Фирма",
+      "address1": "Адрес (част 1)",
+      "address2": "Адрес (част 2)",
+      "city": "Град",
+      "country": "Държава",
+      "province": "Област",
+      "zip": "Пощенски/Пощенски код",
+      "phone": "Телефон",
+      "set_default": "Задай като адрес по подразбиране",
+      "add": "Добавяне на адрес",
+      "update": "Актуализация на адрес",
+      "cancel": "Отказ",
+      "edit": "Редакция",
+      "delete": "Изтриване"
+    },
+    "login": {
+      "title": "Вход",
+      "email": "Имейл",
+      "password": "Парола",
+      "forgot_password": "Забравена парола?",
+      "sign_in": "Вход",
+      "cancel": "Връщане към магазина",
+      "guest_title": "Продължи като гост",
+      "guest_continue": "Продължи",
+      "alternate_provider_separator": "или"
+    },
+    "orders": {
+      "title": "История на поръчките",
+      "order_number": "Поръчка",
+      "date": "Дата",
+      "payment_status": "Статус на плащането",
+      "fulfillment_status": "Статус на изпълнението",
+      "total": "Обща стойност",
+      "none": "Все още не сте направили поръчки."
+    },
+    "order": {
+      "title": "Поръчка {{ name }}",
+      "date": "Поставена на {{ date }}",
+      "cancelled": "Поръчката е анулирана на {{ date }}",
+      "cancelled_reason": "Причина: {{ reason }}",
+      "billing_address": "Фактура адрес",
+      "payment_status": "Статус на плащането",
+      "shipping_address": "Адрес за доставка",
+      "fulfillment_status": "Статус на изпълнението",
+      "discount": "Отстъпка",
+      "shipping": "Доставка",
+      "tax": "Данък",
+      "product": "Продукт",
+      "sku": "Артикулен номер (SKU)",
+      "price": "Цена",
+      "quantity": "Количество",
+      "total": "Общо",
+      "fulfilled_at_html": "Изпълнено на {{ date }}",
+      "subtotal": "Подсума"
+    },
+    "recover_password": {
+      "title": "Нулиране на паролата",
+      "email": "Имейл",
+      "submit": "Изпрати",
+      "cancel": "Отказ",
+      "subtext": "Ще ви изпратим имейл с връзка за нулиране на паролата.",
+      "success": "Изпратихме ви имейл с връзка за актуализиране на паролата."
+    },
+    "reset_password": {
+      "title": "Нулиране на паролата за профила",
+      "subtext": "Въведете нова парола за {{ email }}",
+      "password": "Парола",
+      "password_confirm": "Потвърдете паролата",
+      "submit": "Нулиране на паролата"
+    },
+    "register": {
+      "title": "Създаване на профил",
+      "first_name": "Име",
+      "last_name": "Фамилия",
+      "email": "Имейл",
+      "password": "Парола",
+      "submit": "Създай",
+      "cancel": "Връщане към магазина"
+    }
+  },
+  "homepage": {
+    "sections": {
+      "frontpage_title": "Колекция за начална страница",
+      "featured_title": "Избрани колекции",
+      "news_title": "Последни новини"
+    },
+    "onboarding": {
+      "modal_title": "Скоро ще сте готови...",
+      "no_products_html": "Това запълнение ще се покаже, докато добавите продукт към тази колекция.",
+      "add_product": "Добави продукт",
+      "product_title": "Заглавие на продукта",
+      "product_vendor": "Производител",
+      "no_collections_html": "Нямате никакви колекции за показване тук. <a href=\"/admin/custom_collections\">Добавете няколко колекции</a>, заедно с началната страница по подразбиране.",
+      "add_collection": "Добави колекция",
+      "collection_title": "Заглавие на колекцията",
+      "no_content": "Този раздел в момента не съдържа съдържание. Добавете съдържание към този раздел, използвайки страничната лента."
+    }
+  },
+  "layout": {
+    "navigation": {
+      "menu": "Навигация"
+    },
+    "drawers": {
+      "browse": "Преглед",
+      "close_menu": "Затваряне на менюто",
+      "close": "Затвори"
+    },
+    "cart": {
+      "title": "Количка",
+      "items_count": {
+        "one": "артикул",
+        "other": "артикула"
+      }
+    },
+    "customer": {
+      "account": "Профил",
+      "logged_in_as_html": "Влезнали сте като {{ first_name }}",
+      "log_out": "Изход",
+      "log_in": "Вход",
+      "create_account": "Създаване на профил"
+    },
+    "header": {
+      "search": "Търсене",
+      "account": "Профил",
+      "your_cart": "Количка",
+      "offers_drawer": "Оферти чекмедже",
+      "currency": "Валута",
+      "language": "Език",
+      "mega_menu_empty": "В момента това мега меню няма съдържание. Добавете съдържание към мега менюто в администратора на Shopify на: Онлайн магазин > Меню."
+    }
+  },
+  "products": {
+    "general": {
+      "previous_product_html": "&larr; Предходен продукт",
+      "next_product_html": "Следващ продукт &rarr;",
+      "from_text": "От",
+      "sale_price": "Промоционална цена",
+      "regular_price": "Обичайна цена",
+      "product_reviews": "Ревюта за продукта",
+      "yes": "Да",
+      "giftwrap_label": "Опаковка за подарък",
+      "giftwrap_note": "Подаръчно съобщение",
+      "giftwrap_note_placeholder": "Добавете вашето подаръчно съобщение тук",
+      "from_text_html": "От {{ price }}",
+      "file_upload_html": "Плъзнете и пуснете или <a aria-label=\"browse\" href=\"#\" onclick=\"event.preventDefault();\">разглеждайте</a> файлове за качване",
+      "file_upload_browse_html": "<a aria-label=\"Browse\" href=\"#\" onclick=\"event.preventDefault();\">Преглед на</a> файлове за качване",
+      "add_product_to_cart": "Добавете {{ продукт }} в количката",
+      "product_added_to_cart": "{{ продукт }} е добавен в количката",
+      "preorder_product": "Предварителна поръчка {{ продукт }}",
+      "view_options_for_product": "Вижте опциите за {{ продукт }}",
+      "view_details": "Вижте подробности"
+    },
+    "product": {
+      "sold_out": "Изчерпан",
+      "preorder": "Предварителна поръчка",
+      "on_sale": "На разпродажба",
+      "on_sale_from_html": "На разпродажба от {{ price }}",
+      "sale": "Разпродажба",
+      "unavailable": "Недостъпен",
+      "compare_at": "Сравни с",
+      "quantity": "Количество",
+      "add_to_cart": "Добави в количката",
+      "view_options": "Прегледай опциите",
+      "added": "Добавено",
+      "add": "Добави",
+      "loading": "Зареждане",
+      "choose_option": "Изберете опция",
+      "is_not_available": "не е наличен",
+      "quick_shop": "Бърз преглед",
+      "size_guide": "Ръководство за размери",
+      "tags": "Етикети",
+      "category": "Категория",
+      "type": "Тип",
+      "include_taxes": "С включен данък.",
+      "shipping_policy_html": "<a href=\"{{ link }}\">Доставка</a> изчислена при проверка.",
+      "quote": "Цитат",
+      "preorder_today": "Поръчайте предварително днес",
+      "in_stock": "На склад",
+      "low_stock": "Ниска наличност",
+      "out_of_stock": "Изчерпан",
+      "stock_left": "остават",
+      "out_of_stock_html": "Натиснете <a href=\"#\"><strong>тук</strong></a>, за да бъдете уведомени по имейл, когато {{ product }} - {{ variant }} стане наличен.",
+      "wrong_email": "Моля, предоставете валиден имейл адрес.",
+      "out_of_stock_success": "Благодарим! Ще ви уведомим, когато този продукт стане наличен!",
+      "read_more_html": "Прочети още",
+      "read_less_html": "Прочети по-малко",
+      "view_in_space": "Преглед във вашето пространство",
+      "view_in_space_label": "Преглед във вашето пространство, зарежда артикула в прозореца за увеличена реалност",
+      "video_thumbnail_alt": "Зареди и пусни видео в галерията, {{ imageAlt }}",
+      "model_thumbnail_alt": "Зареди 3D модел в галерията, {{ imageAlt }}",
+      "reviews_rating": "Оценка на ревютата - {{ value }} от {{ max }} звезди",
+      "reviews": "ревюта",
+      "review": "преглед",
+      "no_reviews": "Няма ревюта"
+    }
+  },
+  "store_availability": {
+    "general": {
+      "view_store_info": "Преглед на информация за магазина",
+      "check_other_stores": "Проверете наличността в други магазини",
+      "pickup_availability": "Наличност за вземане",
+      "pick_up_available": "Възможност за самостоятелно получаване",
+      "pick_up_currently_unavailable": "В момента няма възможност за самостоятелно получаване",
+      "pick_up_available_at_html": "Възможност за самостоятелно получаване в {{ location_name }}",
+      "pick_up_unavailable_at_html": "В момента няма възможност за самостоятелно получаване в {{ location_name }}"
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "heading": "Ето вашата карта за подарък!",
+      "heading_guest": "Ето вашата карта за подарък {{ customer }}!",
+      "heading_print": "Ето вашата карта за подарък за {{ shop_name }}!",
+      "disabled": "Деактивиран",
+      "expired": "Изтекъл",
+      "expires": "Изтича",
+      "redeem": "Използвайте този код, за да осребрите своята карта за подарък при плащане",
+      "shop_link": "Започнете пазаруването",
+      "print": "Принтирай",
+      "add_to_apple_wallet": "Добави в Apple Wallet",
+      "balance": "Баланс",
+      "copy": "копие",
+      "placeholder_expiry_date": "12.3.28",
+      "qr_code_text": "или QR код в магазина:",
+      "qr_image_alt": "QR код — сканирайте, за да осребрите подаръчна карта"
+    },
+    "recipient": {
+      "checkbox": "Искам да изпратя това като подарък",
+      "email_label": "Имейл на получателя",
+      "name_label": "Име на получателя (по избор)",
+      "message_label": "Съобщение (по избор)",
+      "max_characters": "Максимум {{ max }} знака"
+    }
+  },
+  "coming_soon": {
+    "general": {
+      "title": "Моля, влезте",
+      "opening_soon": "Скоро ще бъде отворен...",
+      "thanks_mailing": "Благодарим ви, че се регистрирахте!",
+      "find_out": "Научете кога отваряме",
+      "password": "Влезте в магазина с парола",
+      "enter_password": "Въведете парола",
+      "store_owner": "Вие сте собственик на магазина?",
+      "store_owner_html": "<a href=\"/admin\">Влезте тук</a>",
+      "continue": "Продължете",
+      "powered_by_html": "Този магазин ще бъде поддържан от <a href=\"http://www.shopify.com\">Shopify</a>"
+    }
+  },
+  "pagefly": {
+    "products": {
+      "product": {
+        "regular_price": "Regular price",
+        "sold_out": "Sold out",
+        "unavailable": "Unavailable",
+        "on_sale": "Sale",
+        "quantity": "Quantity",
+        "add_to_cart": "Add to cart",
+        "back_to_collection": "Back to {{ title }}",
+        "view_details": "View details"
+      }
+    },
+    "article": {
+      "tags": "Tags:",
+      "all_topics": "All topics",
+      "by_author": "by {{ author }}",
+      "posted_in": "Posted in",
+      "read_more": "Read more",
+      "back_to_blog": "Back to {{ title }}"
+    },
+    "comments": {
+      "title": "Leave a comment",
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "post": "Post comment",
+      "moderated": "Please note, comments must be approved before they are published",
+      "success_moderated": "Your comment was posted successfully. We will publish it in a little while, as our blog is moderated.",
+      "success": "Your comment was posted successfully! Thank you!",
+      "comments_with_count": {
+        "one": "{{ count }} comment",
+        "other": "{{ count }} comments"
+      }
+    },
+    "password_page": {
+      "login_form_message": "Enter store using password:",
+      "login_form_password_label": "Password",
+      "login_form_password_placeholder": "Your password",
+      "login_form_submit": "Enter",
+      "signup_form_email_label": "Email",
+      "signup_form_success": "We will send you an email right before we open!",
+      "password_link": "Enter using password"
+    }
+  }
+}

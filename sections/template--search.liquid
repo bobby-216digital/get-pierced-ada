@@ -1,0 +1,2194 @@
+{{ 'template-search.min.css' | asset_url | stylesheet_tag: preload: true }}
+
+{% capture icon_caret %}
+  {% render 'theme-icon' with icon, icon: 'chevron_down', iconSize: 16, iconClasses: 'icon icon-caret' %}
+{% endcapture %}
+
+{% capture icon_close %}
+  {% render 'theme-icon' with icon, icon: 'close', iconSize: 12, iconClasses: 'icon icon-close-small' %}
+{% endcapture %}
+
+<style>
+  .collection-wrapper {
+    --filter-border-color: var(--border-color);
+    --filter-text-color: var(--text-color);
+    --filter-text-color-transparent10: var(--text-color-transparent10);
+    --filter-font-family: var(--body-font-stack);
+    --filter-font-style: var(--body-font-style);
+    --filter-font-weight: var(--body-font-weight);
+    --filter-body-font-size: var(--body-font-size);
+    --filter-base-font-size: var(--base-font-size);
+    --filter-body-font-size-12-em: var(--body-font-size-12-to-em);
+    --filter-background-color: var(--color-primary-background);
+    --filter-color-background-rgb: var(--color-primary-background-rgb);
+  }
+
+    /* Select */
+  summary .icon-caret,
+  .select .icon-caret,
+    .customer select + svg {
+      pointer-events: none;
+      position: absolute;
+      top: 50%;
+      right: 0;
+      transform: translateY(-50%);
+    }
+
+    .select__select,
+    .customer select {
+      cursor: pointer;
+      padding: 0 36px 0 0.8rem;
+    }
+
+    .field {
+      position: relative;
+      width: 100%;
+      display: flex;
+    }
+
+    .field--price {
+      display: grid;
+      grid-template-columns: auto 1fr;
+    }
+
+    .field--price .field__label {
+      grid-column-start: 2;
+    }
+
+    .field__input::-webkit-search-cancel-button,
+    .customer .field input::-webkit-search-cancel-button {
+      display: none;
+    }
+
+    .field__input::placeholder,
+    .customer .field input::placeholder {
+      opacity: 0;
+    }
+
+    /* component-form */
+    .field__input,
+    .select__select,
+    .customer .field input,
+    .customer select {
+      -webkit-appearance: none;
+      appearance: none;
+      background-color: transparent;
+      border-radius: 0;
+      color: var(--filter-text-color);
+      width: 100%;
+      border: 1px solid var(--filter-border-color);
+      border-radius: var(--input-border-radius);
+      padding: .6rem 36px .6rem 0.8rem;
+      box-sizing: border-box;
+    }
+
+    .border-radius-round .field__input,
+    .border-radius-round .select__select {
+      padding-left: 18px;
+    }
+
+    .field__input::-webkit-search-cancel-button,
+    .customer .field input::-webkit-search-cancel-button {
+      display: none;
+    }
+
+    .field__input::placeholder,
+    .customer .field input::placeholder {
+      opacity: 0;
+    }
+
+    .select__select {
+      border: 1px solid var(--filter-border-color);
+      font-family: var(--filter-font-family);
+      font-style: var(--filter-font-style);
+      font-weight: var(--filter-font-weight);
+      font-size: var(--filter-body-font-size);
+      color: var(--filter-text-color);
+    }
+
+    .text-area,
+    .select {
+      display: inline-block;
+      position: relative;
+      width: 100%;
+    }
+
+    /* base-details-summary */
+    summary {
+      cursor: pointer;
+      list-style: none;
+      position: relative;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .disclosure-has-popup {
+      position: relative;
+    }
+
+    @media screen and (min-width: 768px) {
+      .disclosure-has-popup[open] > summary::before {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 2;
+        display: block;
+        cursor: default;
+        content: ' ';
+        background: transparent;
+      }
+    }
+
+    .disclosure-has-popup > summary::before {
+      display: none;
+    }
+
+    .disclosure-has-popup[open] > summary + * {
+      z-index: 101;
+    }
+
+    .collection {
+      position: relative;
+    }
+
+    @media screen and (max-width: 767px) {
+      .collection .title:not(.title--no-heading) {
+        margin-top: -1rem;
+      }
+    }
+
+    @media screen and (min-width: 768px) {
+      .collection .title-wrapper-with-link--no-heading {
+        margin-top: 6rem;
+      }
+    }
+
+    .collection-product-count {
+      margin-top: 0;
+      font-size: var(--filter-base-font-size);
+    }
+
+    @media screen and (min-width: 768px) {
+      .collection-product-count {
+        margin-top: 1.5rem;
+      }
+    }
+
+    .collection.loading .collection-product-count {
+      visibility: hidden;
+    }
+
+    @media screen and (max-width: 767px) {
+      .collection .grid__item:only-child {
+        flex: 0 0 100%;
+        max-width: 100%;
+      }
+    }
+
+    .collection--empty .title-wrapper {
+      margin-top: 10rem;
+      margin-bottom: 15rem;
+    }
+
+    .collection-filters {
+      display: flex;
+      flex-direction: row;
+    }
+
+    @media screen and (max-width: 767px) {
+      .collection-info__description {
+        text-align: center;
+      }
+    }
+
+    @media screen and (min-width: 768px) {
+      .collection-filters {
+        display: block;
+      }
+
+      .collection-info__sidebar {
+        padding-top: 2rem;
+      }
+
+      .collection-info__sidebar .page--title {
+        text-align: left;
+      }
+
+      .collection-info__topbar .collection-info__description.rte {
+        text-align: center;
+      } 
+
+      .collection-filters > * + * {
+        margin-top: 0;
+      }
+    }
+
+    .collection-filters__label {
+      display: block;
+      color: var(--filter-text-color);
+      font-size: var(--filter-base-font-size);
+      line-height: 1;
+      margin: 0 0 1rem;
+      width: 100%;
+    }
+
+    .collection-filters__summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: var(--filter-base-font-size);
+      cursor: pointer;
+      height: 4.5rem;
+      padding: 0 1.5rem;
+      min-width: 25rem;
+      margin-top: 2.4rem;
+      border: 0.1rem solid var(--filter-border-color);
+    }
+
+    .collection-filters__summary::after {
+      position: static;
+    }
+
+    .collection-filters__field {
+      flex-grow: 1;
+      max-width: 100%;
+    }
+
+    .collection-filters__item button {
+      padding: var(--filter-font-size 2.6rem);
+      margin-left: 1rem;
+    }
+
+    .collection-filters__disclosure {
+      min-width: 25rem;
+    }
+
+    .collection-filters__disclosure summary::after {
+      top: 0;
+    }
+
+    .collection-filters__disclosure a {
+      color: var(--filter-text-color);
+      cursor: pointer;
+      display: block;
+      padding: 1.2rem;
+      text-transform: capitalize;
+      text-decoration: none;
+    }
+
+    @media screen and (min-width: 768px) {
+      .collection-filters .collection-filters__sort {
+        width: 25rem;
+        max-width: 100%;
+      }
+    }
+
+    .facets {
+      display: block;
+    }
+
+    .facets__form-inner {
+      display: grid;
+    }
+
+    .facets__form-inner.desktop {
+      {% if section.settings.desktop_position == 'topbar' %}
+        grid-template-columns: calc(100% - 27rem) 25rem;
+        grid-template-rows: auto auto;
+      {% else %}
+        grid-template-columns: minmax(0, 250px);
+        grid-template-rows: minmax(0, auto) 1fr minmax(0, auto);
+      {% endif %}
+      column-gap: 2rem;
+    }
+
+    .facets__form-inner.mobile {
+      margin-top: 50px;
+      grid-template-columns: 1fr;
+      grid-template-rows: minmax(0, auto) 1fr minmax(0, auto);
+    }
+
+    @media screen and (max-width: 767px) {
+      .facets__form-inner.desktop {
+        display: none;
+      }
+    }
+  
+    @media screen and (min-width: 768px) {
+      .facets__form-inner.mobile {
+        display: none;
+      }
+    }
+
+    .collection-filters__item {
+      display: flex;
+    }
+
+    .facets__form-inner.desktop .collection-filters__item {
+      {% if section.settings.desktop_position == 'topbar' %}
+        grid-column: 2;
+        grid-row: 1;
+      {% else %}
+        grid-column: 1;
+        grid-row: 1;
+      {% endif %}
+    }
+
+    .facets__form-inner.mobile .collection-filters__item {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .facets__wrapper {
+      display: flex;
+      margin-left: -0.5rem;
+    }
+
+    .facets__form-inner.desktop .facets__wrapper {
+      {% if section.settings.desktop_position == 'topbar' %}
+        flex-wrap: wrap;
+        grid-column: 1;
+        grid-row: 1;
+      {% else %}
+        flex-direction: column;
+        grid-column: 1;
+        grid-row: 2;
+      {% endif %}
+    }
+
+    .facets__form-inner.mobile .facets__wrapper {
+      flex-direction: column;
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .facets__form-inner.desktop .active-facets-desktop {
+      {%- if section.settings.desktop_position == 'sidebar' -%}
+        grid-column: 1;
+        grid-row: 3;
+      {%- else -%}
+        grid-column: 1 / span 2;
+        grid-row: 2;
+      {%- endif -%}
+    }
+
+    .facets__form-inner.mobile .active-facets-mobile {
+      grid-column: 1;
+      grid-row: 3;
+    }
+
+    .facets__heading {
+      display: block;
+      color: var(--filter-text-color);
+      font-size: var(--filter-base-font-size);
+      line-height: 1;
+      margin: 0 0 1rem 0.5rem;
+      width: 100%;
+    }
+
+    .facets__reset {
+      margin-left: auto;
+      color: unset;
+    }
+
+    .facets__selected,
+    .facets__reset {
+      line-height: normal;
+      height: fit-content;
+    }
+
+    .facets__disclosure {
+      border: 1px solid var(--filter-border-color);
+      border-radius: var(--input-border-radius);
+      margin: 0 0 calc(var(--grid-spacing-tight) * 0.75) calc(var(--grid-spacing-tight) * 0.75);
+    }
+
+    @media screen and (min-width: 768px) {
+      .facets__disclosure {
+        margin: 0 0 var(--grid-spacing-tight) var(--grid-spacing-tight);
+      }
+    }
+
+    .facets__summary {
+      padding: .6rem 36px .6rem 0.8rem;
+      font-size: var(--filter-body-font-size);
+      color: var(--filter-text-color);
+    }
+
+    .border-radius-round .facets__summary {
+      padding-left: 18px;
+    }
+
+    .facets__summary:focus {
+      border-radius: var(--input-border-radius);
+    }
+
+    .facets__summary > span {
+      line-height: 1.3;
+    }
+
+    .facets__display {
+      background-color: var(--filter-background-color);
+      border-top: 1px solid var(--filter-border-color);
+      border-radius: 0 0 var(--block-border-radius) var(--block-border-radius);
+      overflow-y: auto;
+    }
+
+    @media screen and (min-width: 768px) {
+      .facets__display {
+        border: 1px solid var(--filter-border-color);
+        border-radius: var(--block-border-radius);
+        clip-path: inset(0 round var(--block-border-radius));
+        max-height: 55rem;
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        left: -0.1rem;
+        width: 35rem;
+      }
+    }
+
+    .facets__header {
+      border-bottom: 1px solid var(--filter-border-color);
+      padding: 1rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--filter-base-font-size);
+      position: sticky;
+      top: 0;
+      background-color: var(--filter-background-color);
+      z-index: 1;
+    }
+
+    .facets__list {
+      padding: 1rem 1.2rem;
+      margin: 0;
+    }
+
+    .facets__item {
+      display: flex;
+      align-items: center;
+    }
+
+    .facets__item label,
+    .facets__item input[type='checkbox'] {
+      cursor: pointer;
+    }
+
+    .facet-checkbox {
+      padding: .5rem 0;
+      flex-grow: 1;
+      position: relative;
+      font-size: var(--filter-base-font-size);
+      display: flex;
+      word-break: break-word;
+      line-height: normal;
+      align-items: center;
+    }
+
+    .facet-checkbox input[type='checkbox'] {
+      position: absolute;
+      opacity: 1;
+      width: 16px;
+      height: 16px;
+      top: 9px;
+      left: 0px;
+      padding: 0px !important;
+      z-index: -1;
+      appearance: none;
+      -webkit-appearance: none;
+      border-bottom: none;
+      background: none;
+    }
+
+    .facet-checkbox input[type='checkbox']:focus {
+      outline: none;
+    }
+
+    .facet-checkbox > svg,
+    .facet-checkbox > div.filter-swatch {
+      background-color: var(--filter-background-color);
+      margin-right: 10px;
+      flex-shrink: 0;
+    }
+
+    .facet-checkbox > div.filter-swatch {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  
+    .facet-checkbox > div.filter-swatch .filter-swatch--color {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      position: relative;
+      outline: 1px solid var(--text-color-transparent25);
+    }
+    .facet-checkbox:hover:not(.facet-checkbox--disabled) input:not(:checked) + div.filter-swatch .filter-swatch--color {
+      outline: 2px solid var(--text-color);
+      outline-offset: 0;
+    }
+    .facet-checkbox--disabled div.filter-swatch .filter-swatch--color .color-option-sold-out {
+      display: block;
+      width: 100%;
+      height: 1px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-45deg);
+    }
+  
+    .facet-checkbox--disabled div.filter-swatch .filter-swatch--color .color-option-sold-out.color-option-sold-out-background {
+      z-index: 1;
+      background-color: var(--filter-background-color);
+    }
+  
+    .facet-checkbox--disabled div.filter-swatch .filter-swatch--color .color-option-sold-out.color-option-sold-out-foreground {
+      z-index: 2;
+      background-color: var(--text-color-transparent25);
+    }
+
+    .facet-checkbox .icon-checkmark {
+      background-color: transparent;
+      visibility: hidden;
+      position: absolute;
+      z-index: 5;
+    }
+
+    .facet-checkbox > input[type='checkbox']:checked + svg:not(.icon-checkmark) {
+      background-color: var(--filter-text-color);
+    }
+
+    .facet-checkbox > input[type='checkbox']:checked ~ .icon-checkmark {
+      color: var(--filter-background-color);
+      visibility: visible;
+    }
+
+    .facet-checkbox--disabled {
+      color: var(--filter-border-color);
+    }
+
+    .facets__price {
+      display: flex;
+      padding: 1rem 1.2rem;
+    }
+
+    .facets__price > * + * {
+      margin-left: 2rem;
+    }
+
+    .facets__price .field {
+      align-items: center;
+    }
+
+    .facets__price .field .field__currency {
+      margin-right: 0.6rem;
+    }
+
+    .facets__price .field__label {
+      left: 2.1rem;
+      top: unset;
+    }
+
+    button.facets__button {
+      min-height: 0;
+      margin: 0 0 0 0.5rem;
+      box-shadow: none;
+      padding-top: var(--filter-base-font-size);
+      padding-bottom: var(--filter-base-font-size);
+    }
+
+    .active-facets {
+      display: flex;
+      flex-wrap: wrap;
+      width: 100%;
+      margin-left: -1rem;
+    }
+
+    .active-facets-mobile {
+      margin-top: 2rem;
+    }
+
+    @media all and (min-width: 768px) {
+      .active-facets-mobile {
+        display: none;
+      }
+    }
+
+    a.active-facets__button {
+      color: var(--filter-text-color);
+      background-color: var(--text-color-transparent10);
+      font-size: var(--filter-body-font-size-12-em);
+      border-radius: var(--input-border-radius);
+      min-height: 0;
+      min-width: 0;
+      padding: 0.5rem 1rem;
+      margin: 0 0 1rem 1rem;
+      display: flex;
+      align-items: center;
+      word-break: break-all;
+      position: relative;
+    }
+
+    a.active-facets__button.inline-icon--wrapper {
+      padding-right: 12px;
+    }
+
+    a.active-facets__button div.color-icon {
+      margin-left: 0;
+      margin-right: 0.6rem;
+    }
+
+    .active-facets__button:only-child {
+      display: none;
+    }
+
+    .active-facets__button.disabled {
+      pointer-events: none;
+    }
+
+    .active-facets__button[loading="true"] .active-facets__button--loading-icon {
+      display: flex;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .active-facets__button[loading="true"] .active-facets__button--text {
+      visibility: hidden;
+    }
+
+    .count-bubble {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 0.7rem;
+      min-width: 1.1rem;
+      min-height: 1.1rem;
+      border-radius: 50%;
+      background-color: var(--filter-text-color);
+      color: var(--filter-background-color);
+      margin-left: 0.5rem;
+    }
+
+    .count-bubble:empty {
+      visibility: hidden;
+    }
+
+    .count-bubble--dot:empty {
+      visibility: visible;
+    }
+
+    .count-bubble--dot::before {
+      content: '';
+      width: 0.2rem;
+      height: 0.2rem;
+      display: block;
+      background-color: var(--filter-background-color);
+      border-radius: 50%;
+    }
+
+    .facets__summary > div {
+      display: flex;
+      align-items: center;
+    }
+
+    .sorting .button {
+      margin-top: 2.4rem;
+      padding-top: 1.3rem;
+    }
+
+    .spaced-section--full-width {
+      width: 100%;
+    }
+
+    .collection-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .collection-filtering-section {
+      width: 100%;
+    }
+
+    @media screen and (min-width: 768px) {
+      collection-filtering-form .drawer__close {
+        display: none;
+      }
+
+      .js-drawer-open-filter collection-filtering-form .drawer__close {
+        display: block;
+      }
+    }
+
+    .mobile-facets__open {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    @media screen and (min-width: 768px) {
+      .mobile-facets__open {
+        display: none;
+      }
+    }
+    .mobile-facets__open > * + * {
+      margin-left: 1rem;
+    }
+
+    .mobile-facets__open svg {
+      width: 2rem;
+    }
+
+    .mobile-facets__open line,
+    .mobile-facets__open circle {
+      stroke: var(--color-button-border);
+    }
+
+    details[open] .mobile-facets__open {
+      visibility: hidden;
+    }
+
+    @media screen and (max-width: 767px) {
+      collection-filtering-form {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: -90%;
+        z-index: 99999;
+        background-color: white;
+        max-width: 90%;
+        width: 100%;
+        transition: transform .6s cubic-bezier(.165,.84,.44,1) .1s;
+        padding: 15px;
+        overflow-y: auto;
+      }
+
+      .js-drawer-open-filter collection-filtering-form {
+        transform: translateX(100%);
+      }
+
+      collection-filtering-form + .filtering-drawer-overlay {
+        position: fixed;
+        z-index: 1499;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #e6e6e6;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.6s cubic-bezier(0.39, 0.575, 0.565, 1), visibility 0.6s;
+      }
+      
+      .js-drawer-open-filter collection-filtering-form + .filtering-drawer-overlay {
+        opacity: 0.7;
+        visibility: visible;
+      }
+
+      .facets__form {
+        opacity: 0;
+        transition: opacity .4s ease-in;
+      }
+
+      .js-drawer-open-filter collection-filtering-form .facets__form {
+        opacity: 1;
+      }
+
+      collection-filtering-form .drawer__close button {
+        top: 8px;
+        right: 8px;
+      }
+    }
+
+    @media screen and (min-width: 768px) {
+      collection-filtering-form + .filtering-drawer-overlay {
+        display: none;
+      }
+    }
+
+    {%- if section.settings.desktop_position == 'sidebar' -%}
+      @media screen and (min-width: 768px) {
+        .collection-filtering-section .collection-filters {
+          width: 250px;
+        }
+
+        .collection-grid {
+          width: calc(100% - 250px);
+        }
+
+        .template-search .search--header {
+          padding: 0 !important;
+        }
+      }
+    {%- endif -%}
+
+    .template-search .grid-uniform {
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    .template-search .grid-item--align-center {
+      text-align: center;
+    }
+
+    .template-search .grid-item--align-right {
+      text-align: right;
+    }
+
+    .template-search .grid-item__image {
+      margin-bottom: 1em;
+    }
+
+    .template-search .grid-item__title {
+      margin-bottom: 0.5em;
+    }
+
+    .template-search .grid-item--font-heading {
+      font-family: var(--header-font-stack);
+      letter-spacing: var(--heading-spacing);
+      text-transform: var(--heading-font-case);
+      font-weight: var(--header-font-weight);
+      font-style: var(--header-font-style);
+    }
+
+    .template-search .grid-item__excerpt {
+      opacity: 0.7;
+      margin-bottom: 0;
+    }
+
+    .facets__heading_placeholder {
+      margin: 0 0 1rem .5rem;
+      font-size: 0.8rem;
+    }
+
+    .template-search .search--header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    @media screen and (max-width: 767px) {
+      {%- if section.settings.desktop_position == 'topbar' -%}
+        .active-facets-desktop {
+          order: -1;
+        }
+      {%- endif -%}
+
+      .facets__heading_placeholder-mobile {
+        margin: 0;
+      }
+
+      .desktop-btn-text {
+        display: none;
+      }
+    }
+
+    @media screen and (min-width: 768px) {
+      .mobile-btn-text,
+      .facets__heading_placeholder-mobile {
+        display: none;
+      }
+
+      .template-search .input-group.search-bar {
+        width: 30%;
+      }
+    }
+
+    {%- if section.settings.desktop_position == 'sidebar' and section.settings.enable_filtering == true or section.settings.enable_sorting == true -%}
+      @media screen and (min-width: 768px) {
+        .template-search .collection-filters {
+          display: flex;
+          flex-direction: column;
+        }
+
+        a.active-facets__button {
+          margin-bottom: 15px;
+        }
+
+        .template-search .section-search-grid {
+          display: flex;
+        }
+
+        .template-search collection-filtering-form,
+        .template-search .result-type-wrapper {
+          margin-left: 0;
+        }
+      }
+
+      .template-search #CollectionProductGrid {
+        flex: 1;
+      }
+      
+      .facets__wrapper {
+        display: block !important;
+      }
+    {%- endif -%}
+
+    {%- if section.settings.desktop_position == 'sidebar' %}
+      .template-search .result-type-wrapper {
+        padding: 0;
+      }
+    {% endif %}
+
+    {% if section.settings.desktop_position == 'topbar' %}
+      #search_results {
+        padding-bottom: 0;
+      }
+
+      .template-search .section-search-grid {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .template-search #CollectionProductGrid {
+        flex: 1;
+      }
+
+      #main #search-page-form #search_text {
+        margin: 30px 0 30px 0;
+      }
+
+      @media (min-width: 768px) {
+        .template-search .collection-filters {
+          margin: 0;
+          display: grid;
+          grid-template-columns: 3fr 1fr;
+          grid-template-rows: 1fr;
+        }
+
+        .template-search collection-filtering-form {
+          grid-column: 1;
+          grid-row: 1;
+        }
+
+        .template-search .facets__form-inner {
+          grid-template-columns: 2fr 1fr;
+        }
+
+        .template-search .result-type-wrapper {
+          grid-column: 2;
+          grid-row: 1;
+          padding-left: calc(var(--grid-spacing-tight) * 0.75);
+        }
+
+        @media screen and (min-width: 768px) {
+          .template-search .result-type-wrapper {
+            padding-left: var(--grid-spacing-tight);
+          }
+        }
+
+        .template-search .sorting .select,
+        .template-search .result-type-wrapper summary {
+          width: auto;
+          min-width: 200px;
+        }
+
+        .template-search .sorting select {
+          width: 100%;
+        }
+      }
+    {% endif %}
+
+    {% if section.settings.desktop_position == 'topbar' and section.settings.enable_filtering == false %}
+      @media (min-width: 768px) {
+        .template-search .collection-filters__item.sorting {
+          grid-column: 1;
+        }
+      }
+    {% endif %}
+
+    .template-search .result-type-selector {
+      margin-left: 0;
+      margin-bottom: 30px;
+    }
+
+    .template-search .facet-checkbox input {
+      padding: 0;
+    }
+
+    .facets__heading_placeholder {
+      margin: 0 0 1rem .5rem;
+      font-size: 0.8rem;
+    }
+
+    .template-search .result-type-heading {
+      margin-left: 0;
+    }
+
+    @media (max-width: 767px) {
+      .template-search #main-collection-filters {
+        margin: 0;
+      }
+
+      .facets__heading_placeholder-mobile {
+        margin: 0;
+      }
+
+      .template-search #main-collection-filters .btn {
+        margin-top: 0;
+      }
+
+      .template-search .active-facets-mobile {
+        margin-top: 30px;
+      }
+
+      .template-search .active-facets-mobile a.active-facets__button {
+        color: var(--filter-text-color);
+        font-size: var(--filter-body-font-size-12-em);
+        min-height: 0;
+        min-width: 0;
+        padding: .5rem 1rem;
+        margin: 0 0 1rem 1rem;
+      }
+
+      .template-search .result-type-heading {
+        display: none;
+      }
+
+      .template-search .result-type-wrapper {
+        padding: 0;
+      }
+
+      .template-search .btn.mobile-facets__open {
+        margin-bottom: 30px;
+      }
+
+      .template-search .result-type-selector {
+        margin-bottom: 0;
+      }
+
+      .desktop-btn-text {
+        display: none;
+      }
+
+      .template-search .section-search-grid {
+        display: flex;
+        flex-direction: column;
+      }
+    }
+
+    input[data-swatch="true"]:checked + div.filter-swatch .filter-swatch--color {
+      outline: 1px solid var(--text-color);
+      outline-offset: 3px;
+    }
+
+    a[data-swatch="true"] div.color-icon {
+      width: var(--inline-icon-size);
+      height: var(--inline-icon-size);
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+    }
+    
+</style>
+
+<!-- /templates/search.json -->
+{% comment %}
+
+  To return only products or pages in results:
+    - http://docs.shopify.com/manual/configuration/store-customization/return-only-product-in-storefront-search-results
+    - Or manually add type=product or type=page to the search URL as a parameter
+
+{% endcomment %}
+
+{% comment %}
+  Check to enforce respond.js
+{% endcomment %}
+{% assign respond_js_secret_key = shop.domain | md5 %}
+{% unless search.terms == respond_js_secret_key %}
+{% assign color_langs = 'color,colour,couleur,colore,farbe,색,色,färg,farve' | split: ',' | join: ' ' %}
+
+{% capture filters %}
+  <div class="facets__wrapper">
+    {%- unless search.filters == empty or request.design_mode -%}
+      <p class="facets__heading label-font">{{ 'sections.collection_template.filter_by_label' | t }}</p>
+    {%- endunless -%}
+
+    {% if request.design_mode %}
+      {% if search.performed %}
+        <p class="facets__heading label-font">{{ 'sections.collection_template.filter_by_label' | t }}</p>
+      {% else %}
+        <p class="facets__heading label-font">{{ 'sections.collection_template.filter_by_label' | t }}</p>
+        <p class="facets__heading_placeholder">Perform a search or save your changes to display the filter options</p>
+      {% endif %}
+    {% endif %}
+
+    {%- for filter in search.filters -%}
+      {%- assign total_active_values = total_active_values | plus: filter.active_values.size -%}
+      {% case filter.type %}
+      {% when 'boolean' or 'list' %}
+        {% liquid 
+          assign isColor = false
+          assign file_extension = 'png'
+          assign downcased_label = filter.label | downcase
+          if color_langs contains downcased_label
+            assign isColor = true
+          endif
+
+          case filter.presentation
+            when 'swatch' or 'image'
+              assign is_filter_swatch = true
+            else
+              assign is_filter_swatch = false
+          endcase
+        %}
+
+        <details class="disclosure-has-popup facets__disclosure js-filter" data-index="{{ forloop.index }}">
+          <summary class="facets__summary">
+            <div data-filter-update="count__bubble-{{ filter.label | escape | handleize }}-{{ forloop.index }}" class="inline-icon--wrapper dropdown-icon">
+              <span>{{ filter.label | escape }}</span>
+              <span class="count-bubble">{%- if filter.active_values.size > 0 -%}{{ filter.active_values.size }}{%- endif -%}</span>
+              {{ icon_caret }}
+            </div>
+          </summary>
+          <div data-filter-update="facets__selected-{{ filter.label | escape | handleize }}-{{ forloop.index }}" class="facets__display{% if is_filter_swatch %} is-filter-swatch{% endif %}">
+            <div class="facets__header text-inline-link-animated">
+              <span class="facets__selected">{{ 'sections.collection_template.filters_selected' | t: count: filter.active_values.size }}</span>
+              <a aria-label="{{ 'general.accessibility.clear_all_filters' | t }}" href="{{ filter.url_to_remove }}" class="facets__reset link underlined-link js-facet-remove" >{{ 'sections.collection_template.reset' | t }}</a>
+            </div>
+
+            {% liquid 
+              if filter.presentation == 'swatch'
+                assign filter_swatch_class = 'swatch-type-color'
+              elsif filter.presentation == 'image'
+                assign filter_swatch_class = 'swatch-type-image'
+              endif
+            %}
+
+            <ul 
+              class="facets__list list-unstyled{% if section.settings.show_swatch_filter_labels %} swatch-labels--enabled{% endif %} {{ filter_swatch_class }}" 
+              role="list"
+            >
+              {%- for value in filter.values -%}
+                {% liquid 
+                  assign image_url = value.label | handle | append: '.' | append: file_extension | asset_url
+                  assign has_image_swatch = true
+
+                  assign filter_swatch_is_image = false
+                  assign swatch_has_image = false
+
+                  if filter.presentation == 'image'
+                    assign filter_swatch_is_image = true
+                    assign filter_swatch_value = value.image
+                    if value.image != blank
+                      assign filter_swatch_type = 'image'
+                    else
+                      assign filter_swatch_type = ''
+                    endif
+                  elsif filter.presentation == 'swatch'
+                    if value.swatch.image != blank or value.swatch.color != blank
+                      assign filter_swatch_type = 'color'
+                    else
+                      assign filter_swatch_type = ''
+                    endif
+                    
+                    if value.swatch.image != blank
+                      assign swatch_has_image = true
+                      assign filter_swatch_value = value.swatch.image
+                    else
+                      assign filter_swatch_value = value.swatch.color
+                    endif
+                  else
+                    assign filter_swatch_type = ''
+                    assign filter_swatch_value = ''
+                  endif
+                %}
+                <li data-filter-update="facets__item-{{ filter.label | escape | handleize }}-{{ forloop.index }}" class="list-menu__item facets__item">
+                  <label for="Filter-{{ filter.label | escape }}-{{ forloop.index }}" class="facet-checkbox inline-icon--wrapper wrap-focus{% if value.count == 0 and value.active == false %} facet-checkbox--disabled{% endif %}{% if filter_swatch_is_image %} filter-swatch-style--image{% endif %}">
+                    <input type="checkbox"
+                      name="{{ value.param_name }}"
+                      value="{{ value.value }}"
+                      id="Filter-{{ filter.label | escape }}-{{ forloop.index }}"
+                      {% if value.active %}checked{% endif %}
+                      {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                      {% if isColor %}data-swatch="true"{% endif %}
+                    >
+
+                    {% if is_filter_swatch %}
+                      {% render 'filter-swatch',
+                        type: filter_swatch_type,
+                        value: filter_swatch_value,
+                        show_swatch_label: section.settings.show_swatch_filter_labels,
+                        swatch_label: value.label,
+                        swatch_has_image: swatch_has_image
+                      %}
+                    {% else %}
+                      {% unless isColor %}
+                        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                          <rect width="16" height="16" stroke="currentColor" fill="none" stroke-width="1"></rect>
+                        </svg>
+
+                        {% render 'theme-icon' with icon, icon: 'checkmark', iconSize: 14, iconClasses: 'icon icon-checkmark', iconAttributes: 'aria-hidden="true" focusable="false"' %}
+                      {% else %}
+                        <div
+                          aria-hidden="true" 
+                          focusable="false"
+                          class="filter-swatch"
+                        >
+                          <div 
+                            class="filter-swatch--color" 
+                            {% if isColor %}style="{% if has_image_swatch %}background-image: url({{ image_url }}); background-size: cover;{% endif %} background-color: {{ value.label }};"{% endif %}
+                          >
+                            <span class="color-option-sold-out color-option-sold-out-background"></span>
+                            <span class="color-option-sold-out color-option-sold-out-foreground"></span>
+                          </div>
+                        </div>
+                      {% endunless %}
+                      {{ value.label | escape }} ({{ value.count }})
+                    {% endif %}
+                  </label>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        </details>
+      {% when 'price_range' %}
+        {% liquid
+          assign currencies_using_comma_decimals = 'ANG,ARS,BRL,BYN,BYR,CLF,CLP,COP,CRC,CZK,DKK,EUR,HRK,HUF,IDR,ISK,MZN,NOK,PLN,RON,RUB,SEK,TRY,UYU,VES,VND' | split: ','
+          assign uses_comma_decimals = false
+          if currencies_using_comma_decimals contains cart.currency.iso_code
+            assign uses_comma_decimals = true
+          endif
+        %}
+        <details class="disclosure-has-popup facets__disclosure js-filter" data-index="{{ forloop.index }}">
+          <summary class="facets__summary">
+            <div data-filter-update="price-count__bubble-{{ filter.label | escape | handleize }}-{{ forloop.index }}" class="inline-icon--wrapper dropdown-icon">
+              <span>{{ filter.label | escape }}</span>
+              <span class="count-bubble{%- if filter.min_value.value or filter.max_value.value -%}{{ filter.active_values.size }} count-bubble--dot{% endif %}"></span>
+              {{ icon_caret }}
+            </div>
+          </summary>
+          <div class="facets__display">
+            <div data-filter-update="price-facets__selected-{{ filter.label | escape | handleize }}-{{ forloop.index }}" class="facets__header text-inline-link-animated">
+              {%- assign max_price_amount = filter.range_max | money | escape -%}
+              <span class="facets__selected">{{ "sections.collection_template.max_price" | t: price: max_price_amount }}</span>
+              <a aria-label="{{ 'general.accessibility.clear_all_filters' | t }}" href="{{ filter.url_to_remove }}" class="facets__reset link underlined-link price-filter-reset js-facet-remove" >{{ 'sections.collection_template.reset' | t }}</a>
+            </div>
+            <price-range-selector class="facets__price">
+              {% liquid 
+                assign min_price_input_name = filter.min_value.param_name
+                assign max_price_input_name = filter.max_value.param_name
+              %}
+
+              <div class="field field--price">
+                <label class="field__label" for="Search-In-Modal">{{ 'sections.collection_template.from' | t }}</label>
+                <span class="field__currency">{{ cart.currency.symbol }}</span>
+                <input 
+                  class="field__input"
+                  data-price-range-min
+                  id="Price-Filter-{{ filter.label | escape }}-{{ forloop.index }}"
+                  name="{{ min_price_input_name }}"
+                  {%- if filter.min_value.value -%}
+                    value="{{ filter.min_value.value | money_without_currency }}"
+                  {%- endif -%}
+                  type="text"
+                  inputmode="decimal"
+                  placeholder="0"
+                  data-pattern="\d| |,|\."
+                  data-min="0"
+                  data-max="{{ filter.range_max | money_without_currency }}">
+                </input>
+              </div>
+              <div class="field field--price">
+                <label class="field__label" for="Search-In-Modal">{{ 'sections.collection_template.to' | t }}</label>
+                <span class="field__currency">{{ cart.currency.symbol }}</span>
+                <input 
+                  class="field__input"
+                  data-price-range-max
+                  id="Price-Filter-{{ filter.label | escape }}-{{ forloop.index }}"
+                  name="{{ max_price_input_name }}"
+                  {%- if filter.max_value.value -%}
+                    value="{{ filter.max_value.value | money_without_currency }}"
+                  {%- endif -%}
+                  type="text"
+                  inputmode="decimal"
+                  placeholder="{{ filter.range_max | money_without_currency }}"
+                  data-pattern="\d| |,|\."
+                  data-min="0"
+                  data-max="{{ filter.range_max | money_without_currency }}">
+                </input>
+              </div>
+            </price-range-selector>
+          </div>
+        </details>
+      {% endcase %}
+    {%- endfor -%}
+  </div>
+{% endcapture %}
+
+{% capture filters_mobile %}
+  <div class="facets__wrapper">
+    {%- unless search.filters == empty or request.design_mode -%}
+      <p class="facets__heading label-font">{{ 'sections.collection_template.filter_by_label' | t }}</p>
+    {%- endunless -%}
+
+    {% if request.design_mode %}
+      {% if search.performed %}
+        <p class="facets__heading label-font">{{ 'sections.collection_template.filter_by_label' | t }}</p>
+      {% else %}
+        <p class="facets__heading label-font">{{ 'sections.collection_template.filter_by_label' | t }}</p>
+        <p class="facets__heading_placeholder">Perform a search or save your changes to display the filter options</p>
+      {% endif %}
+    {% endif %}
+
+    {%- for filter in search.filters -%}
+      {%- assign total_active_values = total_active_values | plus: filter.active_values.size -%}
+      {% case filter.type %}
+      {% when 'boolean' or 'list' %}
+        {% liquid 
+          assign isColor = false
+          assign file_extension = 'png'
+          assign downcased_label = filter.label | downcase
+          if color_langs contains downcased_label
+            assign isColor = true
+          endif
+
+          case filter.presentation
+            when 'swatch' or 'image'
+              assign is_filter_swatch = true
+            else
+              assign is_filter_swatch = false
+          endcase
+        %}
+
+        <details class="disclosure-has-popup facets__disclosure js-filter" data-index="{{ forloop.index }}">
+          <summary class="facets__summary">
+            <div data-filter-update="mobile-count__bubble-{{ filter.label | escape | handleize }}-{{ forloop.index }}" class="inline-icon--wrapper dropdown-icon">
+              <span>{{ filter.label | escape }}</span>
+              <span class="count-bubble">{%- if filter.active_values.size > 0 -%}{{ filter.active_values.size }}{%- endif -%}</span>
+              {{ icon_caret }}
+            </div>
+          </summary>
+          <div data-filter-update="mobile-facets__selected-{{ filter.label | escape | handleize }}-{{ forloop.index }}" class="facets__display{% if is_filter_swatch %} is-filter-swatch{% endif %}">
+            <div class="facets__header text-inline-link-animated">
+              <span class="facets__selected">{{ 'sections.collection_template.filters_selected' | t: count: filter.active_values.size }}</span>
+              <a aria-label="{{ 'general.accessibility.clear_all_filters' | t }}" href="{{ filter.url_to_remove }}" class="facets__reset link underlined-link js-facet-remove" >{{ 'sections.collection_template.reset' | t }}</a>
+            </div>
+
+            {% liquid 
+              if filter.presentation == 'swatch'
+                assign filter_swatch_class = 'swatch-type-color'
+              elsif filter.presentation == 'image'
+                assign filter_swatch_class = 'swatch-type-image'
+              endif
+            %}
+
+            <ul 
+              class="facets__list list-unstyled{% if section.settings.show_swatch_filter_labels %} swatch-labels--enabled{% endif %} {{ filter_swatch_class }}" 
+              role="list"
+            >
+              {%- for value in filter.values -%}
+                {% liquid 
+                  assign image_url = value.label | handle | append: '.' | append: file_extension | asset_url
+                  assign has_image_swatch = true
+
+                  assign filter_swatch_is_image = false
+                  assign swatch_has_image = false
+
+                  if filter.presentation == 'image'
+                    assign filter_swatch_is_image = true
+                    assign filter_swatch_value = value.image
+                    if value.image != blank
+                      assign filter_swatch_type = 'image'
+                    else
+                      assign filter_swatch_type = ''
+                    endif
+                  elsif filter.presentation == 'swatch'
+                    if value.swatch.image != blank or value.swatch.color != blank
+                      assign filter_swatch_type = 'color'
+                    else
+                      assign filter_swatch_type = ''
+                    endif
+                    
+                    if value.swatch.image != blank
+                      assign swatch_has_image = true
+                      assign filter_swatch_value = value.swatch.image
+                    else
+                      assign filter_swatch_value = value.swatch.color
+                    endif
+                  else
+                    assign filter_swatch_type = ''
+                    assign filter_swatch_value = ''
+                  endif
+                %}
+                <li data-filter-update="mobile-facets__item-{{ filter.label | escape | handleize }}-{{ forloop.index }}" class="list-menu__item facets__item">
+                  <label for="Filter-{{ filter.label | escape }}-{{ forloop.index }}" class="facet-checkbox inline-icon--wrapper wrap-focus{% if value.count == 0 and value.active == false %} facet-checkbox--disabled{% endif %}{% if filter_swatch_is_image %} filter-swatch-style--image{% endif %}">
+                    <input type="checkbox"
+                      name="{{ value.param_name }}"
+                      value="{{ value.value }}"
+                      id="Filter-{{ filter.label | escape }}-{{ forloop.index }}"
+                      {% if value.active %}checked{% endif %}
+                      {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                      {% if isColor %}data-swatch="true"{% endif %}
+                    >
+
+                    {% if is_filter_swatch %}
+                      {% render 'filter-swatch',
+                        type: filter_swatch_type,
+                        value: filter_swatch_value,
+                        show_swatch_label: section.settings.show_swatch_filter_labels,
+                        swatch_label: value.label,
+                        swatch_has_image: swatch_has_image
+                      %}
+                    {% else %}
+                      {% unless isColor %}
+                        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                          <rect width="16" height="16" stroke="currentColor" fill="none" stroke-width="1"></rect>
+                        </svg>
+
+                        {% render 'theme-icon' with icon, icon: 'checkmark', iconSize: 14, iconClasses: 'icon icon-checkmark', iconAttributes: 'aria-hidden="true" focusable="false"' %}
+                      {% else %}
+                        <div
+                          aria-hidden="true" 
+                          focusable="false"
+                          class="filter-swatch"
+                        >
+                          <div 
+                            class="filter-swatch--color" 
+                            {% if isColor %}style="{% if has_image_swatch %}background-image: url({{ image_url }}); background-size: cover; background-position: center center; background-repeat: no-repeat;{% endif %} background-color: {{ value.label }};"{% endif %}
+                          >
+                            <span class="color-option-sold-out color-option-sold-out-background"></span>
+                            <span class="color-option-sold-out color-option-sold-out-foreground"></span>
+                          </div>
+                        </div>
+                      {% endunless %}
+                      {{ value.label | escape }} ({{ value.count }})
+                    {% endif %}
+                  </label>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        </details>
+      {% when 'price_range' %}
+        {% liquid
+          assign currencies_using_comma_decimals = 'ANG,ARS,BRL,BYN,BYR,CLF,CLP,COP,CRC,CZK,DKK,EUR,HRK,HUF,IDR,ISK,MZN,NOK,PLN,RON,RUB,SEK,TRY,UYU,VES,VND' | split: ','
+          assign uses_comma_decimals = false
+          if currencies_using_comma_decimals contains cart.currency.iso_code
+            assign uses_comma_decimals = true
+          endif
+        %}
+        <details class="disclosure-has-popup facets__disclosure js-filter" data-index="{{ forloop.index }}">
+          <summary class="facets__summary">
+            <div data-filter-update="mobile-price-count__bubble-{{ filter.label | escape | handleize }}-{{ forloop.index }}" class="inline-icon--wrapper dropdown-icon">
+              <span>{{ filter.label | escape }}</span>
+              <span class="count-bubble{%- if filter.min_value.value or filter.max_value.value -%}{{ filter.active_values.size }} count-bubble--dot{% endif %}"></span>
+              {{ icon_caret }}
+            </div>
+          </summary>
+          <div class="facets__display">
+            <div data-filter-update="mobile-price-facets__selected-{{ filter.label | escape | handleize }}-{{ forloop.index }}" class="facets__header text-inline-link-animated">
+              {%- assign max_price_amount = filter.range_max | money | escape -%}
+              <span class="facets__selected">{{ "sections.collection_template.max_price" | t: price: max_price_amount }}</span>
+              <a aria-label="{{ 'general.accessibility.clear_all_filters' | t }}" href="{{ filter.url_to_remove }}" class="facets__reset link underlined-link price-filter-reset js-facet-remove" >{{ 'sections.collection_template.reset' | t }}</a>
+            </div>
+            <price-range-selector class="facets__price">
+              {% liquid 
+                assign min_price_input_name = filter.min_value.param_name
+                assign max_price_input_name = filter.max_value.param_name
+              %}
+
+              <div class="field field--price">
+                <label class="field__label" for="Search-In-Modal">{{ 'sections.collection_template.from' | t }}</label>
+                <span class="field__currency">{{ cart.currency.symbol }}</span>
+                <input 
+                  class="field__input"
+                  data-price-range-min
+                  id="Mobile-Price-Filter-{{ filter.label | escape }}-{{ forloop.index }}"
+                  name="{{ min_price_input_name }}"
+                  {%- if filter.min_value.value -%}
+                    value="{{ filter.min_value.value | money_without_currency }}"
+                  {%- endif -%}
+                  type="text"
+                  inputmode="decimal"
+                  placeholder="0"
+                  data-pattern="\d| |,|\."
+                  data-min="0"
+                  data-max="{{ filter.range_max | money_without_currency }}">
+                </input>
+              </div>
+              <div class="field field--price">
+                <label class="field__label" for="Search-In-Modal">{{ 'sections.collection_template.to' | t }}</label>
+                <span class="field__currency">{{ cart.currency.symbol }}</span>
+                <input 
+                  class="field__input"
+                  data-price-range-max
+                  id="Mobile-Price-Filter-{{ filter.label | escape }}-{{ forloop.index }}"
+                  name="{{ max_price_input_name }}"
+                  {%- if filter.max_value.value -%}
+                    value="{{ filter.max_value.value | money_without_currency }}"
+                  {%- endif -%}
+                  type="text"
+                  inputmode="decimal"
+                  placeholder="{{ filter.range_max | money_without_currency }}"
+                  data-pattern="\d| |,|\."
+                  data-min="0"
+                  data-max="{{ filter.range_max | money_without_currency }}">
+                </input>
+              </div>
+            </price-range-selector>
+          </div>
+        </details>
+      {% endcase %}
+    {%- endfor -%}
+  </div>
+{% endcapture %}
+
+{% capture active_facets %}
+  <div data-filter-update="active-facets-desktop" class="active-facets active-facets-desktop">
+    <a aria-label="{{ 'general.accessibility.clear_all_filters' | t }}" href="{{ routes.search_url }}?q={{ search.terms }}&sort_by={{ sort_by }}" class="active-facets__button button button--secondary js-clear-all-filters js-facet-remove" loading="false">
+      <span class="active-facets__button--text">{{ 'sections.collection_template.clear_all' | t }}</span>
+      <div class="active-facets__button--loading-icon hidden">
+        {% render 'theme-icon' with icon, icon: 'circle-notch', iconClasses: 'spin js fa-2x' %}<span class="sr-only">{{ 'collections.paginate.loading' | t }}</span>
+      </div>
+    </a>
+    {%- for filter in search.filters -%}
+      {% liquid 
+        assign isColor = false
+        assign file_extension = 'png'
+        assign downcased_label = filter.label | downcase
+        if color_langs contains downcased_label
+          assign isColor = true
+        endif
+      %}
+      {%- for value in filter.active_values -%}
+        <a aria-label="{{ 'general.accessibility.remove_filter' | t: filter: filter.label | append: ': ' | append: value.label }}" class="active-facets__button button button--tertiary has-active-values js-facet-remove" href="{{ value.url_to_remove }}" {% if isColor %}data-swatch="true"{% endif %} loading="false">
+          <span class="active-facets__button--text inline-icon--wrapper icon--right">
+            {% if filter.type == 'boolean' %}
+              {{ filter.label | escape | append: ': ' }}
+            {% endif %}
+
+            {% if isColor %}
+              {% liquid 
+                assign image_url = value.label | handle | append: '.' | append: file_extension | asset_url
+                assign has_image_swatch = true
+              %}
+
+              <div 
+                aria-hidden="true" 
+                focusable="false"
+                class="color-icon"
+                {% if isColor %}style="{% if has_image_swatch %}background-image: url({{ image_url }}); background-size: cover; background-position: center center; background-repeat: no-repeat;{% endif %} background-color: {{ value.label }};"{% endif %}
+              >
+              </div>
+            {% endif %}
+
+            {{ value.label | escape }}
+            {{ icon_close }}
+          </span>
+          <div class="active-facets__button--loading-icon hidden">
+            {% render 'theme-icon' with icon, icon: 'circle-notch', iconClasses: 'spin js fa-2x' %}<span class="sr-only">{{ 'collections.paginate.loading' | t }}</span>
+          </div>
+        </a>
+      {%- endfor -%}
+      {% if filter.type == "price_range" %}
+        {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+          {% assign filter_min_value = filter.min_value.value | money %}
+          {% assign filter_max_value = filter.max_value.value | money %}
+          {% assign filter_aria_label = filter.label | append: ': ' | append: filter_min_value | append: ' - ' | append: filter_max_value %}
+          <a aria-label="{{ 'general.accessibility.remove_filter' | t: filter: filter_aria_label }}" class="active-facets__button button button--tertiary price-filter-reset js-facet-remove" href="{{ filter.url_to_remove }}" loading="false">
+            <span class="active-facets__button--text inline-icon--wrapper icon--right">
+              {%- if filter.min_value.value -%}{{ filter.min_value.value | money }}{%- else -%}{{ 0 | money }}{%- endif -%}-{%- if filter.max_value.value -%}{{ filter.max_value.value | money }}{%- else -%}{{ filter.range_max | money }}{%- endif -%}
+              {{ icon_close }}
+            </span>
+            <div class="active-facets__button--loading-icon hidden">
+              {% render 'theme-icon' with icon, icon: 'circle-notch', iconClasses: 'spin js fa-2x' %}<span class="sr-only">{{ 'collections.paginate.loading' | t }}</span>
+            </div>
+          </a>
+        {%- endif -%}
+      {% endif %}
+    {%- endfor -%}
+  </div>
+{% endcapture %}
+
+  {% comment %}
+    Avoid accessing search.results before the opening paginate tag.
+    If you do, the pagination of results will be broken.
+  {% endcomment %}
+  {% paginate search.results by search.results_count %}
+
+    <div
+      class="wrapper-spacing--v--template wrapper-spacing--h main-content page-main--wrapper"
+      data-wetheme-section-type="template--search"
+      data-wetheme-section-id="{{ section.id }}"
+    >
+      <div class="width--content">
+        <div class="search--header">
+          <input type="hidden" name="type" value="article,product,page" />
+          <div class="template-title--wrapper">
+            {% if search.performed %}
+              {% if search.results_count == 0 %}
+                <h1 class="page--title template-title">{{ 'general.search.no_results_html' | t: terms: search.terms }}</h1>
+              {% else %}
+                <h1 class="page--title template-title">{{ 'general.search.results_for_html' | t: terms: search.terms }}</h1>
+              {% endif %}
+            {% else %}
+              <h1 class="page--title template-title">{{ 'general.search.title' | t }}</h1>
+            {% endif %}
+          </div>
+
+          {% render 'search-bar' %}
+        </div>
+
+        {% if search.performed and search.results_count > 0 %}
+          <div class="search-wrapper section-search-grid">
+            {% if search.results_count > 0 %}
+              <div>
+                {%- assign sort_by = search.sort_by | default: search.default_sort_by -%}
+              
+                <div class="collection-filters collection-filters__{% if section.settings.desktop_position == 'sidebar' %}sidebar{% else %}topbar{% endif %}" id="main-collection-filters" data-id="{{ section.id }}">
+              
+                  {%- unless search.filters == empty or request.design_mode -%}
+                    {% unless section.settings.enable_filtering == false and section.settings.enable_sorting == false %}
+                      <button type="button" class="btn mobile-facets__open" data-drawer-open-btn>
+                        {% if section.settings.enable_filtering and section.settings.enable_sorting %}
+                          {{ 'sections.collection_template.filter_and_sort' | t }}
+                        {% elsif section.settings.enable_filtering and section.settings.enable_sorting == false %}
+                          {{ 'sections.collection_template.filter_button' | t }}
+                        {% else %}
+                          {{ 'sections.collection_template.sort_button' | t }}
+                        {% endif %}
+                      </button>
+                    {% endunless %}
+                  {% endunless %}
+              
+                  {% if request.design_mode %}
+                    {% unless section.settings.enable_filtering == false and section.settings.enable_sorting == false %}
+                      {% if search.performed %}
+                        <button type="button" class="btn mobile-facets__open" data-drawer-open-btn>
+                          {% if section.settings.enable_filtering and section.settings.enable_sorting %}
+                            {{ 'sections.collection_template.filter_and_sort' | t }}
+                          {% elsif section.settings.enable_filtering and section.settings.enable_sorting == false %}
+                            {{ 'sections.collection_template.filter_button' | t }}
+                          {% else %}
+                            {{ 'sections.collection_template.sort_button' | t }}
+                          {% endif %}
+                        </button>
+                      {% else %}
+                        <p class="facets__heading_placeholder-mobile">Perform a search or save your changes to display the filter options</p>
+                      {% endif %}
+                    {% endunless %}
+                  {% endif %}
+
+                  {% capture results_type %}
+                    {% if search.results_count > 0 or request.design_mode %}
+                      {% assign product_count = 0 %}
+                      {% assign article_count = 0 %}
+                      {% assign page_count = 0 %}
+                      {%- for result in search.results -%}
+                        {%- comment %}<locksmith:7970>{% endcomment -%}
+                          {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: result, subject_parent: search, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+                        {%- comment %}</locksmith:7970>{% endcomment -%}
+                        {% if result.object_type == 'product' and result.tags contains 'hide-search' %}
+  {% continue %}
+{% endif %}
+                        {% assign total = total | plus: 1 %}
+                        {% case result.object_type %}
+                        {% when 'product' %}
+                          {% assign product_count = product_count | plus: 1 %}
+                        {% when 'article' %}
+                          {% assign article_count = article_count | plus: 1 %}
+                        {% when 'page' %}
+                          {% assign page_count = page_count | plus: 1 %}
+                        {% endcase %}
+                      {%- endfor -%}
+                      {% assign types = search.types | reverse %}
+                      <div class="result-type-wrapper">
+                        <p class="facets__heading result-type-heading label-font">Result Type</p>
+                        <details class="disclosure-has-popup facets__disclosure result-type-selector">
+                          <summary class="facets__summary">
+                            <div class="inline-icon--wrapper dropdown-icon">
+                              <span class="desktop-btn-text">Select a type</span>
+                              <span class="mobile-btn-text">Result type</span>
+                              {{ icon_caret }}
+                            </div>
+                          </summary>
+                          <div class="facets__display">
+                            <page-type-selector>
+                              <ul class="facets__list list-unstyled" role="list" data-page-type-selector>
+                                {% for type in types %}
+                                  {% case type %}
+                                    {% when 'product' %}
+                                      {% assign count = product_count %}
+                                    {% when 'article' %}
+                                      {% assign count = article_count %}
+                                    {% when 'page' %}
+                                      {% assign count = page_count %}
+                                  {% endcase %}
+                                  <li class="list-menu__item facets__item">
+                                    <label for="Filter-{{ type }}" class="facet-checkbox inline-icon--wrapper wrap-focus{% if count == 0 %} facet-checkbox--disabled{% endif %}">
+                                      <input type="checkbox"
+                                        name="{{ type }}"
+                                        id="Filter-{{ type }}"
+                                        value="{{ type }}"
+                                        {% if count == 0 %}disabled{% endif %}
+                                      >
+                                      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                                        <rect width="16" height="16" stroke="currentColor" fill="none" stroke-width="1"></rect>
+                                      </svg>
+              
+                                      {% render 'theme-icon' with icon, icon: 'checkmark', iconSize: 14, iconClasses: 'icon icon-checkmark', iconAttributes: 'aria-hidden="true" focusable="false"' %}
+                                    {{ type | capitalize }} ({{ count }})</label>
+                                  </li>
+                                {% endfor %}
+                              </ul>
+                            </page-type-selector>
+                          </div>
+                        </details>
+                      </div>
+                    {% endif %}
+                  {% endcapture %}
+
+                  {% if section.settings.desktop_position == 'sidebar' %}
+                    {{ results_type }}
+                  {% endif %}
+              
+                  {%- assign total_active_values = 0 -%}
+                  {% unless section.settings.enable_filtering == false and section.settings.enable_sorting == false %}
+                    <collection-filtering-form class="facets" data-filter-form data-button-aria-label="{{ 'sections.collection_template.filter_and_sort' | t }}">
+                      <form id="CollectionFiltersForm" class="facets__form" inert>
+
+                        {%- if section.settings.enable_filtering == true or section.settings.enable_sorting == true -%}
+                          {% if section.settings.enable_sorting == true %}
+                            <input id="sort_by_input" type="hidden" name="sort_by" value="">
+                          {% endif %}
+
+                          <div class="drawer__close js-drawer-close">
+                            <button type="button" aria-label="{{ 'general.accessibility.dismiss.close' | t }}" class="mobile-menu--close-btn filter-drawer-btn icon-fallback-text standalone-icon--wrapper" data-drawer-close-btn>
+                              <span class="fallback-text">{{ 'general.accessibility.dismiss.close' | t }}</span>
+                              {% render 'theme-icon' with icon, icon: 'close', iconSize: 20 %}
+                            </button>
+                          </div>
+
+                          <input type="hidden" name="type" id="page-type-input" value="article,product,page">
+              
+                          {% for i in (1..2) %}
+                            {% liquid 
+                              capture device
+                                cycle 'desktop', 'mobile'
+                              endcapture
+                            %}
+
+                            {% capture sorting %}
+                              <div class="collection-filters__item sorting">
+                                <div class="collection-filters__field">
+                                  <label class="collection-filters__label label-font" for="SortBy{{ device }}">{{ 'sections.collection_template.sort_by_label' | t }}</label>
+                                  <div class="select inline-icon--wrapper dropdown-icon">
+                                    {%- assign sort_by = search.sort_by | default: search.default_sort_by -%}
+                                    <select name="sort_by{{ device }}" class="select__select collection-filters__sort" id="SortBy{{ device }}" aria-describedby="a11y-refresh-page-message">
+                                      {%- for option in search.sort_options -%}
+                                        <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected="selected"{% endif %}>{{ option.name | escape }}</option>
+                                      {%- endfor -%}
+                                    </select>
+                                    {{ icon_caret }}
+                                  </div>
+                                </div>
+                              </div>
+                            {% endcapture %}
+            
+                            {% if device == 'desktop' %}
+                              <div class="facets__form-inner desktop">
+                                {% if section.settings.desktop_position == 'sidebar' %}
+                                  {% if section.settings.enable_sorting == true %}
+                                    {{ sorting }}
+                                  {% endif %}
+                
+                                  {% if section.settings.enable_filtering == true %}
+                                    {{ filters }}
+                                    {{ active_facets }}
+                                  {% endif %}
+                                {% else %}
+                                  {% if section.settings.enable_filtering == true %}
+                                    {{ filters }}
+                                  {% endif %}
+                
+                                  {% if section.settings.enable_sorting == true %}
+                                    {{ sorting }}
+                                  {% endif %}
+                
+                                  {% if section.settings.enable_filtering == true %}
+                                    {{ active_facets }}
+                                  {% endif %}
+                                {% endif %}
+                              </div>
+                            {% endif %}
+                          
+                            {% if device == 'mobile' %}
+                              <div class="facets__form-inner mobile">
+                                {% if section.settings.enable_sorting == true %}
+                                  {{ sorting }}
+                                {% endif %}
+                
+                                {% if section.settings.enable_filtering == true %}
+                                  {{ filters_mobile }}
+                                  {{ active_facets }}
+                                {% endif %}
+                              </div>
+                            {% endif %}
+                          {% endfor %}
+                        {% endif %}
+                      </form>
+                    </collection-filtering-form>
+                  {% endunless %}
+
+                  <div class="filtering-drawer-overlay" data-filtering-drawer-overlay></div>
+              
+                  {% if section.settings.desktop_position == 'topbar' %}
+                    {{ results_type }}
+                  {% endif %}
+                </div>
+              
+                <div>
+                  <div data-filter-update="active-facets-mobile" class="active-facets active-facets-mobile">
+                    <a aria-label="{{ 'general.accessibility.clear_all_filters' | t }}" href="{{ routes.search_url }}?q={{ search.terms }}&sort_by={{ sort_by }}" class="active-facets__button button button--secondary js-clear-all-filters js-facet-remove" loading="false">
+                      <span class="active-facets__button--text">{{ 'sections.collection_template.clear_all' | t }}</span>
+                      <div class="active-facets__button--loading-icon hidden">
+                        {% render 'theme-icon' with icon, icon: 'circle-notch', iconClasses: 'spin js fa-2x' %}<span class="sr-only">{{ 'collections.paginate.loading' | t }}</span>
+                      </div>
+                    </a>
+              
+                    {%- for filter in search.filters -%}
+                      {% liquid 
+                        assign isColor = false
+                        assign file_extension = 'png'
+                        assign downcased_label = filter.label | downcase
+                        if color_langs contains downcased_label
+                          assign isColor = true
+                        endif
+                      %}
+
+                      {%- for value in filter.active_values -%}
+                        <a aria-label="{{ 'general.accessibility.remove_filter' | t: filter: filter.label | append: ': ' | append: value.label }}" class="active-facets__button button button--tertiary js-facet-remove" href="{{ value.url_to_remove }}" {% if isColor %}data-swatch="true"{% endif %} loading="false">
+                          <span class="active-facets__button--text inline-icon--wrapper icon--right">
+                            {% if filter.type == 'boolean' %}
+                              {{ filter.label | escape | append: ': ' }}
+                            {% endif %}
+
+                            {% if isColor %}
+                              {% liquid 
+                                assign image_url = value.label | handle | append: '.' | append: file_extension | asset_url
+                                assign has_image_swatch = true
+                              %}
+
+                              <div 
+                                aria-hidden="true" 
+                                focusable="false"
+                                class="color-icon"
+                                {% if isColor %}style="{% if has_image_swatch %}background-image: url({{ image_url }}); background-size: cover;{% endif %} background-color: {{ value.label }};"{% endif %}
+                              >
+                              </div>
+                            {% endif %}
+
+                            {{ value.label | escape }}
+                            {{ icon_close }}
+                          </span>
+                          <div class="active-facets__button--loading-icon hidden">
+                            {% render 'theme-icon' with icon, icon: 'circle-notch', iconClasses: 'spin js fa-2x' %}<span class="sr-only">{{ 'collections.paginate.loading' | t }}</span>
+                          </div>
+                        </a>
+                      {%- endfor -%}
+          
+                      {% if filter.type == "price_range" %}
+                        {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+                          {% assign filter_min_value = filter.min_value.value | money %}
+                          {% assign filter_max_value = filter.max_value.value | money %}
+                          {% assign filter_aria_label = filter.label | append: ': ' | append: filter_min_value | append: ' - ' | append: filter_max_value %}
+                          <a aria-label="{{ 'general.accessibility.remove_filter' | t: filter: filter_aria_label }}" class="active-facets__button button button--tertiary price-filter-reset js-facet-remove" href="{{ filter.url_to_remove }}" loading="false">
+                            <span class="active-facets__button--text inline-icon--wrapper icon--right">
+                              {%- if filter.min_value.value -%}{{ filter.min_value.value | money }}{%- else -%}{{ 0 | money }}{%- endif -%}-{%- if filter.max_value.value -%}{{ filter.max_value.value | money }}{%- else -%}{{ filter.range_max | money }}{%- endif -%}
+                              {{ icon_close }}
+                            </span>
+                            <div class="active-facets__button--loading-icon hidden">
+                              {% render 'theme-icon' with icon, icon: 'circle-notch', iconClasses: 'spin js fa-2x' %}<span class="sr-only">{{ 'collections.paginate.loading' | t }}</span>
+                            </div>
+                          </a>
+                        {%- endif -%}
+                      {% endif %}
+                    {%- endfor -%}
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+
+            {% assign desktop_results_per_row = section.settings.desktop-results-per-row %}
+            {% assign mobile_results_per_row = section.settings.mobile-results-per-row %}
+
+            {% case desktop_results_per_row %}
+              {% when 2 %}
+                {% assign desktop_item_width = 'large--one-half' %}
+              {% when 3 %}
+                {% assign desktop_item_width = 'large--one-third' %}
+              {% when 4 %}
+                {% assign desktop_item_width = 'large--one-quarter' %}
+              {% when 5 %}
+                {% assign desktop_item_width = 'large--one-fifth' %}
+              {% when 6 %}
+                {% assign desktop_item_width = 'large--one-sixth' %}
+            {% endcase %}
+
+            {% assign tablet_item_width = 'medium--one-half' %}
+
+            {% case mobile_results_per_row %}
+              {% when "1" %}
+                {% assign mobile_item_width = 'small--one-whole' %}
+              {% when "2" %}
+                {% assign mobile_item_width = 'small--one-half' %}
+            {% endcase %}
+
+            {%- assign grid_item_width = desktop_item_width | append: ' ' | append: tablet_item_width | append: ' ' | append: mobile_item_width -%}
+
+              <div id="CollectionProductGrid">
+
+                <div class="collection-style--grid">
+                  <div class="collection-main-body grid-uniform">
+
+                    <input type="hidden" id="grid_item_width_classes" value="{{ grid_item_width }}" />
+
+                    <div
+                      class="collection-main-body-inner product-grid--wrapper"
+                      data-grid-id="{{ section.id }}"
+                      id="template--collection"
+                    >
+                     {%- comment %}<locksmith:7dbc>{% endcomment -%}
+                       {%- assign locksmith_3fe0_forloop__size = 0 %}{% for item in search.results %}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: item, subject_parent: search, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_3fe0_forloop__size = locksmith_3fe0_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_3fe0_forloop__index = nil -%}
+                     {%- comment %}</locksmith:7dbc>{% endcomment -%}
+                     {% for item in search.results %}
+  {%- comment %}<locksmith:f84f>{% endcomment -%}
+    {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: item, subject_parent: search, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_3fe0_forloop__index == nil %}{% assign locksmith_3fe0_forloop__index = 1 %}{% assign locksmith_3fe0_forloop__index0 = 0 %}{% else %}{% assign locksmith_3fe0_forloop__index = locksmith_3fe0_forloop__index | plus: 1 %}{% assign locksmith_3fe0_forloop__index0 = locksmith_3fe0_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_3fe0_forloop__index == 1 %}{% assign locksmith_3fe0_forloop__first = true %}{% else %}{% assign locksmith_3fe0_forloop__first = false %}{% endif %}{% if locksmith_3fe0_forloop__index == locksmith_3fe0_forloop__size %}{% assign locksmith_3fe0_forloop__last = true %}{% else %}{% assign locksmith_3fe0_forloop__last = false %}{% endif %}{% assign locksmith_3fe0_forloop__rindex = locksmith_3fe0_forloop__size | minus: locksmith_3fe0_forloop__index | minus: 1 %}{% assign locksmith_3fe0_forloop__rindex0 = locksmith_3fe0_forloop__size | minus: locksmith_3fe0_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
+  {%- comment %}</locksmith:f84f>{% endcomment -%}
+  {% if item.object_type == 'product' and item.metafields.custom.hide_products_from_shopify_search_seo_hidden %}
+    {% continue %}
+  {% endif %}
+
+  {%- comment -%} existing search result code starts below {%- endcomment -%}
+
+
+                        <div class="grid__item {{ grid_item_width }} show-on-scroll">
+                          {%- liquid
+                            assign loading = 'lazy'
+                            if locksmith_3fe0_forloop__index <= desktop_results_per_row
+                              assign loading = 'eager'
+                            endif
+
+                            assign animate_order = locksmith_3fe0_forloop__index | modulo: desktop_results_per_row
+                            if animate_order == 0
+                              assign animate_order = desktop_results_per_row
+                            endif
+                            assign badge_anim_order = animate_order | plus: 2
+
+                            assign animate_order_ipad = locksmith_3fe0_forloop__index | modulo: 2
+                            if animate_order_ipad == 0
+                              assign animate_order_ipad = 2
+                            endif
+                            assign badge_anim_order_ipad = animate_order_ipad | plus: 2
+
+                            assign animate_order_mobile = locksmith_3fe0_forloop__index | modulo: mobile_results_per_row
+                            if animate_order_mobile == 0
+                              assign animate_order_mobile = mobile_results_per_row
+                            endif
+                            assign badge_anim_order_mobile = animate_order_mobile | plus: 2
+                          -%}
+                          {% if item.object_type == 'product' %}
+                            {% render 'grid-view-item', product: item, collection: null, enable_badges: settings.show_badges, grid_count_desktop: desktop_results_per_row, grid_count_mobile: mobile_results_per_row, loading: loading, badge_anim_order: badge_anim_order, badge_anim_order_ipad: badge_anim_order_ipad, badge_anim_order_mobile: badge_anim_order_mobile, animate: true, animate_order: animate_order, animate_order_ipad: animate_order_ipad, animate_order_mobile: animate_order_mobile %}
+                          {% else %}
+                            <a href="{{ item.url }}" class="grid-item--align-{{ settings.product_card_text_alignment }}">
+                              {% if item.image %}
+                                {%- liquid 
+                                  assign image_stretch = false
+
+                                  assign crop_setting = settings.product-grid
+                                  if crop_setting == "square"
+                                    assign image_crop = "aspect-ratio--square"
+                                    assign image_stretch = true
+                                  elsif crop_setting == "tall"
+                                    assign image_crop = "aspect-ratio--tall"
+                                    assign image_stretch = true
+                                  elsif crop_setting == "wide"
+                                    assign image_crop = "aspect-ratio--wide"
+                                    assign image_stretch = true
+                                  else
+                                    assign image_crop = false
+                                    assign image_stretch = false
+                                  endif
+                                -%}
+                                <div class="grid-item__image">
+                                  {% if image_crop %}<div class="aspect-ratio {{ image_crop }}">{% endif %}
+                                    {% render 'responsive-image' with item.image, allow_stretch: image_stretch, blur: false, loading: loading %}
+                                  {% if image_crop %}</div>{% endif %}
+                                </div>
+                              {% endif %}
+                              <p class="grid-item__title grid-item--font-{{ settings.type_card_title_font }} text-truncate--line">{{ item.title }}</p>
+                              <p class="grid-item__excerpt">{{ item.content | strip_html | truncate: 80 }}</p>
+                            </a>
+                          {% endif %}
+                        </div>
+                      {% endfor %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+  {% endpaginate %}
+
+{% else %}
+  {% render 'respond' %}
+  {% layout none %}
+{% endunless %}
+
+<script src="{{ 'component-filtering.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "t:sections.template--search.name",
+  "tag": "section",
+  "class": "collection-filtering-section spaced-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.template--search.settings.header-0.content"
+    },
+    {
+      "type": "select",
+      "id": "desktop_position",
+      "options": [
+        {
+          "value": "topbar",
+          "label": "t:all.Top_bar"
+        },
+        {
+          "value": "sidebar",
+          "label": "t:all.Sidebar"
+        }
+      ],
+      "default": "topbar",
+      "label": "t:all.Desktop_position"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "default": true,
+      "label": "t:all.Enable_sorting"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "default": true,
+      "label": "t:all.Enable_filtering",
+      "info": "t:all.Customize_filters_admin_menus"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_swatch_filter_labels",
+      "default": true,
+      "label": "t:sections.template--search.settings.show_swatch_filter_labels.label"
+    },
+    {
+      "type": "header",
+      "content": "t:all.Layout"
+    },
+    {
+      "type": "range",
+      "id": "desktop-results-per-row",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "label": "t:all.Results_per_row_on_desktop",
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "mobile-results-per-row",
+      "label": "t:all.Results_per_row_on_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:all.1"
+        },
+        {
+          "value": "2",
+          "label": "t:all.2"
+        }
+      ],
+      "default": "2"
+    }
+  ]
+}
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'theme-icon' with icon: 'chevron_down', iconSize: 16, iconClasses:
+    'icon icon-caret' %}"
+  to: "{% render 'theme-icon' with icon, icon: 'chevron_down', iconSize: 16, iconClasses:
+    'icon icon-caret' %}"
+  position: 104..207
+- from: "{% render 'theme-icon' with icon: 'close', iconSize: 12, iconClasses: 'icon
+    icon-close-small' %}"
+  to: "{% render 'theme-icon' with icon, icon: 'close', iconSize: 12, iconClasses:
+    'icon icon-close-small' %}"
+  position: 253..355
+- from: '{% render ''theme-icon'' with icon: ''checkmark'', iconSize: 14, iconClasses:
+    ''icon icon-checkmark'', iconAttributes: ''aria-hidden="true" focusable="false"''
+    %}'
+  to: '{% render ''theme-icon'' with icon, icon: ''checkmark'', iconSize: 14, iconClasses:
+    ''icon icon-checkmark'', iconAttributes: ''aria-hidden="true" focusable="false"''
+    %}'
+  position: 32211..32371
+- from: '{% render ''theme-icon'' with icon: ''checkmark'', iconSize: 14, iconClasses:
+    ''icon icon-checkmark'', iconAttributes: ''aria-hidden="true" focusable="false"''
+    %}'
+  to: '{% render ''theme-icon'' with icon, icon: ''checkmark'', iconSize: 14, iconClasses:
+    ''icon icon-checkmark'', iconAttributes: ''aria-hidden="true" focusable="false"''
+    %}'
+  position: 43815..43975
+- from: "{% render 'theme-icon' with icon: 'circle-notch', iconClasses: 'spin js fa-2x'
+    %}"
+  to: "{% render 'theme-icon' with icon, icon: 'circle-notch', iconClasses: 'spin
+    js fa-2x' %}"
+  position: 49755..49842
+- from: "{% render 'theme-icon' with icon: 'circle-notch', iconClasses: 'spin js fa-2x'
+    %}"
+  to: "{% render 'theme-icon' with icon, icon: 'circle-notch', iconClasses: 'spin
+    js fa-2x' %}"
+  position: 51630..51717
+- from: "{% render 'theme-icon' with icon: 'circle-notch', iconClasses: 'spin js fa-2x'
+    %}"
+  to: "{% render 'theme-icon' with icon, icon: 'circle-notch', iconClasses: 'spin
+    js fa-2x' %}"
+  position: 52963..53050
+- from: '{% render ''theme-icon'' with icon: ''checkmark'', iconSize: 14, iconClasses:
+    ''icon icon-checkmark'', iconAttributes: ''aria-hidden="true" focusable="false"''
+    %}'
+  to: '{% render ''theme-icon'' with icon, icon: ''checkmark'', iconSize: 14, iconClasses:
+    ''icon icon-checkmark'', iconAttributes: ''aria-hidden="true" focusable="false"''
+    %}'
+  position: 60957..61117
+- from: "{% render 'theme-icon' with icon: 'close', iconSize: 20 %}"
+  to: "{% render 'theme-icon' with icon, icon: 'close', iconSize: 20 %}"
+  position: 62883..62947
+- from: "{% render 'theme-icon' with icon: 'circle-notch', iconClasses: 'spin js fa-2x'
+    %}"
+  to: "{% render 'theme-icon' with icon, icon: 'circle-notch', iconClasses: 'spin
+    js fa-2x' %}"
+  position: 67914..68001
+- from: "{% render 'theme-icon' with icon: 'circle-notch', iconClasses: 'spin js fa-2x'
+    %}"
+  to: "{% render 'theme-icon' with icon, icon: 'circle-notch', iconClasses: 'spin
+    js fa-2x' %}"
+  position: 70281..70368
+- from: "{% render 'theme-icon' with icon: 'circle-notch', iconClasses: 'spin js fa-2x'
+    %}"
+  to: "{% render 'theme-icon' with icon, icon: 'circle-notch', iconClasses: 'spin
+    js fa-2x' %}"
+  position: 71865..71952
+{%- endcomment -%}

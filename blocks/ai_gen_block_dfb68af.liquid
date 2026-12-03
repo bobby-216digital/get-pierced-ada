@@ -1,0 +1,104 @@
+{% doc %}
+  @prompt
+    Create a responsive “How it works” section from scratch with four editable steps.
+    
+    Desktop: Display four equal columns in one row. Center each step’s pink icon above its bold heading and short description, similar to the reference image. Use the theme’s existing heading and body fonts.
+    
+    Mobile: Display a compact vertical timeline. Place numbered pink circles (1–4) on the left, connected by a thin pink line. Place each step’s heading and description on the right. Hide the desktop icons on mobile. Show all four steps without swiping, tapping, or expanding anything.
+    
+    Keep mobile headings at 20px and descriptions at 16px, with approximately 20px between steps. Use 16px page margins and 32px top and bottom padding. Let content determine height; avoid fixed-height cards or excessive empty space.
+    
+    Step content:
+    1. FIND YOUR FIT
+       Pick the program that feels most like you.
+    2. APPLY
+       Fill out the application or send us a message below.
+    3. GET SET UP
+       If it’s a match, we’ll share everything you need to get started.
+    4. START CREATING
+       Share the love and have fun with it.
+    Use #D65E93 for icons, numbered circles, and the timeline. Use black text and a warm white background. Make each desktop icon, heading, and description editable, with adjustable spacing and background color. Scope all styling to this section., On mobile only, replace the numbered circles with the corresponding desktop icons, approximately 32–36px wide in #D65E93. Keep the vertical timeline and current text layout. Give each icon a background matching the section so the connecting line doesn’t run through it. Do not add icons above the headings or increase the section height. Keep desktop unchanged.
+    
+    Match the typography exactly to the original icon section directly below this one. Use the same font family, actual font weight, letter spacing, and capitalization for step headings, and the same body font for descriptions. Reuse that section’s existing theme typography classes and loaded fonts rather than choosing a similar font or generic bold fallback.
+    
+    Apply this on both mobile and desktop. Preserve the current font sizes, numbered timeline, layout, and spacing. Scope changes to this section only., Add an image picker for each of the four steps so I can upload or select my own icon through the theme editor.
+    
+    Use the uploaded image instead of the built-in icon. Preserve its original colors, transparency, and proportions using object-fit: contain—no cropping, stretching, or recoloring.
+    
+    Add separate icon-size controls for desktop and mobile, defaulting to 64px on desktop and 36px on mobile.
+    
+    On desktop, display the uploaded icons above the headings. On mobile, add a setting to choose between numbered circles and uploaded icons in the existing timeline.
+    
+    Preserve the current fonts, text, spacing, and responsive layouts. Scope changes to this section only.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+{% style %}
+.ai-how-it-works-{{ ai_gen_id }}{display:block;width:{{ block.settings.desktop_width_percent }}%;max-width:100%;box-sizing:border-box;padding:{{ block.settings.vertical_padding }}px 24px;background:{{ block.settings.background_color }};color:#000}
+.ai-how-it-works-{{ ai_gen_id }} *, .ai-how-it-works-{{ ai_gen_id }} *::before, .ai-how-it-works-{{ ai_gen_id }} *::after{box-sizing:border-box}
+.ai-how-it-works-{{ ai_gen_id }}__inner{max-width:1200px;margin:0 auto}
+.ai-how-it-works-{{ ai_gen_id }}__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:{{ block.settings.desktop_gap }}px}
+.ai-how-it-works-{{ ai_gen_id }}__step{text-align:center;min-width:0}
+.ai-how-it-works-{{ ai_gen_id }}__icon{display:flex;align-items:center;justify-content:center;width:{{ block.settings.desktop_icon_size }}px;height:{{ block.settings.desktop_icon_size }}px;margin:0 auto 16px;color:#D65E93}
+.ai-how-it-works-{{ ai_gen_id }}__icon svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ai-how-it-works-{{ ai_gen_id }}__icon img,.ai-how-it-works-{{ ai_gen_id }}__mobile-icon img{display:block;width:100%;height:100%;object-fit:contain}
+.ai-how-it-works-{{ ai_gen_id }}__heading{margin:0 0 8px;color:#000;font-size:{{ block.settings.desktop_heading_size }}px;line-height:1.25}
+.ai-how-it-works-{{ ai_gen_id }}__description{margin:0;color:#000;font-size:{{ block.settings.desktop_body_size }}px;line-height:1.5}
+.ai-how-it-works-{{ ai_gen_id }}__number,.ai-how-it-works-{{ ai_gen_id }}__mobile-icon{display:none}
+@media screen and (max-width:749px){
+.ai-how-it-works-{{ ai_gen_id }}{width:100%;padding:32px 16px}
+.ai-how-it-works-{{ ai_gen_id }}__grid{display:flex;flex-direction:column;gap:{{ block.settings.mobile_step_gap }}px}
+.ai-how-it-works-{{ ai_gen_id }}__step{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:16px;text-align:left;align-items:start;padding-bottom:0}
+.ai-how-it-works-{{ ai_gen_id }}__step:not(:last-child)::after{content:'';position:absolute;left:17px;top:36px;bottom:calc(-1 * {{ block.settings.mobile_step_gap }}px);width:2px;background:#D65E93}
+.ai-how-it-works-{{ ai_gen_id }}__icon{display:none}
+.ai-how-it-works-{{ ai_gen_id }}__number{position:relative;z-index:1;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#D65E93;color:#fff;font-size:16px;line-height:1}
+.ai-how-it-works-{{ ai_gen_id }}__mobile-icon{position:relative;z-index:1;align-items:center;justify-content:center;width:{{ block.settings.mobile_icon_size }}px;height:36px;background:{{ block.settings.background_color }};border-radius:50%}
+.ai-how-it-works-{{ ai_gen_id }}__step[data-mobile-marker='number'] .ai-how-it-works-{{ ai_gen_id }}__number{display:flex}
+.ai-how-it-works-{{ ai_gen_id }}__step[data-mobile-marker='icon'] .ai-how-it-works-{{ ai_gen_id }}__mobile-icon{display:flex}
+.ai-how-it-works-{{ ai_gen_id }}__content{padding-top:4px}
+.ai-how-it-works-{{ ai_gen_id }}__heading{margin:0 0 4px;font-size:20px;line-height:1.25}
+.ai-how-it-works-{{ ai_gen_id }}__description{font-size:16px;line-height:1.45}
+}
+{% endstyle %}
+<div class="ai-how-it-works-{{ ai_gen_id }}" {{ block.shopify_attributes }}><div class="ai-how-it-works-{{ ai_gen_id }}__inner"><div class="ai-how-it-works-{{ ai_gen_id }}__grid">
+{% for i in (1..4) %}
+{% liquid
+assign heading_key = 'step_' | append: i | append: '_heading'
+assign description_key = 'step_' | append: i | append: '_description'
+assign image_key = 'step_' | append: i | append: '_icon_image'
+assign step_heading = block.settings[heading_key]
+assign step_description = block.settings[description_key]
+assign step_image = block.settings[image_key]
+%}
+<article class="ai-how-it-works-{{ ai_gen_id }}__step" data-mobile-marker="{{ block.settings.mobile_marker }}">
+<div class="ai-how-it-works-{{ ai_gen_id }}__icon" aria-hidden="true">
+{% if step_image %}<img src="{{ step_image | image_url: width: 256 }}" alt="" loading="lazy" width="{{ step_image.width }}" height="{{ step_image.height }}">
+{% else %}{% case i %}
+{% when 1 %}<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="M8 24h32M24 8c5 5 7 10 7 16s-2 11-7 16M24 8c-5 5-7 10-7 16s2 11 7 16"/></svg>
+{% when 2 %}<svg viewBox="0 0 48 48"><path d="M12 8h24a3 3 0 0 1 3 3v26a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3Z"/><path d="M16 18h16M16 25h16M16 32h10"/></svg>
+{% when 3 %}<svg viewBox="0 0 48 48"><path d="M24 6 40 15v18l-16 9L8 33V15l16-9Z"/><path d="m8 15 16 9 16-9M24 24v18M17 10l16 9"/></svg>
+{% when 4 %}<svg viewBox="0 0 48 48"><path d="M8 31c5-1 8-4 11-8l6-8a3 3 0 0 1 5 3l-3 5h10a3 3 0 0 1 3 3v2c0 7-5 12-12 12H17c-4 0-7-2-9-5Z"/><path d="M15 12c2-2 5-2 7 0M30 7c2-1 4 0 5 2"/></svg>
+{% endcase %}{% endif %}</div>
+<span class="ai-how-it-works-{{ ai_gen_id }}__number" aria-hidden="true">{{ i }}</span>
+<span class="ai-how-it-works-{{ ai_gen_id }}__mobile-icon" aria-hidden="true">{% if step_image %}<img src="{{ step_image | image_url: width: 128 }}" alt="" loading="lazy" width="{{ step_image.width }}" height="{{ step_image.height }}">{% else %}<span>{{ i }}</span>{% endif %}</span>
+<div class="ai-how-it-works-{{ ai_gen_id }}__content"><h3 class="ai-how-it-works-{{ ai_gen_id }}__heading">{{ step_heading | escape }}</h3><p class="ai-how-it-works-{{ ai_gen_id }}__description">{{ step_description | escape }}</p></div>
+</article>
+{% endfor %}
+</div></div></div>
+{% schema %}
+{"name":"How it works steps","settings":[
+{"type":"range","id":"desktop_width_percent","label":"Desktop width","min":50,"max":100,"step":5,"unit":"%","default":100},
+{"type":"color","id":"background_color","label":"Background","default":"#FCF9F6"},
+{"type":"range","id":"vertical_padding","label":"Desktop vertical padding","min":20,"max":80,"step":5,"unit":"px","default":40},
+{"type":"range","id":"desktop_gap","label":"Column spacing","min":8,"max":48,"step":4,"unit":"px","default":24},
+{"type":"range","id":"mobile_step_gap","label":"Mobile step spacing","min":16,"max":32,"step":4,"unit":"px","default":20},
+{"type":"range","id":"desktop_icon_size","label":"Desktop icon size","min":32,"max":96,"step":4,"unit":"px","default":64},
+{"type":"range","id":"mobile_icon_size","label":"Mobile icon size","min":24,"max":64,"step":2,"unit":"px","default":36},
+{"type":"select","id":"mobile_marker","label":"Mobile timeline marker","options":[{"value":"number","label":"Numbered circle"},{"value":"icon","label":"Uploaded icon"}],"default":"number"},
+{"type":"range","id":"desktop_heading_size","label":"Desktop heading size","min":16,"max":32,"step":2,"unit":"px","default":20},
+{"type":"range","id":"desktop_body_size","label":"Desktop description size","min":14,"max":20,"step":1,"unit":"px","default":16},
+{"type":"header","content":"Step 1"},{"type":"image_picker","id":"step_1_icon_image","label":"Icon image"},{"type":"text","id":"step_1_heading","label":"Heading","default":"FIND YOUR FIT"},{"type":"textarea","id":"step_1_description","label":"Description","default":"Pick the program that feels most like you."},
+{"type":"header","content":"Step 2"},{"type":"image_picker","id":"step_2_icon_image","label":"Icon image"},{"type":"text","id":"step_2_heading","label":"Heading","default":"APPLY"},{"type":"textarea","id":"step_2_description","label":"Description","default":"Fill out the application or send us a message below."},
+{"type":"header","content":"Step 3"},{"type":"image_picker","id":"step_3_icon_image","label":"Icon image"},{"type":"text","id":"step_3_heading","label":"Heading","default":"GET SET UP"},{"type":"textarea","id":"step_3_description","label":"Description","default":"If it’s a match, we’ll share everything you need to get started."},
+{"type":"header","content":"Step 4"},{"type":"image_picker","id":"step_4_icon_image","label":"Icon image"},{"type":"text","id":"step_4_heading","label":"Heading","default":"START CREATING"},{"type":"textarea","id":"step_4_description","label":"Description","default":"Share the love and have fun with it."}
+],"presets":[{"name":"How it works steps"}],"tag":null,"class":"how-it-works-steps"}
+{% endschema %}

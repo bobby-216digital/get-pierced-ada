@@ -1,0 +1,2904 @@
+{
+  "settings_schema": {
+    "Colors": {
+      "name": "Renkler",
+      "settings": {
+        "header-0": {
+          "content": "Varsayılan"
+        },
+        "color_primary": {
+          "label": "Bağlantılar"
+        },
+        "color_body_bg_secondary": {
+          "label": "İkincil arkaplan",
+          "info": "Ana sayfa ve ürün sayfalarının arka planları için kullanılır."
+        },
+        "sale_price_color": {
+          "label": "İndirimli fiyat"
+        },
+        "star_rating_color": {
+          "label": "Yıldız derecelendirmesi"
+        },
+        "header-6": {
+          "content": "Rozetler"
+        },
+        "sale_badge_color": {
+          "label": "İndirim rozeti"
+        },
+        "sold_out_badge_color": {
+          "label": "Tükenen rozet"
+        },
+        "preorder_badge_color": {
+          "label": "'Ön sipariş' rozeti arka planı"
+        },
+        "countdown_badge_color": {
+          "label": "Geri sayım rozeti arka planı"
+        },
+        "custom_badge_color": {
+          "label": "Özel rozet arka plan rengi"
+        },
+        "header-border-color": {
+          "label": "Alt sınır"
+        },
+        "header-transparent-text": {
+          "label": "Üzerine bindirme metni"
+        },
+        "header-transparent-background": {
+          "label": "Üzerine bindirme arkaplanı",
+          "info": "Kaplama sepeti sayısı için ve 'Kaplama arka plan opaklığı' %0'dan fazla olduğunda kullanılır."
+        },
+        "header-35": {
+          "content": "Çekmeceler"
+        },
+        "header-38": {
+          "content": "Alt Bilgi"
+        },
+        "first_color_scheme": {
+          "label": "İlk renk şeması"
+        },
+        "second_color_scheme": {
+          "label": "İkinci renk şeması"
+        },
+        "third_color_scheme": {
+          "label": "Üçüncü renk şeması"
+        }
+      }
+    },
+    "Typography": {
+      "name": "Tipografi",
+      "settings": {
+        "header-0": {
+          "content": "Başlıklar"
+        },
+        "nav_font_case": {
+          "label": "Gezinme durumu"
+        },
+        "button_style": {
+          "label": "Düğme kenarlıkları",
+          "options": {
+            "circle": "Kavisli",
+            "rounded": "Yuvarlak",
+            "square": "Kare",
+            "subtle": "Hemen göze çarpmayan"
+          }
+        },
+        "header-18": {
+          "content": "Etiketler"
+        },
+        "header-22": {
+          "content": "Logo metni"
+        },
+        "header-24": {
+          "content": "Duyuru Çubuğu"
+        }
+      }
+    },
+    "Cart": {
+      "name": "Sepet",
+      "settings": {
+        "cart_type": {
+          "label": "Sepet tipi",
+          "options": {
+            "drawer": "Çekmece",
+            "page": "Sayfa"
+          }
+        },
+        "add_to_cart_action": {
+          "label": "Sepete bir ürün eklerken…",
+          "options": {
+            "show_added_message": "'Eklenmiştir' mesajını göster",
+            "go_to_or_open_cart": "Sepete git\/aç"
+          }
+        },
+        "cart_notes_enable": {
+          "label": "Sipariş notunu göster"
+        },
+        "giftwrap_gift_note": {
+          "label": "Hediye mesajını etkinleştir"
+        },
+        "enable-additional-checkout-buttons": {
+          "label": "Dinamik ödeme butonlarını göster",
+          "info": "[Daha fazla bilgi](https:\/\/help.shopify.com\/en\/manual\/sell-online\/online-store\/dynamic-checkout)"
+        },
+        "product_recommendations": {
+          "header": "Ürün önerileri",
+          "show_cart_recommendations": {
+            "label": "Ürün önerilerini göster",
+            "info": "Öneriler, sepetteki ürünlere dayanmaktadır. Zamanla değişmek ve gelişmek için sipariş ve ürün bilgilerini kullanırlar. [Daha fazla bilgi edinin](https:\/\/help.shopify.com\/themes\/development\/recommended-products)"
+          }
+        },
+        "empty_cart": {
+          "header": "Boş sepet",
+          "empty_cart_message": "Mesaj",
+          "empty_cart_products": "Boş sepet önerileri"
+        }
+      }
+    },
+    "Products": {
+      "name": "Ürünler",
+      "settings": {
+        "header-0": {
+          "content": "Hediye paketi"
+        },
+        "giftwrap_product_selector": {
+          "label": "Hediye paketi ürünü"
+        },
+        "giftwrap_label_text": {
+          "label": "Hediye paketi etiketi"
+        }
+      }
+    },
+    "Product_card": {
+      "name": "Ürün kartları",
+      "settings": {
+        "hover-effect": {
+          "label": "Üzerine gelindiğinde ikinci resmi göster"
+        },
+        "badges": {
+          "info": "Ürün etiketlerini kullanarak özel rozetler ekleyin. [Daha fazla bilgi edinin](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/23331443929489)",
+          "label": "Rozetler",
+          "show_badges": "Rozetleri göster"
+        },
+        "discount_badge_type": {
+          "label": "Satış rozeti görüntüleme",
+          "options": {
+            "percentage": "Yüzde",
+            "value": "Değer",
+            "hide": "'Satış' metni"
+          }
+        },
+        "price": {
+          "sale_price_color": "Satış fiyatı rengi",
+          "when_price_varies": {
+            "label": "Fiyat değiştiğinde...",
+            "options": {
+              "show_from_price": "'Dan' fiyatını göster",
+              "show_max_price": "Maksimum fiyatı göster"
+            }
+          }
+        },
+        "show_rating": {
+          "label": "Yıldız derecelendirmesini göster",
+          "no_rating": "Derecelendirme yok",
+          "show_if_no_reviews": "Değerlendirme yoksa göster",
+          "info": "Bir derecelendirme görüntülemek için bir ürün derecelendirme uygulaması ekleyin. [Daha fazla bilgi edinin](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/18953803693457-Yıldız-derecelendirmeleri-yorumlar-nasıl-ayarlanır)"
+        },
+        "show_product_rating_as": {
+          "label": "Yıldız puanlamayı şu şekilde göster...",
+          "options": {
+            "count": "Sayım (örn. \"3\" inceleme)",
+            "average": "Ortalama puan (örn. \"4.5\")",
+            "stars_only": "Sadece yıldızlar"
+          }
+        },
+        "product_card_swatches": {
+          "label": "Örnekler",
+          "color_swatch_info": {
+            "content": "Örnek oluşturmak için ‘Tema ayarları > Örnekler’ bölümüne gidin."
+          },
+          "show_color_swatches": {
+            "label": "Örnekleri göster"
+          },
+          "show_color_label": {
+            "label": "Etiketleri göster"
+          }
+        },
+        "quick_shop_button": {
+          "label": "Hızlı görüntüleme\/Sepete ekle düğmesi",
+          "display_style": {
+            "label": "Görünüm stili",
+            "info": "'Resmin üzerinde' olarak ayarlandığında, düğme küçük ekranlarda bir simge olarak ve büyük ekranlarda üzerine gelindiğinde gösterilecek.",
+            "options": {
+              "over_image": "Resmin üzerinde",
+              "below_image": "Resmin altında"
+            }
+          }
+        },
+        "below_image_style": {
+          "label": "\"Resmin altı\" tarzı"
+        },
+        "show_app_blocks_in_quick_view": {
+          "label": "Hızlı görünümde uygulama bloklarını göster",
+          "info": "Uygulamanın ürün şablonunun dışında çalışması gerekir."
+        },
+        "hover_navigation_desktop": {
+          "label": "Kaydırıcı gezinme stili (masaüstü)",
+          "info": "‘Önerilen ürünler’, ‘Son görüntülenenler’ ve ‘Öne çıkan koleksiyon’ bölümlerinde kullanılır.",
+          "options": {
+            "left_and_right": "Fareyle üzerine gelindiğinde sol ve sağ",
+            "right": "Fareyle üzerine gelindiğinde sağ",
+            "above": "Üst",
+            "none": "Hiçbiri"
+          }
+        }
+      }
+    },
+    "swatches": {
+      "name": "Örnekler",
+      "info": "Örnekler, Kategori meta alanları veya Varyant görüntüleri kullanılarak oluşturulabilir. [Daha fazla bilgi edinin](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/27864028041745-How-to-set-up-swatches)",
+      "settings": {
+        "swatch_style": {
+          "name": "Örnek sınırları",
+          "options": {
+            "circle": "Yuvarlak",
+            "square": "Kare"
+          }
+        },
+        "show_variant_image_for_options": {
+          "label": "Varyant görselleri kullan",
+          "info": "Örnekler için değişken görseller kullanmak için, örnek oluşturmak istediğiniz Seçenek adlarını (örneğin, 'Malzeme, Renk, Lezzet, Zincir uzunluğu') içeren virgülle ayrılmış bir liste kullanın. [Daha fazla bilgi edinin](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/27864028041745-How-to-set-up-swatches#h_01J6YT6WM2K14R01JJCHJ0QKSJ)"
+        }
+      }
+    },
+    "Back_to_top_button": {
+      "name": "Başa dön düğmesi",
+      "settings": {
+        "paragraph-0": {
+          "content": "Mobil cihazlarda yukarıdaki düğme yalnızca yukarı kaydırıldığında gösterilir"
+        },
+        "back_to_top_homepage": {
+          "label": "Ana sayfada göster"
+        },
+        "back_to_top_collection": {
+          "label": "Koleksiyon şablonlarında göster"
+        },
+        "back_to_top_product": {
+          "label": "Ürün şablonlarında göster"
+        },
+        "back_to_top_all": {
+          "label": "Tüm şablonlarda göster"
+        }
+      }
+    },
+    "Search": {
+      "name": "Arama",
+      "settings": {
+        "search_input_label": {
+          "label": "Arama alanı etiketi"
+        },
+        "predictive_search_enabled": {
+          "label": "Tahmini aramayı etkinleştir"
+        },
+        "predictive_search_show_price": {
+          "label": "Fiyatı göster"
+        },
+        "predictive_search_collections_image_type": {
+          "label": "Görüntü türü",
+          "options": {
+            "first_product": "İlk ürün",
+            "collection": "Koleksiyon görseli"
+          }
+        },
+        "predictive_search_empty_state": {
+          "paragraph": "Arama sorgusu girilmeden önce menü bağlantılarını ve ürünleri görüntüleyin."
+        },
+        "predictive_search_menu_heading": {
+          "label": "Menü başlığı"
+        },
+        "predictive_search_products_heading": {
+          "label": "Ürün başlığı"
+        }
+      }
+    },
+    "Social_media": {
+      "name": "Sosyal Medya",
+      "settings": {
+        "header-0": {
+          "content": "Hesaplar"
+        },
+        "sm_tiktok_link": {
+          "label": "TikTok",
+          "info": "https:\/\/www.tiktok.com\/@shopify"
+        },
+        "sm_instagram_link": {
+          "label": "Instagram",
+          "info": "https:\/\/instagram.com\/shopify"
+        },
+        "sm_snapchat_link": {
+          "label": "Snapchat",
+          "info": "https:\/\/www.snapchat.com\/add\/shopify"
+        },
+        "sm_x_link": {
+          "label": "X",
+          "info": "https:\/\/x.com\/shopify"
+        },
+        "sm_facebook_link": {
+          "label": "Facebook",
+          "info": "https:\/\/www.facebook.com\/shopify"
+        },
+        "sm_youtube_link": {
+          "label": "YouTube",
+          "info": "https:\/\/www.youtube.com\/user\/shopify"
+        },
+        "sm_vimeo_link": {
+          "label": "Vimeo",
+          "info": "https:\/\/www.vimeo.com\/shopify"
+        },
+        "sm_pinterest_link": {
+          "label": "Pinterest",
+          "info": "https:\/\/www.pinterest.com\/shopify"
+        },
+        "sm_linkedin_link": {
+          "label": "LinkedIn",
+          "info": "https:\/\/linkedin.com\/company\/shopify"
+        },
+        "sm_tumblr_link": {
+          "label": "Tumblr",
+          "info": "https:\/\/shopify.tumblr.com\/"
+        },
+        "sm_flickr_link": {
+          "label": "Flickr",
+          "info": "https:\/\/www.flickr.com\/photos\/shopify"
+        },
+        "sm_houzz_link": {
+          "label": "Houzz",
+          "info": "https:\/\/www.houzz.com\/shopify"
+        },
+        "header-13": {
+          "content": "Paylaşma"
+        },
+        "social_sharing_blog": {
+          "label": "Blog gönderisi paylaşımını etkinleştir"
+        },
+        "share_facebook": {
+          "label": "Facebook'ta paylaş"
+        },
+        "share_x": {
+          "label": "X'te Paylaş"
+        },
+        "share_pinterest": {
+          "label": "Pinterest'te paylaş"
+        }
+      }
+    },
+    "Styling": {
+      "name": "Şekillendirme",
+      "settings": {
+        "grid_spacing": {
+          "label": "Izgara aralığı",
+          "options": {
+            "extra_small": "Çok küçük",
+            "small": "Küçük",
+            "medium": "Orta",
+            "large": "Büyük",
+            "extra_large": "Çok büyük"
+          }
+        },
+        "border_radius": {
+          "label": "Sınırlar",
+          "options": {
+            "square": "Kare",
+            "subtle": "Hemen göze çarpmayan",
+            "curved": "Kavisli",
+            "round": "Yuvarlak"
+          }
+        }
+      }
+    },
+    "price": {
+      "name": "Fiyat",
+      "settings": {
+        "show_currency_codes": {
+          "label": "Para birimi kodlarını göster"
+        }
+      }
+    },
+    "Breadcrumbs": {
+      "name": "Kategori Yolu (Breadcrumbs)",
+      "settings": {
+        "enable_breadcrumbs": {
+          "label": "Kategori yolu etkinleştir",
+          "info": "Ürünlerde, bloglarda ve sayfalarda, başlık altında ekmek kırıntısı gezintisini göster."
+        }
+      }
+    },
+    "Popup": {
+      "name": "E-posta açılır penceresi",
+      "settings": {
+        "triggers": {
+          "label": "Tetikleyiciler"
+        },
+        "popup--enable": {
+          "label": "Popup'ı etkinleştir"
+        },
+        "pop-up-time": {
+          "label": "Sıklık",
+          "info": "Kapatılan bir açılır pencerenin tekrar görünmesine kadar geçen gün sayısı.",
+          "options": {
+            "7": "Bir hafta",
+            "14": "İki hafta",
+            "21": "Üç hafta",
+            "28": "Dört hafta"
+          }
+        },
+        "popup--show-social-icons": {
+          "label": "Sosyal medya simgelerini göster",
+          "info": "Hangi simgelerin görüntüleneceğini seçmek için ‘Tema ayarları > Sosyal medya’ bölümüne gidin."
+        },
+        "popup--show-newsletter": {
+          "label": "Haber bülteni kaydını göster"
+        },
+        "pop-up-delay": {
+          "label": "Sonra göster",
+          "info": "Görünürlük için tema düzenleyicide gecikme devre dışı bırakıldı."
+        },
+        "popup--test-mode": {
+          "label": "Test modunu etkinleştir",
+          "info": "Açılır pencerenin her yenilemede gösterilmesini zorlar ve yalnızca açılır pencereyi düzenlemek için kullanılmalıdır. Mağazanızı başlatırken bu ayarın devre dışı olduğundan emin olun."
+        },
+        "desktop-popup-style": {
+          "center_screen": "Orta ekran",
+          "bottom_right": "Sağ alt"
+        }
+      }
+    },
+    "Verification_pop_up": {
+      "name": "Onay Pop-up",
+      "settings": {
+        "enable_verification_popup": {
+          "label": "Onay pop-up'ını etkinleştir"
+        },
+        "verification-pop-up__test-mode": {
+          "label": "Test modunu etkinleştir",
+          "info": "Doğrulamanın her yenilemede gösterilmesini zorlar ve yalnızca açılır pencereyi düzenlemek için kullanılmalıdır. Mağazanızı başlatırken bu ayarın devre dışı olduğundan emin olun."
+        },
+        "verification_background_opacity": {
+          "label": "Arka plan saydamlığı"
+        },
+        "verification-popup__logo": {
+          "info": "250 x 133px önerilir."
+        },
+        "exit-button__text": {
+          "label": "Reddet düğmesi etiketi"
+        },
+        "confirm-button__text": {
+          "label": "Onaylama düğmesi etiketi"
+        },
+        "header-15": {
+          "content": "Reddedildi",
+          "info": "Kullanıcı doğrulama gereksinimlerini karşılamıyorsa bu içerik görüntülenecektir."
+        },
+        "deny-button__text": {
+          "label": "Geri dönüş düğmesi etiketi"
+        },
+        "background-info": {
+          "content": "Resim kullanılmadığında gösterilir."
+        }
+      }
+    },
+    "Favicon": {
+      "name": "Favicon",
+      "settings": {
+        "favicon": {
+          "label": "Favicon",
+          "info": "32 x 32px'e küçültülecek."
+        }
+      }
+    },
+    "Animations": {
+      "name": "Animasyonlar",
+      "info": "Animasyonların etkinleştirilmesi sayfa hızını etkileyebilir.",
+      "settings": {
+        "animations_enabled": {
+          "label": "Yükleme sırasında animasyonları etkinleştir",
+          "info": "Bölüm yüklenirken seçili içerikler yavaş yavaş görünür ve seçili resimler yavaş yavaş uzaklaşır."
+        },
+        "page_fade_enabled": {
+          "label": "Sayfa solma geçişini etkinleştir",
+          "info": "Sayfaların yükleme sırasında açılıp kapanmasını sağlayın."
+        },
+        "ken_burns_enabled": {
+          "label": "Bağlantılı resim animasyonlarını etkinleştir",
+          "info": "Eğer bir resim bir sayfaya bağlıysa resim yakınlaştırılacaktır."
+        }
+      }
+    }
+  },
+  "sections": {
+    "accordion": {
+      "label": "Metin",
+      "name": "Akordeon\/SSS",
+      "blocks": {
+        "tab_content": {
+          "name": "Sekme"
+        }
+      },
+      "presets": {
+        "name": "Akordeon\/SSS"
+      }
+    },
+    "advanced-layout--custom-html": {
+      "label": "Konteyner Genişliği",
+      "name": "Özel HTML",
+      "settings": {},
+      "blocks": {
+        "html": {
+          "settings": {
+            "width": {
+              "label": "Konteyner genişliği",
+              "options": {
+                "25_percentage": "25%",
+                "33_percentage": "33%",
+                "50_percentage": "50%",
+                "66_percentage": "66%",
+                "75_percentage": "75%",
+                "100_percentage": "100%"
+              }
+            }
+          }
+        }
+      }
+    },
+    "advanced-layout--custom-liquid": {
+      "name": "Özel Liquid",
+      "blocks": {}
+    },
+    "advanced-layout--hero": {
+      "label": "Üzerine gelindiğinde görüntü",
+      "name": "Kahraman",
+      "settings": {
+        "header-0": {
+          "content": "Öne Çıkan İçerik"
+        },
+        "header-2": {
+          "content": "Görüntü Ayarları"
+        },
+        "header-10": {
+          "content": "Video Ayarları"
+        }
+      },
+      "blocks": {
+        "text": {
+          "settings": {
+            "featured_image": {
+              "info": "1000 x 750px önerilir."
+            },
+            "featured_image_size": {
+              "label": "Görüntü yüksekliği"
+            },
+            "hero-menu-image": {
+              "label": "Üzerine gelindiğinde görüntü",
+              "info": "1000 x 750px önerilir."
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Kahraman"
+      }
+    },
+    "animated-text": {
+      "label": "Düğme arka planı üzerine gelindiğinde",
+      "name": "Animasyonlu Metin",
+      "settings": {
+        "colors": {
+          "info": "Resim kullanılmadığında gösterilir."
+        }
+      },
+      "blocks": {
+        "text_static": {
+          "name": "Statik metin",
+          "settings": {
+            "max_width_desktop": {
+              "label": "Maksimum genişlik (masaüstü)"
+            },
+            "max_width_mobile": {
+              "label": "Maksimum genişlik (mobil)"
+            }
+          }
+        },
+        "text_dynamic": {
+          "name": "Dinamik metin",
+          "settings": {
+            "text_dynamic": {
+              "info": "Birden fazla kelime eklemek için virgülle ayrılmış liste kullanın."
+            },
+            "animation_timing": {
+              "label": "Animasyon zamanlaması"
+            },
+            "rotation_interval": {
+              "label": "Dönüş aralığı"
+            }
+          }
+        },
+        "button": {
+          "settings": {
+            "header-2": {
+              "content": "Düğme renkleri"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Animasyonlu Metin"
+      }
+    },
+    "announcement-bar": {
+      "label": "Metin",
+      "name": "Duyuru çubuğu",
+      "settings": {
+        "desktop_social_icons": {
+          "label": "Sosyal medya simgelerini göster"
+        }
+      },
+      "blocks": {
+        "announcement": {
+          "name": "Duyuru"
+        }
+      },
+      "presets": {
+        "name": "Duyuru çubuğu"
+      }
+    },
+    "apps": {
+      "name": "Uygulamalar",
+      "settings": {
+        "include_margins": {
+          "label": "Bölüm marjlarını temayla aynı yapın"
+        }
+      },
+      "blocks": {},
+      "presets": {
+        "name": "Uygulamalar"
+      }
+    },
+    "blog--blog-posts": {
+      "label": "Blog",
+      "name": "Blog gönderileri",
+      "settings": {
+        "post_limit": {
+          "label": "Gösterilecek gönderi sayısı"
+        }
+      },
+      "blocks": {
+        "article": {
+          "settings": {
+            "header-0": {
+              "info": "Öne çıkarmak istediğiniz blog yazılarını seçin."
+            },
+            "blog_post_1": {
+              "label": "Birinci blog gönderisi"
+            },
+            "blog_post_2": {
+              "label": "İkinci blog gönderisi"
+            },
+            "blog_post_3": {
+              "label": "Üçüncü blog gönderisi"
+            },
+            "blog_post_4": {
+              "label": "Dördüncü blog gönderisi"
+            }
+          }
+        },
+        "blog": {
+          "settings": {
+            "header-0": {
+              "info": "Öne çıkarmak istediğiniz blogu seçin."
+            },
+            "blog": {
+              "label": "Blog"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Blog gönderileri"
+      }
+    },
+    "blog--navigation-banner": {
+      "name": "Gezinme bannerı",
+      "settings": {
+        "navigation": {
+          "paragraph": "Bir Menüyü (Çevrimiçi mağaza > Gezinme > Menüler bölümünde düzenlenmiştir) veya Koleksiyon listesini görüntüleyin. Konuma göre belirli Koleksiyon listelerini göstermek için meta alanları kullanın. [Daha fazla bilgi edinin](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/26904250141201-How-to-use-metafields-in-the-Navigation-banner-section)"
+        },
+        "navigation_position": {
+          "label": "Gezinme hizalaması",
+          "info": "Stil 'Izgara' olarak ayarlandığında."
+        }
+      },
+      "blocks": {},
+      "presets": {
+        "name": "Gezinme bannerı"
+      }
+    },
+    "collage-builder": {
+      "label": "Metin",
+      "name": "Kolaj Oluşturucu",
+      "settings": {
+        "width_1": {
+          "label": "Birinci blok genişliği"
+        },
+        "height_1": {
+          "label": "Birinci blok yüksekliği"
+        },
+        "width_2": {
+          "label": "İkinci blok genişliği"
+        },
+        "height_2": {
+          "label": "İkinci blok yüksekliği"
+        },
+        "width_3": {
+          "label": "Üçüncü blok genişliği"
+        },
+        "height_3": {
+          "label": "Üçüncü blok yüksekliği"
+        },
+        "width_4": {
+          "label": "Dördüncü blok genişliği"
+        },
+        "height_4": {
+          "label": "Dördüncü blok yüksekliği"
+        },
+        "width_5": {
+          "label": "Beşinci blok genişliği"
+        },
+        "height_5": {
+          "label": "Beşinci blok yüksekliği"
+        },
+        "width_6": {
+          "label": "Altıncı blok genişliği"
+        },
+        "height_6": {
+          "label": "Altıncı blok yüksekliği"
+        },
+        "block_alignment": {
+          "label": "Blok hizalama",
+          "info": "Sadece bir sıradaki blokların yükseklikleri farklı olduğunda görünür."
+        }
+      },
+      "blocks": {
+        "background_video": {
+          "name": "Arka plan video"
+        },
+        "video": {
+          "settings": {
+            "mobile_video_url": {
+              "label": "URL'den video gömme (isteğe bağlı)"
+            },
+            "button_icon_color": {
+              "label": "Düğme simgesi"
+            },
+            "button_icon_hover_color": {
+              "label": "Üzerine gelindiğinde düğme simgesi"
+            }
+          }
+        },
+        "countdown_timer": {
+          "settings": {
+            "timer_complete_message": {
+              "info": "Zamanlayıcı sıfıra ulaştığında bu mesaj metninizin yerine geçecektir."
+            }
+          }
+        },
+        "html": {
+          "code": {
+            "label": "Kod"
+          }
+        }
+      },
+      "presets": {
+        "name": "Kolaj Oluşturucu"
+      }
+    },
+    "collection-header": {
+      "name": "Koleksiyon Başlığı",
+      "settings": {
+        "show_breadcrumbs": "İçerik kırıntılarını göster",
+        "show_title": "Koleksiyon başlığını göster",
+        "show_description": "Koleksiyon açıklamasını göster",
+        "description_info": "İpucu: Daha uzun açıklamalar için, müşterilerinizin bu bölümü geçmesine gerek kalmadan SEO avantajlarından yararlanmak amacıyla şablonun altına ‘Koleksiyon açıklaması’ bölümünü ekleyin.",
+        "content_position": "İçerik konumu",
+        "min_height": "Minimum yükseklik",
+        "show_image": "Koleksiyon resmini göster",
+        "desktop_image_info": "İsteğe bağlı. Bu, koleksiyon görselini geçersiz kılacaktır. 2000 x 900 piksel önerilir.",
+        "mobile_image_info": "İsteğe bağlı. Bu, koleksiyon görselini geçersiz kılacaktır. 3000 x 1000 piksel önerilir.",
+        "parallax_info": "Bölüm yüksekliği 'Orijinal' olarak ayarlandığında paralaks tetiklenmez.",
+        "enable_fade": "Kaydırma sırasında içeriğin solmasını etkinleştir",
+        "image_only_settings": "Aşağıdaki ayarlar yalnızca bir resim eklendiğinde geçerlidir."
+      }
+    },
+    "collection--collection-list": {
+      "label": "Üzerine gelindiğinde renk",
+      "name": "Koleksiyon listesi",
+      "settings": {
+        "items-per-row": {
+          "label": "Satır başına koleksiyonlar (masaüstü)"
+        },
+        "fill-the-area": {
+          "label": "Boşluğu doldurmak için koleksiyonları genişlet"
+        }
+      },
+      "blocks": {
+        "featured_collection": {
+          "settings": {
+            "collection_img": {
+              "info": "1600 x 1600px önerilir. İsteğe bağlı. Koleksiyon görüntüsünü geçersiz kılar."
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Koleksiyon listesi"
+      }
+    },
+    "collection--featured-collection": {
+      "label": "Yazı tipi",
+      "name": "Öne Çıkan Koleksiyon",
+      "settings": {
+        "view_all_button": "Tümünü görüntüle butonu",
+        "view_all_button_info": "'Hızlı alışveriş' veya kaydırmalı gezinme düğmelerini değiştirmek için 'Tema ayarları > Ürün kartları'na gidin.",
+        "show_view_all": {
+          "label": "'Hepsini Gör' düğmesini göster"
+        },
+        "buttons_style": {
+          "info": "'Hızlı alışveriş' butonunu değiştirmek için 'Tema ayarları' > 'Ürün kartları' > 'Hızlı alışveriş butonu'na gidin."
+        }
+      },
+      "presets": {
+        "name": "Öne Çıkan Koleksiyon"
+      }
+    },
+    "countdown": {
+      "label": "Mesaj",
+      "name": "Gerisayım Zamanlayıcı",
+      "settings": {
+        "image": {
+          "info": "Minimum 1000 x 750px önerilir. İsteğe bağlı."
+        },
+        "overlay_color": {
+          "label": "Kaplama (masaüstü)"
+        },
+        "text_color": {
+          "info": "Mobil cihazlarda görüntü kullanıldığında görünmez."
+        },
+        "background_color": {
+          "info": "Hiçbir 'Görsel' seçilmediğinde görünür."
+        },
+        "override_button_colors": {
+          "info": "Geçersiz kılma, aşağıdaki renk ayarlarını etkinleştirecektir (mobilde bir resim kullanıldığında hariç)."
+        },
+        "image_only_settings": {
+          "info": "Aşağıdaki ayarlar yalnızca bir resim eklendiğinde geçerlidir."
+        }
+      },
+      "blocks": {
+        "countdown_timer": {
+          "settings": {
+            "when_timer_reaches_zero": {
+              "label": "Zamanlayıcı sıfıra ulaştığında"
+            },
+            "hide_when_complete": {
+              "label": "Zamanlayıcı sıfıra ulaştığında gizle"
+            },
+            "countdown": {
+              "label": "Geri sayım"
+            }
+          }
+        },
+        "timer_complete_message": {
+          "settings": {
+            "paragraph-0": {
+              "content": "Zamanlayıcı sıfıra ulaştığında bir mesaj göstermek için bu bloğu ekleyin."
+            },
+            "text": {
+              "label": "Mesaj"
+            }
+          }
+        }
+      }
+    },
+    "customer-account": {
+      "name": "Hesap",
+      "settings": {},
+      "blocks": {}
+    },
+    "customer-activate-account": {
+      "name": "Hesap Aktivasyonu",
+      "settings": {},
+      "blocks": {}
+    },
+    "customer-addresses": {
+      "name": "Adresler",
+      "settings": {},
+      "blocks": {}
+    },
+    "customer-login": {
+      "name": "Giriş",
+      "settings": {
+        "enable_shop_login_button": "Mağaza ile Girişi Etkinleştir"
+      },
+      "blocks": {}
+    },
+    "customer-order": {
+      "name": "Sipariş",
+      "settings": {},
+      "blocks": {}
+    },
+    "customer-register": {
+      "name": "Kayıt Ol",
+      "settings": {},
+      "blocks": {}
+    },
+    "customer-reset-password": {
+      "name": "Şifre Sıfırlama",
+      "settings": {},
+      "blocks": {}
+    },
+    "events-calendar": {
+      "label": "Metin",
+      "name": "Etkinlik Takvimi",
+      "settings": {
+        "layout": {
+          "label": "Düzen",
+          "options": {
+            "list": "Liste"
+          }
+        },
+        "cards_per_row": {
+          "label": "Satır Başına Etkinlik Sayısı"
+        },
+        "expand_card": {
+          "label": "Etkinlik kartlarını son satırı dolduracak şekilde genişlet"
+        }
+      },
+      "blocks": {
+        "event": {
+          "name": "Etkinlik",
+          "settings": {
+            "details": {
+              "label": "Detaylar"
+            },
+            "day": {
+              "label": "Tarih"
+            },
+            "month": {
+              "label": "Ay",
+              "options": {
+                "Jan": "Oca",
+                "Feb": "Şub",
+                "Mar": "Mar",
+                "Apr": "Nis",
+                "May": "May",
+                "Jun": "Haz",
+                "Jul": "Tem",
+                "Aug": "Ağu",
+                "Sep": "Eyl",
+                "Oct": "Eki",
+                "Nov": "Kas",
+                "Dec": "Ara"
+              }
+            },
+            "tbc": {
+              "label": "'TBC' ile tarihi geçersiz kıl",
+              "info": "Bu kullanım tarihi ve saat ayarlarını gizler ve yerine bir 'TBC' mesajı görüntüler."
+            },
+            "day_time": {
+              "label": "Gün ve Saat",
+              "info": "Örn. Cumartesi, 19:30."
+            },
+            "price": {
+              "info": "Mağaza para biriminizde fiyatı görüntülemek için sayısal bir değer kullanın (örn. '10'). Birden fazla para birimi kullanıyorsanız, para birimi kodlarıyla virgülle ayrılmış bir liste kullanın. (örn. 'USD:10, EUR:9, GBP:8')"
+            },
+            "event_location": {
+              "label": "Etkinlik Yeri"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Etkinlik Takvimi"
+      }
+    },
+    "interactive-menu": {
+      "name": "Öne Çıkan Menü",
+      "settings": {
+        "menu_position": {
+          "label": "Menü konumu"
+        },
+        "menu_items_color": {
+          "label": "Menü öğeleri"
+        },
+        "color": {
+          "info": "Resim kullanılmadığında gösterilir."
+        }
+      },
+      "blocks": {
+        "menu_item": {
+          "settings": {
+            "menu_item": {
+              "label": "Menü öğesi"
+            },
+            "hover_effects": {
+              "label": "Hover efektleri",
+              "info": "Bu ayarlar, kullanıcılar bu menü öğesinin üzerine geldiğinde gösterilir."
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Öne Çıkan Menü"
+      }
+    },
+    "footer-bottom": {
+      "name": "Alt Bilgi",
+      "settings": {
+        "show_methods_of_payment": {
+          "label": "Ödeme ikonlarını göster"
+        },
+        "center_content_on_desktop": {
+          "label": "Masaüstünde içeriği ortala"
+        }
+      },
+      "blocks": {}
+    },
+    "footer-main": {
+      "label": "Başlık",
+      "name": "Alt Bilgi",
+      "settings": {
+        "alignment": {
+          "label": "Hizalama"
+        }
+      },
+      "blocks": {
+        "menu": {
+          "settings": {
+            "footer_linklist": {
+              "label": "Alt Menü",
+              "info": "Bu menü yalnızca birincil ve ikincil düzey menü öğelerini görüntüleyebilir."
+            }
+          }
+        },
+        "newsletter": {
+          "settings": {
+            "footer_newsletter_description": {
+              "label": "Bülten açıklaması"
+            }
+          }
+        },
+        "social": {
+          "name": "Sosyal İkonlar",
+          "settings": {
+            "paragraph-1": {
+              "content": "Tema ayarlarından sosyal ayarlarınızı ve hesaplarınızı düzenleyin."
+            }
+          }
+        },
+        "follow_on_shop": {
+          "name": "Mağazada Takip Et",
+          "settings": {
+            "paragraph-0": {
+              "content": "Mağazanızın Shop uygulamasında takip düğmesini görüntüle. [Daha fazla bilgi](https:\/\/help.shopify.com\/en\/manual\/online-store\/themes\/customizing-themes\/follow-on-shop)"
+            }
+          }
+        }
+      }
+    },
+    "gift-card": {
+      "name": "Hediye kartı",
+      "settings": {
+        "gift_card_preview": "Hediye kartı önizlemesi",
+        "show_gift_card_preview": {
+          "label": "Hediye kartı önizlemesini göster"
+        },
+        "show_qr_code": {
+          "label": "QR kodunu göster",
+          "info": "Kişisel kullanım için. Bu, Shopify POS uygulamasını kullandığınız cihazın ön kamerasıyla taranabilir veya desteklenen bir 2D barkod tarayıcısı kullanılabilir."
+        },
+        "images": {
+          "header_image": {
+            "label": "Başlık resmi"
+          },
+          "paragraph": "Bu görseli ayrıca ‘Hediye kartı makbuzu’ ve ‘Yeni hediye kartı’ e-posta bildirimlerinde de gösterebilirsiniz. [Daha fazla bilgi edinin](https:\/\/www.notion.so\/Docs-FAQ-5b752b504bc946bf9ea38a3649fab0e2?pvs=4)",
+          "gift_card_image": {
+            "label": "Hediye kartı resmi",
+            "info": "900 x 600 piksel önerilir."
+          },
+          "background_image_desktop": {
+            "label": "Arkaplan resmi (masaüstü)"
+          },
+          "background_image_mobile": {
+            "label": "Arkaplan resmi (mobil)"
+          }
+        },
+        "color": {
+          "info": "Resim kullanılmadığında gösterilir."
+        }
+      }
+    },
+    "header": {
+      "label": "Mobil çekmecede göster",
+      "name": "Üst Bilgi",
+      "settings": {
+        "sticky_header": {
+          "name": "Yapışkan başlık",
+          "label": "'Yapışkan' üst bilgiyi etkinleştir"
+        },
+        "logo-placement": {
+          "label": "Logo konumu (masaüstü)",
+          "options": {
+            "above": "Üstünde"
+          }
+        },
+        "cart-style": {
+          "label": "Alışveriş Sepeti İkonu",
+          "options": {
+            "shopping_bag": "Çanta",
+            "shopping_cart": "Alışveriş Sepeti"
+          }
+        },
+        "enable_search": {
+          "label": "Aramayı göster"
+        },
+        "overlay_header_homepage": {
+          "label": "Ana sayfada etkinleştir"
+        },
+        "overlay_header_collection": {
+          "label": "Koleksiyonlarda etkinleştir"
+        },
+        "overlay_header_list_collection": {
+          "label": "Koleksiyonlar listesinde etkinleştir"
+        },
+        "overlay_header_contact": {
+          "label": "İletişim sayfasında etkinleştir",
+          "info": "İletişim sayfasında etkinleştirirken ekmek kırıntılarını kapatın."
+        },
+        "logo": {
+          "label": "Logo"
+        },
+        "overlay_logo": {
+          "label": "Üst Bilgi Logosu",
+          "info": "Kaplama başlığını göstermek için, uyumlu bir bölümü ilk bölüm olarak ekleyin. [Daha fazla bilgi edinin](https:\/\/support.maestrooo.com\/article\/312-header-how-to-enable-transparent-header)"
+        },
+        "overlay_opacity": {
+          "label": "Üst üste bindirilmiş arka plan opaklığı",
+          "info": "Menünüzün okunabilir olduğundan emin olmak için ayarlayın."
+        },
+        "main_linklist": {
+          "label": "Menü"
+        },
+        "dropdown_alignment": {
+          "label": "Açılır hizalama (masaüstü)"
+        },
+        "show_social_media_icons": {
+          "label": "Sosyal medya simgelerini göster (mobil)"
+        },
+        "logo_max_width_mobile": {
+          "info": "Mevcut alana göre boyut ayarlanabilir."
+        },
+        "header-14": {
+          "content": "Üst Bilgiyi Üzerine Taşı",
+          "info": "İlk bölüm uyumlu olduğunda başlığın üzerine yerleştirin. [Daha fazla bilgi edinin](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/25730695541649\/preview\/eyJhbGciOiJIUzI1NiJ9.eyJpZCI6MjU3MzA2OTU1NDE2NDksImV4cCI6MTcxNzc2NjQxNn0.MmKVeR8OEFbCgvCcjDNeHIf6poddcQR7JYu0t-TUVLo)"
+        },
+        "show_icons": {
+          "label": "Masaüstünde simgeleri göster",
+          "info": "Hesap, Arama ve Sepet bağlantılarını simgelere dönüştürür."
+        },
+        "header-10": {
+          "content": "İkonlar"
+        },
+        "cart_count": {
+          "label": "Sepet miktarını göster"
+        },
+        "header-11": {
+          "content": "Teklifler çekmece simgesi",
+          "info": "Çekmeceyi düzenlemek ve teklif eklemek için 'Kaplama > Teklifler çekmecesi'ne gidin."
+        },
+        "show_offers_drawer": {
+          "label": "Teklifleri göster çekmece simgesi"
+        },
+        "offers_drawer_show_tooltip": {
+          "paragraph": "İpucu, web sitesinin ilk yüklenmesinde 5 saniye boyunca görüntülenir, ardından günde bir kez görüntülenir.",
+          "label": "Araç ipucunu göster"
+        },
+        "offers_drawer_tooltip_test_mode": {
+          "label": "Test modunu etkinleştir",
+          "info": "Araç ipucunun her yenilemede gösterilmesini zorlar ve yalnızca araç ipucunu düzenlemek için kullanılmalıdır. Mağazanızı başlatırken bu ayarın devre dışı olduğundan emin olun."
+        },
+        "logo_padding": {
+          "label": "Masaüstündeki logo iç boşluğu"
+        }
+      },
+      "blocks": {
+        "content": {
+          "name": "Mega Menü",
+          "settings": {
+            "mega-menu": {
+              "info": "Mega menü açılır menüsünü uygulamak için mevcut bir menü öğesini girin. [Daha fazla bilgi edinin](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/25140032079633-How-to-set-up-a-mega-menu)"
+            },
+            "header-1": {
+              "content": "Promosyon bir"
+            },
+            "header-10": {
+              "content": "Promosyon iki"
+            },
+            "overlay_info": {
+              "content": "Aşağıdaki ayarlar yalnızca metin resmin üzerine yerleştirildiğinde geçerlidir."
+            }
+          }
+        }
+      }
+    },
+    "image--gallery": {
+      "label": "Üzerine Çıkartma Rengi",
+      "name": "Galeri",
+      "settings": {
+        "full-width": {
+          "label": "Mobil cihazlarda sırayla bir görüntü"
+        },
+        "content-position": {
+          "label": "İçerik konumu"
+        }
+      },
+      "presets": {
+        "name": "Galeri"
+      }
+    },
+    "gallery-slideshow": {
+      "name": "Galeri slayt gösterisi",
+      "settings": {
+        "images_per_row": {
+          "label": "Satır başına resimler"
+        },
+        "peek_desktop": {
+          "label": "Sonraki resme göz atın",
+          "info": "Yalnızca 'Stil' 'Kaydırıcı' olarak ayarlandığında geçerlidir."
+        },
+        "slider_navigation_style": {
+          "label": "Kaydırıcı gezinme stili"
+        },
+        "show_on_hover": {
+          "label": "Fareyle üzerine gelindiğinde göster",
+          "info": "'Aşağıdaki resim' için geçerli değildir."
+        },
+        "navigation_mobile": {
+          "options": {
+            "peek": "Göz atmak",
+            "dots": "Noktalar"
+          }
+        }
+      },
+      "blocks": {
+        "paragraph": "Metin görüntünün üzerine bindiğinde aşağıdaki ayarlar uygulanır"
+      }
+    },
+    "image--image-with-text-overlay": {
+      "name": "Metin Üzerine Görüntü",
+      "settings": {
+        "parallax": {
+          "info": "'Bölüm yüksekliği' 'Orijinal' olarak ayarlandığında parallax görünmez."
+        }
+      },
+      "blocks": {},
+      "presets": {
+        "name": "Metin Üzerine Görüntü"
+      }
+    },
+    "image--image-with-text": {
+      "name": "Metinli Görüntü",
+      "settings": {
+        "image": {
+          "info": "1000 x 750px önerilir."
+        },
+        "text_overlapping_image": {
+          "label": "Görüntüye içerik ekle (masaüstü)"
+        }
+      },
+      "blocks": {},
+      "presets": {
+        "name": "Metinli Görüntü"
+      }
+    },
+    "image--logo-list": {
+      "label": "Bağlantı",
+      "name": "Öne çıkan logolar",
+      "settings": {
+        "colors": {
+          "info": "Her 'şema'daki renkler, yönetici panelinizin 'Genel ayarlar' > 'Renkler' bölümünden değiştirilebilir.",
+          "options": {
+            "white": "Beyaz"
+          }
+        }
+      },
+      "blocks": {
+        "settings": {
+          "logo": {
+            "info": "250 x 133px önerilir."
+          }
+        }
+      },
+      "presets": {
+        "name": "Öne çıkan logolar"
+      }
+    },
+    "image--slideshow": {
+      "label": "Düğme Arkaplanı Üzerine Gelme",
+      "name": "Slayt Gösterisi",
+      "settings": {
+        "slide_navigation_style": {
+          "label": "Slayt gezinme stili",
+          "options": {
+            "arrows": "Oklar",
+            "bars": "Çubuklar",
+            "dots": "Noktalar"
+          }
+        },
+        "slide_transition_delay": {
+          "label": "Slaytları her değiştir"
+        },
+        "slides": {
+          "label": "Slaytlar"
+        }
+      },
+      "blocks": {
+        "image": {
+          "name": "Slayt",
+          "settings": {
+            "first_button_label": {
+              "label": "İlk düğme etiketi",
+              "info": "Etiket boş bırakılırsa tüm slayt bir bağlantı gibi davranır."
+            },
+            "first_button_link": {
+              "label": "İlk düğme bağlantısı"
+            },
+            "second_button_label": {
+              "label": "İkinci düğme etiketi"
+            },
+            "second_button_link": {
+              "label": "İkinci düğme bağlantısı"
+            },
+            "image_overlay": {
+              "label": "Kaplama"
+            },
+            "image_overlay_opacity": {
+              "label": "Kaplama opaklığı"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Slayt Gösterisi"
+      }
+    },
+    "featured-blog-posts": {
+      "name": "Öne çıkan blog yazıları",
+      "settings": {
+        "image": {
+          "info": "İsteğe bağlı. Bu, 'İçerik > Blog yazıları > [Yazınızı seçin] > Resim' bölümünde seçilebilen varsayılan blog yazısı resminin üzerine yazar."
+        }
+      }
+    },
+    "newsletter--newsletter": {
+      "name": "Bülten",
+      "blocks": {}
+    },
+    "product--accordion-with-image": {
+      "label": "Akordiyon İçeriği",
+      "name": "Görüntülü Akordiyon",
+      "settings": {
+        "image--background-color": {
+          "label": "Görüntü arka planı"
+        },
+        "image--text-color": {
+          "label": "Resim metni"
+        }
+      },
+      "blocks": {
+        "accordion": {
+          "name": "Akordiyon öğesi"
+        }
+      },
+      "presets": {
+        "name": "Görüntülü Akordiyon"
+      }
+    },
+    "products--featured-product": {
+      "label": "Stokta Yok Mesajı",
+      "name": "Öne Çıkan Ürün",
+      "settings": {
+        "title_font": {
+          "label": "Başlık boyutu"
+        },
+        "price_font": {
+          "label": "Fiyat boyutu"
+        },
+        "show-giftwrap": {
+          "label": "Hediye paketi göster",
+          "info": "Hediye paketleme hakkında daha fazla bilgi edinin](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/360020396138-How-to-Enable-Product-Gift-Wrapping)."
+        },
+        "paragraph-8": {
+          "content": "Tema ayarları > Ürün bölümünde bir hediye paketi ürünü seçin"
+        },
+        "show_product_description": {
+          "label": "Ürün açıklamasını göster"
+        },
+        "show_quantity_selector": {
+          "label": "Miktar seçiciyi göster"
+        },
+        "show_add_to_cart": {
+          "label": "Sepete ekle düğmesini göster"
+        },
+        "image-placement": {
+          "label": "Pozisyon"
+        }
+      },
+      "presets": {
+        "name": "Öne Çıkan Ürün"
+      }
+    },
+    "scrolling-banner": {
+      "name": "Kaydırılabilir banner"
+    },
+    "section--contact-form": {
+      "label": "Giriş genişliği",
+      "name": "İletişim formu",
+      "settings": {
+        "paragraph-0": {
+          "content": "İletişim formu tüm gönderimleri mağazanızın Gönderen e-posta adresine gönderir. Bu e-postayı Shopify yönetici ayarlarınızda > Mağaza ayrıntıları > İletişim bilgileri bölümünden düzenleyebilirsiniz."
+        }
+      },
+      "blocks": {
+        "name_input": {
+          "name": "Ad alanı"
+        },
+        "email_input": {
+          "name": "E-posta alanı"
+        },
+        "tel_input": {
+          "name": "Telefon alanı"
+        },
+        "message_input": {
+          "name": "Metin alanı"
+        },
+        "custom_input": {
+          "name": "Özel alan",
+          "settings": {
+            "placeholder": {
+              "label": "Giriş adı"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "İletişim formu"
+      }
+    },
+    "shop-the-look": {
+      "name": "Görünümü Satın Al",
+      "blocks": {
+        "look": {
+          "name": "Görünüm",
+          "settings": {
+            "image": {
+              "info": "1000 x 750px önerilir."
+            },
+            "header": {
+              "product_one": "Ürün bir",
+              "product_two": "Ürün iki",
+              "product_three": "Ürün üç",
+              "product_four": "Ürün dört"
+            },
+            "hotspot_color": {
+              "label": "Hotspot rengi"
+            },
+            "hotspot_horizontal_position": {
+              "label": "Hotspot yatay konumu"
+            },
+            "hotspot_vertical_position": {
+              "label": "Hotspot dikey konumu"
+            }
+          }
+        }
+      }
+    },
+    "image-with-text-slideshow": {
+      "name": "Metin slayt gösterisi içeren resim",
+      "settings": {
+        "navigation_button_color": {
+          "label": "Gezinme düğmesi rengi",
+          "info": "Ayrıca slayt düğmesi renklerini her bir slaydın ayarlarından güncelleyebilirsiniz.",
+          "settings": {
+            "override_navigation_button_colors": {
+              "label": "Gezinme düğmesi renklerini geçersiz kıl",
+              "info": "Geçersiz kılma, aşağıdaki renk ayarlarını etkinleştirecektir."
+            },
+            "primary_color": {
+              "label": "Birincil renk"
+            },
+            "secondary_color": {
+              "label": "İkincil renk",
+              "info": "Sadece Düğme stili ‘Dolu’ olduğunda metin için geçerlidir."
+            }
+          }
+        },
+        "minimum_image_height": "Minimum görüntü yüksekliği",
+        "image_info": "1000 x 750px önerilir"
+      }
+    },
+    "offers-drawer": {
+      "name": "Teklif çekmecesi",
+      "settings": {
+        "title": {
+          "default": "Bugünün teklifleri"
+        },
+        "paragraph": {
+          "content": "Teklif çekmecesini başlığınıza eklemek için 'Başlık > Teklif çekmecesi simgesi'ne gidin."
+        },
+        "show_icon": {
+          "label": "Simgeyi göster"
+        },
+        "show_countdown": {
+          "label": "Geri sayımı göster"
+        },
+        "timer_expiry_action": {
+          "label": "Zamanlayıcı sıfıra ulaştığında",
+          "options": {
+            "hide_offer": "Teklifi gizle",
+            "leave_at_zero": "Zamanlayıcıyı sıfırda bırakın"
+          }
+        }
+      }
+    },
+    "store-information--map": {
+      "name": "Harita",
+      "settings": {
+        "address": {
+          "label": "Adres ve saatler"
+        },
+        "map_address": {
+          "label": "Harita adresi",
+          "info": "Google Maps tam olarak nerede olduğunuzu gösterecektir."
+        },
+        "api_key": {
+          "label": "Google Haritalar API anahtarı",
+          "info": "Haritayı görüntülemek için [bir Google Haritalar API Anahtarı kaydetmeniz](https:\/\/help.shopify.com\/manual\/using-themes\/troubleshooting\/map-section-api-key) gerekir."
+        },
+        "button_text": {
+          "label": "Harita bağlantı etiketi"
+        },
+        "layout": {
+          "options": {
+            "left": "Sol",
+            "right": "Sağ"
+          }
+        },
+        "background_image": {
+          "label": "Yedek görüntü"
+        }
+      },
+      "blocks": {},
+      "presets": {
+        "name": "Harita"
+      }
+    },
+    "template--article": {
+      "name": "Blog yazısı",
+      "settings": {
+        "show_recent_posts": {
+          "label": "'Son makaleler'i göster"
+        },
+        "blog_show_date": {
+          "label": "Gösteri tarihi"
+        },
+        "comments": {
+          "label": "Yorumlar",
+          "info": "Yorumları etkinleştirmek\/devre dışı bırakmak için 'İçerik > Blog yazıları > Blogları yönet > Blogu seç > Yorumlar'a gidin."
+        }
+      },
+      "blocks": {}
+    },
+    "template--blog": {
+      "name": "Blog sayfaları",
+      "settings": {
+        "blog_post_card": {
+          "header": "Blog yazısı kartı"
+        },
+        "show_image": {
+          "label": "Resim göster"
+        },
+        "show_tags": {
+          "label": "Etiketleri göster"
+        },
+        "show_author_name": {
+          "label": "Yazar adını göster"
+        },
+        "show_excerpt": {
+          "label": "Özet\/parçayı göster"
+        },
+        "show_read_more": {
+          "label": "Daha fazlasını oku düğmesini göster"
+        },
+        "heading_font": {
+          "label": "Başlık yazı tipi",
+          "options": {
+            "heading": {
+              "label": "Başlık"
+            },
+            "body": {
+              "label": "Vücut"
+            }
+          }
+        },
+        "show_sidebar": {
+          "label": "Kenar çubuğunu göster"
+        },
+        "show_sidebar_newsletter": {
+          "label": "Bülteni göster"
+        },
+        "sidebar_newsletter": {
+          "header": "Kenar çubuğu - bülten"
+        },
+        "newsletter_heading": {
+          "label": "Haber bülteni başlığı"
+        },
+        "newsletter_description": {
+          "label": "Haber bülteni açıklaması"
+        },
+        "sidebar_popular_articles": {
+          "header": "Kenar çubuğu - popüler makaleler"
+        },
+        "show_recent_posts": {
+          "label": "Popüler makaleleri göster"
+        },
+        "popular_article_1": {
+          "label": "İlk popüler makale"
+        },
+        "popular_article_2": {
+          "label": "İkinci popüler makale"
+        },
+        "sidebar_image": {
+          "header": "Kenar çubuğu - resim"
+        },
+        "sidebar_extras": {
+          "header": "Kenar çubuğu - ekstralar"
+        },
+        "blog-sidebar-description": {
+          "info": "Rozetlere benzer şekilde tasarlanmış"
+        },
+        "show_social_icons": {
+          "label": "Sosyal medya simgelerini göster",
+          "info": "Hangi simgelerin görüntüleneceğini seçmek için 'Tema ayarları > Sosyal medya' bölümüne gidin."
+        },
+        "posts_to_show": {
+          "label": "Gösterilecek makaleler"
+        },
+        "posts_per_row": {
+          "label": "Satır başına makaleler (masaüstü)"
+        }
+      },
+      "blocks": {
+        "tag_navigation": {
+          "name": "Etiket gezintisi",
+          "settings": {
+            "button_text_color": {
+              "info": "Yalnızca Düğme stili ‘Dolu’ veya ‘Rozetler’ olduğunda metin için geçerlidir."
+            }
+          }
+        }
+      }
+    },
+    "blog-header": {
+      "name": "Blog başlığı"
+    },
+    "template--collection": {
+      "label": "Yazı tipi",
+      "name": "Koleksiyon ızgarası",
+      "settings": {
+        "pagination_options": {
+          "label": "Sayfalama türü",
+          "options": {
+            "pagination_default": "Sayfalı gezinme",
+            "pagination_infinite_scrolling": "Sonsuz kaydırma",
+            "pagination_load_more": "Daha fazlasını yükle düğmesi"
+          }
+        },
+        "header-5": {
+          "content": "Filtrele\/sırala"
+        },
+        "enable_collection_title": {
+          "label": "Koleksiyon başlığını etkinleştir"
+        },
+        "enable_collection_description": {
+          "label": "Koleksiyon açıklamasını etkinleştir"
+        },
+        "show_swatch_filter_labels": {
+          "label": "Örnek filtre etiketlerini göster"
+        }
+      }
+    },
+    "template--collections-list": {
+      "label": "Yazı tipi",
+      "name": "Koleksiyon listesi",
+      "settings": {
+        "banner_image": {
+          "info": "Önerilen 2000px x 300px."
+        },
+        "parallax": {
+          "info": "'Görüntü boyutu' 'Orijinal' olarak ayarlandığında Parallax görünmez."
+        },
+        "show_title": {
+          "label": "Sayfa başlığını göster"
+        },
+        "layout": {
+          "label": "Düzen stili",
+          "options": {
+            "preview": "Önizleme"
+          }
+        },
+        "items_per_row": {
+          "label": "Satır başına öğeler (masaüstü)"
+        },
+        "header-8": {
+          "content": "Koleksiyonları seçin"
+        },
+        "paragraph-9": {
+          "content": "Tüm koleksiyonlarınız varsayılan olarak listelenir. Listenizi özelleştirmek için 'Seçili'yi seçin ve aşağıda koleksiyonlar ekleyin."
+        },
+        "show_options": {
+          "label": "Gösterilecek koleksiyonlar",
+          "options": {
+            "all": "Tüm",
+            "selected": "Seçilmiş"
+          }
+        },
+        "selected_collections": {
+          "label": "Seçili koleksiyonlar"
+        }
+      }
+    },
+    "template--page": {
+      "name": "Sayfa",
+      "settings": {
+        "show_page_title": {
+          "label": "Sayfa başlığını göster"
+        }
+      },
+      "blocks": {
+        "text": {
+          "name": "Kenar çubuğu başlığı"
+        },
+        "richtext": {
+          "name": "Kenar çubuğu metni"
+        },
+        "menu": {
+          "name": "Kenar çubuğu menüsü"
+        },
+        "image_picker": {
+          "name": "Kenar çubuğu resmi",
+          "settings": {
+            "image_title": {
+              "label": "Resim başlığı"
+            }
+          }
+        }
+      }
+    },
+    "template--password": {
+      "name": "Şifre sayfası",
+      "settings": {
+        "logo": {
+          "info": "250 x 133px önerilir."
+        },
+        "paragraph-13": {
+          "content": "[Shopify ayarlarınızda şifrenizi düzenleme sayfası mesajı](http:\/\/www.shopify.com\/admin\/online_store\/preferences)."
+        },
+        "social_media_icons": {
+          "info": "Hangi simgelerin görüntüleneceğini seçmek için 'Tema ayarları > Sosyal medya' bölümüne gidin."
+        },
+        "newsletter_enable": {
+          "label": "Haber bülteni kaydını göster"
+        },
+        "background_info": {
+          "content": "Resim kullanılmadığında gösterilir."
+        }
+      }
+    },
+    "template--product--description": {
+      "name": "Ürün detayları",
+      "settings": {
+        "enable_readmore": {
+          "label": "Açıklama için 'daha fazlasını oku'yu etkinleştir (kullanım dışı)"
+        }
+      },
+      "blocks": {}
+    },
+    "template--product--info-columns": {
+      "label": "Düğme bağlantısı",
+      "name": "Bilgi sütunları",
+      "settings": {
+        "columns_per_row": {
+          "label": "Satır başına sütun sayısı"
+        },
+        "slider_navigation_style": {
+          "label": "Kaydırıcı gezinme stili"
+        },
+        "image_or_video": {
+          "label": "Resim\/video",
+          "maximum_width": "Maksimum genişlik"
+        }
+      },
+      "blocks": {
+        "image_and_text": {
+          "name": "Resim ve metin"
+        },
+        "video_and_text": {
+          "name": "Video ve metin",
+          "settings": {
+            "grid_video_size": {
+              "options": {
+                "tall": "Uzun (9:16)",
+                "wide": "Geniş (16:9)"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Bilgi sütunları"
+      }
+    },
+    "template--product--recently-viewed": {
+      "label": "Yazı tipi",
+      "name": "Son görüntülenenler",
+      "presets": {
+        "name": "Son görüntülenenler"
+      }
+    },
+    "template--product--recommendations": {
+      "label": "Yazı tipi",
+      "name": "Ürün önerileri",
+      "settings": {
+        "paragraph-0": {
+          "content": "Dinamik öneriler, zaman içinde değişmek ve gelişmek için sipariş ve ürün bilgilerini kullanır. [Daha fazla bilgi edinin](https:\/\/help.shopify.com\/themes\/development\/recommended-products)"
+        }
+      },
+      "presets": {
+        "name": "Ürün önerileri"
+      }
+    },
+    "template--product": {
+      "label": "Alt kenar boşluğu",
+      "name": "Ürün",
+      "settings": {
+        "enable_sticky": {
+          "label": "Yapışkan içeriği etkinleştir (masaüstü)"
+        },
+        "image_size": {
+          "info": "Önerilen minimum genişlik 950 pikseldir. [Daha fazla bilgi edinin](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/25142554011793-Images)"
+        },
+        "image-display": {
+          "label": "İkincil medya gösterimi",
+          "options": {
+            "grid": "Izgara",
+            "thumbnails": "Küçük resimler",
+            "paginated": "Sayfalandırılmış"
+          }
+        },
+        "image_display_mobile": {
+          "label": "İkincil medya gösterimi",
+          "options": {
+            "slider": "Kaydırıcı",
+            "thumbnails_below": "Aşağıdaki küçük resimler",
+            "paginated": "Sayfalandırılmış"
+          }
+        },
+        "thumbnail_position": {
+          "label": "Küçük resim konumu",
+          "options": {
+            "below": "Ana medyanın altında",
+            "left": "Ana medyanın solunda",
+            "right": "Ana medyanın hakkı"
+          }
+        },
+        "header-8": {
+          "content": "Uygulama blok aralığı"
+        },
+        "preorder": {
+          "preorder": "Ön sipariş",
+          "info_text": "Satın Al düğmesi ifadesini 'Ön Sipariş' olarak ayarlamak için herhangi bir ürüne 'Ön Sipariş' etiketi ekleyin. [Daha fazla bilgi edinin](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/25232847289745-Ön-Sipariş-Ürünü-Nasıl-Ayarlanır)"
+        },
+        "app_margin_bottom": {
+          "info": "Ürün formunda görüntülenen herhangi bir uygulama bloğunun altındaki boşluğu kontrol edin."
+        }
+      },
+      "blocks": {
+        "out_of_stock_email_form": {
+          "name": "Stokta yok e-posta formu"
+        },
+        "price": {
+          "settings": {
+            "shipping_policy": {
+              "label": "Kargo politikası bağlantısını göster"
+            },
+            "tax_included": {
+              "label": "\"Vergi dahil\" mesajını göster"
+            }
+          }
+        },
+        "vendor": {
+          "name": "Satıcı"
+        },
+        "options": {
+          "name": "Varyant seçici",
+          "settings": {
+            "variant_style": {
+              "info": "Örnek oluşturmak için ‘Tema ayarları > Örnekler’ bölümüne gidin.",
+              "swatch_info": "Görsel örnekler, Kategori meta alanları veya Varyant görselleri kullanılarak oluşturulabilir. [Daha fazla bilgi edinin](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/27864028041745-How-to-set-up-swatches)"
+            },
+            "thumbnail_changes_variant": {
+              "label": "Küçük resme göre varyantı değiştir"
+            },
+            "size_guide_page": {
+              "label": "Beden kılavuzu sayfası"
+            },
+            "size_option_name": {
+              "label": "Belirli bir Seçenekte Göster",
+              "info": "Örn. Boyut."
+            },
+            "size_guide": {
+              "content": "Beden kılavuzu",
+              "info": "Örn. Boyut."
+            }
+          }
+        },
+        "linked-products": {
+          "name": "Bağlantılı ürünler",
+          "settings": {
+            "info": {
+              "content": "Plus üyesi bir satıcıysanız bu işlevsellik için Combined Listings uygulamasını kullanmanızı öneririz. [Daha fazla bilgi edinin](https:\/\/www.shopify.com\/enterprise\/blog\/combined-listings)"
+            },
+            "swatches_size": {
+              "label": "Örnek boyutu"
+            },
+            "paragraph-4": {
+              "content": "Meta alanları kullanmanızı öneririz. [Daha fazla bilgi edinin](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/16547811310609-Bağlantılı-ürünleri-nasıl-kurarsınız)"
+            },
+            "sold_out_products_info": {
+              "content": "Tükenen ürünler görüntülenmeyecektir."
+            }
+          }
+        },
+        "product-description": {
+          "name": "Ürün Açıklaması",
+          "settings": {
+            "paragraph-2": {
+              "content": "Bu ayarlar yalnızca 'Daraltılabilir sekmeyi etkinleştir' işaretli olduğunda geçerlidir."
+            }
+          }
+        },
+        "sku": {
+          "name": "Stok Kodu"
+        },
+        "separator": {
+          "name": "Ayırıcı"
+        },
+        "collapsible-tab": {
+          "settings": {
+            "open_by_default": {
+              "label": "Varsayılan olarak sekmeyi aç"
+            },
+            "tab_heading": {
+              "label": "Sekme başlığı"
+            },
+            "info": {
+              "content": "'Metin' veya 'Sayfa' boşsa sekme gizlenir. Tablolar ve listeler gibi daha dinamik içerikler için 'Sayfa'yı kullanın."
+            }
+          }
+        },
+        "giftwrap": {
+          "name": "Hediye paketi",
+          "settings": {
+            "paragraph-0": {
+              "content": "Tema ayarları > Ürünler'den bir hediye paketi ürünü seçin. [Daha fazla bilgi edinin](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/360020396138-Ürün-Hediye-Paketleme-Özelliğini-Nasıl-Etkinleştirirsiniz)."
+            }
+          }
+        },
+        "buy_buttons": {
+          "name": "Satın alma düğmeleri",
+          "settings": {
+            "enable_gift_card_recipient_form": {
+              "label": "Hediye kartı ürünleri için alıcı bilgi formunu göster",
+              "info": "Hediye kartı ürünleri isteğe bağlı olarak kişisel bir mesajla birlikte doğrudan alıcıya gönderilebilir. [Daha fazla bilgi edinin](https:\/\/help.shopify.com\/manual\/online-store\/themes\/customizing-themes\/add-gift-card-recipient-fields)"
+            }
+          }
+        },
+        "local_pickup": {
+          "name": "Yerel teslim alma",
+          "settings": {
+            "paragraph-0": {
+              "content": "Görüntülemeyi etkinleştirmek için konumların ayarlanması gerekir. [Daha fazla bilgi edinin](https:\/\/help.shopify.com\/tr\/manual\/locations)"
+            }
+          }
+        },
+        "trust_badges": {
+          "name": "Güven rozetleri",
+          "settings": {
+            "trust-badge": {
+              "label": "Güven rozeti",
+              "info": "100 x 300px önerilir. [Daha fazla bilgi edinin](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/360020242537-Trust-Badges)"
+            }
+          }
+        },
+        "product_meta": {
+          "name": "Ürün meta",
+          "settings": {
+            "paragraph-0": {
+              "content": "Ürün etiketlerini, koleksiyonları ve türünü göster"
+            }
+          }
+        },
+        "complementary-products": {
+          "name": "Tamamlayıcı ürünler",
+          "settings": {
+            "paragraph-0": {
+              "content": "Tamamlayıcı ürünleri seçmek için Arama ve Keşif uygulamasını ekleyin. Ürünler tükenirse görüntülenmeyecektir. [Daha fazla bilgi edinin](https:\/\/help.shopify.com\/tr\/manual\/online-store\/search-and-discovery\/product-recommendations)"
+            },
+            "products_limit": {
+              "label": "Gösterilecek ürünler"
+            }
+          }
+        },
+        "cross-sells": {
+          "name": "Çapraz satış ürünleri",
+          "settings": {
+            "cross_sell_product_1": {
+              "label": "İlk ürün"
+            },
+            "cross_sell_product_2": {
+              "label": "İkinci ürün"
+            },
+            "cross_sell_product_3": {
+              "label": "Üçüncü ürün"
+            }
+          }
+        },
+        "social_sharing": {
+          "name": "Sosyal medyada paylaş",
+          "info": "Sosyal medya ayarlarınızı 'Tema ayarları > Sosyal medya' bölümünden düzenleyin."
+        },
+        "star_rating": {
+          "name": "Yıldız derecelendirmesi",
+          "settings": {
+            "star_size": {
+              "label": "Yıldız boyutu"
+            },
+            "no_reviews_label": {
+              "label": "Derecelendirme etiketi yok"
+            }
+          }
+        },
+        "product_rating": {
+          "settings": {
+            "label": "Ayarlar",
+            "paragraph": {
+              "content": "Ürününüzün özelliklerini (örneğin 'Baharat seviyesi' veya 'Malzeme kalınlığı') derecelendirmek için bu bloğu kullanın."
+            }
+          }
+        },
+        "custom_checkbox": {
+          "label": "Özelleştir - Onay Kutusu",
+          "settings": {
+            "label": "Onay kutusu",
+            "paragraph": {
+              "content": "Sepete eklenen bir ürün için özelleştirme bilgilerini toplayın. [Daha fazla bilgi edinin](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/25697916845841-Ürün-Sayfalarına-Özel-Alanların-Nasıl-Ekleneceği-Metin-Alanları-Radyo-Düğmeleri-Yüklemeler-Onay-Kutusu-ve-Açılır-Düğmeler)"
+            },
+            "required": {
+              "label": "Gerekli",
+              "info": "İşaretliyse, müşterinin sepete ekleme yapabilmesi için bu alanı doldurması gerekecektir."
+            }
+          }
+        },
+        "custom_dropdown": {
+          "label": "Özelleştir - Açılır Menü",
+          "settings": {
+            "label": "Yıkılmak",
+            "paragraph": {
+              "content": "Sepete eklenen bir ürün için özelleştirme bilgilerini toplayın. [Daha fazla bilgi edinin](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/25697916845841-Ürün-Sayfalarına-Özel-Alanların-Nasıl-Ekleneceği-Metin-Alanları-Radyo-Düğmeleri-Yüklemeler-Onay-Kutusu-ve-Açılır-Düğmeler)"
+            },
+            "required": {
+              "label": "Gerekli",
+              "info": "İşaretliyse, müşterinin sepete ekleme yapabilmesi için bu alanı doldurması gerekecektir."
+            },
+            "options": {
+              "label": "Seçenekler",
+              "info": "Seçeneklerinizi virgülle ayırın (örneğin: Seçenek 1, Seçenek 2, Seçenek 3).",
+              "default": "Evet, Hayır"
+            }
+          }
+        },
+        "custom_file_upload": {
+          "label": "Özelleştir - Dosya yükleme",
+          "settings": {
+            "label": "Dosya yükleme",
+            "paragraph": {
+              "content": "Sepete eklenen bir ürün için özelleştirme bilgilerini toplayın. [Daha fazla bilgi edinin](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/25697916845841-Ürün-Sayfalarına-Özel-Alanların-Nasıl-Ekleneceği-Metin-Alanları-Radyo-Düğmeleri-Yüklemeler-Onay-Kutusu-ve-Açılır-Düğmeler)"
+            },
+            "required": {
+              "label": "Gerekli",
+              "info": "İşaretliyse, müşterinin sepete ekleme yapabilmesi için bu alanı doldurması gerekecektir."
+            }
+          }
+        },
+        "custom_radio_button": {
+          "label": "Özelleştir - Radyo",
+          "settings": {
+            "label": "Radyo düğmeleri",
+            "paragraph": {
+              "content": "Sepete eklenen bir ürün için özelleştirme bilgilerini toplayın. [Daha fazla bilgi edinin](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/25697916845841-Ürün-Sayfalarına-Özel-Alanların-Nasıl-Ekleneceği-Metin-Alanları-Radyo-Düğmeleri-Yüklemeler-Onay-Kutusu-ve-Açılır-Düğmeler)"
+            },
+            "required": {
+              "label": "Gerekli",
+              "info": "İşaretliyse, müşterinin sepete ekleme yapabilmesi için bu alanı doldurması gerekecektir."
+            },
+            "options": {
+              "label": "Seçenekler",
+              "info": "Seçeneklerinizi virgülle ayırın (örneğin: Seçenek 1, Seçenek 2, Seçenek 3).",
+              "default": "Evet, Hayır"
+            }
+          }
+        },
+        "custom_text_field": {
+          "label": "Özelleştir - Metin alanı",
+          "settings": {
+            "label": "Metin alanı",
+            "paragraph": {
+              "content": "Sepete eklenen bir ürün için özelleştirme bilgilerini toplayın. [Daha fazla bilgi edinin](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/25697916845841-Ürün-Sayfalarına-Özel-Alanların-Nasıl-Ekleneceği-Metin-Alanları-Radyo-Düğmeleri-Yüklemeler-Onay-Kutusu-ve-Açılır-Düğmeler)"
+            },
+            "required": {
+              "label": "Gerekli",
+              "info": "İşaretliyse, müşterinin sepete ekleme yapabilmesi için bu alanı doldurması gerekecektir."
+            },
+            "field_size": {
+              "label": "Alan boyutu",
+              "options": {
+                "single_line": "Tek satır",
+                "multi_line": "Çok satırlı"
+              }
+            },
+            "character_limit": {
+              "label": "Karakter sınırı",
+              "info": "İsteğe bağlı. Örn. \"200\" 200 karakter sınırı verecektir."
+            }
+          }
+        },
+        "text": {
+          "name": "Metin",
+          "label_default": "İçeriği paylaşın veya bir kaynağa bağlantı verin."
+        }
+      }
+    },
+    "template--search": {
+      "name": "Arama sayfası",
+      "settings": {
+        "header-0": {
+          "content": "Ürün filtresi\/sıralaması"
+        },
+        "show_swatch_filter_labels": {
+          "label": "Örnek filtre etiketlerini göster"
+        }
+      },
+      "blocks": {}
+    },
+    "text--product-testimonials": {
+      "label": "Yazar",
+      "name": "Ürün referansları",
+      "blocks": {
+        "textarea": {
+          "settings": {
+            "image": {
+              "info": "200 x 200px önerilir."
+            },
+            "author": {
+              "label": "Yazar"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Ürün referansları"
+      }
+    },
+    "text--rich-text": {
+      "name": "Zengin metin",
+      "blocks": {
+        "page": {
+          "name": "Sayfa"
+        }
+      },
+      "presets": {
+        "name": "Zengin metin"
+      }
+    },
+    "text--testimonials": {
+      "label": "İnceleme yıldızları",
+      "name": "Referanslar",
+      "settings": {
+        "circle_images": {
+          "label": "Dairesel resimler"
+        }
+      },
+      "blocks": {
+        "text": {
+          "settings": {
+            "customer_name": {
+              "label": "Müşteri adı"
+            },
+            "review": {
+              "label": "Gözden geçirmek"
+            },
+            "stars": {
+              "label": "İnceleme yıldızları"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Referanslar"
+      }
+    },
+    "social_proof": {
+      "name": "Sosyal kanıt",
+      "settings": {
+        "rating_image": {
+          "label": "Derecelendirme resmi",
+          "info": "Trustpilot veya Google Yorumları'ndaki resmi yıldız derecelendirme logosunu kullanmanızı öneririz.",
+          "settings": {
+            "image_max_width": {
+              "label": "Resim maksimum genişliği (px)"
+            }
+          }
+        },
+        "scroller_position": {
+          "label": "Kaydırıcı konumu"
+        }
+      },
+      "blocks": {
+        "text_review": {
+          "name": "Gözden geçirmek",
+          "settings": {
+            "review_text": {
+              "label": "İnceleme metni"
+            },
+            "author": {
+              "label": "Yazar"
+            },
+            "verified": {
+              "label": "Doğrulandı",
+              "verified_color": {
+                "label": "Doğrulanmış renk"
+              }
+            },
+            "date": {
+              "label": "Tarih"
+            }
+          }
+        },
+        "video_block": {
+          "name": "Video bloğu",
+          "settings": {
+            "social_media_handle": {
+              "label": "Sosyal medya hesabı"
+            },
+            "social_media_link": {
+              "label": "Sosyal medya bağlantısı"
+            }
+          }
+        }
+      }
+    },
+    "text--text-adverts": {
+      "label": "Bağlantı",
+      "name": "Metin reklamları",
+      "blocks": {
+        "text": {
+          "name": "Reklam"
+        }
+      },
+      "presets": {
+        "name": "Metin reklamları"
+      }
+    },
+    "text--text-slideshow": {
+      "label": "Düğme etiketi",
+      "name": "Metin slayt gösterisi",
+      "presets": {
+        "name": "Metin slayt gösterisi"
+      }
+    },
+    "video--video-hero": {
+      "name": "Metin kaplamalı video",
+      "settings": {
+        "mobileHeight": {
+          "options": {
+            "fit": "Ekran genişliğine uydur"
+          }
+        },
+        "textShadow": {
+          "label": "Metin gölgesi"
+        },
+        "subheading--text-size": {
+          "label": "Alt başlık boyutu"
+        }
+      },
+      "blocks": {},
+      "presets": {
+        "name": "Metin kaplamalı video"
+      }
+    },
+    "video--video": {
+      "name": "Video",
+      "settings": {
+        "image": {
+          "info": "Otomatik oynatma etkinleştirildiğinde görüntülenmez."
+        }
+      },
+      "blocks": {}
+    },
+    "visual-navigation-banner": {
+      "label": "Metin",
+      "name": "Görsel gezinme başlığı",
+      "blocks": {
+        "navigation_link": {
+          "name": "Gezinme öğesi",
+          "settings": {
+            "link_image": {
+              "info": "100 x 100px önerilir."
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Görsel gezinme başlığı"
+      }
+    },
+    "template--cart": {
+      "name": "Sepet",
+      "info": "Tüm sepet ayarlarınız için aşağıda bulunan 'Tema ayarları'nı açın."
+    },
+    "parallax": {
+      "name": "Paralaks",
+      "blocks": {
+        "overlay_image": {
+          "label": "Üst üste bindirilmiş görüntü",
+          "info": "En iyi sonuçlar için şeffaf png kullanmanızı öneririz. 1600 x 1600px önerilir.",
+          "settings": {
+            "image_horizontal_position_mobile": {
+              "label": "Yatay pozisyon (mobil)"
+            },
+            "image_horizontal_position_desktop": {
+              "label": "Yatay konum (masaüstü)"
+            }
+          }
+        }
+      }
+    },
+    "video_popup": {
+      "name": "Video açılır penceresi",
+      "settings": {
+        "widget": {
+          "label": "Araç",
+          "settings": {
+            "image": {
+              "info": "İsteğe bağlı. Widget'ta otomatik oynatılan video yerine resim göster."
+            }
+          }
+        },
+        "expanded_video": {
+          "label": "Genişletilmiş video"
+        },
+        "controls": {
+          "label": "Kontroller"
+        },
+        "triggers": {
+          "label": "Tetikleyiciler",
+          "settings": {
+            "show_on": {
+              "label": "Göster...",
+              "options": {
+                "all_pages": "Tüm sayfalar",
+                "homepage_only": "Sadece ana sayfa"
+              }
+            },
+            "show_on_exit_intent": {
+              "label": "Çıkış niyetini göster (masaüstü)",
+              "info": "Açılır pencere yalnızca kullanıcı imleci mağazadan uzaklaştırdığında gösterilecektir."
+            },
+            "show_after": {
+              "label": "Sonra göster",
+              "info": "Görünürlük için tema düzenleyicide gecikme devre dışı bırakıldı. 'Çıkış niyeti' için geçerli değildir."
+            },
+            "frequency": {
+              "label": "Sıklık",
+              "info": "Kapatılan bir açılır pencerenin tekrar görünmesine kadar geçen gün sayısı."
+            },
+            "disable_for_account_holders": {
+              "label": "Hesap sahipleri için devre dışı bırak",
+              "info": "Hesap oluşturan müşterilerimize gösterilmeyecektir."
+            }
+          }
+        },
+        "end_of_video": {
+          "label": "Videonun sonu",
+          "settings": {
+            "description": "Müşterilerinizi önemli sayfalara yönlendirecek bir buton ekleyin.",
+            "enable_test_mode": {
+              "label": "Test modunu etkinleştir",
+              "info": "Son ekranın her yenilemede gösterilmesini zorlar ve yalnızca düzenleme için kullanılmalıdır. Mağazanızı başlatırken bu ayarın devre dışı olduğundan emin olun."
+            }
+          }
+        },
+        "layout": {
+          "position_desktop": {
+            "label": "Pozisyon (masaüstü)",
+            "options": {
+              "bottom_left": "Sol alt",
+              "bottom_right": "Sağ alt"
+            }
+          }
+        },
+        "color": {
+          "end_screen_color_scheme": {
+            "label": "Son ekran renk şeması"
+          }
+        }
+      }
+    }
+  },
+  "all": {
+    "1": "1",
+    "2": "2",
+    "Color_scheme": "Renk şeması",
+    "color_scheme_width_info": "Yalnızca 'genişlik' %100'den az olduğunda görünür.",
+    "Caption_color": "Başlık rengi",
+    "Caption_color_scheme": "Başlık rengi şeması",
+    "General": "Genel",
+    "Default": "Varsayılan",
+    "First": "Birinci",
+    "Second": "Saniye",
+    "Third": "Üçüncü",
+    "Heading": "Başlık",
+    "Images": "Görüntüler",
+    "Plus_minus": "Artı\/Eksi",
+    "Caret": "İmleç",
+    "Text": "Metin",
+    "Custom_HTML": "Özel HTML",
+    "HTML": "HTML",
+    "Liquid": "Sıvı",
+    "Custom_Liquid": "Özel sıvı",
+    "Content": "İçerik",
+    "Video": "Video",
+    "Image": "Resim",
+    "Shape": "Şekil",
+    "Image_shape": "Image shape",
+    "Shape_options": {
+      "original": "Orijinal",
+      "square": "Kare",
+      "curved_square": "Eğri kare",
+      "tall": "Uzun",
+      "wide": "Geniş",
+      "circle": "Daire",
+      "organic": "Organik",
+      "adapt_to_first_image": "İlk görüntüye uyum sağlayın"
+    },
+    "Overlay_opacity": "Kaplama opaklığı",
+    "Overlay_opacity_deprecated": "Kaplama opaklığı (kullanım dışı).",
+    "percentage": "%",
+    "Description": "Açıklama",
+    "Overlay_text_color": "Örtüşme metin rengi",
+    "Button_label": "Düğme etiketi",
+    "Link": "Bağlantı",
+    "Links": "Bağlantılar",
+    "Video_URL": "URL",
+    "Autoplay": "Otomatik oynatma",
+    "Autoplay_info": "Otomatik oynatmaya izin vermek için videolar sessize alındı.",
+    "Videos_are_muted": "‘Otomatik Oynatma’ya ayarlandığında videolar otomatik olarak sessize alınır.",
+    "Videos_are_muted_in_the_editor": "Editörde ses oynatılmıyor. Kaydedildikten sonra videoyu sesli olarak önizlemek için '••• > Önizleme'ye gidin.",
+    "Video_will_be_muted_and_some_devices_may_prevent_autoplay_": "Video sessiz olacak ve bazı cihazlar otomatik oynatmayı engelleyebilir.",
+    "Loop": "Video döngüsünü etkinleştir",
+    "Mute": "Sessiz",
+    "Show_video_controls": "Video kontrollerini göster",
+    "Menu_item": "Menü öğesi",
+    "Subheading": "Alt başlık",
+    "Featured_image": "Öne çıkan resim",
+    "Small": "Küçük",
+    "Medium": "Orta",
+    "Large": "Büyük",
+    "Extra_Large": "Ekstra Büyük",
+    "Desktop": "Masaüstü",
+    "Image_optional": "Resim (isteğe bağlı)",
+    "2000_x_900px_recommended": "2000 x 900px önerilir.",
+    "Optional_2000_x_900px_recommended": "İsteğe bağlı. 2000 x 900px önerilir.",
+    "Section_height": "Bölüm yüksekliği",
+    "Section_height_desktop": "Bölüm yüksekliği (masaüstü)",
+    "Section_height_mobile": "Bölüm yüksekliği (mobil)",
+    "Fullscreen": "Tam ekran",
+    "Original": "Orijinal",
+    "Text_size": "Metin boyutu",
+    "px": "px",
+    "Text_position": "Metin konumu",
+    "Top_left": "Sol üst",
+    "Top_center": "Üst orta",
+    "Top_right": "Sağ üst",
+    "Center_left": "Sol orta",
+    "Center": "Orta",
+    "Center_right": "Sağ orta",
+    "Bottom_left": "Sol alt",
+    "Bottom_center": "Alt orta",
+    "Bottom_right": "Sağ alt",
+    "Mobile": "Mobil",
+    "Text_color": "Metin rengi",
+    "If_a_color_is_selected_it_will_override_the_color_scheme": "İsteğe bağlı. Bir renk seçilirse renk şemasını geçersiz kılacaktır.",
+    "If_a_color_is_selected_it_will_override_the_section_colors": "İsteğe bağlı. Bir renk seçilirse, bölüm renklerini geçersiz kılacaktır.",
+    "ms": "ms",
+    "Button": "Düğme",
+    "Primary": "Öncelik",
+    "Secondary": "İkincil",
+    "Primary_color": "Birincil renk",
+    "Secondary_color": "İkincil renk",
+    "Secondary_button_color_info": "Sadece Düğme stili 'Dolu' olduğunda metin için geçerlidir.",
+    "open_link_in_new_tab": "Bağlantıyı yeni bir sekmede aç",
+    "Button_color": "Düğme rengi",
+    "Button_color_info": "İsteğe bağlı. Düğme renkleri seçilirse 'Tema ayarları > Renkler > Düğmeler'de ayarlanan renkler geçersiz kılınır.",
+    "Button_color_override": "Düğme renklerini geçersiz kıl",
+    "Button_color_override_info": "Geçersiz kılma, aşağıdaki renk ayarlarını etkinleştirecektir.",
+    "Button_link": "Düğme bağlantısı",
+    "Button_text": "Düğme metni",
+    "Button_background": "Düğme arka planı",
+    "Button_text_hover": "Düğme metni üzerine gelindiğinde",
+    "Button_background_hover": "Düğme arka planı üzerine gelindiğinde",
+    "To_choose_which_icons_to_display_go_to_Theme_settings__Social_media_": "Hangi simgelerin görüntüleneceğini seçmek için 'Tema ayarları > Sosyal medya' bölümüne gidin.",
+    "Color": "Renk",
+    "Background": "Arka plan",
+    "Caption_background": "Altyazı arka planı",
+    "Optional": "İsteğe bağlı",
+    "Options": "Seçenekler",
+    "Show_dates": "Tarihleri göster",
+    "Selected_blog_posts": "Seçilen blog gönderileri",
+    "Selected_blog": "Seçilen blog",
+    "Navigation": "Navigasyon",
+    "Background_color": "Arka plan rengi",
+    "Left": "Sol",
+    "Above": "Üstünde",
+    "Remove_spacing": "Aralığı kaldır",
+    "Full_width": "Tam genişlik",
+    "Content_width": "İçerik genişliği",
+    "1_2_width": "1\/2 genişlik",
+    "1_3_width": "1\/3 genişlik",
+    "2_3_width": "2\/3 genişlik",
+    "1_4_width": "1\/4 genişlik",
+    "3_4_width": "3\/4 genişlik",
+    "Extra_small": "Ekstra küçük",
+    "Extra_large": "Ekstra büyük",
+    "Top": "Üst",
+    "Bottom": "Alt",
+    "Heading_size": "Başlık boyutu",
+    "Heading_font_size": "Başlık yazı tipi boyutu",
+    "Content_position": "İçerik konumu",
+    "Desktop_content_position": "İçerik konumu (masaüstü)",
+    "Right": "Sağ",
+    "Mobile_content_position": "İçerik konumu (mobil)",
+    "Colors": "Renkler",
+    "Overlay": "Kaplama",
+    "A_Shopify_hosted_video": "Shopify barındırılan video",
+    "Embed_video_from_URL": "URL'den video gömme",
+    "Accepts_YouTube_and_Vimeo__Video_will_be_muted_and_some_devices_may_prevent_autoplay__Learn_morehttps___support_eightthemes_com_hc_en_us_articles_360020109497_Product_Mediaheading_2": "YouTube ve Vimeo kabul eder. Video sessiz olacak ve bazı cihazlar otomatik oynatmayı engelleyebilir. [Daha fazla bilgi](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/360020109497-Product-Media#heading-2)",
+    "Mobile_video": "Mobil video",
+    "A_Shopify_hosted_video_optional": "Shopify barındırılan video (isteğe bağlı)",
+    "Accepts_YouTube_and_Vimeo__Learn_morehttps___support_eightthemes_com_hc_en_us_articles_360020109497_Product_Mediaheading_2": "YouTube ve Vimeo kabul eder. [Daha fazla bilgi](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/6087015458705-How-to-add-videos)",
+    "Text_alignment": "Metin hizalaması",
+    "Alignment": "Hizalama",
+    "Alignment_desktop": "Hizalama (masaüstü)",
+    "Alignment_mobile": "Hizalama (mobil)",
+    "Countdown_timer": "Geri sayım sayacı",
+    "Countdown_end_date": "Geri sayım son tarihi",
+    "Use_the_format_mm_dd_yyyy_eg__01_31_2024": "gg-aa-yyyy formatını kullanın, örneğin 31-01-2024.",
+    "Countdown_end_time": "Geri sayım son saati",
+    "Use_the_format_hh_mm_ss_eg__23_59_59__Use_the_timezone_specified_in_your_Shopify_admin": "hh:mm:ss formatını kullanın, örneğin 23:59:59. Shopify yönetici panelinizde belirtilen saat dilimini kullanın.",
+    "Show_timer_labels": "Saat dilim etiketlerini göster",
+    "Out_of_time_message": "Süre doldu mesajı",
+    "Width": "Genişlik",
+    "Width_desktop": "Genişlik (masaüstü)",
+    "On_hover": "Üzerine gelindiğinde",
+    "Below_image": "Resmin altında",
+    "Collection": "Koleksiyon",
+    "Collection_list": "Koleksiyon listesi",
+    "Image_Optional": "Resim (İsteğe bağlı)",
+    "Enable_overlay_gradient": "Örtüşme gradyanını etkinleştir",
+    "Overlay_color": "Örtüşme rengi",
+    "Rows_per_load_desktop": "Yük başına satır sayısı (masaüstü)",
+    "Products_per_row_on_desktop": "Satır başına ürünler (masaüstü)",
+    "Products_per_row_on_mobile": "Satır başına ürünler (mobil)",
+    "Results_per_row_on_desktop": "Satır başına sonuçlar (masaüstü)",
+    "Results_per_row_on_mobile": "Satır başına sonuçlar (mobil)",
+    "Enable": "Etkinleştir",
+    "Product_image": "Ürün resmi",
+    "Title": "Başlık",
+    "Font": "Yazı tipi",
+    "Body": "Gövde",
+    "Price": "Fiyat",
+    "text_position_on_desktop": "Masaüstünde metin konumu",
+    "Centered": "Ortalanmış",
+    "Grid": "Izgara",
+    "This_applies_if_section_layout_is_set_to_Grid_": "'Liste' stili için geçerli değildir.",
+    "Image_size": "Resim boyutu",
+    "Natural": "Doğal",
+    "Square_1_1": "Kare (1:1)",
+    "Tall_2_3": "Yüksek (2:3)",
+    "Wide_4_3": "Geniş (4:3)",
+    "Minimum_section_height": "Minimum bölüm yüksekliği",
+    "1400_x_1400px_recommended": "1400 x 1400px önerilir.",
+    "Menu": "Menü",
+    "Footer_text": "Alt bilgi metni",
+    "Country_region_selector": "Ülke\/bölge seçici",
+    "To_add_a_country_region_go_to_your_market_settings__admin_settings_markets": "Bir ülke\/bölge eklemek için [pazar ayarlarınıza gidin.](\/admin\/settings\/markets)",
+    "Enable_country_region_selector": "Ülke\/bölge seçiciyi göster",
+    "Language_selector": "Dil seçici",
+    "To_add_a_language_go_to_your_language_settings__admin_settings_languages": "Bir dil eklemek için [dil ayarlarınıza gidin.](\/admin\/settings\/languages)",
+    "Enable_language_selector": "Dil seçiciyi göster",
+    "Newsletter": "Bülten",
+    "Header": "Üstbilgi",
+    "Preferred_width": "Tercih edilen genişlik",
+    "Logo": "Logo",
+    "Logo_width": "Logo genişliği",
+    "Logo_width_on_desktop": "Genişlik (masaüstü)",
+    "Logo_width_on_mobile": "Genişlik (mobil)",
+    "Mobile_navigation": "Mobil gezinme",
+    "Show_social_media_icons": "Sosyal medya simgelerini göster",
+    "Quantity": "Miktar",
+    "None": "Hiçbiri",
+    "Aspect_ratio": "En boy oranı",
+    "Image_aspect_ratio": "Resim en-boy oranı",
+    "Overlay_text_on_image": "Resim üzerinde örtüşme metni",
+    "Show_in_mobile_drawer": "Mobil çekmecede göster",
+    "Hide": "Gizle",
+    "Media_position": "Medya pozisyonu",
+    "Background_image": "Arka plan resmi",
+    "Enable_parallax_effect": "Paralaks efektini etkinleştir",
+    "Full_screen": "Tam ekran",
+    "sec": "saniye",
+    "Body_text": "Gövde metni",
+    "Body_text_size": "Gövde metin boyutu",
+    "Font_size": "Yazı tipi boyutu",
+    "Image_link": "Resim bağlantısı",
+    "Product": "Ürün",
+    "Variant_style": "Varyant stili",
+    "Dropdowns": "Açılır menüler",
+    "Pills": "Haplar",
+    "Hide_out_of_stock_variants": "Stokta olmayan varyantları gizle",
+    "Show_vendor": "Tedarikçiyi göster",
+    "Show_dynamic_checkout_button": "Dinamik ödeme düğmesini göster",
+    "Lets_customers_check_out_directly_using_a_familiar_payment_method__Learn_morehttps___help_shopify_com_manual_using_themes_change_the_layout_dynamic_checkout": "Müşterilere tanıdık bir ödeme yöntemi kullanarak doğrudan ödeme yapma imkanı sağlar. [Daha fazla bilgi](https:\/\/help.shopify.com\/manual\/using-themes\/change-the-layout\/dynamic-checkout)",
+    "Media": "Medya",
+    "Learn_more_about_media_typeshttps___help_shopify_com_en_manual_products_product_media": "[Medya türleri](https:\/\/help.shopify.com\/tr\/manual\/products\/product-media) hakkında daha fazla bilgi edinin.",
+    "Enable_video_looping": "Video döngüsünü etkinleştir",
+    "Product_rating": "Ürün değerlendirmesi",
+    "Label": "Etiket",
+    "Rating": "Değerlendirme",
+    "To_display_a_rating_add_a_product_rating_metafield_admin_metafields_product": "Bir derecelendirme görüntülemek için [ürün derecelendirme meta alanı](\/admin\/metafields\/product) ekleyin. Örn. '10'",
+    "Full_icon": "Tam simge",
+    "Empty_icon": "Boş simge",
+    "Maximum": "Maksimum",
+    "Select_a_maximum_equal_to_the_rating_metafields_scale_maximum_admin_metafields_product": "Derecelendirme meta alanının [ölçek maksimumuna](\/admin\/metafields\/product) eşit bir maksimum seçin.",
+    "Link_hover_border_color": "Bağlantı üzerine gelindiğinde kenar rengi",
+    "Text_with_icon": "Simgeli metin",
+    "Icon": "Simgesi",
+    "Icon_color": "Simge rengi",
+    "Home_with_smile": "Gülümsemeyle ev",
+    "Store": "Mağaza",
+    "Flag": "Bayrak",
+    "Customer_service": "Müşteri hizmetleri",
+    "Chat_bubble": "Sohbet balonu",
+    "Chat_bubble_with_smile": "Gülümsemeyle sohbet balonu",
+    "Question_and_answer": "Soru ve cevap",
+    "Wallet": "Cüzdan",
+    "Price_tag": "Fiyat etiketi",
+    "Crown": "Taç",
+    "Exchange": "Değişim",
+    "Arrow_circle": "Ok çemberi",
+    "Book": "Kitap",
+    "Chat": "Sohbet",
+    "Check_circle": "Daireyi kontrol et",
+    "Cross": "Geçmek",
+    "Delivery": "Teslimat",
+    "Eco": "Eko",
+    "Email": "E-posta",
+    "Fire": "Ateş",
+    "Gift": "Hediye",
+    "Globe": "Dünya küresi",
+    "Clock": "Saat",
+    "Truck": "Kamyon",
+    "Measuring_tape": "Ölçüm bandı",
+    "Info": "Bilgi",
+    "Heart": "Kalp",
+    "Help_circle": "Yardım çemberi",
+    "Map_pin": "Harita raptiyesi",
+    "Car": "Araba",
+    "Phone": "Telefon",
+    "Plus_circle": "Artı daire",
+    "Quote": "Alıntı",
+    "Smiley": "Gülümseme",
+    "Sparks": "Kıvılcımlar",
+    "Takeaway": "Paket servis",
+    "Restaurant": "Restoran",
+    "Cup": "Bardak",
+    "Trophy": "Kupa",
+    "Warning_circle": "Uyarı çemberi",
+    "Star": "Yıldız",
+    "Sun": "Güneş",
+    "Moon": "Ay",
+    "Cake": "Pasta",
+    "Handbag": "Çanta",
+    "Umbrella": "Şemsiye",
+    "Recycle": "Geri dönüşüm",
+    "Stock_level_indicator": "Stok seviyesi göstergesi",
+    "Product_inventory_must_be_tracked_to_use_this_functionality_": "Bu işlevi kullanmak için ürün envanterinin takip edilmesi gereklidir.",
+    "Style": "Stil",
+    "Out_of_stock_products_show_Classic_count": "Stokta olmayan ürünlerde 'Klasik sayım' ibaresi yer alıyor.",
+    "Classic_count": "Klasik sayım",
+    "Bar_count": "Bar sayım",
+    "Bar_indicator_color": "Çubuk göstergesi rengi",
+    "Standard": "Standart",
+    "Enable_animation": "Animasyonu etkinleştir",
+    "Low_stock_threshold": "Düşük stok eşiği",
+    "Show_stock_level_count": "Stok seviyesi sayısını göster",
+    "Stock_level_count_info": "Örn. 20 tane kaldı.",
+    "Show_stock_level_indicator": "Stok seviyesi göstergesini göster",
+    "Always": "Her zaman",
+    "When_stock_level_is_lower_than_low_stock_threshold": "Stok düşük stok eşiğinin altında olduğunda",
+    "In_stock_message": "Stokta mesajı",
+    "Low_stock_message": "Düşük stok mesajı",
+    "Out_of_stock_message": "Stokta yok mesajı",
+    "preorder_message": "Ön sipariş mesajı",
+    "Narrow": "Dar",
+    "Required": "Gerekli",
+    "Input_width": "Giriş genişliği",
+    "Partial": "Kısmi",
+    "Full": "Tam",
+    "Show_tags": "Etiketleri göster",
+    "Sidebar": "Kenar çubuğu",
+    "The_title_of_the_collection_": "Koleksiyonun başlığı.",
+    "Desktop_position": "Masaüstü pozisyon",
+    "Top_bar": "Üst çubuk",
+    "Enable_filtering": "Filtrelemeyi etkinleştir",
+    "Customize_filters_admin_menus": "[Filtreleri özelleştir](\/admin\/menus)",
+    "Enable_sorting": "Sıralamayı etkinleştir",
+    "Required_to_show_the_button": "Düğmeyi göstermek için gereklidir.",
+    "Shopify_hosted_video": "Shopify tarafından barındırılan video",
+    "Or_embed_video_from_URL": "Veya URL'den videoyu gömün",
+    "Embedded_video_info": "Shopify'da barındırılan bir video seçilmediğinde gösterilir.",
+    "Size": "Boyut",
+    "Base_size": "Temel yazı tipi boyutu",
+    "Size_desktop": "Boyut (masaüstü)",
+    "Bottom_margin": "Alt boşluk",
+    "Grid_image_size": "Izgara resim boyutu",
+    "Products": "Ürünler",
+    "Collections": "Koleksiyonlar",
+    "Enable_collapsible_tab": "Katlanabilir sekme özelliğini etkinleştir",
+    "Collapsible_tab": "Katlanabilir sekme",
+    "Collapsible_tabs": "Katlanabilir sekmeler",
+    "Collapsible_tab_info": "Yalnızca içerik mevcut olduğunda görünür.",
+    "Custom_icon": "Özel simge",
+    "Aspect_ratio_of_1_1_recommended": "1:1 en boy oranı önerilir.",
+    "Open_Close_icon_style": "Aç\/Kapat simge stili",
+    "Page": "Sayfa",
+    "Image_style": "Resim stili",
+    "Circle": "Daire",
+    "Square": "Kare",
+    "Tall": "Uzun",
+    "Wide": "Geniş",
+    "Testimonial": "Referans",
+    "Text_hover": "Metin üzerine gelindiğinde",
+    "Borders": "Sınırlar",
+    "Buttons": "Düğmeler",
+    "Letter_spacing": "Harf aralığı",
+    "Normal_case": "Normal durum",
+    "Lowercase": "Küçük harf",
+    "Uppercase": "Büyük harf",
+    "Case": "Dava",
+    "Verification_question": "Doğrulama sorusu",
+    "Spacing_top": "Üst boşluk",
+    "Spacing_bottom": "Alt boşluk",
+    "Settings": "Ayarlar",
+    "Video_settings": "Video ayarları",
+    "Vendor": "Satıcı",
+    "Show_title": "Başlığı Göster",
+    "Maximum_lines": "Maksimum satır",
+    "Maximum_lines_info": "Asla kısaltmamak için 0 olarak ayarlayın.",
+    "Show_price": "Fiyatı Göster",
+    "Enable_desktop": "Etkinleştir (masaüstü)",
+    "Enable_mobile": "Etkinleştir (mobil)",
+    "Products_to_show": "Gösterilecek ürünler",
+    "Product_per_row_desktop": "Sıra başına ürün (masaüstü)",
+    "Product_per_row_mobile": "Sıra başına ürün (mobil)",
+    "Layout": "Düzen",
+    "Slider": "Kaydırıcı",
+    "Filled": "Dolu",
+    "Outlined": "Anahattı çizilmiş",
+    "Position": "Pozisyon",
+    "animation": "Animasyon",
+    "show_fade": "Solmayı göster",
+    "Animation_direction": "Animasyon yönetmenliği",
+    "speed": "Hız",
+    "space_between_blocks_desktop": "Bloklar arası boşluk (masaüstü)",
+    "space_between_blocks_mobile": "Bloklar arası boşluk (mobil)",
+    "rotate": "Döndür",
+    "enable_borders": "Kenarlıkları etkinleştir",
+    "fill": "Doldur",
+    "outline": "Anahat",
+    "font_size_desktop": "Yazı tipi boyutu (masaüstü)",
+    "font_size_mobile": "Yazı tipi boyutu (mobil)",
+    "height_desktop": "Yükseklik (masaüstü)",
+    "height_mobile": "Yükseklik (mobil)",
+    "section_link": "Bölüm bağlantısı",
+    "optional_link_removed_when_block_link_is_added": "İsteğe bağlı. Bağlantı içeren bir blok eklendiğinde bağlantı kaldırılacaktır.",
+    "optional_link_removed_when_button_is_added": "İsteğe bağlı. Bir düğme eklenirse bağlantı kaldırılacaktır.",
+    "parallax": "Paralaks",
+    "sticky_content": "Yapışkan içerik",
+    "image_overlay": "Görüntü örtüşmesi",
+    "image_overlay_opacity": "Görüntü örtüşme opaklığı",
+    "bottom_spacing": "Alt boşluk",
+    "page": "Sayfa",
+    "capitalize_text": "Metni büyük harf yap",
+    "first_button_link": "İlk düğme bağlantısı",
+    "first_button_label": "İlk düğme etiketi",
+    "second_button_link": "İkinci düğme bağlantısı",
+    "second_button_label": "İkinci düğme etiketi",
+    "underlined": "Altı çizili",
+    "button_style": "Düğme stili",
+    "view_all_button_style": "'Tümünü görüntüle' düğme stili",
+    "parallax_info": "'Bölüm yüksekliği' 'Orijinal' olarak ayarlandığında paralaks tetiklenmez.",
+    "Caption_max_width": "Başlık maksimum genişliği",
+    "heading_font_size": "Başlık yazı tipi boyutu",
+    "text_font_size": "Metin yazı tipi boyutu",
+    "slides": "Slaytlar",
+    "slide_link": "Slayt bağlantısı",
+    "image_position": "Görüntü konumu",
+    "image_position_desktop": "Resim konumu (masaüstü)",
+    "image_position_mobile": "Resim konumu (mobil)",
+    "video_position": "Video konumu",
+    "modal": "Modal",
+    "hint_text": "İpucu metni",
+    "Cover_image": "Kapak resmi",
+    "Video_alt_text": "Video alt metni",
+    "Video_alt_text_info": "Ekran okuyucu kullanan müşteriler için videoyu açıklayın.",
+    "Position_on_desktop": "Pozisyon (masaüstü)",
+    "Image_on_desktop": "Resim (masaüstü)",
+    "Maximum_width": "Maksimum genişlik",
+    "Animation_style": "Animasyon stili",
+    "1600_x_1600px_recommended": "1600 x 1600px önerilir.",
+    "Overlay_info_label": "Aşağıdaki ayarlar yalnızca metin resmin üzerine yerleştirildiğinde geçerlidir.",
+    "offer": "Teklif",
+    "discount_code": "İndirim kodu",
+    "code": "Kod",
+    "code_info": "Tema düzenleyicinin içindeyken kod kopyalanmıyor.",
+    "section_heading": "Bölüm başlığı",
+    "drawer": "Çekmece",
+    "empty_state": "Boş durum",
+    "message": "Mesaj",
+    "suggested_collections": "Önerilen koleksiyonlar",
+    "blog_post": "Blog yazısı",
+    "Countdown": "Geri sayım",
+    "badges": "Rozetler",
+    "override_border_radius": "Küresel sınır stilini geçersiz kıl",
+    "override_border_radius_info": "Bu bölüm için kare kenarlıklara geri dönün, ‘Tema Ayarları > Stil > kenarlıklar’ ayarını göz ardı edin. Logoları görüntülerken kullanışlıdır."
+  }
+}

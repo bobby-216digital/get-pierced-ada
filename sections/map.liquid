@@ -1,0 +1,396 @@
+{{ 'section-map.min.css' | asset_url | stylesheet_tag }}
+
+{% assign animation_offset = 2 %}
+{% assign animation_order = 1 %}
+
+<div
+  class="{{ section.settings.class }} wrapper-spacing--v{% if section.settings.section_width == 'content' %} wrapper-spacing--h{% endif %}{% if request.visual_preview_mode %} section-preview{% else %} show-on-scroll{% endif %}"
+  data-wetheme-section-type="store-information--map"
+  data-wetheme-section-id="{{ section.id }}"
+  style="--padding-section-top: {{ section.settings.section_padding_top }}px; --padding-section-bottom: {{ section.settings.section_padding_bottom }}px;"
+  data-maps-apikey="{{ section.settings.api_key | escape }}"
+  data-maps-address="{{ section.settings.map_address | escape }}"
+  data-maps-alignment="{% if section.settings.layout == 'left' %}right{% else %}left{% endif %}"
+>
+  <div class="color-scheme--{{ section.settings.colors }}{% if section.settings.section_width == 'content' %} width--content block-radius-clip{% endif %}">
+    {%- if section.settings.background_image != blank -%}
+        <style>
+            {% capture selector %}.homepage-content--{{ section.id }} .img{% endcapture %}
+            {% render 'responsive-background-image' with section.settings.background_image, selector: selector %}
+            .homepage-content--{{ section.id }} .img {
+                background-position: center;
+                background-repeat: no-repeat;
+                background-size: cover;
+            }
+        </style>
+    {%- endif -%}
+
+    <script>
+
+    var theme = {
+        strings: {
+          addressError: {{ 'sections.map.address_error' | t | json }},
+          addressNoResults: {{ 'sections.map.address_no_results' | t | json }},
+          addressQueryLimit: {{ 'sections.map.address_query_limit_html' | t | json }},
+          authError: {{ 'sections.map.auth_error_html' | t | json }}
+        }
+    }
+    </script>
+
+    <script type="application/json" id="homepage-map--theme--{{ section.id }}" class="map-theme">
+    {% case section.settings.colors %}
+      {% when 'white' %}
+        []
+      {% when 'light' %}
+        []
+      {% when 'accent' %}
+        []
+      {% when 'dark' %}
+        []
+      {% endcase %}
+    </script>
+
+    <div class="homepage-indiv-section-wrapper homepage-map-wrapper map__text--{{ section.settings.layout }}">
+
+        {% capture image_layout %}
+            {% if section.settings.api_key != blank and section.settings.map_address != blank %}              
+              {% assign map_visible = true %}
+            {% else %}
+              {% assign map_visible = false %}
+            {% endif %}
+          
+
+            <div class="homepage-map--image homepage-content--{{ section.id }}">
+
+              <div class="map-wrapper{% if settings.animations_enabled %} kb-enabled{% endif %}" data-id="{{ section.id }}" data-colors="{{ section.settings.colors }}">
+                {% if section.settings.map_address != blank %}
+                  <a href="https://www.google.com/maps/place/{{ section.settings.map_address | escape }}" class="map-section__place-link" target="_blank" aria-label="{{ section.settings.map_address }}">
+                {% endif %}
+
+                  {% if map_visible %}
+                      <div id="map-container-{{ section.id }}"
+                          class="map-section__container"
+                          data-map
+                          >
+                      </div>
+                      <div class="map-section__overlay" data-map-overlay></div>
+                  {% endif %}
+                  <div class="homepage-map--fallback-wrap{% if map_visible %} homepage-map--fallback-wrap--map-visible{% endif %}">
+                    {% if section.settings.background_image != blank %}
+                      <div class="homepage-map--image-container img homepage-map--fallback{% if map_visible %} hide{% endif %}" role="img" aria-label="{{ section.settings.background_image.alt | escape }}"></div>
+                    {% else %}
+                      <div class="homepage-map--placeholder-container img placeholder-background homepage-map--fallback{% if map_visible %} hide{% endif %}">
+                        {% assign placeholder_classes = 'icon icon--placeholder' %}
+                        {% if section.settings.section_width == 'content' %}
+                          {% assign placeholder_classes = placeholder_classes | append: ' block-radius' %}
+                        {% endif %}
+                        {% if section.settings.map_embedded_code != blank and section.settings.show_embedded_code == true %}
+                          <div class="embedded-map-wrap">
+                            {{ section.settings.map_embedded_code }}
+                          </div>
+                        {% else %}
+                          {{ 'lifestyle-1' | placeholder_svg_tag: placeholder_classes }} 
+                        {% endif %}                        
+                      </div>
+                    {% endif %}
+                  </div>
+                {% if section.settings.map_address != blank %}
+                  </a>
+                {% endif %}
+              </div>
+            </div>
+
+        {% endcapture %}
+
+        {% if section.settings.layout == 'left' %}
+          {{ image_layout }}
+        {% endif %}
+
+        {% if section.settings.heading != blank or section.settings.address != blank or section.settings.button_text != blank %}
+          <div class="homepage-map-content-box block-radius">
+            <div class="homepage-map-content-box-inner" style="text-align:{{ section.settings.text_alignment }};">
+              {% if section.settings.icon != blank %}<span class="icon-img">{{ section.settings.icon | image_url: width: section.settings.icon.width | image_tag }}</span>{% endif %}
+              {% if section.settings.heading != blank %}
+                <div class="sitewide--title-wrapper" data-animate data-animate-order="{{ animation_order | plus: animation_offset }}">
+                  <h2 class="homepage-sections--title" style="text-align:{{ section.settings.text_alignment }};">{{ section.settings.heading | escape }}</h2>
+                </div>
+                {% assign animation_order = animation_order | plus: 1 %}
+              {% endif %}
+
+              {% if section.settings.address != blank %}
+                <div class="rte featured-row__subtext textarea text-link-animated richtext-block" data-animate data-animate-order="{{ animation_order | plus: animation_offset }}">
+                  {{ section.settings.address }}
+                </div>
+                {% assign animation_order = animation_order | plus: 1 %}
+              {% endif %}
+
+              {% if section.settings.button_text != blank %}
+                {% assign button_link = 'https://maps.google.com?daddr=' | append: section.settings.map_address | escape %}
+                {% if section.settings.override_button_colors %}
+                  {% render 'button-color-overrides' with id, id: section.id, style: section.settings.buttons_style, text_color: section.settings.button_text_color, background_color: section.settings.button_background_color %}
+                {% endif %}
+
+                {% capture button_attr %}
+                  target="_blank"
+                  data-animate
+                  data-animate-order="{{ animation_order | plus: animation_offset }}"
+                {% endcapture %}
+                
+                {% render 'dynamic-section-button' with id, id: section.id, link: button_link, label: section.settings.button_text, style: section.settings.buttons_style, a_classes: 'homepage-featured-box-btn map_section__directions-btn', attributes: button_attr %}
+              {% endif %}
+
+            </div>
+          </div>
+        {% endif %}
+
+        {% if section.settings.layout == 'right' %}
+          {{ image_layout }}
+        {% endif %}
+
+    </div>
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.store-information--map.name",
+  "class": "map-section-wrapper",
+  "settings": [
+    {
+      "id": "class",
+      "type": "text",
+      "label": "Class"
+    },
+    {
+      "id": "map_address",
+      "type": "text",
+      "label": "t:sections.store-information--map.settings.map_address.label",
+      "info": "t:sections.store-information--map.settings.map_address.info",
+      "default": "80 Spadina Ave, Toronto"
+    },
+    {
+      "id": "api_key",
+      "type": "text",
+      "label": "t:sections.store-information--map.settings.api_key.label",
+      "info": "t:sections.store-information--map.settings.api_key.info"
+    },
+    {
+      "id": "show_embedded_code",
+      "type": "checkbox",
+      "label": "Show Embedded Map",
+      "default": false
+    },
+    {
+      "id": "map_embedded_code",
+      "type": "textarea",
+      "label": "Add Embedded Code"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "t:sections.store-information--map.settings.background_image.label"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:all.Desktop_content_position",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.store-information--map.settings.layout.options.left"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.store-information--map.settings.layout.options.right"
+        }
+      ]
+    },
+    {
+      "type": "text_alignment",
+      "id": "text_alignment",
+      "label": "t:all.Alignment",
+      "default": "center"
+    },
+    {
+      "id": "icon",
+      "type": "image_picker",
+      "label": "Icon before Image",
+    },
+    {
+      "id": "heading",
+      "type": "text",
+      "label": "t:all.Heading",
+      "default": "Our store"
+    },
+    {
+      "id": "address",
+      "type": "richtext",
+      "label": "t:sections.store-information--map.settings.address.label",
+      "default": "<p>123 Fake St.<br>Toronto, Canada</p><p>Mon - Fri, 10am - 9pm<br>Saturday, 11am - 9pm<br>Sunday, 11am - 5pm</p>"
+    },
+    {
+      "id": "button_text",
+      "type": "text",
+      "label": "t:sections.store-information--map.settings.button_text.label",
+      "default": "Get directions"
+    },
+    {
+      "type": "header",
+      "content": "t:all.Buttons"
+    },
+    {
+      "type": "select",
+      "id": "buttons_style",
+      "label": "t:all.button_style",
+      "default": "filled",
+      "options": [
+        {
+          "value": "filled",
+          "label": "t:all.Filled"
+        },
+        {
+          "value": "outlined",
+          "label": "t:all.Outlined"
+        },
+        {
+          "value": "underlined",
+          "label": "t:all.underlined"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "override_button_colors",
+      "label": "t:all.Button_color_override",
+      "default": false,
+      "info": "t:all.Button_color_override_info"
+    },
+    {
+      "type": "color",
+      "id": "button_background_color",
+      "label": "t:all.Primary_color",
+      "default": "#E68819"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "t:all.Secondary_color",
+      "default": "#ffffff",
+      "info": "t:all.Secondary_button_color_info"
+    },
+    {
+      "type": "header",
+      "content": "t:all.Layout"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:all.Width",
+      "default": "full",
+      "options": [
+        {
+          "value": "content",
+          "label": "t:all.Content_width"
+        },
+        {
+          "value": "full",
+          "label": "t:all.Full_width"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "t:all.Spacing_top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "t:all.px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "t:all.Spacing_bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "t:all.px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:all.Color"
+    },
+    {
+      "type": "select",
+      "id": "colors",
+      "label": "t:all.Color_scheme",
+      "default": "light",
+      "options": [
+        {
+          "value": "white",
+          "label": "t:all.Default"
+        },
+        {
+          "value": "light",
+          "label": "t:all.First"
+        },
+        {
+          "value": "accent",
+          "label": "t:all.Second"
+        },
+        {
+          "value": "dark",
+          "label": "t:all.Third"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.store-information--map.presets.name"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "custom.overlay"
+    ]
+  }
+}
+{% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: |-
+    {% render 'button-color-overrides' with
+                        id: section.id,
+                        style: section.settings.buttons_style,
+                        text_color: section.settings.button_text_color,
+                        background_color: section.settings.button_background_color
+                      %}
+  to: "{% render 'button-color-overrides' with id, id: section.id, style: section.settings.buttons_style,
+    text_color: section.settings.button_text_color, background_color: section.settings.button_background_color
+    %}"
+  position: 6915..7123
+- from: |-
+    {% render 'dynamic-section-button' with
+                      id: section.id,
+                      link: button_link,
+                      label: section.settings.button_text,
+                      style: section.settings.buttons_style,
+                      a_classes: 'homepage-featured-box-btn map_section__directions-btn',
+                      attributes: button_attr
+                    %}
+  to: "{% render 'dynamic-section-button' with id, id: section.id, link: button_link,
+    label: section.settings.button_text, style: section.settings.buttons_style, a_classes:
+    'homepage-featured-box-btn map_section__directions-btn', attributes: button_attr
+    %}"
+  position: 7412..7661
+{% endcomment %}

@@ -1,0 +1,447 @@
+<!-- /templates/article.liquid -->
+{% comment %}
+  Comments will not appear right after they are submitted, either to be checked for spam
+  or to await moderation. When a comment is submitted, the browser is redirected to a page
+  that includes the new comment id in its URL.
+    Example: http://shopname.myshopify.com/blogs/news/2022072-my-post?comment=3721372
+
+  More information:
+    - http://docs.shopify.com/themes/liquid-variables/comment
+{% endcomment %}
+
+{{ 'template-article.min.css' | asset_url | stylesheet_tag: preload: true }}
+
+{% assign number_of_comments = article.comments_count %}
+
+{% comment %}
+  If a comment was just submitted and it has no blank fields, we have an extra comment to count.
+{% endcomment %}
+{% if comment and comment.created_at %}
+  {% assign number_of_comments = article.comments_count | plus: 1 %}
+{% endif %}
+{% capture icon_down %}
+  {% render 'theme-icon' with icon, icon: 'icon_down', iconSize: 18, iconClasses: 'icon icon-down' %}
+{% endcapture %}
+{% capture icon_caret %}
+  {% render 'theme-icon' with icon, icon: 'chevron_down', iconSize: 16, iconClasses: 'icon icon-caret' %}
+{% endcapture %}
+<div class="wrapper-spacing--v--template wrapper-spacing--h family-purpose-temp">
+  <div class="width--content">
+    <div class="template-title--wrapper">
+      <h1 class="page--title template-title">{{ article.title }}</h1>
+
+      {% if section.settings.blog_show_date %}
+        <time class="post-time indiv-post-time" datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+          {{- article.published_at | time_tag: format: 'date' -}}
+        </time>
+      {% endif %}
+    </div>
+
+    <div class="flex-grid blog-main--wrapper">
+      {% if article.image %}
+        <div class="article--image-wrapper">
+          {% render 'responsive-image' with article.image,
+            img_tag: article.title,
+            sizes: '100vw',
+            class: 'blog-image'
+          %}
+        </div>
+      {% endif %}
+
+      <article class="flex-grid__item grid__item--article-main " itemscope itemtype="http://schema.org/Article">
+        <div class="rte text-link-animated" itemprop="articleBody">
+          <div class="article-with-toc1">
+            <aside class="flex-grid__item grid__item--article-sidebar small--one-whole medium--one-whole large--one-quarter">
+              {% comment %} <div id="toc" class="table-of-content">
+                <h3 class="toc-toggle">Table of Contents</h3>
+                <ul class="toc-list"></ul>
+                {{ icon_caret }}  
+              </div> {% endcomment %}
+              {% if section.settings['blog-sidebar-image'] %}
+                {% if section.settings['blog-sidebar-link'] %}
+                  <a href="{{ section.settings.blog-sidebar-link }}" itemprop="url">
+                {% endif %}
+
+                {% render 'responsive-image' with section.settings['blog-sidebar-image'],
+                  class: 'blog-sidebar-image block-radius'
+                %}
+
+                {% if section.settings['blog-sidebar-link'] %}
+                  </a>
+                {% endif %}
+              {% endif %}
+
+              {% if section.settings['article-sidebar-description'] != '' %}
+                <div class="rte text-link-animated richtext-block">
+                  {{ section.settings['article-sidebar-description'] }}
+                </div>
+              {% endif %}
+
+              {% if section.settings.show_recent_posts %}
+                <div class="h4">{{ 'blogs.sidebar.recent_articles' | t }}</div>
+                <ul class="no-bullets blog-sidebar--recent-articles nav-link-animated--custom">
+                  {% for article in blogs[blog.handle].articles limit: 6 %}
+                    <li>
+                      <a class="animated-link--item" href="{{ article.url }}">{{ article.title }}</a>
+                      <br>
+                      {% if section.settings.blog_show_date %}
+                        <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+                          {{- article.published_at | time_tag: format: 'date' -}}
+                        </time>
+                      {% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+
+              {% if section.settings.show_blog_tags %}
+                <div class="h4">{{ 'blogs.sidebar.categories' | t }}</div>
+                <ul class="no-bullets blog-sidebar--all-categories">
+                  {% for tag in blog.all_tags %}
+                    {% if current_tags contains tag %}
+                      <li>{{ tag }}</li>
+                    {% else %}
+                      <li>{{ tag | link_to_tag: tag }}</li>
+                    {% endif %}
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </aside>
+
+            <div class="article-body">
+              {{ article.content }}
+            </div>
+          </div>
+        </div>
+
+        {% if settings.social_sharing_blog %}
+          {% render 'social-share' %}
+        {% endif %}
+
+        {% comment %}
+          Create links to the next and previous articles, if available.
+        {% endcomment %}
+        {% if blog.next_article or blog.previous_article %}
+          <hr>
+          <p class="clearfix article-prev-next-wrapper nav-link-animated--custom">
+            {% if blog.previous_article %}
+              <span class="left inline-icon--wrapper icon--left">
+                <a class="animated-link--item--nested" href="{{ blog.previous_article }}">
+                  {% render 'theme-icon' with icon, icon: 'chevron_left', iconSize: 16 %}
+                  <span class="animated-underline">{{ 'blogs.article.older_post' | t }}</span>
+                </a>
+              </span>
+            {% endif %}
+            {% if blog.next_article %}
+              <span class="right inline-icon--wrapper icon--right">
+                <a class="animated-link--item--nested" href="{{ blog.next_article }}">
+                  <span class="animated-underline">{{ 'blogs.article.newer_post' | t }}</span>
+                  {% render 'theme-icon' with icon, icon: 'chevron_right', iconSize: 16 %}
+                </a>
+              </span>
+            {% endif %}
+          </p>
+        {% endif %}
+
+        {% if blog.comments_enabled? %}
+          {% if number_of_comments > 0 %}
+            <hr>
+
+            <div class="h3">{{ 'blogs.comments.with_count' | t: count: number_of_comments }}</div>
+          {% endif %}
+
+          {% comment %}
+            Just like blog.liquid page, define how many comments should be on each page.
+          {% endcomment %}
+          {% paginate article.comments by 5 %}
+            {% comment %}
+              #comments is required, it is used as an anchor link by Shopify.
+            {% endcomment %}
+            <div id="comments">
+              {% if comment and comment.created_at %}
+                <p class="note form-success">
+                  {% if blog.moderated? %}
+                    {{ 'blogs.comments.success_moderated' | t }}
+                  {% else %}
+                    {{ 'blogs.comments.success' | t }}
+                  {% endif %}
+                </p>
+              {% endif %}
+
+              {% if number_of_comments > 0 %}
+                <ul class="no-bullets">
+                  {% comment %}
+                    If a comment was just submitted with no blank field, show it.
+                  {% endcomment %}
+                  {% if comment and comment.created_at %}
+                    <li
+                      id="{{ comment.id }}"
+                      class="comment comment-wrapper first{% if article.comments_count == 0 %} last{% endif %}"
+                    >
+                      <div class="comment">
+                        <div class="rte text-link-animated">
+                          {{ comment.content }}
+                        </div>
+
+                        <span class="comment-data">
+                          {% capture author %}{{ comment.author }}{% endcapture %}
+                          {% if section.settings.blog_show_date %}
+                            {% capture date %}<time datetime="{{ comment.created_at | date: '%Y-%m-%d' }}">{{ comment.created_at | time_tag: format: 'date' }}</time>{% endcapture %}
+                          {% endif %}
+                          {{ 'blogs.article.comment_meta_html' | t: author: author, date: date }}
+                        </span>
+                      </div>
+                    </li>
+                  {% endif %}
+
+                  {% comment %}
+                    Showing the rest of the comments.
+                  {% endcomment %}
+                  {% for comment in article.comments %}
+                    <li
+                      id="{{ comment.id }}"
+                      class="comment comment-wrapper {% unless number_of_comments > article.comments_count %}{% if forloop.first %} first{% endif %}{% endunless %}{% if forloop.last %} last {% endif %}"
+                    >
+                      <div class="comment">
+                        <div class="rte text-link-animated">
+                          {{ comment.content }}
+                        </div>
+
+                        <span class="comment-data">
+                          {% capture author %}{{ comment.author }}{% endcapture %}
+                          {% if section.settings.blog_show_date %}
+                            {% capture date %}<time datetime="{{ comment.created_at | date: '%Y-%m-%d' }}">{{ comment.created_at | time_tag: format: 'date' }}</time>{% endcapture %}
+                          {% endif %}
+                          {{ 'blogs.article.comment_meta_html' | t: author: author, date: date }}
+                        </span>
+                      </div>
+                    </li>
+                  {% endfor %}
+                </ul>
+
+                {% if paginate.pages > 1 %}
+                  {% render 'pagination', paginate: paginate %}
+                {% endif %}
+
+                <hr>
+              {% endif %}
+
+              <div class="form-vertical">
+                {% form 'new_comment', article %}
+                  <div class="h3">{{ 'blogs.comments.title' | t }}</div>
+
+                  {{ form.errors | default_errors }}
+
+                  <div class="flex-grid">
+                    <div class="flex-grid__item small--one-whole large--one-half">
+                      <label for="CommentAuthor" class="hidden-label">{{ 'blogs.comments.name' | t }}</label>
+                      <input
+                        type="text"
+                        name="comment[author]"
+                        id="CommentAuthor"
+                        class="input-full{% if form.errors contains 'author' %} error{% endif %}"
+                        placeholder="{{ 'blogs.comments.name' | t }}"
+                        value="{{ form.author }}"
+                        autocapitalize="words"
+                      >
+
+                      <label for="CommentEmail" class="hidden-label">{{ 'blogs.comments.email' | t }}</label>
+                      <input
+                        type="email"
+                        name="comment[email]"
+                        id="CommentEmail"
+                        class="input-full{% if form.errors contains 'email' %} error{% endif %}"
+                        placeholder="{{ 'blogs.comments.email' | t }}"
+                        value="{{ form.email }}"
+                        autocorrect="off"
+                        autocapitalize="off"
+                      >
+                    </div>
+
+                    <div class="flex-grid__item small--one-whole large--one-half">
+                      <label for="CommentBody" class="hidden-label">{{ 'blogs.comments.message' | t }}</label>
+                      <textarea
+                        name="comment[body]"
+                        id="CommentBody"
+                        class="input-full block-radius{% if form.errors contains 'body' %} error{% endif %}"
+                        placeholder="{{ 'blogs.comments.message' | t }}"
+                      >{{ form.body }}</textarea>
+                    </div>
+                  </div>
+
+                  {% if blog.moderated? %}
+                    <p>{{ 'blogs.comments.moderated' | t }}</p>
+                  {% endif %}
+
+                  <button type="submit" class="btn article-comment--btn">{{ 'blogs.comments.post' | t }}</button>
+                {% endform %}
+              </div>
+            </div>
+          {% endpaginate %}
+        {% endif %}
+      </article>
+    </div>
+  </div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const tocContainer = document.getElementById('toc');
+    const articleBody = document.querySelector('.article-body');
+  
+    if (!tocContainer || !articleBody) return;
+  
+    const headings = articleBody.querySelectorAll('h2, h3, h4');
+    if (headings.length === 0) return;
+  
+    const tocList = tocContainer.querySelector('.toc-list');
+    const tocToggle = tocContainer.querySelector('.toc-toggle');
+  
+    // Generate TOC items
+    headings.forEach((heading) => {
+      // Create a unique ID (avoids conflicts with special chars)
+      const id = 'toc-' + Math.random().toString(36).substr(2, 9);
+      heading.setAttribute('id', id);
+  
+      const listItem = document.createElement('li');
+      listItem.innerHTML = `<a href="#${id}">${heading.textContent.toLowerCase()}</a>`;
+      tocList.appendChild(listItem);
+    });
+
+  
+  
+    const updateTocVisibility = () => {
+      if (window.matchMedia('(max-width: 991px)').matches) {
+         
+        tocList.style.maxHeight = '0';
+        tocList.style.opacity = '0';
+      } else {
+         
+        tocList.style.maxHeight = '';
+        tocList.style.opacity = '1';
+      }
+    };
+  
+    // Set initial state on load
+    updateTocVisibility();
+  
+    // Update on window resize
+    window.addEventListener('resize', updateTocVisibility);
+  
+    // Toggle on click (mobile only)
+    tocToggle.addEventListener('click', () => {
+      if (window.matchMedia('(max-width: 991px)').matches) {
+        const isCollapsed = tocList.style.maxHeight === '0px';
+        tocList.style.maxHeight = isCollapsed ? '1000px' : '0';
+        tocList.style.opacity = isCollapsed ? '1' : '0';
+      }
+    });
+  
+    // Highlight active section while scrolling
+    window.addEventListener('scroll', () => {
+      let currentActive = null;
+      headings.forEach((heading) => {
+        const rect = heading.getBoundingClientRect();
+        if (rect.top <= 120) { // ~100px from top = "active"
+          currentActive = heading.id;
+        }
+      });
+  
+      // Update active link
+      tocList.querySelectorAll('a').forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${currentActive}`);
+      });
+    });
+  
+    // Smooth scroll for TOC links (prevents abrupt jumps)
+    tocList.addEventListener('click', (e) => {
+      if (e.target.tagName === 'A') {
+        e.preventDefault();
+        const targetId = e.target.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 120, // Adjust offset if needed
+            behavior: 'smooth'
+          });
+        }
+      }
+    });
+  });
+   
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.template--article.name",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:all.Sidebar"
+    },
+    {
+      "type": "image_picker",
+      "id": "blog-sidebar-image",
+      "label": "t:all.Image"
+    },
+    {
+      "type": "richtext",
+      "id": "article-sidebar-description",
+      "label": "t:all.Description"
+    },
+    {
+      "type": "url",
+      "id": "blog-sidebar-link",
+      "label": "t:all.Link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_blog_tags",
+      "label": "t:all.Show_tags",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_recent_posts",
+      "label": "t:sections.template--article.settings.show_recent_posts.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "blog_show_date",
+      "label": "t:sections.template--article.settings.blog_show_date.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.template--article.settings.comments.label"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.template--article.settings.comments.info"
+    }
+  ]
+}
+{% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'theme-icon' with icon: 'icon_down', iconSize: 18, iconClasses:
+    'icon icon-down' %}"
+  to: "{% render 'theme-icon' with icon, icon: 'icon_down', iconSize: 18, iconClasses:
+    'icon icon-down' %}"
+  position: 874..973
+- from: "{% render 'theme-icon' with icon: 'chevron_down', iconSize: 16, iconClasses:
+    'icon icon-caret' %}"
+  to: "{% render 'theme-icon' with icon, icon: 'chevron_down', iconSize: 16, iconClasses:
+    'icon icon-caret' %}"
+  position: 1018..1121
+- from: "{% render 'theme-icon' with icon: 'chevron_left', iconSize: 16 %}"
+  to: "{% render 'theme-icon' with icon, icon: 'chevron_left', iconSize: 16 %}"
+  position: 5528..5599
+- from: "{% render 'theme-icon' with icon: 'chevron_right', iconSize: 16 %}"
+  to: "{% render 'theme-icon' with icon, icon: 'chevron_right', iconSize: 16 %}"
+  position: 6069..6141
+{% endcomment %}

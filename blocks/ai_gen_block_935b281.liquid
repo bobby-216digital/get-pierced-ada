@@ -1,0 +1,810 @@
+{% doc %}
+  @prompt
+    Create a Gallery Grid block for a collections page that allows merchants to: 1) Dynamically add collections using a collection picker (each collection added as a separate block), 2) Set a featured/new collection as the first item in the grid, 3) Reorder collections via drag-and-drop in the theme editor. Each collection item should display the collection image, title, and a link to the collection page. The grid should be responsive and visually match a premium modern jewelry brand aesthetic with clean card-style layout., Keep all of the current dynamic collection picker and reordering functionality exactly as-is. I only want you to change the DESIGN/STYLING of the section.
+    
+    Please make this new dynamic section visually match the existing “COLLECTIONS.” section directly below it as closely as possible.
+    
+    Specifically:
+    
+    * Display the collection cards in a horizontal grid, matching the existing collection section below.
+    * On desktop, show 4 collection cards per row.
+    * Each card should have a large, square/portrait-style collection image that fills the width of the card.
+    * Do NOT display the collection image as a small image floating in a large blank area.
+    * Remove the excessive white space around and below each collection.
+    * Directly underneath each image, add a light pink rectangular title bar that spans the full width of the card.
+    * Center the collection title inside the pink title bar.
+    * Match the title font styling, size, weight, and capitalization of the existing collection cards below.
+    * Match the spacing/gaps between cards to the existing collection section.
+    * Match the image dimensions/aspect ratio of the existing collection cards as closely as possible.
+    * The overall section should feel visually identical to the existing “COLLECTIONS.” grid below, with the only difference being that this new version uses dynamically selected/reorderable collections.
+    
+    Do not add descriptions underneath the collection cards.
+    
+    Do not change the existing collection-selection or drag-and-drop/reordering functionality. This request is styling only.
+    , Make the Image from each collection a square, not a rectangle., 1. make there be a gap between the collection image and the collection name. 
+    2. Please also make the text editable , make font of button be "Satoshi" or "Cabinet Grotesk" and allow for bolding and unbolding., Have collection gallery images be exact size of collection images so nothing is cut off., Allow uploading of photos instead of using collection image. 
+    
+    Also add a "NEW" tag for the featured collection.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-collection-gallery-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .ai-collection-gallery__grid-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .ai-collection-gallery__item-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    position: relative;
+  }
+
+  .ai-collection-gallery__image-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    margin-bottom: {{ block.settings.gap_between_image_and_title }}px;
+  }
+
+  .ai-collection-gallery__image-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .ai-collection-gallery__placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    background-color: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-collection-gallery__placeholder-{{ ai_gen_id }} svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ai-collection-gallery__new-badge-{{ ai_gen_id }} {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: {{ block.settings.new_badge_bg_color }};
+    color: {{ block.settings.new_badge_text_color }};
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 2;
+    border-radius: 2px;
+  }
+
+  .ai-collection-gallery__title-bar-{{ ai_gen_id }} {
+    background-color: {{ block.settings.title_bar_color }};
+    padding: 12px 16px;
+    text-align: center;
+    width: 100%;
+  }
+
+  .ai-collection-gallery__title-{{ ai_gen_id }} {
+    color: {{ block.settings.title_text_color }};
+    font-family: {% if block.settings.title_font == 'satoshi' %}'Satoshi', {% elsif block.settings.title_font == 'cabinet_grotesk' %}'Cabinet Grotesk', {% endif %}{{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
+    font-weight: {% if block.settings.title_bold %}700{% else %}400{% endif %};
+    font-size: {{ block.settings.title_font_size }}px;
+    text-transform: {{ block.settings.title_text_transform }};
+    margin: 0;
+    letter-spacing: 0.5px;
+  }
+
+  @media screen and (max-width: 989px) {
+    .ai-collection-gallery__grid-{{ ai_gen_id }} {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-collection-gallery__grid-{{ ai_gen_id }} {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .ai-collection-gallery__title-{{ ai_gen_id }} {
+      font-size: {{ block.settings.title_font_size | times: 0.85 }}px;
+    }
+
+    .ai-collection-gallery__new-badge-{{ ai_gen_id }} {
+      font-size: 10px;
+      padding: 4px 8px;
+    }
+  }
+{% endstyle %}
+
+<collection-gallery-{{ ai_gen_id }}
+  class="ai-collection-gallery-{{ ai_gen_id }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="ai-collection-gallery__grid-{{ ai_gen_id }}">
+    {% if block.settings.featured_collection != blank %}
+      <a
+        href="{{ block.settings.featured_collection.url }}"
+        class="ai-collection-gallery__item-{{ ai_gen_id }}"
+      >
+        <div class="ai-collection-gallery__image-wrapper-{{ ai_gen_id }}">
+          {% if block.settings.show_new_badge %}
+            <div class="ai-collection-gallery__new-badge-{{ ai_gen_id }}">
+              {{ block.settings.new_badge_text }}
+            </div>
+          {% endif %}
+          {% if block.settings.featured_custom_image %}
+            <img
+              src="{{ block.settings.featured_custom_image | image_url: width: 800 }}"
+              alt="{{ block.settings.featured_custom_image.alt | escape }}"
+              loading="lazy"
+              width="800"
+              height="800"
+              class="ai-collection-gallery__image-{{ ai_gen_id }}"
+            >
+          {% elsif block.settings.featured_collection.image %}
+            <img
+              src="{{ block.settings.featured_collection.image | image_url: width: 800 }}"
+              alt="{{ block.settings.featured_collection.image.alt | escape }}"
+              loading="lazy"
+              width="800"
+              height="800"
+              class="ai-collection-gallery__image-{{ ai_gen_id }}"
+            >
+          {% elsif block.settings.featured_collection.products.first.featured_image %}
+            <img
+              src="{{ block.settings.featured_collection.products.first.featured_image | image_url: width: 800 }}"
+              alt="{{ block.settings.featured_collection.products.first.featured_image.alt | escape }}"
+              loading="lazy"
+              width="800"
+              height="800"
+              class="ai-collection-gallery__image-{{ ai_gen_id }}"
+            >
+          {% else %}
+            <div class="ai-collection-gallery__placeholder-{{ ai_gen_id }}">
+              {{ 'collection-1' | placeholder_svg_tag }}
+            </div>
+          {% endif %}
+        </div>
+        <div class="ai-collection-gallery__title-bar-{{ ai_gen_id }}">
+          <h3 class="ai-collection-gallery__title-{{ ai_gen_id }}">
+            {{ block.settings.featured_collection.title }}
+          </h3>
+        </div>
+      </a>
+    {% endif %}
+
+    {% if block.settings.collection_1 != blank %}
+      <a
+        href="{{ block.settings.collection_1.url }}"
+        class="ai-collection-gallery__item-{{ ai_gen_id }}"
+      >
+        <div class="ai-collection-gallery__image-wrapper-{{ ai_gen_id }}">
+          {% if block.settings.collection_1_custom_image %}
+            <img
+              src="{{ block.settings.collection_1_custom_image | image_url: width: 800 }}"
+              alt="{{ block.settings.collection_1_custom_image.alt | escape }}"
+              loading="lazy"
+              width="800"
+              height="800"
+              class="ai-collection-gallery__image-{{ ai_gen_id }}"
+            >
+          {% elsif block.settings.collection_1.image %}
+            <img
+              src="{{ block.settings.collection_1.image | image_url: width: 800 }}"
+              alt="{{ block.settings.collection_1.image.alt | escape }}"
+              loading="lazy"
+              width="800"
+              height="800"
+              class="ai-collection-gallery__image-{{ ai_gen_id }}"
+            >
+          {% elsif block.settings.collection_1.products.first.featured_image %}
+            <img
+              src="{{ block.settings.collection_1.products.first.featured_image | image_url: width: 800 }}"
+              alt="{{ block.settings.collection_1.products.first.featured_image.alt | escape }}"
+              loading="lazy"
+              width="800"
+              height="800"
+              class="ai-collection-gallery__image-{{ ai_gen_id }}"
+            >
+          {% else %}
+            <div class="ai-collection-gallery__placeholder-{{ ai_gen_id }}">
+              {{ 'collection-1' | placeholder_svg_tag }}
+            </div>
+          {% endif %}
+        </div>
+        <div class="ai-collection-gallery__title-bar-{{ ai_gen_id }}">
+          <h3 class="ai-collection-gallery__title-{{ ai_gen_id }}">
+            {{ block.settings.collection_1.title }}
+          </h3>
+        </div>
+      </a>
+    {% endif %}
+
+    {% if block.settings.collection_2 != blank %}
+      <a
+        href="{{ block.settings.collection_2.url }}"
+        class="ai-collection-gallery__item-{{ ai_gen_id }}"
+      >
+        <div class="ai-collection-gallery__image-wrapper-{{ ai_gen_id }}">
+          {% if block.settings.collection_2_custom_image %}
+            <img
+              src="{{ block.settings.collection_2_custom_image | image_url: width: 800 }}"
+              alt="{{ block.settings.collection_2_custom_image.alt | escape }}"
+              loading="lazy"
+              width="800"
+              height="800"
+              class="ai-collection-gallery__image-{{ ai_gen_id }}"
+            >
+          {% elsif block.settings.collection_2.image %}
+            <img
+              src="{{ block.settings.collection_2.image | image_url: width: 800 }}"
+              alt="{{ block.settings.collection_2.image.alt | escape }}"
+              loading="lazy"
+              width="800"
+              height="800"
+              class="ai-collection-gallery__image-{{ ai_gen_id }}"
+            >
+          {% elsif block.settings.collection_2.products.first.featured_image %}
+            <img
+              src="{{ block.settings.collection_2.products.first.featured_image | image_url: width: 800 }}"
+              alt="{{ block.settings.collection_2.products.first.featured_image.alt | escape }}"
+              loading="lazy"
+              width="800"
+              height="800"
+              class="ai-collection-gallery__image-{{ ai_gen_id }}"
+            >
+          {% else %}
+            <div class="ai-collection-gallery__placeholder-{{ ai_gen_id }}">
+              {{ 'collection-1' | placeholder_svg_tag }}
+            </div>
+          {% endif %}
+        </div>
+        <div class="ai-collection-gallery__title-bar-{{ ai_gen_id }}">
+          <h3 class="ai-collection-gallery__title-{{ ai_gen_id }}">
+            {{ block.settings.collection_2.title }}
+          </h3>
+        </div>
+      </a>
+    {% endif %}
+
+    {% if block.settings.collection_3 != blank %}
+      <a
+        href="{{ block.settings.collection_3.url }}"
+        class="ai-collection-gallery__item-{{ ai_gen_id }}"
+      >
+        <div class="ai-collection-gallery__image-wrapper-{{ ai_gen_id }}">
+          {% if block.settings.collection_3_custom_image %}
+            <img
+              src="{{ block.settings.collection_3_custom_image | image_url: width: 800 }}"
+              alt="{{ block.settings.collection_3_custom_image.alt | escape }}"
+              loading="lazy"
+              width="800"
+              height="800"
+              class="ai-collection-gallery__image-{{ ai_gen_id }}"
+            >
+          {% elsif block.settings.collection_3.image %}
+            <img
+              src="{{ block.settings.collection_3.image | image_url: width: 800 }}"
+              alt="{{ block.settings.collection_3.image.alt | escape }}"
+              loading="lazy"
+              width="800"
+              height="800"
+              class="ai-collection-gallery__image-{{ ai_gen_id }}"
+            >
+          {% elsif block.settings.collection_3.products.first.featured_image %}
+            <img
+              src="{{ block.settings.collection_3.products.first.featured_image | image_url: width: 800 }}"
+              alt="{{ block.settings.collection_3.products.first.featured_image.alt | escape }}"
+              loading="lazy"
+              width="800"
+              height="800"
+              class="ai-collection-gallery__image-{{ ai_gen_id }}"
+            >
+          {% else %}
+            <div class="ai-collection-gallery__placeholder-{{ ai_gen_id }}">
+              {{ 'collection-1' | placeholder_svg_tag }}
+            </div>
+          {% endif %}
+        </div>
+        <div class="ai-collection-gallery__title-bar-{{ ai_gen_id }}">
+          <h3 class="ai-collection-gallery__title-{{ ai_gen_id }}">
+            {{ block.settings.collection_3.title }}
+          </h3>
+        </div>
+      </a>
+    {% endif %}
+
+    {% if block.settings.collection_4 != blank %}
+      <a
+        href="{{ block.settings.collection_4.url }}"
+        class="ai-collection-gallery__item-{{ ai_gen_id }}"
+      >
+        <div class="ai-collection-gallery__image-wrapper-{{ ai_gen_id }}">
+          {% if block.settings.collection_4_custom_image %}
+            <img
+              src="{{ block.settings.collection_4_custom_image | image_url: width: 800 }}"
+              alt="{{ block.settings.collection_4_custom_image.alt | escape }}"
+              loading="lazy"
+              width="800"
+              height="800"
+              class="ai-collection-gallery__image-{{ ai_gen_id }}"
+            >
+          {% elsif block.settings.collection_4.image %}
+            <img
+              src="{{ block.settings.collection_4.image | image_url: width: 800 }}"
+              alt="{{ block.settings.collection_4.image.alt | escape }}"
+              loading="lazy"
+              width="800"
+              height="800"
+              class="ai-collection-gallery__image-{{ ai_gen_id }}"
+            >
+          {% elsif block.settings.collection_4.products.first.featured_image %}
+            <img
+              src="{{ block.settings.collection_4.products.first.featured_image | image_url: width: 800 }}"
+              alt="{{ block.settings.collection_4.products.first.featured_image.alt | escape }}"
+              loading="lazy"
+              width="800"
+              height="800"
+              class="ai-collection-gallery__image-{{ ai_gen_id }}"
+            >
+          {% else %}
+            <div class="ai-collection-gallery__placeholder-{{ ai_gen_id }}">
+              {{ 'collection-1' | placeholder_svg_tag }}
+            </div>
+          {% endif %}
+        </div>
+        <div class="ai-collection-gallery__title-bar-{{ ai_gen_id }}">
+          <h3 class="ai-collection-gallery__title-{{ ai_gen_id }}">
+            {{ block.settings.collection_4.title }}
+          </h3>
+        </div>
+      </a>
+    {% endif %}
+
+    {% if block.settings.collection_5 != blank %}
+      <a
+        href="{{ block.settings.collection_5.url }}"
+        class="ai-collection-gallery__item-{{ ai_gen_id }}"
+      >
+        <div class="ai-collection-gallery__image-wrapper-{{ ai_gen_id }}">
+          {% if block.settings.collection_5_custom_image %}
+            <img
+              src="{{ block.settings.collection_5_custom_image | image_url: width: 800 }}"
+              alt="{{ block.settings.collection_5_custom_image.alt | escape }}"
+              loading="lazy"
+              width="800"
+              height="800"
+              class="ai-collection-gallery__image-{{ ai_gen_id }}"
+            >
+          {% elsif block.settings.collection_5.image %}
+            <img
+              src="{{ block.settings.collection_5.image | image_url: width: 800 }}"
+              alt="{{ block.settings.collection_5.image.alt | escape }}"
+              loading="lazy"
+              width="800"
+              height="800"
+              class="ai-collection-gallery__image-{{ ai_gen_id }}"
+            >
+          {% elsif block.settings.collection_5.products.first.featured_image %}
+            <img
+              src="{{ block.settings.collection_5.products.first.featured_image | image_url: width: 800 }}"
+              alt="{{ block.settings.collection_5.products.first.featured_image.alt | escape }}"
+              loading="lazy"
+              width="800"
+              height="800"
+              class="ai-collection-gallery__image-{{ ai_gen_id }}"
+            >
+          {% else %}
+            <div class="ai-collection-gallery__placeholder-{{ ai_gen_id }}">
+              {{ 'collection-1' | placeholder_svg_tag }}
+            </div>
+          {% endif %}
+        </div>
+        <div class="ai-collection-gallery__title-bar-{{ ai_gen_id }}">
+          <h3 class="ai-collection-gallery__title-{{ ai_gen_id }}">
+            {{ block.settings.collection_5.title }}
+          </h3>
+        </div>
+      </a>
+    {% endif %}
+
+    {% if block.settings.collection_6 != blank %}
+      <a
+        href="{{ block.settings.collection_6.url }}"
+        class="ai-collection-gallery__item-{{ ai_gen_id }}"
+      >
+        <div class="ai-collection-gallery__image-wrapper-{{ ai_gen_id }}">
+          {% if block.settings.collection_6_custom_image %}
+            <img
+              src="{{ block.settings.collection_6_custom_image | image_url: width: 800 }}"
+              alt="{{ block.settings.collection_6_custom_image.alt | escape }}"
+              loading="lazy"
+              width="800"
+              height="800"
+              class="ai-collection-gallery__image-{{ ai_gen_id }}"
+            >
+          {% elsif block.settings.collection_6.image %}
+            <img
+              src="{{ block.settings.collection_6.image | image_url: width: 800 }}"
+              alt="{{ block.settings.collection_6.image.alt | escape }}"
+              loading="lazy"
+              width="800"
+              height="800"
+              class="ai-collection-gallery__image-{{ ai_gen_id }}"
+            >
+          {% elsif block.settings.collection_6.products.first.featured_image %}
+            <img
+              src="{{ block.settings.collection_6.products.first.featured_image | image_url: width: 800 }}"
+              alt="{{ block.settings.collection_6.products.first.featured_image.alt | escape }}"
+              loading="lazy"
+              width="800"
+              height="800"
+              class="ai-collection-gallery__image-{{ ai_gen_id }}"
+            >
+          {% else %}
+            <div class="ai-collection-gallery__placeholder-{{ ai_gen_id }}">
+              {{ 'collection-1' | placeholder_svg_tag }}
+            </div>
+          {% endif %}
+        </div>
+        <div class="ai-collection-gallery__title-bar-{{ ai_gen_id }}">
+          <h3 class="ai-collection-gallery__title-{{ ai_gen_id }}">
+            {{ block.settings.collection_6.title }}
+          </h3>
+        </div>
+      </a>
+    {% endif %}
+
+    {% if block.settings.collection_7 != blank %}
+      <a
+        href="{{ block.settings.collection_7.url }}"
+        class="ai-collection-gallery__item-{{ ai_gen_id }}"
+      >
+        <div class="ai-collection-gallery__image-wrapper-{{ ai_gen_id }}">
+          {% if block.settings.collection_7_custom_image %}
+            <img
+              src="{{ block.settings.collection_7_custom_image | image_url: width: 800 }}"
+              alt="{{ block.settings.collection_7_custom_image.alt | escape }}"
+              loading="lazy"
+              width="800"
+              height="800"
+              class="ai-collection-gallery__image-{{ ai_gen_id }}"
+            >
+          {% elsif block.settings.collection_7.image %}
+            <img
+              src="{{ block.settings.collection_7.image | image_url: width: 800 }}"
+              alt="{{ block.settings.collection_7.image.alt | escape }}"
+              loading="lazy"
+              width="800"
+              height="800"
+              class="ai-collection-gallery__image-{{ ai_gen_id }}"
+            >
+          {% elsif block.settings.collection_7.products.first.featured_image %}
+            <img
+              src="{{ block.settings.collection_7.products.first.featured_image | image_url: width: 800 }}"
+              alt="{{ block.settings.collection_7.products.first.featured_image.alt | escape }}"
+              loading="lazy"
+              width="800"
+              height="800"
+              class="ai-collection-gallery__image-{{ ai_gen_id }}"
+            >
+          {% else %}
+            <div class="ai-collection-gallery__placeholder-{{ ai_gen_id }}">
+              {{ 'collection-1' | placeholder_svg_tag }}
+            </div>
+          {% endif %}
+        </div>
+        <div class="ai-collection-gallery__title-bar-{{ ai_gen_id }}">
+          <h3 class="ai-collection-gallery__title-{{ ai_gen_id }}">
+            {{ block.settings.collection_7.title }}
+          </h3>
+        </div>
+      </a>
+    {% endif %}
+
+    {% if block.settings.collection_8 != blank %}
+      <a
+        href="{{ block.settings.collection_8.url }}"
+        class="ai-collection-gallery__item-{{ ai_gen_id }}"
+      >
+        <div class="ai-collection-gallery__image-wrapper-{{ ai_gen_id }}">
+          {% if block.settings.collection_8_custom_image %}
+            <img
+              src="{{ block.settings.collection_8_custom_image | image_url: width: 800 }}"
+              alt="{{ block.settings.collection_8_custom_image.alt | escape }}"
+              loading="lazy"
+              width="800"
+              height="800"
+              class="ai-collection-gallery__image-{{ ai_gen_id }}"
+            >
+          {% elsif block.settings.collection_8.image %}
+            <img
+              src="{{ block.settings.collection_8.image | image_url: width: 800 }}"
+              alt="{{ block.settings.collection_8.image.alt | escape }}"
+              loading="lazy"
+              width="800"
+              height="800"
+              class="ai-collection-gallery__image-{{ ai_gen_id }}"
+            >
+          {% elsif block.settings.collection_8.products.first.featured_image %}
+            <img
+              src="{{ block.settings.collection_8.products.first.featured_image | image_url: width: 800 }}"
+              alt="{{ block.settings.collection_8.products.first.featured_image.alt | escape }}"
+              loading="lazy"
+              width="800"
+              height="800"
+              class="ai-collection-gallery__image-{{ ai_gen_id }}"
+            >
+          {% else %}
+            <div class="ai-collection-gallery__placeholder-{{ ai_gen_id }}">
+              {{ 'collection-1' | placeholder_svg_tag }}
+            </div>
+          {% endif %}
+        </div>
+        <div class="ai-collection-gallery__title-bar-{{ ai_gen_id }}">
+          <h3 class="ai-collection-gallery__title-{{ ai_gen_id }}">
+            {{ block.settings.collection_8.title }}
+          </h3>
+        </div>
+      </a>
+    {% endif %}
+  </div>
+</collection-gallery-{{ ai_gen_id }}>
+
+{% schema %}
+{
+  "name": "Collection gallery",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Featured collection"
+    },
+    {
+      "type": "paragraph",
+      "content": "This collection will appear first in the grid"
+    },
+    {
+      "type": "collection",
+      "id": "featured_collection",
+      "label": "Featured collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "featured_custom_image",
+      "label": "Custom image"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_new_badge",
+      "label": "Show NEW badge",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "new_badge_text",
+      "label": "Badge text",
+      "default": "NEW"
+    },
+    {
+      "type": "color",
+      "id": "new_badge_bg_color",
+      "label": "Badge background color",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "new_badge_text_color",
+      "label": "Badge text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Additional collections"
+    },
+    {
+      "type": "collection",
+      "id": "collection_1",
+      "label": "Collection 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "collection_1_custom_image",
+      "label": "Collection 1 custom image"
+    },
+    {
+      "type": "collection",
+      "id": "collection_2",
+      "label": "Collection 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "collection_2_custom_image",
+      "label": "Collection 2 custom image"
+    },
+    {
+      "type": "collection",
+      "id": "collection_3",
+      "label": "Collection 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "collection_3_custom_image",
+      "label": "Collection 3 custom image"
+    },
+    {
+      "type": "collection",
+      "id": "collection_4",
+      "label": "Collection 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "collection_4_custom_image",
+      "label": "Collection 4 custom image"
+    },
+    {
+      "type": "collection",
+      "id": "collection_5",
+      "label": "Collection 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "collection_5_custom_image",
+      "label": "Collection 5 custom image"
+    },
+    {
+      "type": "collection",
+      "id": "collection_6",
+      "label": "Collection 6"
+    },
+    {
+      "type": "image_picker",
+      "id": "collection_6_custom_image",
+      "label": "Collection 6 custom image"
+    },
+    {
+      "type": "collection",
+      "id": "collection_7",
+      "label": "Collection 7"
+    },
+    {
+      "type": "image_picker",
+      "id": "collection_7_custom_image",
+      "label": "Collection 7 custom image"
+    },
+    {
+      "type": "collection",
+      "id": "collection_8",
+      "label": "Collection 8"
+    },
+    {
+      "type": "image_picker",
+      "id": "collection_8_custom_image",
+      "label": "Collection 8 custom image"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "gap_between_image_and_title",
+      "label": "Gap between image and title",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Title bar"
+    },
+    {
+      "type": "color",
+      "id": "title_bar_color",
+      "label": "Background color",
+      "default": "#ffd4eb"
+    },
+    {
+      "type": "color",
+      "id": "title_text_color",
+      "label": "Text color",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "select",
+      "id": "title_font",
+      "label": "Font family",
+      "options": [
+        {
+          "value": "theme_default",
+          "label": "Theme default"
+        },
+        {
+          "value": "satoshi",
+          "label": "Satoshi"
+        },
+        {
+          "value": "cabinet_grotesk",
+          "label": "Cabinet Grotesk"
+        }
+      ],
+      "default": "theme_default"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size",
+      "label": "Font size",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "checkbox",
+      "id": "title_bold",
+      "label": "Bold text",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "title_text_transform",
+      "label": "Text transform",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ],
+      "default": "uppercase"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection gallery"
+    }
+  ]
+}
+{% endschema %}

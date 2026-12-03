@@ -1,0 +1,68 @@
+<animated-background-text-colors class="{{ announcement_bar_layout }}" style="background-color: rgba({{ section.blocks[0].settings.announcement_bg_color.rgba }}); color: rgba({{ section.blocks[0].settings.announcement_text_color.rgba }});">
+
+  {%- for block in section.blocks -%}          
+    <div 
+      data-announcement-block
+      data-background-color-block="rgba({{ block.settings.announcement_bg_color.rgba }})" 
+      data-front-color-block="rgba({{ block.settings.announcement_text_color.rgba }})"
+      data-announcement-block-index="{{ forloop.index0 }}" 
+      class="announcement_block block-id-{{ block.id }}{% if forloop.first %} active{% endif %}" 
+      {{ block.shopify_attributes }}
+    >
+
+
+          {%- if block.settings.announcement_text != blank -%}
+            {% liquid 
+              assign announcement_text_color = 'rgba(' | append: block.settings.announcement_text_color.rgba | append: ')'
+              assign announcement_text_color_transparent50 = 'color-mix(in srgb, ' | append: announcement_text_color | append: ', transparent 100%)'
+            %}
+            {% style %}
+              .block-id-{{ block.id }} .announcement_wrapper.text-link-animated a {
+                background: linear-gradient(to top, {{ announcement_text_color_transparent50 }} 0, {{ announcement_text_color_transparent50 }} 0), linear-gradient(to top, currentColor 0, currentColor 0);
+                background-size: 100% 1px, 0 1px;
+                background-position: 100% 100%, 0 100%;
+                background-repeat: no-repeat;
+              }
+
+              .block-id-{{ block.id }} .announcement_wrapper.text-link-animated a:hover {
+                background-size: 0 1px, 100% 1px;
+              }
+            {% endstyle %}
+
+            <div class="announcement_wrapper text-link-animated" data-announcement>
+              <div class="{{ block.settings.class }}">                
+                <span class="announcement_text">{% if block.settings.icon_image != blank %}
+                  <img src="{{ block.settings.icon_image | img_url }}" alt="Icon Image" height="20" width="20">
+                {% endif %} {{ block.settings.announcement_text }}</span>  
+              </div>
+            </div>
+
+          {%- endif -%}
+
+
+    </div>
+  {%- endfor -%}
+
+  {%- liquid
+    if enable_social_icons
+      render 'social-icons' with icon_wrapper_classes, icon_wrapper_classes: 'icon-no-padding', icon_classes: 'fa-2x'
+    endif 
+  -%}
+  
+</animated-background-text-colors>
+{%- if section.blocks.size > 1 -%}
+  <safe-load-scripts class="hidden">
+    <script src="{{ 'component-animated-background-text-colors.js' | asset_url }}" type="module" defer="defer" data-flow-load-key="component-animated-background-text-colors"></script>
+  </safe-load-scripts>
+{%- endif -%}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "      render 'social-icons' with icon_wrapper_classes: 'icon-no-padding',
+    icon_classes: 'fa-2x'"
+  to: "      render 'social-icons' with icon_wrapper_classes, icon_wrapper_classes:
+    'icon-no-padding', icon_classes: 'fa-2x'"
+  position: 2320..2437
+{%- endcomment -%}

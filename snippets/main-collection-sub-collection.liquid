@@ -1,0 +1,42 @@
+<div class="{{ classes }} ">
+    <ul class="sub-collection-items">
+        <script>console.log({{ collection.filters.active_values.size| json }}, 'shop url')</script>
+        <!-- Main collection link -->
+        <li class="sub-collection-item ">
+            <a href="{{ collection.url }}?sort_by_desktop=manual&sort_by_mobile=manual">
+            {{ collection.title }}
+            </a>
+        </li>
+
+        <!-- Category filter links -->
+        {%- for filter in collection.filters -%}
+            {% case filter.type %}
+            {% when 'boolean' or 'list' %}
+                {% assign sub_filter_label_mob = filter.label | downcase %}
+                {% if sub_filter_label_mob == 'category' %}
+                {%- for value in filter.values -%}
+                    {% assign filter_value_encoded = value.value | url_encode %}
+                    <li class="sub-collection-item{% if value.active %} active{% endif %}">
+                    <a href="{{ collection.url }}?sort_by_desktop=manual&sort_by_mobile=manual&filter.p.m.custom.category={{ filter_value_encoded }}">
+                        {{ value.label | escape }}
+                    </a>
+                    </li>
+                {% endfor %}
+                {% endif %}
+            {% endcase %}
+        {%- endfor -%}
+
+        {% comment %} {% for collection_metadata in collection.metafields.custom.sub_collections.value %}
+           <li class="sub-collection-item {% if collection_metadata.handle == collection.handle %}active{% endif %}">
+            {% if collection_metadata.image != blank %}
+                <span class="sub-coll-img" style="display:none;">
+                {{ collection_metadata.image | img_tag }}
+                </span>
+            {% endif %}
+            {% if collection_metadata.title != blank %}
+                <a href="{{ collection_metadata.url }}">{{ collection_metadata.title }}</a>
+            {% endif %}               
+           </li>
+        {% endfor %} {% endcomment %}
+    </ul>
+</div>

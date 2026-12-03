@@ -1,0 +1,603 @@
+{%- comment %}<locksmith:de7c>{% endcomment -%}
+  {%- include 'locksmith' -%}
+{%- comment %}</locksmith:de7c>{% endcomment -%}
+
+<!doctype html>
+<html class="js" lang="{{ request.locale.iso_code }}">
+<head>
+  {{ locksmith_initializations }}
+  <!-- Begin: Northbeam metadata info -->
+  <script>
+    localStorage.setItem('nb__region_code', "{{ localization.country.iso_code }}");
+    localStorage.setItem('nb__currency_code', "{{ localization.country.currency.iso_code }}");
+  </script>
+<!-- End: Northbeam metadata info -->
+  <!-- Begin: Northbeam pixel -->
+<script>(function(){var t,n,r,i,e,a;(n=t=t||{}).A="identify",n.B="trackPageView",n.C="fireEmailCaptureEvent",n.D="fireCustomGoal",n.E="firePurchaseEvent",n.F="trackPageViewInitial",n.G="fireSlimPurchaseEvent",n.H="identifyCustomerId",n="//j.northbeam.io/ota-sp/67dcfae1-eae8-42a2-9e55-8629e11cc22e.js",window.Northbeam||(r=[],i=function(n){for(var e=[],t=1;t<arguments.length;t++)e[t-1]=arguments[t];r.push({fnName:n,args:e})},(e={})[t.F]=function(n){i(t.F,n)},e=e,(a={_q:r})[t.A]=function(n,e){return i(t.A,n,e)},a[t.B]=function(n){return i(t.B,n)},a[t.C]=function(n,e){return i(t.C,n,e)},a[t.D]=function(n,e){return i(t.D,n,e)},a[t.E]=function(n){return i(t.E,n)},a[t.G]=function(n){return i(t.G,n)},a[t.H]=function(n,e){return i(t.H,n,e)},a=a,a=Object.assign(function(n){for(var e=[],t=1;t<arguments.length;t++)e.push(arguments[t]);return i.apply(null,[n].concat(e))},a),window.Northbeam=a,(a=document.createElement("script")).async=!0,a.src=n,document.head.appendChild(a),e.trackPageViewInitial(window.location.href));})()</script>  
+<!-- End: Northbeam pixel -->
+	<!-- Added by AVADA SEO Suite -->
+	{% include 'avada-seo' %}
+	<!-- /Added by AVADA SEO Suite -->
+<!-- Start of Shoplift scripts -->
+{% render 'shoplift' %}
+<!-- End of Shoplift scripts -->
+
+  <!--<script type="text/javascript">
+      (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "pxflezu3e0");
+  </script>-->
+
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "sjgi9fraxc");
+</script>
+  
+  <meta charset="utf-8">
+  {%- comment -%}DemoStoreRequirements{%- endcomment -%}
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  {%- unless settings.type_header_font.system? -%}
+    <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+  {%- endunless -%}
+ 
+  {{ 'swiper-bundle.min.css' | asset_url | stylesheet_tag: preload: true }}
+  {{ 'photoswipe.min.css' | asset_url | stylesheet_tag: preload: true }}
+  {{ 'theme.min.css' | asset_url | stylesheet_tag: preload: true }}
+  {{ 'custom.css' | asset_url | stylesheet_tag: preload: true }}
+
+  {% if settings.favicon != blank %}
+    <link rel="shortcut icon" href="{{ settings.favicon | image_url: width: 180, height: 180, crop: 'center' }}" type="image/png">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ settings.favicon | image_url: width: 180, height: 180, crop: 'center' }}">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="{{ settings.favicon | image_url: width: 180, height: 180, crop: 'center' }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ settings.favicon | image_url: width: 32, height: 32, crop: 'center' }}">
+    <link rel="icon" type="image/png" sizes="194x194" href="{{ settings.favicon | image_url: width: 194, height: 194, crop: 'center' }}">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ settings.favicon | image_url: width: 192, height: 192, crop: 'center' }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ settings.favicon | image_url: width: 16, height: 16, crop: 'center' }}">
+  {% endif %}
+
+  {%- unless settings.type_header_font.system? -%}
+    {% # theme-check-disable AssetPreload %}
+    <link rel="preload" as="font" href="{{ settings.type_header_font | font_url }}" type="font/woff2" crossorigin>
+    {% # theme-check-enable AssetPreload %}
+  {%- endunless -%}
+  {%- unless settings.type_base_font.system? -%}
+    {% # theme-check-disable AssetPreload %}
+    <link rel="preload" as="font" href="{{ settings.type_base_font | font_url }}" type="font/woff2" crossorigin>
+    {% # theme-check-enable AssetPreload %}
+  {%- endunless -%}
+  <link rel="preload" href="https://code.jquery.com/jquery-3.7.1.min.js" as="script" />
+  <link rel="preload" href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js" as="script" />
+    
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick-theme.min.css" as="style" />
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.css" as="style" />
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick-theme.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.css"/>
+  <script type="text/javascript" src="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+  <!-- Title and description ================================================== -->
+  <title>
+    {{ page_title }}{% if current_tags %}{% assign meta_tags = current_tags | join: ', ' %} &ndash; {{ 'general.meta.tags' | t: tags: meta_tags }}{% endif %}{% if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif %}{% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}
+  </title>
+
+  {% if page_description %}
+    {%- comment %}<locksmith:b49e>{% endcomment -%}
+      {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta name="description" content="{{ page_description | escape }}">{% endif -%}
+      {%- comment %}original: <meta name="description" content="{{ page_description | escape }}">{%- endcomment %}
+    {%- comment %}</locksmith:b49e>{% endcomment -%}
+  {% endif %}
+  <meta name="p:domain_verify" content="e77876e4981cec90ceab63113419bc8a"/>
+  <!-- Helpers ================================================== -->
+  {% render 'social-meta-tags' %}
+  <link rel="canonical" href="{{ canonical_url }}"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="theme-color" content="rgba({{ settings.color_primary.rgba }})">
+
+  <!-- CSS ================================================== -->
+  {% render 'css-variables' %}
+  {% style %}
+    *,
+    *::before,
+    *::after {
+      box-sizing: inherit;
+    }
+
+    html {
+      box-sizing: border-box;
+      background-color: var(--body-color);
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      background-color: var(--body-color);
+      min-height: 100%;
+      margin: 0;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      grid-template-columns: 100%;
+      overflow-x: hidden;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    .sr-only-focusable:active, .sr-only-focusable:focus {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      overflow: visible;
+      clip: auto;
+    }
+@font-face {
+  font-family: 'Cabinet Grotesk';
+  src: url('{{ "CabinetGrotesk-Bold.woff2" | asset_url }}') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cabinet Grotesk';
+ src: url('{{ "CabinetGrotesk-Extrabold.woff2" | asset_url }}') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cabinet Grotesk';
+  src: url('{{ "CabinetGrotesk-Black.woff2" | asset_url }}') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cabinet Grotesk';
+   src: url('{{ "CabinetGrotesk-Medium.woff2" | asset_url }}') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cabinet Grotesk';
+  src: url('{{ "CabinetGrotesk-Regular.woff2" | asset_url }}') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+} 
+
+    @font-face {
+  font-family: 'Satoshi';
+  src: url('{{ "Satoshi-Light.woff2" | asset_url }}') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('{{ "Satoshi-Regular.woff2" | asset_url }}') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('{{ "Satoshi-Medium.woff2" | asset_url }}') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('{{ "Satoshi-Bold.woff2" | asset_url }}') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Satoshi';
+ src: url('{{ "Satoshi-Black.woff2" | asset_url }}') format('woff2');
+  font-weight: 900;
+  font-display: swap;
+  font-style: normal;
+}
+  {% endstyle %}
+
+  <!-- Header hook for plugins ================================================== -->
+  {{ content_for_header }}
+
+  {% render 'posthog-gp' %}
+
+  <script defer src="{{ 'eventBus.js' | asset_url }}"></script>
+
+  <script type="text/javascript">
+		window.wetheme = {
+			name: 'Flow',
+			webcomponentRegistry: {
+        registry: {},
+				checkScriptLoaded: function(key) {
+					return window.wetheme.webcomponentRegistry.registry[key] ? true : false
+				},
+        register: function(registration) {
+            if(!window.wetheme.webcomponentRegistry.checkScriptLoaded(registration.key)) {
+              window.wetheme.webcomponentRegistry.registry[registration.key] = registration
+            }
+        }
+      }
+    };
+	</script>
+
+  {% if template contains 'customers' %}
+    {% # theme-check-disable ParserBlockingScriptTag %}
+    {{ 'shopify_common.js' | shopify_asset_url | script_tag }}
+    {% # theme-check-enable ParserBlockingScriptTag %}
+  {% endif %}
+
+  {% if template.name == 'article' %}
+    <script src="{{ 'textSlideshow.js' | asset_url }}" defer="defer"></script>
+  {% endif %}
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "lu63z3e1aa");
+   
+  </script>
+
+{% render 'wsg-custom' %}
+
+{% render 'custom-schema' %}
+
+
+</head>
+
+{% comment %}
+  Add the page template as a class for easy page or template specific styling.
+{% endcomment %}
+<body id="{{ page_title | handle }}" class="product-thumb-stop {% if template == 'page.contact' %}contact-page {% endif %}{% if customer %}customer-logged-in {% endif %}template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }}{% unless settings.animations_enabled %} animations-disabled{% endunless %}{% if settings.page_fade_enabled %} page-fade{% endif %}{% if settings.ken_burns_enabled %} hover-zoom-enabled{% endif %}{% if settings.product-grid != 'natural' %} images-aspect-ratio{% endif %} border-radius-{{ settings.border_radius }}">
+  <a class="btn skip-to-content-link sr-only" href="#MainContent">
+    {{ 'general.accessibility.skip_to_content' | t }}
+  </a>
+
+  {% comment %} Cart {% endcomment %}
+  <safe-load-scripts class="hidden">
+    <script src="{{ 'component-cart-quantity.js' | asset_url }}" type="module" defer="defer" data-flow-load-key="component-cart-quantity"></script>
+  </safe-load-scripts>
+  <safe-load-scripts class="hidden">
+    <script src="{{ 'component-cart-update.js' | asset_url }}" type="module" defer="defer" data-flow-load-key="component-cart-update"></script>
+  </safe-load-scripts>
+  {% if settings.drawer--override_button_colors %}
+    {% render 'button-color-overrides' with id, id: 'drawer-filled', style: 'filled', text_color: settings.drawer--button_text_color, background_color: settings.drawer--button_background_color %}
+    {% render 'button-color-overrides' with id, id: 'drawer-outlined', style: 'outlined', text_color: settings.drawer--button_text_color, background_color: settings.drawer--button_background_color %}
+    {% render 'button-color-overrides' with id, id: 'drawer-underlined', style: 'underlined', text_color: settings.drawer--button_text_color, background_color: settings.drawer--button_background_color %}
+  {% endif %}
+
+  {% comment %} Cart drawer {% endcomment %}
+  {% if settings.cart_type == 'drawer' %}
+    <safe-load-scripts class="hidden">
+      <script src="{{ 'component-cart-drawer.js' | asset_url }}" type="module" defer="defer" data-flow-load-key="component-cart-drawer"></script>
+    </safe-load-scripts>
+    <safe-load-scripts class="hidden">
+      <script src="{{ 'component-cart-update-modal.js' | asset_url }}" type="module" defer="defer" data-flow-load-key="component-cart-update-modal"></script>
+    </safe-load-scripts>
+    {% if settings.show_cart_recommendations %}
+      <safe-load-scripts class="hidden">
+        <script src="{{ 'component-cart-recommendations.js' | asset_url }}" type="module" defer="defer" data-flow-load-key="component-cart-recommendations"></script>
+      </safe-load-scripts>
+      {% endif %}
+    {% render 'cart-drawer' %}
+  {% endif %}
+
+  {% comment %} Size guide drawer - replaces right-drawer for size guides {% endcomment %}
+  {% render 'size-guide-drawer' %}
+
+  <div id="DrawerOverlay" class="drawer-overlay"></div>
+  <div id="ThemeModal" class="theme-modal width--modal"></div>
+
+  <div 
+    id="PageContainer" 
+    data-editor-open="{{ request.design_mode }}" 
+    data-cart-action="{{ settings.add_to_cart_action }}" 
+    data-cart-type="{{ settings.cart_type }}" 
+    data-language-url="{{ localization.language.root_url }}" 
+    data-show-currency-code="{{ settings.show_currency_code }}"
+    data-currency-code="{{ 1299 | money_with_currency | split: ' ' | last }}"
+  >
+     {%  unless template contains 'flip-to-win' or template contains 'core-collection-bundle'  %}
+    {% sections 'header-group' %}
+    {% endunless %}
+    {% sections 'overlay-group' %}
+
+    {% if settings.enable_breadcrumbs %}
+      {% unless template == 'index' or template == 'cart' or template == 'search' or template == 'blog' %}
+        {% unless template.name == 'collection' or template == 'list-collections' or template.name == 'product' %}
+          {{ 'component-breadcrumbs.min.css' | asset_url | stylesheet_tag }}
+          <div id="breadcrumbs" class="wrapper-padded wrapper-spacing--h">
+            {% render 'breadcrumb' %}
+          </div>
+        {% endunless %}
+      {% endunless %}
+    {% endif %}
+
+    {% if template == 'index' %}
+      <div id="MainContent" class="homepage-wrapper">
+    {% elsif template == 'cart' or template contains 'customers/' %}
+      <div id="MainContent" class="main-content page-main--wrapper">
+    {% else %}
+      <div id="MainContent" class="wrapper main-content page-main--wrapper">
+    {% endif %}
+
+        {{ content_for_layout }}
+      </div>
+  </div>
+{%  unless template contains 'flip-to-win' or template contains 'core-collection-bundle' %}
+  <div class="footer-wrapper">
+    {% sections 'footer-group' %}
+  </div>
+{%  endunless %}
+
+  <script defer type="module" src="{{ 'theme.min.js' | asset_url }}"></script>
+  <script defer src="{{ 'SafeLoadScripts.js' | asset_url }}"></script>
+  <script src="{{ 'custom.js' | asset_url }}"></script>
+  {% if settings.popup--enable or settings.popup--test-mode %}
+    {% render 'popup' %}
+    {% if settings.desktop-popup-style == 'fullscreen' %}
+      <div id="PopupOverlay" class="popup-overlay"></div>
+    {% endif %}
+  {% endif %}
+
+  {% if settings.enable_verification_popup or settings.verification-pop-up__test-mode %}
+    {% render 'verification-popup' %}
+  {% endif %}
+
+  {% render 'back-to-top-button' %}
+
+  <script>
+    window.routes = {
+      cart_add_url: '{{ routes.cart_add_url }}',
+      cart_change_url: '{{ routes.cart_change_url }}',
+      cart_update_url: '{{ routes.cart_update_url }}',
+      cart_url: '{{ routes.cart_url }}',
+      predictive_search_url: '{{ routes.predictive_search_url }}',
+    }
+  </script>
+
+{% unless product.template_suffix == 'core-collection-bundle' %}
+<script>
+(function () {
+  var PARENT_BUNDLE = 'The Core Collection Bundle';
+
+  fetch('/cart.js')
+    .then(function (r) { return r.json(); })
+    .then(function (cart) {
+      var updates = {};
+      var found = false;
+
+      cart.items.forEach(function (i) {
+        var p = i.properties || {};
+        var isParent = p.Bundle === PARENT_BUNDLE;
+        var isFree   = p._bundle === 'free products';
+
+        if (isParent || isFree) {
+          updates[i.key] = 0;   
+          found = true;
+        }
+      });
+
+      if (!found) return;
+
+      return fetch('/cart/update.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ updates: updates })
+      }).then(function () {
+        document.dispatchEvent(new CustomEvent('cart:refresh'));
+        try { Rebuy.Cart.fetchCart(); } catch (e) {}
+      });
+    })
+    .catch(function () {});
+})();
+</script>
+{% endunless %}
+
+  <script type="application/json" id="wetheme-global">
+    {
+      {% comment %}Translations that will be used in javascript section handling{% endcomment %}
+      "translations": {
+        "addToCart": {{ 'products.product.add_to_cart' | t | json }},
+        "preorder": {{ 'products.product.preorder' | t | json }},
+        "added": {{ 'products.product.added' | t | json }},
+        "soldOut": {{ 'products.product.sold_out' | t | json }},
+        "unavailable": {{ 'products.product.unavailable' | t | json }},
+        "no_results_html": {{ 'general.search.no_results_html' | t | json }},
+        "results_for_html": {{ 'general.search.results_for_html' | t | json }},
+        "products": {{ 'general.search.products' | t | json }},
+        "pages": {{ 'general.search.pages' | t | json }},
+        "collections": {{ 'general.search.collections' | t | json }},
+        "articles": {{ 'general.search.articles' | t | json }},
+        "suggestions": {{ 'general.search.suggestions' | t | json }},
+        "quick_shop": {{ 'products.product.quick_shop' | t | json }},
+        "view_options": {{ 'products.product.view_options' | t | json }},
+        "read_more_html": {{ 'products.product.read_more_html' | t | json }},
+        "read_less_html": {{ 'products.product.read_less_html' | t | json }},
+        "youve_viewed": {{ 'collections.paginate.youve_viewed' | t | json }},
+        "load_more": {{ 'collections.paginate.load_more' | t | json }},
+        "productAdded": {{ 'products.product.added' | t | json }},
+        "loading": {{ 'collections.paginate.loading' | t | json }},
+        "giftwrap_label": {{ 'products.general.giftwrap_label' | t | json }},
+        "yes": {{ 'products.general.yes' | t | json }},
+        "days": {{ 'general.time.days' | t | json }},
+        "hours": {{ 'general.time.hours' | t | json }},
+        "minutes": {{ 'general.time.minutes' | t | json }},
+        "seconds": {{ 'general.time.seconds' | t | json }},
+        "required_input_error": {{ 'general.forms.required_input_error' | t | json }},
+        "required_upload_error": {{ 'general.forms.required_upload_error' | t | json }},
+        "required_checkbox_error": {{ 'general.forms.required_checkbox_error' | t | json }},
+        "required_dropdown_error": {{ 'general.forms.required_dropdown_error' | t | json }},
+        "max_filesize_error": {{ 'general.forms.max_filesize_error' | t | json }},
+        "qr_image_alt": {{ 'gift_cards.issued.qr_image_alt' | t | json }}
+      },
+      "moneyFormat": {{ shop.money_format | json }},
+      "giftwrapProduct": {{ settings.giftwrap_product_selector | json }}
+    }
+  </script>
+  {% if request.design_mode %}<script src="{{ 'theme-editor.js' | asset_url }}" defer="defer"></script>{% endif %}
+
+  {% if settings.animations_enabled %}
+    {{ 'animate.min.css' | asset_url | stylesheet_tag }}
+  {% endif %}
+
+  {% if settings.popup--enable or settings.popup--test-mode %}
+    {{ 'component-popup.min.css' | asset_url | stylesheet_tag }}
+  {% endif %}
+
+  {% if settings.enable_verification_popup or settings.verification-pop-up__test-mode %}
+    {{ 'component-verification-popup.min.css' | asset_url | stylesheet_tag }}
+  {% endif %}
+
+  {% if request.design_mode %}
+    <script type="application/json" id="theme-analytics">
+      {
+        "shop_email": {{ shop.email | json }},
+        "shop_name": {{ shop.name | json }},
+        "shop_url": {{ shop.url | json }}
+      }
+    </script>
+    {% # theme-check-disable RemoteAsset %}
+    <script src="https://themes.weareeight.workers.dev/analytics.js" type="module"></script>
+    {% # theme-check-enable RemoteAsset %}
+  {% endif %}
+    <script async src="https://chat-widget.getredo.com/widget.js?widgetId=71xvsut1wj0qhw9"></script>
+
+  <script src="https://a.klaviyo.com/media/js/onsite/onsite.js"></script>
+  <script>
+      var klaviyo = klaviyo || [];
+      klaviyo.init({
+        account: "Rufb2X",
+        platform: "shopify"
+      });
+      klaviyo.enable("backinstock",{ 
+      trigger: {
+        product_page_text: "Notify Me When Available",
+        product_page_class: "button btn",
+        product_page_text_align: "center",
+        product_page_margin: "0px",
+        replace_anchor: true
+      },
+      modal: {
+        headline: "{product_name}",
+        body_content: "Register to receive a notification when this item comes back in stock.",
+        email_field_label: "Email",
+        button_label: "Notify me when available",
+        subscription_success_label: "You're in! We'll let you know when it's back.",
+        footer_content: '',
+        drop_background_color: "#000",
+        background_color: "#fff",
+        text_color: "#1C1C1C",
+        button_text_color: "#1C1C1C",
+        button_background_color: "#FFD4EB",
+        close_button_color: "#ccc",
+        error_background_color: "#fcd6d7",
+        error_text_color: "#C72E2F",
+        success_background_color: "#d3efcd",
+        success_text_color: "#1B9500",
+        button_label_color: "#fff",
+        button_label_background: "#1C1C1C"
+      }
+    });
+  </script>
+
+  {% render 'gp-quick-add-shell' %}
+
+  <!-- Rebuy START --> 
+  {% render 'rebuy-extensions' %} 
+  <!-- Rebuy END -->
+
+</body>  
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TVNGHJ7B"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->    
+</html>
+{% if template contains 'search' %}
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var urlPart = '/products/free-slim-clicker-hoops-insertion-tool-1';
+
+      // Find all links to that product anywhere on the search page
+      document.querySelectorAll('a[href*="' + urlPart + '"]').forEach(function(a) {
+        // Try to hide the whole card around the link
+        var card = a.closest('article, li, .product-item, .grid__item, .search-item, .product-card, .card');
+        if (card) {
+          card.style.display = 'none';
+        } else {
+          // Fallback: at least hide the link itself
+          a.style.display = 'none';
+        }
+      });
+    });
+  </script>
+{% endif %}
+
+
+
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: |-
+    {% render 'button-color-overrides' with
+          id: 'drawer-filled',
+          style: 'filled',
+          text_color: settings.drawer--button_text_color,
+          background_color: settings.drawer--button_background_color
+        %}
+  to: "{% render 'button-color-overrides' with id, id: 'drawer-filled', style: 'filled',
+    text_color: settings.drawer--button_text_color, background_color: settings.drawer--button_background_color
+    %}"
+  position: 12420..12611
+- from: |-
+    {% render 'button-color-overrides' with
+          id: 'drawer-outlined',
+          style: 'outlined',
+          text_color: settings.drawer--button_text_color,
+          background_color: settings.drawer--button_background_color
+        %}
+  to: "{% render 'button-color-overrides' with id, id: 'drawer-outlined', style: 'outlined',
+    text_color: settings.drawer--button_text_color, background_color: settings.drawer--button_background_color
+    %}"
+  position: 12616..12811
+- from: |-
+    {% render 'button-color-overrides' with
+          id: 'drawer-underlined',
+          style: 'underlined',
+          text_color: settings.drawer--button_text_color,
+          background_color: settings.drawer--button_background_color
+        %}
+  to: "{% render 'button-color-overrides' with id, id: 'drawer-underlined', style:
+    'underlined', text_color: settings.drawer--button_text_color, background_color:
+    settings.drawer--button_background_color %}"
+  position: 12816..13015
+{% endcomment %}
+<style>
+  #MainContent product-media-grid[id]
+  .product-media-col[data-alt~="hide-unless-selected"]:not(.active) {
+    display: none !important;
+  }
+</style>

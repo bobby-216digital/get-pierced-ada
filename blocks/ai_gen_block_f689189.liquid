@@ -1,0 +1,828 @@
+{% doc %}
+  @prompt
+    I want to have a page showing 5 different gift guides. They will be: 
+    
+    Gifts for Mom
+    Gifts for the minimalist
+    Top Picks for Kids
+    Gifts for teens
+    For the girl always getting piercings
+    
+    Can you create a section for each gift guide that's accompanied with a photo or graphic? , Can we highlight 5-7 products in each section so people can add to cart from this page? 
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-gift-guides-{{ ai_gen_id }} {
+    padding: 60px 20px;
+    background-color: {{ block.settings.background_color }};
+  }
+
+  .ai-gift-guides__container-{{ ai_gen_id }} {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .ai-gift-guides__header-{{ ai_gen_id }} {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .ai-gift-guides__title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.title_size }}px;
+    color: {{ block.settings.text_color }};
+    margin: 0 0 15px;
+    text-transform: uppercase;
+    font-weight: 900;
+  }
+
+  .ai-gift-guides__subtitle-{{ ai_gen_id }} {
+    font-size: {{ block.settings.subtitle_size }}px;
+    color: {{ block.settings.text_color }};
+    margin: 0;
+    opacity: 0.8;
+  }
+
+  .ai-gift-guides__grid-{{ ai_gen_id }} {
+    display: grid;
+    gap: 60px;
+  }
+
+  .ai-gift-guide-item-{{ ai_gen_id }} {
+    background-color: {{ block.settings.card_background_color }};
+    border-radius: {{ block.settings.border_radius }}px;
+    overflow: hidden;
+    padding: 50px 40px;
+  }
+
+  .ai-gift-guide-item__header-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 40px;
+  }
+
+  .ai-gift-guide-item__image-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    border-radius: {{ block.settings.image_border_radius }}px;
+    overflow: hidden;
+  }
+
+  .ai-gift-guide-item__image-{{ ai_gen_id }} img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ai-gift-guide-item__image-placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    background-color: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-gift-guide-item__image-placeholder-{{ ai_gen_id }} svg {
+    width: 100%;
+    height: 100%;
+    max-width: 150px;
+    max-height: 150px;
+    opacity: 0.3;
+  }
+
+  .ai-gift-guide-item__content-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .ai-gift-guide-item__heading-{{ ai_gen_id }} {
+    font-size: {{ block.settings.guide_title_size }}px;
+    color: {{ block.settings.text_color }};
+    margin: 0 0 15px;
+    text-transform: uppercase;
+    font-weight: 900;
+  }
+
+  .ai-gift-guide-item__description-{{ ai_gen_id }} {
+    font-size: {{ block.settings.description_size }}px;
+    color: {{ block.settings.text_color }};
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .ai-gift-guide-item__products-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+  }
+
+  .ai-product-card-{{ ai_gen_id }} {
+    background-color: {{ block.settings.product_card_bg }};
+    border-radius: {{ block.settings.product_border_radius }}px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+  }
+
+  .ai-product-card-{{ ai_gen_id }}:hover {
+    transform: translateY(-4px);
+  }
+
+  .ai-product-card__image-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    padding-bottom: 100%;
+    overflow: hidden;
+    background-color: #f9f8f4;
+  }
+
+  .ai-product-card__image-{{ ai_gen_id }} img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ai-product-card__image-placeholder-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-product-card__image-placeholder-{{ ai_gen_id }} svg {
+    width: 60%;
+    height: 60%;
+    opacity: 0.3;
+  }
+
+  .ai-product-card__info-{{ ai_gen_id }} {
+    padding: 15px;
+  }
+
+  .ai-product-card__title-{{ ai_gen_id }} {
+    font-size: 14px;
+    color: {{ block.settings.text_color }};
+    margin: 0 0 8px;
+    font-weight: 600;
+    line-height: 1.3;
+    min-height: 36px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .ai-product-card__price-{{ ai_gen_id }} {
+    font-size: 16px;
+    color: {{ block.settings.text_color }};
+    margin: 0 0 12px;
+    font-weight: 700;
+  }
+
+  .ai-product-card__button-{{ ai_gen_id }} {
+    width: 100%;
+    padding: 10px 15px;
+    background-color: {{ block.settings.button_color }};
+    color: {{ block.settings.button_text_color }};
+    border: none;
+    border-radius: {{ block.settings.button_border_radius }}px;
+    font-size: 14px;
+    text-transform: uppercase;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+  }
+
+  .ai-product-card__button-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.button_hover_color }};
+    color: {{ block.settings.button_hover_text_color }};
+  }
+
+  .ai-product-card__button-{{ ai_gen_id }}:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .ai-product-empty-{{ ai_gen_id }} {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 20px;
+    color: {{ block.settings.text_color }};
+    opacity: 0.6;
+    font-style: italic;
+  }
+
+  @media screen and (max-width: 1024px) {
+    .ai-gift-guide-item__products-{{ ai_gen_id }} {
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .ai-gift-guides-{{ ai_gen_id }} {
+      padding: 40px 15px;
+    }
+
+    .ai-gift-guides__header-{{ ai_gen_id }} {
+      margin-bottom: 30px;
+    }
+
+    .ai-gift-guides__title-{{ ai_gen_id }} {
+      font-size: {{ block.settings.title_size | times: 0.7 }}px;
+    }
+
+    .ai-gift-guides__subtitle-{{ ai_gen_id }} {
+      font-size: {{ block.settings.subtitle_size | times: 0.9 }}px;
+    }
+
+    .ai-gift-guides__grid-{{ ai_gen_id }} {
+      gap: 40px;
+    }
+
+    .ai-gift-guide-item-{{ ai_gen_id }} {
+      padding: 30px 20px;
+    }
+
+    .ai-gift-guide-item__header-{{ ai_gen_id }} {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .ai-gift-guide-item__image-{{ ai_gen_id }} {
+      height: 200px;
+    }
+
+    .ai-gift-guide-item__heading-{{ ai_gen_id }} {
+      font-size: {{ block.settings.guide_title_size | times: 0.8 }}px;
+    }
+
+    .ai-gift-guide-item__description-{{ ai_gen_id }} {
+      font-size: {{ block.settings.description_size | times: 0.9 }}px;
+    }
+
+    .ai-gift-guide-item__products-{{ ai_gen_id }} {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+  }
+{% endstyle %}
+
+<gift-guides-{{ ai_gen_id }} class="ai-gift-guides-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-gift-guides__container-{{ ai_gen_id }}">
+    {% if block.settings.main_title != blank %}
+      <div class="ai-gift-guides__header-{{ ai_gen_id }}">
+        <h2 class="ai-gift-guides__title-{{ ai_gen_id }}">{{ block.settings.main_title }}</h2>
+        {% if block.settings.main_subtitle != blank %}
+          <p class="ai-gift-guides__subtitle-{{ ai_gen_id }}">{{ block.settings.main_subtitle }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="ai-gift-guides__grid-{{ ai_gen_id }}">
+      {% for i in (1..5) %}
+        {% liquid
+          assign enabled_key = 'guide_' | append: i | append: '_enabled'
+          assign image_key = 'guide_' | append: i | append: '_image'
+          assign title_key = 'guide_' | append: i | append: '_title'
+          assign description_key = 'guide_' | append: i | append: '_description'
+          assign products_key = 'guide_' | append: i | append: '_products'
+
+          assign enabled = block.settings[enabled_key]
+          assign image = block.settings[image_key]
+          assign title = block.settings[title_key]
+          assign description = block.settings[description_key]
+          assign products = block.settings[products_key]
+        %}
+
+        {% if enabled %}
+          <div class="ai-gift-guide-item-{{ ai_gen_id }}">
+            <div class="ai-gift-guide-item__header-{{ ai_gen_id }}">
+              <div class="ai-gift-guide-item__image-{{ ai_gen_id }}">
+                {% if image %}
+                  <img
+                    src="{{ image | image_url: width: 600 }}"
+                    alt="{{ image.alt | escape }}"
+                    loading="lazy"
+                    width="{{ image.width }}"
+                    height="{{ image.height }}"
+                  >
+                {% else %}
+                  <div class="ai-gift-guide-item__image-placeholder-{{ ai_gen_id }}">
+                    {{ 'image' | placeholder_svg_tag }}
+                  </div>
+                {% endif %}
+              </div>
+
+              <div class="ai-gift-guide-item__content-{{ ai_gen_id }}">
+                {% if title != blank %}
+                  <h3 class="ai-gift-guide-item__heading-{{ ai_gen_id }}">{{ title }}</h3>
+                {% endif %}
+
+                {% if description != blank %}
+                  <div class="ai-gift-guide-item__description-{{ ai_gen_id }}">
+                    {{ description }}
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="ai-gift-guide-item__products-{{ ai_gen_id }}">
+              {% if products != blank and products.size > 0 %}
+                {% for product in products limit: 7 %}
+                  {%- comment %}<locksmith:af96>{% endcomment -%}
+                    {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+                  {%- comment %}</locksmith:af96>{% endcomment -%}
+                  <div class="ai-product-card-{{ ai_gen_id }}">
+                    <a href="{{ product.url }}" class="ai-product-card__image-{{ ai_gen_id }}">
+                      {% if product.featured_image %}
+                        <img
+                          src="{{ product.featured_image | image_url: width: 400 }}"
+                          alt="{{ product.featured_image.alt | escape }}"
+                          loading="lazy"
+                          width="400"
+                          height="400"
+                        >
+                      {% else %}
+                        <div class="ai-product-card__image-placeholder-{{ ai_gen_id }}">
+                          {{ 'product-1' | placeholder_svg_tag }}
+                        </div>
+                      {% endif %}
+                    </a>
+
+                    <div class="ai-product-card__info-{{ ai_gen_id }}">
+                      <h4 class="ai-product-card__title-{{ ai_gen_id }}">
+                        <a href="{{ product.url }}" style="text-decoration: none; color: inherit;">
+                          {{ product.title }}
+                        </a>
+                      </h4>
+
+                      <div class="ai-product-card__price-{{ ai_gen_id }}">
+                        {% if product.compare_at_price > product.price %}
+                          <span style="text-decoration: line-through; opacity: 0.6; margin-right: 8px;">
+                            {%- comment %}<locksmith-lean:fab6>{% endcomment -%}{% capture var %}{% render 'locksmith-variables', variable: 'hide_price', scope: 'subject', subject: product %}{% endcapture %}{% unless var == 'true' %}{%- comment %}</locksmith-lean:fab6>{% endcomment -%}{{ product.compare_at_price | money }}{%- comment %}<locksmith-lean:3ef5>{% endcomment -%}{% endunless %}{%- comment %}</locksmith-lean:3ef5>{% endcomment -%}
+                          </span>
+                        {% endif %}
+                        {%- comment %}<locksmith-lean:842c>{% endcomment -%}{% capture var %}{% render 'locksmith-variables', variable: 'hide_price', scope: 'subject', subject: product %}{% endcapture %}{% unless var == 'true' %}{%- comment %}</locksmith-lean:842c>{% endcomment -%}{{ product.price | money }}{%- comment %}<locksmith-lean:dc28>{% endcomment -%}{% endunless %}{%- comment %}</locksmith-lean:dc28>{% endcomment -%}
+                      </div>
+
+                      {%- comment %}<locksmith-lean:ff22>{% endcomment -%}{% capture var %}{% render 'locksmith-variables', variable: 'hide_add_to_cart', scope: 'subject', subject: product %}{% endcapture %}{% unless var == 'true' %}{%- comment %}</locksmith-lean:ff22>{% endcomment -%}<button
+                        type="button"
+                        class="ai-product-card__button-{{ ai_gen_id }}"
+                        data-product-id="{{ product.id }}"
+                        data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+                        {% unless product.available %}disabled{% endunless %}
+                      >
+                        {% if product.available %}
+                          {{ block.settings.add_to_cart_text }}
+                        {% else %}
+                          Sold Out
+                        {% endif %}
+                      </button>{%- comment %}<locksmith-lean:0378>{% endcomment -%}{% endunless %}{%- comment %}</locksmith-lean:0378>{% endcomment -%}
+                    </div>
+                  </div>
+                {% endfor %}
+              {% else %}
+                <div class="ai-product-empty-{{ ai_gen_id }}">
+                  Add products to this gift guide in the theme editor
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</gift-guides-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class GiftGuides{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+      }
+
+      connectedCallback() {
+        this.buttons = this.querySelectorAll('.ai-product-card__button-{{ ai_gen_id }}');
+        this.setupEventListeners();
+      }
+
+      setupEventListeners() {
+        this.buttons.forEach((button) => {
+          button.addEventListener('click', this.handleAddToCart.bind(this));
+        });
+      }
+
+      async handleAddToCart(event) {
+        const button = event.target;
+        const variantId = button.dataset.variantId;
+        
+        if (!variantId || button.disabled) return;
+
+        const originalText = button.textContent;
+        button.disabled = true;
+        button.textContent = 'Adding...';
+
+        try {
+          const response = await fetch('/cart/add.js', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              id: variantId,
+              quantity: 1
+            })
+          });
+
+          if (!response.ok) {
+            throw new Error('Failed to add to cart');
+          }
+
+          button.textContent = 'Added!';
+          
+          setTimeout(() => {
+            button.textContent = originalText;
+            button.disabled = false;
+          }, 2000);
+
+          const cartResponse = await fetch('/cart.js');
+          const cart = await cartResponse.json();
+          
+          document.documentElement.dispatchEvent(new CustomEvent('cart:refresh', {
+            bubbles: true,
+            detail: { cart }
+          }));
+
+          if (window.theme && window.theme.cart) {
+            window.theme.cart.getCart();
+          }
+
+        } catch (error) {
+          console.error('Error adding to cart:', error);
+          button.textContent = 'Error';
+          
+          setTimeout(() => {
+            button.textContent = originalText;
+            button.disabled = false;
+          }, 2000);
+        }
+      }
+    }
+
+    customElements.define('gift-guides-{{ ai_gen_id }}', GiftGuides{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Gift guides with products",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Main heading"
+    },
+    {
+      "type": "text",
+      "id": "main_title",
+      "label": "Title",
+      "default": "Gift Guides"
+    },
+    {
+      "type": "text",
+      "id": "main_subtitle",
+      "label": "Subtitle",
+      "default": "Find the perfect gift for everyone on your list"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "label": "Title size",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size",
+      "min": 14,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Subtitle size",
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_background_color",
+      "label": "Card background",
+      "default": "#fcf9f6"
+    },
+    {
+      "type": "color",
+      "id": "product_card_bg",
+      "label": "Product card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "header",
+      "content": "Guide cards"
+    },
+    {
+      "type": "range",
+      "id": "guide_title_size",
+      "min": 20,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Guide title size",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Description size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Image border radius",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "product_border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Product card border radius",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "add_to_cart_text",
+      "label": "Add to cart text",
+      "default": "Add to Cart"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Background",
+      "default": "#ffd4eb"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Text",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_color",
+      "label": "Hover background",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_text_color",
+      "label": "Hover text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Guide 1 - Gifts for Mom"
+    },
+    {
+      "type": "checkbox",
+      "id": "guide_1_enabled",
+      "label": "Enable",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "guide_1_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "guide_1_title",
+      "label": "Title",
+      "default": "Gifts for Mom"
+    },
+    {
+      "type": "richtext",
+      "id": "guide_1_description",
+      "label": "Description",
+      "default": "<p>Elegant and timeless pieces she'll treasure forever. From delicate studs to statement hoops, find the perfect way to show your appreciation.</p>"
+    },
+    {
+      "type": "product_list",
+      "id": "guide_1_products",
+      "label": "Products",
+      "limit": 7
+    },
+    {
+      "type": "header",
+      "content": "Guide 2 - Gifts for the minimalist"
+    },
+    {
+      "type": "checkbox",
+      "id": "guide_2_enabled",
+      "label": "Enable",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "guide_2_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "guide_2_title",
+      "label": "Title",
+      "default": "Gifts for the minimalist"
+    },
+    {
+      "type": "richtext",
+      "id": "guide_2_description",
+      "label": "Description",
+      "default": "<p>Simple, sleek, and sophisticated. Clean lines and understated elegance for those who appreciate the beauty of less.</p>"
+    },
+    {
+      "type": "product_list",
+      "id": "guide_2_products",
+      "label": "Products",
+      "limit": 7
+    },
+    {
+      "type": "header",
+      "content": "Guide 3 - Top Picks for Kids"
+    },
+    {
+      "type": "checkbox",
+      "id": "guide_3_enabled",
+      "label": "Enable",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "guide_3_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "guide_3_title",
+      "label": "Title",
+      "default": "Top Picks for Kids"
+    },
+    {
+      "type": "richtext",
+      "id": "guide_3_description",
+      "label": "Description",
+      "default": "<p>Fun, safe, and age-appropriate styles that kids will love. Hypoallergenic options perfect for sensitive ears and first piercings.</p>"
+    },
+    {
+      "type": "product_list",
+      "id": "guide_3_products",
+      "label": "Products",
+      "limit": 7
+    },
+    {
+      "type": "header",
+      "content": "Guide 4 - Gifts for teens"
+    },
+    {
+      "type": "checkbox",
+      "id": "guide_4_enabled",
+      "label": "Enable",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "guide_4_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "guide_4_title",
+      "label": "Title",
+      "default": "Gifts for teens"
+    },
+    {
+      "type": "richtext",
+      "id": "guide_4_description",
+      "label": "Description",
+      "default": "<p>Trendy and expressive pieces that let their personality shine. From edgy to elegant, styles that match their unique vibe.</p>"
+    },
+    {
+      "type": "product_list",
+      "id": "guide_4_products",
+      "label": "Products",
+      "limit": 7
+    },
+    {
+      "type": "header",
+      "content": "Guide 5 - For the girl always getting piercings"
+    },
+    {
+      "type": "checkbox",
+      "id": "guide_5_enabled",
+      "label": "Enable",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "guide_5_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "guide_5_title",
+      "label": "Title",
+      "default": "For the girl always getting piercings"
+    },
+    {
+      "type": "richtext",
+      "id": "guide_5_description",
+      "label": "Description",
+      "default": "<p>Curated collections for the piercing enthusiast. Mix-and-match styles, flat backs, and statement pieces to build the perfect ear stack.</p>"
+    },
+    {
+      "type": "product_list",
+      "id": "guide_5_products",
+      "label": "Products",
+      "limit": 7
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gift guides with products"
+    }
+  ]
+}
+{% endschema %}

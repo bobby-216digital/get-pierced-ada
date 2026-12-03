@@ -1,0 +1,183 @@
+{% doc %}
+  @prompt
+    Create a customizable FAQ accordion section for this Shopify bundle page.
+    
+    Use a centered heading:
+    
+    BUNDLE FAQ
+    
+    Under the heading, create expandable accordion questions. Only one answer needs to be open at a time.
+    
+    Use these default questions and answers:
+    
+    Are flat backs sold individually?
+    Yes. Each flat back stud is sold individually, so you can build your stack exactly how you want it.
+    
+    How do I order a matching pair of flat backs?
+    Choose the same style and variant and add a quantity of 2 to your bundle.
+    
+    Are the hoops sold individually or as a pair?
+    Our birthstone hoops are sold as a pair. One hoop item equals one matching pair.
+    
+    Can I mix flat backs and hoops in the same bundle?
+    Yes! Mix and match eligible birthstone flat backs and hoops however you’d like.
+    
+    How does the bundle discount work?
+    Add 3–4 eligible items to save 10%. Add 5 or more eligible items to save 15%.
+    
+    Does the discount apply automatically?
+    Yes. Your eligible bundle discount will automatically update as you add items.
+    
+    Design requirements:
+    
+    Clean, minimal ecommerce design
+    White background by default
+    Black text
+    Use #D65E93 only for subtle accents, icons, or active states
+    Use simple plus/minus or chevron accordion icons
+    Use subtle divider lines between questions
+    Do not use heavy card borders
+    Make the full question row clickable
+    Add a smooth open/close animation
+    Make it fully responsive on mobile
+    
+    Typography requirements:
+    
+    Use the store’s existing Shopify theme fonts throughout the entire section
+    The section heading should inherit the theme’s default heading font
+    FAQ questions should use the theme’s normal heading or bold text styling
+    FAQ answers should inherit the theme’s default body font
+    Do NOT specify a custom font-family
+    Do NOT import external fonts
+    Do NOT add font-family controls to the theme editor
+    Keep the typography consistent with the rest of the website
+    
+    In the Shopify theme editor, make these settings editable:
+    
+    section heading
+    each FAQ question
+    each FAQ answer
+    ability to add, remove, and reorder FAQ blocks
+    background color
+    text color
+    accent color
+    top and bottom padding
+    spacing between FAQ rows
+    
+    Do not create custom font controls. Typography should inherit from the active Shopify theme., Update this FAQ section so its typography matches the “BUILD IT YOUR WAY” section directly above it.
+    
+    Specifically:
+    
+    Use the exact same heading font styling as the “BUILD IT YOUR WAY” heading
+    Use the same font family, font weight, letter spacing, text transform, and line height
+    Use the same body font styling as the text in the “BUILD IT YOUR WAY” section
+    Do not use any custom font family
+    Do not use browser default heading styles
+    Do not use the theme’s accordion heading style if it differs from the section above
+    Inherit or copy the same typography classes/styles used by the “BUILD IT YOUR WAY” section
+    
+    Keep the FAQ functionality and layout the same. Only update the typography so it visually matches the section above.
+    
+    The FAQ section heading should remain:
+    
+    BUNDLE FAQ
+    
+    The FAQ questions can be bold, but they should still use the same site font family as the “BUILD IT YOUR WAY” section.
+    
+    Do not add font controls to the theme editor., Update the BUNDLE FAQ section typography to visually match the BUILD IT YOUR WAY section directly above it.
+    
+    The current FAQ heading does NOT match. Please specifically copy the same:
+    
+    font family
+    font weight
+    font size
+    line height
+    letter spacing
+    text transform
+    
+    from the “BUILD IT YOUR WAY” heading.
+    
+    Do not rely on a generic h2 or h3 style if that creates a different appearance.
+    
+    Please inspect the existing styles/classes used by the “BUILD IT YOUR WAY” heading and reuse those same typography values for the “BUNDLE FAQ” heading.
+    
+    Also update the FAQ question text so it uses the same site font family as the body and headings above, while remaining bold enough for readability.
+    
+    Keep the FAQ layout and functionality unchanged.
+    
+    Do not import or define any new fonts.
+    
+    Do not create custom font controls.
+    
+    I want the two section headings to look like they came from the exact same design system., Please fix the BUNDLE FAQ heading.
+    
+    The font family/style is now correct, but the heading is FAR too large.
+    
+    I want the BUNDLE FAQ heading to use the same font family, font weight, letter spacing, and text transform as the BUILD IT YOUR WAY heading above it, but at approximately the same visual size as that heading.
+    
+    Specifically:
+    
+    Match the font family from BUILD IT YOUR WAY
+    Match the font weight
+    Match the letter spacing
+    Match the uppercase styling
+    Match the line height
+    Reduce the BUNDLE FAQ font size so it is visually the same size as BUILD IT YOUR WAY
+    Keep “BUNDLE FAQ” on ONE line on desktop and mobile whenever possible
+    Do not make it oversized
+    Do not copy any responsive font-size rule that causes it to become huge
+    
+    Please only adjust the BUNDLE FAQ heading typography. Do not change the FAQ questions, accordion layout, spacing, or functionality.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-faq-{{ ai_gen_id }}__heading {
+    font-family: var(--font-heading-family, inherit);
+    font-style: normal;
+    font-weight: 900;
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    white-space: nowrap;
+    margin: 0;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-faq-{{ ai_gen_id }}__heading {
+      font-size: clamp(24px, 8vw, 34px);
+    }
+  }
+{% endstyle %}
+
+<div class="ai-faq-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <h2 class="ai-faq-{{ ai_gen_id }}__heading">{{ block.settings.heading }}</h2>
+</div>
+
+{% schema %}
+{
+  "name": "FAQ heading typography",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "BUNDLE FAQ"
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    }
+  ],
+  "presets": [{"name": "FAQ heading typography"}],
+  "tag": null,
+  "class": "faq-heading-typography"
+}
+{% endschema %}

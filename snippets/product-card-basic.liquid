@@ -1,0 +1,102 @@
+{% capture gp_excluded %}{% render 'gp-quick-add-excluded', quick_add_product: card_product %}{% endcapture %}
+{% assign gp_excluded = gp_excluded | strip %}
+{% unless product.metafields.custom.hide_product == 1 or product.metafields.custom.hide_product == '1' %}
+
+<div class="product-card-basic">
+  
+  {% # Product image %}
+  {% if card_product.featured_media %}
+    <div class="product-card-basic__image">
+      <a href="{{ card_product.url }}" tabindex="-1" aria-hidden="true">
+        <div class="{% unless settings.product-grid == 'natural' %}aspect-ratio aspect-ratio--{{ settings.product-grid }}{% endunless %}">
+{{ card_product.media.first | image_url: width: 200 | image_tag: class: 'theme-img thumbnail-radius' }}        </div>
+      </a>
+    </div>
+  {% endif %}
+
+  <div class="product-card-basic--info">
+    <div class="product-card-basic--info--body">
+      <div>
+        {% # Vendor %}
+        {% if show_vendor %}
+          {% assign vendor_font = 'product-grid--vendor-font-' | append: settings.type_card_vendor_font %}
+          <div class="product-card-basic__vendor {{ vendor_font }}">{{ card_product.vendor }}</div>
+        {% endif %}
+
+        {% # Product title %}
+        {% assign title_font = 'product-grid--title-font-' | append: settings.type_card_title_font %}
+        <div class="product-card-basic__title {{ title_font }}">
+          <a href="{{ card_product.url }}">{{ card_product.title }}</a>
+        </div>
+      </div>
+
+      {% # Price %}
+      <div class="product-card-basic__price">
+        {% render 'product-grid-item-price', price_product: card_product %}
+      </div>
+    </div>
+
+    <div class="product-card-basic--info--footer">
+      {% if settings.gp_quick_add_enabled != false or gp_excluded == 'true' %}
+        <div class="gp-quick-add-card-actions">
+          {% if card_product.available %}
+            <a class="btn gp-quick-add-details" href="{{ card_product.url }}" aria-label="View details for {{ card_product.title | escape }}">View details</a>
+          {% else %}
+            <a class="btn gp-quick-add-details sold-out-button sold-out-button-desktop disabled" href="{{ card_product.url }}" tabindex="-1" aria-label="{{ card_product.title | escape }} - {{ 'products.product.sold_out' | t }}">{{ 'products.product.sold_out' | t }}</a>
+          {% endif %}
+          {% render 'gp-quick-add-trigger', quick_add_product: card_product %}
+        </div>
+      {% else %}
+      <product-card-basic
+        data-enable-quick-add="{{ enable_quick_add }}"
+        data-cart-type="{{ settings.cart_type }}"
+        data-cart-action="{{ settings.add_to_cart_action }}"
+      >
+        {% if card_product.variants.size > 1 %}
+          <div class="text-link-animated">
+            <a class="btn--underlined-with-icon" href="{{ card_product.url }}" data-quick-view-link>
+              {% render 'theme-icon', icon: 'shopping-bag', iconSize: 14 %}
+              <span>{{ 'products.product.view_options' | t }}</span>
+            </a>
+          </div>
+        {% elsif card_product.available %}
+          {%- liquid
+            assign preorder_product = false
+            assign preorder_string = 'products.product.preorder' | t | downcase
+
+            for tag in card_product.tags
+              assign lowercase_tag = tag | downcase
+              if lowercase_tag contains preorder_string
+                assign preorder_product = true
+              endif
+            endfor
+          -%}
+          {%- comment %}<locksmith-lean:6199>{% endcomment -%}{% capture var %}{% render 'locksmith-variables', variable: 'hide_add_to_cart', scope: 'subject', subject: card_product %}{% endcapture %}{% unless var == 'true' %}{%- comment %}</locksmith-lean:6199>{% endcomment -%}{% form 'product', card_product, id: "ProductCardBasicAtcForm" %}
+            <input type="hidden" name="id" value="{{ card_product.variants.first.id }}" />
+            <input type="hidden" name="sections" value="cart-drawer" />
+            <div class="product-card-basic__add-button text-link-animated">
+              <button class="btn--underlined btn--underlined-with-icon" type="submit">
+                {% render 'theme-icon', icon: 'shopping-bag', iconSize: 14, iconClasses: 'btn--underlined-with-icon__icon' %}
+                <span>
+                  {% if preorder_product %}{{ 'products.product.preorder' | t }}{% else %}{{ 'products.product.add_to_cart' | t }}{% endif %}
+                </span>
+              </button>
+            </div>
+          {% endform %}{%- comment %}<locksmith-lean:5f7d>{% endcomment -%}{% endunless %}{%- comment %}</locksmith-lean:5f7d>{% endcomment -%}
+          <div
+            data-add-to-cart-error
+            class="product-card-basic__errors errors"
+            aria-hidden="true"
+            role="alert"
+          ></div>
+        {% endif %}
+      </product-card-basic>
+      <safe-load-scripts class="hidden">
+        <script src="{{ 'component-product-card-basic.js' | asset_url }}" type="module" defer="defer" data-flow-load-key="component-product-card-basic"></script>
+      </safe-load-scripts>
+      {% endif %}
+    </div>
+  </div>
+  {% endunless %}
+
+</div>

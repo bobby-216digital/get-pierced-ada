@@ -1,0 +1,699 @@
+{% doc %}
+  @prompt
+    Table of 6 icons, 3 up top, 3 in the bottom. Banded Row color. Icon options: Money Sign, Camera, "Like" Button, Thumbs Up, Birthday Cake, add header to the section. Each section should not only have an icon, but a header and body. Allow sizing to be adjusted on icons, sections, and text., make all squares evenly sized. , can we make this section background #F9F8F4, add banding/alternating colors from top row/bottom row
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-icon-table-{{ ai_gen_id }} {
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    display: block;
+    background-color: {{ block.settings.section_background_color }};
+    padding: {{ block.settings.section_padding }}px;
+  }
+
+  .ai-icon-table__main-header-{{ ai_gen_id }} {
+    text-align: {{ block.settings.main_header_alignment }};
+    margin-bottom: {{ block.settings.main_header_spacing }}px;
+  }
+
+  .ai-icon-table__main-title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.main_header_size }}px;
+    color: {{ block.settings.main_header_color }};
+    margin: 0;
+  }
+
+  .ai-icon-table__wrapper-{{ ai_gen_id }} {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    table-layout: fixed;
+  }
+
+  .ai-icon-table__row-{{ ai_gen_id }} {
+    background-color: {{ block.settings.row_color_1 }};
+  }
+
+  .ai-icon-table__row-{{ ai_gen_id }}:nth-child(even) {
+    background-color: {{ block.settings.row_color_2 }};
+  }
+
+  .ai-icon-table__cell-{{ ai_gen_id }} {
+    width: 33.333%;
+    padding: {{ block.settings.cell_padding }}px;
+    text-align: center;
+    vertical-align: middle;
+    border: {{ block.settings.border_width }}px solid {{ block.settings.border_color }};
+  }
+
+  .ai-icon-table__icon-wrapper-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: {{ block.settings.content_spacing }}px;
+    min-height: {{ block.settings.min_cell_height }}px;
+  }
+
+  .ai-icon-table__icon-{{ ai_gen_id }} {
+    width: {{ block.settings.icon_size }}px;
+    height: {{ block.settings.icon_size }}px;
+    color: {{ block.settings.icon_color }};
+    flex-shrink: 0;
+  }
+
+  .ai-icon-table__cell-header-{{ ai_gen_id }} {
+    font-size: {{ block.settings.cell_header_size }}px;
+    color: {{ block.settings.cell_header_color }};
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .ai-icon-table__cell-body-{{ ai_gen_id }} {
+    font-size: {{ block.settings.cell_body_size }}px;
+    color: {{ block.settings.cell_body_color }};
+    margin: 0;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-icon-table-{{ ai_gen_id }} {
+      padding: {{ block.settings.section_padding | times: 0.7 }}px;
+    }
+
+    .ai-icon-table__main-title-{{ ai_gen_id }} {
+      font-size: {{ block.settings.main_header_size | times: 0.8 }}px;
+    }
+
+    .ai-icon-table__icon-{{ ai_gen_id }} {
+      width: {{ block.settings.icon_size | times: 0.7 }}px;
+      height: {{ block.settings.icon_size | times: 0.7 }}px;
+    }
+
+    .ai-icon-table__cell-header-{{ ai_gen_id }} {
+      font-size: {{ block.settings.cell_header_size | times: 0.85 }}px;
+    }
+
+    .ai-icon-table__cell-body-{{ ai_gen_id }} {
+      font-size: {{ block.settings.cell_body_size | times: 0.85 }}px;
+    }
+
+    .ai-icon-table__cell-{{ ai_gen_id }} {
+      padding: {{ block.settings.cell_padding | times: 0.7 }}px;
+    }
+
+    .ai-icon-table__icon-wrapper-{{ ai_gen_id }} {
+      min-height: {{ block.settings.min_cell_height | times: 0.7 }}px;
+    }
+  }
+{% endstyle %}
+
+<div class="ai-icon-table-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  {% if block.settings.main_header != blank %}
+    <div class="ai-icon-table__main-header-{{ ai_gen_id }}">
+      <h2 class="ai-icon-table__main-title-{{ ai_gen_id }}">{{ block.settings.main_header }}</h2>
+    </div>
+  {% endif %}
+
+  <table class="ai-icon-table__wrapper-{{ ai_gen_id }}">
+    <tr class="ai-icon-table__row-{{ ai_gen_id }}">
+      {% for i in (1..3) %}
+        {% liquid
+          assign icon_key = 'icon_' | append: i
+          assign header_key = 'header_' | append: i
+          assign body_key = 'body_' | append: i
+          assign icon_value = block.settings[icon_key]
+          assign header_value = block.settings[header_key]
+          assign body_value = block.settings[body_key]
+        %}
+        <td class="ai-icon-table__cell-{{ ai_gen_id }}">
+          <div class="ai-icon-table__icon-wrapper-{{ ai_gen_id }}">
+            <div class="ai-icon-table__icon-{{ ai_gen_id }}">
+              {% if icon_value == 'money' %}
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="1" x2="12" y2="23"></line>
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+              {% elsif icon_value == 'camera' %}
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                  <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+              {% elsif icon_value == 'like' %}
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              {% elsif icon_value == 'thumbs_up' %}
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
+                </svg>
+              {% elsif icon_value == 'cake' %}
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"></path>
+                  <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"></path>
+                  <path d="M2 21h20"></path>
+                  <path d="M7 8v3"></path>
+                  <path d="M12 8v3"></path>
+                  <path d="M17 8v3"></path>
+                  <path d="M7 4h.01"></path>
+                  <path d="M12 4h.01"></path>
+                  <path d="M17 4h.01"></path>
+                </svg>
+              {% endif %}
+            </div>
+            {% if header_value != blank %}
+              <h3 class="ai-icon-table__cell-header-{{ ai_gen_id }}">{{ header_value }}</h3>
+            {% endif %}
+            {% if body_value != blank %}
+              <p class="ai-icon-table__cell-body-{{ ai_gen_id }}">{{ body_value }}</p>
+            {% endif %}
+          </div>
+        </td>
+      {% endfor %}
+    </tr>
+    <tr class="ai-icon-table__row-{{ ai_gen_id }}">
+      {% for i in (4..6) %}
+        {% liquid
+          assign icon_key = 'icon_' | append: i
+          assign header_key = 'header_' | append: i
+          assign body_key = 'body_' | append: i
+          assign icon_value = block.settings[icon_key]
+          assign header_value = block.settings[header_key]
+          assign body_value = block.settings[body_key]
+        %}
+        <td class="ai-icon-table__cell-{{ ai_gen_id }}">
+          <div class="ai-icon-table__icon-wrapper-{{ ai_gen_id }}">
+            <div class="ai-icon-table__icon-{{ ai_gen_id }}">
+              {% if icon_value == 'money' %}
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="1" x2="12" y2="23"></line>
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+              {% elsif icon_value == 'camera' %}
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                  <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+              {% elsif icon_value == 'like' %}
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              {% elsif icon_value == 'thumbs_up' %}
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
+                </svg>
+              {% elsif icon_value == 'cake' %}
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"></path>
+                  <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"></path>
+                  <path d="M2 21h20"></path>
+                  <path d="M7 8v3"></path>
+                  <path d="M12 8v3"></path>
+                  <path d="M17 8v3"></path>
+                  <path d="M7 4h.01"></path>
+                  <path d="M12 4h.01"></path>
+                  <path d="M17 4h.01"></path>
+                </svg>
+              {% endif %}
+            </div>
+            {% if header_value != blank %}
+              <h3 class="ai-icon-table__cell-header-{{ ai_gen_id }}">{{ header_value }}</h3>
+            {% endif %}
+            {% if body_value != blank %}
+              <p class="ai-icon-table__cell-body-{{ ai_gen_id }}">{{ body_value }}</p>
+            {% endif %}
+          </div>
+        </td>
+      {% endfor %}
+    </tr>
+  </table>
+</div>
+
+{% schema %}
+{
+  "name": "Icon table",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Main heading"
+    },
+    {
+      "type": "text",
+      "id": "main_header",
+      "label": "Heading"
+    },
+    {
+      "type": "range",
+      "id": "main_header_size",
+      "label": "Heading size",
+      "min": 16,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "color",
+      "id": "main_header_color",
+      "label": "Heading color",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "select",
+      "id": "main_header_alignment",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "main_header_spacing",
+      "label": "Spacing below heading",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Cell 1"
+    },
+    {
+      "type": "select",
+      "id": "icon_1",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "money",
+          "label": "Money sign"
+        },
+        {
+          "value": "camera",
+          "label": "Camera"
+        },
+        {
+          "value": "like",
+          "label": "Like button"
+        },
+        {
+          "value": "thumbs_up",
+          "label": "Thumbs up"
+        },
+        {
+          "value": "cake",
+          "label": "Birthday cake"
+        }
+      ],
+      "default": "money"
+    },
+    {
+      "type": "text",
+      "id": "header_1",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "body_1",
+      "label": "Body text"
+    },
+    {
+      "type": "header",
+      "content": "Cell 2"
+    },
+    {
+      "type": "select",
+      "id": "icon_2",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "money",
+          "label": "Money sign"
+        },
+        {
+          "value": "camera",
+          "label": "Camera"
+        },
+        {
+          "value": "like",
+          "label": "Like button"
+        },
+        {
+          "value": "thumbs_up",
+          "label": "Thumbs up"
+        },
+        {
+          "value": "cake",
+          "label": "Birthday cake"
+        }
+      ],
+      "default": "camera"
+    },
+    {
+      "type": "text",
+      "id": "header_2",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "body_2",
+      "label": "Body text"
+    },
+    {
+      "type": "header",
+      "content": "Cell 3"
+    },
+    {
+      "type": "select",
+      "id": "icon_3",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "money",
+          "label": "Money sign"
+        },
+        {
+          "value": "camera",
+          "label": "Camera"
+        },
+        {
+          "value": "like",
+          "label": "Like button"
+        },
+        {
+          "value": "thumbs_up",
+          "label": "Thumbs up"
+        },
+        {
+          "value": "cake",
+          "label": "Birthday cake"
+        }
+      ],
+      "default": "like"
+    },
+    {
+      "type": "text",
+      "id": "header_3",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "body_3",
+      "label": "Body text"
+    },
+    {
+      "type": "header",
+      "content": "Cell 4"
+    },
+    {
+      "type": "select",
+      "id": "icon_4",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "money",
+          "label": "Money sign"
+        },
+        {
+          "value": "camera",
+          "label": "Camera"
+        },
+        {
+          "value": "like",
+          "label": "Like button"
+        },
+        {
+          "value": "thumbs_up",
+          "label": "Thumbs up"
+        },
+        {
+          "value": "cake",
+          "label": "Birthday cake"
+        }
+      ],
+      "default": "thumbs_up"
+    },
+    {
+      "type": "text",
+      "id": "header_4",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "body_4",
+      "label": "Body text"
+    },
+    {
+      "type": "header",
+      "content": "Cell 5"
+    },
+    {
+      "type": "select",
+      "id": "icon_5",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "money",
+          "label": "Money sign"
+        },
+        {
+          "value": "camera",
+          "label": "Camera"
+        },
+        {
+          "value": "like",
+          "label": "Like button"
+        },
+        {
+          "value": "thumbs_up",
+          "label": "Thumbs up"
+        },
+        {
+          "value": "cake",
+          "label": "Birthday cake"
+        }
+      ],
+      "default": "cake"
+    },
+    {
+      "type": "text",
+      "id": "header_5",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "body_5",
+      "label": "Body text"
+    },
+    {
+      "type": "header",
+      "content": "Cell 6"
+    },
+    {
+      "type": "select",
+      "id": "icon_6",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "money",
+          "label": "Money sign"
+        },
+        {
+          "value": "camera",
+          "label": "Camera"
+        },
+        {
+          "value": "like",
+          "label": "Like button"
+        },
+        {
+          "value": "thumbs_up",
+          "label": "Thumbs up"
+        },
+        {
+          "value": "cake",
+          "label": "Birthday cake"
+        }
+      ],
+      "default": "money"
+    },
+    {
+      "type": "text",
+      "id": "header_6",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "body_6",
+      "label": "Body text"
+    },
+    {
+      "type": "header",
+      "content": "Icon style"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Size",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Color",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "header",
+      "content": "Cell heading style"
+    },
+    {
+      "type": "range",
+      "id": "cell_header_size",
+      "label": "Size",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "cell_header_color",
+      "label": "Color",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "header",
+      "content": "Cell body style"
+    },
+    {
+      "type": "range",
+      "id": "cell_body_size",
+      "label": "Size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "cell_body_color",
+      "label": "Color",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "content_spacing",
+      "label": "Content spacing",
+      "min": 5,
+      "max": 30,
+      "step": 5,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "cell_padding",
+      "label": "Cell padding",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "min_cell_height",
+      "label": "Minimum cell height",
+      "min": 100,
+      "max": 400,
+      "step": 20,
+      "unit": "px",
+      "default": 200
+    },
+    {
+      "type": "color",
+      "id": "row_color_1",
+      "label": "Row 1 color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "row_color_2",
+      "label": "Row 2 color",
+      "default": "#f9f8f4"
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "label": "Border width",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border color",
+      "default": "#ebe8dd"
+    },
+    {
+      "type": "color",
+      "id": "section_background_color",
+      "label": "Section background",
+      "default": "#F9F8F4"
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "label": "Section padding",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    }
+  ],
+  "presets": [
+    {
+      "name": "Icon table"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,181 @@
+{% comment %}
+  Renders a visual star rating for a given product.
+
+  Accepts:
+    - rating_product: The product object (required)
+    - show_product_rating_if_no_reviews: The setting value (boolean) that determines whether to show the star rating if a product has no rating
+    - show_rating_as: The setting value that determines how the star rating should display
+    - star_color: The setting value containing the color for the star rating stars
+    - star_size: The setting value that determines the size of the star icons
+    - no_reviews_label: The setting value containing the text to display in the case where there are no ratings
+    - classes: Any custom classes for the star rating block
+
+  Usage:
+    {% render 'reviews-star-rating' with
+      rating_product: product,
+      show_product_rating_if_no_reviews: block.settings.show_product_rating_if_no_reviews,
+      show_rating_as: block.settings.show_rating_as,
+      star_color: settings.star_rating_color,
+      star_size: block.settings.star_size,
+      no_reviews_label: block.settings.no_reviews_label,
+      classes: spacing_classes
+    %}
+{% endcomment %}
+
+{% liquid 
+  comment
+    Find out which review app the store is using, default to the 'standard' metafield if no app is specified
+  endcomment
+
+  
+  if rating_product.metafields.loox.avg_rating != blank
+    assign rating_value = rating_product.metafields.loox.avg_rating
+    assign reviews_count = rating_product.metafields.loox.num_reviews
+  elsif rating_product.metafields.yotpo.reviews_average != blank 
+    assign rating_value = rating_product.metafields.yotpo.reviews_average
+    assign reviews_count = rating_product.metafields.yotpo.reviews_count
+  elsif product.metafields.stamped.reviews_average != blank
+    assign rating_value = product.metafields.stamped.reviews_average 
+    assign reviews_count = product.metafields.stamped.reviews_count
+  elsif rating_product.metafields.reviews.rating.value != blank
+    assign rating_value = rating_product.metafields.reviews.rating.value.rating
+    assign reviews_count = rating_product.metafields.reviews.rating_count
+  endif
+
+  comment
+    Determine whether to show the star rating widget if the product has no ratings
+  endcomment
+  if rating_value == blank
+    assign no_reviews = true
+  endif
+  
+  assign show_empty_reviews = false
+  if rating_value == blank and show_product_rating_if_no_reviews == true
+    assign show_empty_reviews = true
+  endif
+  
+  comment
+    Determine which color scheme to apply to the star rating widget
+  endcomment
+  case color_scheme
+    when 'light'
+      assign star_rating_color = 'rgba(' | append: settings.colorSchemeLightText.rgba | append: ')'
+    when 'accent'
+      assign star_rating_color = 'rgba(' | append: settings.homepage-sections-accent-secondary-color.rgba | append: ')'
+    when 'dark'
+      assign star_rating_color = 'rgba(' | append: settings.colorSchemeDarkText.rgba | append: ')'
+    else
+      assign star_rating_color = 'rgba(' | append: settings.star_rating_color.rgba | append: ')'
+  endcase
+  
+  assign empty_star_color = 'color-mix(in srgb, ' | append: star_rating_color | append: ', transparent 85%)'
+  assign empty_star_stroke_color = 'color-mix(in srgb, ' | append: star_rating_color | append: ', transparent 50%)'
+
+  comment
+    Prepare the star rating value for visual representation
+  endcomment
+  assign rating_value_rounded = rating_value | round: 1
+  assign rating_max = rating_product.metafields.reviews.rating.value.scale_max | default: 5
+  assign rating_decimal = 0
+  assign decimal = rating_value | modulo: 1
+  if decimal >= 0.3 and decimal <= 0.7
+    assign rating_decimal = 0.5
+  elsif decimal > 0.7
+    assign rating_decimal = 1
+  endif
+
+  assign full_stars = rating_value | floor | plus: rating_decimal | floor
+  assign empty_stars = rating_max | round | minus: full_stars
+  if rating_decimal == 0.5
+    assign empty_stars = empty_stars | minus: 1
+  endif
+%}
+
+{% if no_reviews %}
+  {% unless show_empty_reviews == false %}
+    {% if wrapper_class %}
+      <div class="{{ wrapper_class }}">
+    {% endif %}
+      <div class="reviews-star-rating no-rating{% if classes %} {{ classes }}{% endif %}">
+        <div class="reviews-star-rating__stars" role="img" aria-label="{{ 'products.product.no_reviews' | t }}">
+          {% for i in (1..5) %}
+            {% render 'theme-icon' with icon, icon: 'star-filled', iconColor: empty_star_color, iconStroke: empty_star_stroke_color, iconSize: star_size %}
+          {% endfor %}
+        </div>
+        <span>
+          {{ no_reviews_label }}
+        </span>
+      </div>
+    {% if wrapper_class %}
+      </div>
+    {% endif %}
+  {% endunless %}
+{% else %}
+  {% if wrapper_class %}
+    <div class="{{ wrapper_class }}">
+  {% endif %}
+    <div class="reviews-star-rating has-rating{% if classes %} {{ classes }}{% endif %}">
+      <div class="reviews-star-rating__stars" role="img" aria-label="{{ 'products.product.reviews_rating' | t: value: rating_value_rounded, max: rating_max }}">
+        {% if full_stars > 0 %}
+          {% for i in (1..full_stars) %}
+            {% render 'theme-icon' with icon, icon: 'star-filled', iconColor: star_rating_color, iconSize: star_size %}
+          {% endfor %}
+        {% endif %}
+
+        {% if rating_decimal == 0.5 %}
+          {% render 'theme-icon' with icon, icon: 'star-half-filled', iconColor: star_rating_color, iconSize: star_size, id: section.id %}
+        {% endif %}
+
+        {% if empty_stars > 0 %}
+          {% for i in (1..empty_stars) %}
+            {% render 'theme-icon' with icon, icon: 'star-filled', iconColor: empty_star_color, iconStroke: empty_star_stroke_color, iconSize: star_size %}
+          {% endfor %}
+        {% endif %}
+      </div>
+
+      {% if show_rating_as == 'count' or show_rating_as == 'average_rating' %}
+        <span class="reviews-star-rating__value-reviews">
+          {% if show_rating_as == 'count' %}
+            {{ reviews_count }}
+            {% if reviews_count == 1 %} 
+              {{ 'products.product.review' | t }}
+            {% else %}
+              {{ 'products.product.reviews' | t }}
+            {% endif %}
+          {% elsif show_rating_as == 'average_rating' %}
+            ({{ rating_value_rounded }})
+          {% endif %}
+        </span>
+      {% endif %}
+    </div>
+  {% if wrapper_class %}
+    </div>
+  {% endif %}
+{% endif %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'theme-icon' with icon: 'star-filled', iconColor: empty_star_color,
+    iconStroke: empty_star_stroke_color, iconSize: star_size %}"
+  to: "{% render 'theme-icon' with icon, icon: 'star-filled', iconColor: empty_star_color,
+    iconStroke: empty_star_stroke_color, iconSize: star_size %}"
+  position: 4313..4456
+- from: "{% render 'theme-icon' with icon: 'star-filled', iconColor: star_rating_color,
+    iconSize: star_size %}"
+  to: "{% render 'theme-icon' with icon, icon: 'star-filled', iconColor: star_rating_color,
+    iconSize: star_size %}"
+  position: 5070..5177
+- from: "{% render 'theme-icon' with icon: 'star-half-filled', iconColor: star_rating_color,
+    iconSize: star_size, id: section.id %}"
+  to: "{% render 'theme-icon' with icon, icon: 'star-half-filled', iconColor: star_rating_color,
+    iconSize: star_size, id: section.id %}"
+  position: 5271..5399
+- from: "{% render 'theme-icon' with icon: 'star-filled', iconColor: empty_star_color,
+    iconStroke: empty_star_stroke_color, iconSize: star_size %}"
+  to: "{% render 'theme-icon' with icon, icon: 'star-filled', iconColor: empty_star_color,
+    iconStroke: empty_star_stroke_color, iconSize: star_size %}"
+  position: 5508..5651
+{% endcomment %}

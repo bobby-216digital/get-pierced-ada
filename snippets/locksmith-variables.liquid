@@ -1,0 +1,1818 @@
+{%- comment %}
+  Hey there! This asset is managed by Locksmith (uselocksmith.com).
+
+  Do not modify this file. Any changes will be reset the next time that
+  Locksmith interacts with this theme.
+
+  Last updated: Tue, 17 Nov 2026 16:12:34 -0700 (MST)
+{% endcomment -%}
+
+{%assign _o=false%}{%assign _k=true%}{%assign _3k='product_in_collection'%}{%assign _2w='product'%}{%assign _2s='variant'%}{%assign _2k='collection'%}{%assign _2o=",845915,"%}{%assign _0s='appstle_subscription_active_customer'%}{%assign _1s=",845922,"%}{%assign _1o=",845923,"%}{%assign _1k=",845924,"%}{%assign _1g=",845925,"%}{%assign _1w=",845926,"%}{%assign _20=",845928,"%}{%assign _24=",845929,"%}{%assign _28=",845932,"%}{%assign _2c=",845933,"%}{%assign _2g=",847247,"%}{%assign _6s="845923,845928,845925,845924,845933,845926,845922,845915,847247,845929,845932"%}{%assign _6w="845923,845928,845925,845924,845933,845926,845922,847247,845929,845932"%}{%capture _%}{%assign _38=_o%}{%assign _g=nil%}{%assign _6k=scope%}{%assign _0g=nil%}{%assign _58=_o%}{%assign _34=_k%}{%assign _5w=_o%}{%assign _6o=_o%}{%assign _3c=_o%}{%assign _3g=_o%}{%assign _3s=_o%}{%assign _40=_o%}{%assign _44=_o%}{%assign _18='resource'%}{%assign _s=''%}{%assign _8=''%}{%assign _w=''%}{%assign _4s=_o%}{%assign _08=_o%}{%assign _4w=''|split:''%}{%assign _8k=nil%}{%assign _4o=_o%}{%assign _4k=nil%}{%assign _8g=_o%}{%assign _00=nil%}{%assign _88=_o%}{%assign _8w=(0..2)%}{%assign _8s=nil%}{%assign _4w=""|split:""%}{%assign _38=_k%}{%assign _84="now"|date:"%s"|plus:0%}{%for _80 in _4w%}{%assign _3o=_80|split:"-"%}{%assign _8o=_3o[0]%}{%assign _7w=_3o[1]|plus:0%}{%unless _3o[1]%}{%assign skip_timestamp_check=_k%}{%endunless%}{%if skip_timestamp_check or _84 < _7w%}{%endif%}{%endfor%}{%assign _0o=customer.tags|join:','|downcase|split:','%}{%if original_template%}{%assign _30=template%}{%assign template=original_template%}{%elsif locksmith_original_template%}{%assign _30=template%}{%assign template=locksmith_original_template%}{%else%}{%assign _30=nil%}{%endif%}{%assign _0w=template%}{%assign _1c=_0w|split:'.'|first%}{%if scope and scope != _3k%}{%assign _g=scope%}{%elsif locksmith_scope and locksmith_scope != _3k%}{%assign _g=locksmith_scope%}{%else%}{%assign _g=_0w|split:'/'|first|split:'.'|first%}{%endif%}{%if hiding_scope%}{%assign _18=hiding_scope%}{%elsif locksmith_hiding_scope%}{%assign _18=locksmith_hiding_scope%}{%endif%}{%if _g == blank%}{%assign _g='app'%}{%endif%}{%if _g == "app" and content_for_layout contains "spof-container"%}{%assign app="single-page-order-form"%}{%endif%}{%if _g == "app" and content_for_layout contains "sc-shopify-qs-main-container"%}{%assign app="one-page-quick-shop"%}{%endif%}{%if _g == "app" and content_for_layout contains "get_surrounding_stores.php"%}{%assign app="store-locator"%}{%endif%}{%if _g == 'subject'%}{%if subject%}{%assign _c=subject%}{%else%}{%assign _c=locksmith_subject%}{%endif%}{%if subject_parent%}{%assign _04=subject_parent%}{%else%}{%assign _04=locksmith_subject_parent%}{%endif%}{%if _c.price and _c.variants%}{%assign product=_c%}{%assign _g=_2w%}{%elsif _c.position and _c.src and _c.variants == nil and _c.position != 1%}{%for _5g in _04.variants%}{%if _5g.featured_media.id == _c.id%}{%assign variant=_5g%}{%assign product=_04%}{%break%}{%endif%}{%endfor%}{%assign _g=_2s%}{%elsif _c.position and _c.product_id and _c.src and _c.position != 1%}{%assign variant=_c.variants.first%}{%assign _g=_2s%}{%if _c.product_id == _04.id%}{%assign product=_04%}{%else%}{%assign product=nil%}{%endif%}{%elsif _c.inventory_policy%}{%assign variant=_c%}{%assign _g=_2s%}{%if _04.variants contains variant%}{%assign product=_04%}{%else%}{%assign _7c=variant.url|split:'?variant='|first|split:'/'|last%}{%assign product=all_products[_7c]%}{%endif%}{%elsif _04.name and _04.position and _04.values contains _c%}{%assign variant=nil%}{%assign variant_option_name=_04.name%}{%assign variant_option_value=_c%}{%assign _g=_2s%}{%assign _90=_04.name%}{%assign _94=_c%}{%elsif _c.all_types and _c.products%}{%assign collection=_c%}{%assign _g=_2k%}{%elsif _c.handle and _c.articles%}{%assign blog=_c%}{%assign _g='blog'%}{%elsif _c.content and _c.excerpt and _c.comments%}{%assign article=_c%}{%assign _g='article'%}{%elsif _c.handle and _c.url contains '/pages/' and _c.current == nil%}{%assign page=_c%}{%assign _g='page'%}{%elsif _c.total_price and _c.total_weight%}{%assign cart=_c%}{%assign _g='cart'%}{%elsif _c.type and _c.url%}{%assign _18='link_to_resource'%}{%if _c.type == 'collection_link'%}{%assign collection=_c.object%}{%assign _g=_2k%}{%elsif _c.type == 'product_link'%}{%assign product=_c.object%}{%assign _g=_2w%}{%elsif _c.type == 'page_link'%}{%assign page=_c.object%}{%assign _g='page'%}{%elsif _c.type == 'blog_link'%}{%assign blog=_c.object%}{%assign _g='blog'%}{%elsif _c.url == '/collections/all'%}{%assign collection=collections.all%}{%assign _g=_2k%}{%else%}{%assign _18='resource'%}{%assign link=_c%}{%assign _g='link'%}{%endif%}{%elsif _c.links and _c.title%}{%assign linklist=_c%}{%assign _g='linklist'%}{%elsif _c.param_name == 'filter.p.tag'%}{%assign product_tag=_c.label%}{%assign _g='product_tag'%}{%elsif _04.all_tags contains _c or _04.tags contains _c%}{%if _04.products or _04.variants%}{%assign product_tag=_c%}{%assign _g='product_tag'%}{%endif%}{%elsif shop.vendors contains _c%}{%assign _g='vendor'%}{%assign vendor=_c%}{%endif%}{%endif%}{%if _g == _2s%}{%assign _88=_k%}{%endif%}{%if collection and _g == _2w%}{%assign locksmith_scope=_3k%}{%assign scope=_3k%}{%else%}{%assign locksmith_scope=_g%}{%assign scope=_g%}{%endif%}{%assign _0c=''%}{%assign _10=nil%}{%if _g == _2w%}{%assign _10=product.metafields["app--141238--locksmith"]["locks"].value%}{%elsif _g == _2k%}{%assign _10=collection.metafields["app--141238--locksmith"]["locks"].value%}{%elsif _g == 'page'%}{%assign _10=page.metafields["app--141238--locksmith"]["locks"].value%}{%elsif _g == 'blog'%}{%assign _10=blog.metafields["app--141238--locksmith"]["locks"].value%}{%elsif _g == 'article'%}{%assign _10=article.metafields["app--141238--locksmith"]["locks"].value%}{%endif%}{%if _10%}{%for _70 in _10%}{%assign _0c=_0c|append:','|append:_70.lock_id|append:','%}{%endfor%}{%endif%}{%if _0c contains _2o%}{%assign _s=_s|append:",845915,"%}{%unless _8 contains _2o%}{%assign _74=_0s%}{%assign _50=_o%}{%if _0o contains _74%}{%assign _50=_k%}{%endif%}{%if _50%}{%assign _8=_8|append:",845915,"%}{%assign _w=_w|append:",1137762,"%}{%endif%}{%unless _8 contains _2o%}{%assign _08=_k%}{%endunless%}{%endunless%}{%endif%}{%if _0c contains _1s%}{%assign _s=_s|append:",845922,"%}{%unless _8 contains _1s%}{%assign _78=_0s%}{%assign _5c=_o%}{%if _0o contains _78%}{%assign _5c=_k%}{%endif%}{%if _5c%}{%assign _8=_8|append:",845922,"%}{%assign _w=_w|append:",1137802,"%}{%endif%}{%unless _8 contains _1s%}{%assign _08=_k%}{%endunless%}{%endunless%}{%unless _8 contains _1s%}{%unless _00%}{%capture _00%}<div class="locksmith-section-replacement">
+  <style>
+    /* spacing only, never layout: sibling margins deal the
+       rhythm flex gap did (8px within, matching the prompts;
+       12px around), but text nodes aren't elements -
+       a custom message written as bare inline flow keeps reading
+       as a sentence instead of stacking as flex items. In block
+       flow a theme margin that survives the zeroing below
+       collapses with ours (max, not sum), so interference
+       degrades to "slightly off" rather than doubled. The outer
+       margin guarantees breathing room against neighbors on
+       margin-reset themes and collapses on spacing-styled ones. */
+    .locksmith-section-replacement { margin: 12px 0; }
+    .locksmith-section-replacement > * + * { margin-top: 8px; }
+    /* this style tag is itself the wrapper's first child - keep
+       it from gifting the first visible element a stray 12px */
+    .locksmith-section-replacement > style + * { margin-top: 0; }
+    .locksmith-section-replacement p { margin: 0; padding: 0; }
+    /* a <button> centres its own label; an <a> does not. Where
+       the CTA is squeezed into a card column beside the theme's
+       own controls, the label wraps to two lines and reads
+       ragged-left inside its own button. Text only - the button
+       box stays wherever the theme's classes put it. */
+    .locksmith-section-replacement .locksmith-login-button { text-align: center; }
+  </style>{%if customer%}<style>
+  .gp-vault-hero {
+    background-image: url("YOUR-IMAGE-URL-HERE");
+    height: 420px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .gp-vault-hero-content {
+    max-width: 700px;
+    padding: 30px;
+  }
+
+  .gp-vault-hero h1 {
+    font-size: 56px;
+    margin-bottom: 15px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .gp-vault-hero {
+      height: 350px;
+    }
+
+    .gp-vault-hero h1 {
+      font-size: 40px;
+    }
+  }
+</style>
+
+<div class="gp-vault-hero">
+  <div class="gp-vault-hero-content">
+
+    <p>GET PIERCED VIP EXCLUSIVE</p>
+
+    <h1>VIP VAULT</h1>
+
+    <p>
+      Not subscribed?
+      <a href="/products/get-pierced-co-vip-club-subscription-box">
+        Join the VIP Club →
+      </a>
+    </p>
+
+  </div>
+</div>{%else%}{%capture locksmith_customer_login_form%}<p><a href="/customer_authentication/login?locale={{request.locale.iso_code}}&return_to={%if collection%}/collections/{{collection.handle}}{%endif%}/products/{{product.handle}}" class="locksmith-login-button btn button button button--full-width button--secondary">Log in to purchase</a></p>{%endcapture%}<style>
+  .gp-vault-hero {
+    background-image: url("YOUR-IMAGE-URL-HERE");
+    height: 420px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .gp-vault-hero-content {
+    max-width: 700px;
+    padding: 30px;
+  }
+
+  .gp-vault-hero h1 {
+    font-size: 56px;
+    margin-bottom: 15px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .gp-vault-hero {
+      height: 350px;
+    }
+
+    .gp-vault-hero h1 {
+      font-size: 40px;
+    }
+  }
+</style>
+
+<div class="gp-vault-hero">
+  <div class="gp-vault-hero-content">
+
+    <p>GET PIERCED VIP EXCLUSIVE</p>
+
+    <h1>VIP VAULT</h1>
+
+    <p>
+      Sign in to unlock your exclusive VIP jewelry.
+    </p>
+
+    <p>
+      Not subscribed?
+      <a href="/products/get-pierced-co-vip-club-subscription-box">
+        Join the VIP Club →
+      </a>
+    </p>
+
+  </div>
+</div>{%endif%}</div>{%endcapture%}{%endunless%}{%endunless%}{%endif%}{%if _0c contains _1o%}{%assign _s=_s|append:",845923,"%}{%unless _8 contains _1o%}{%assign _7g=_0s%}{%assign _5o=_o%}{%if _0o contains _7g%}{%assign _5o=_k%}{%endif%}{%if _5o%}{%assign _8=_8|append:",845923,"%}{%assign _w=_w|append:",1137804,"%}{%endif%}{%unless _8 contains _1o%}{%assign _08=_k%}{%endunless%}{%endunless%}{%unless _8 contains _1o%}{%unless _00%}{%capture _00%}<div class="locksmith-section-replacement">
+  <style>
+    /* spacing only, never layout: sibling margins deal the
+       rhythm flex gap did (8px within, matching the prompts;
+       12px around), but text nodes aren't elements -
+       a custom message written as bare inline flow keeps reading
+       as a sentence instead of stacking as flex items. In block
+       flow a theme margin that survives the zeroing below
+       collapses with ours (max, not sum), so interference
+       degrades to "slightly off" rather than doubled. The outer
+       margin guarantees breathing room against neighbors on
+       margin-reset themes and collapses on spacing-styled ones. */
+    .locksmith-section-replacement { margin: 12px 0; }
+    .locksmith-section-replacement > * + * { margin-top: 8px; }
+    /* this style tag is itself the wrapper's first child - keep
+       it from gifting the first visible element a stray 12px */
+    .locksmith-section-replacement > style + * { margin-top: 0; }
+    .locksmith-section-replacement p { margin: 0; padding: 0; }
+    /* a <button> centres its own label; an <a> does not. Where
+       the CTA is squeezed into a card column beside the theme's
+       own controls, the label wraps to two lines and reads
+       ragged-left inside its own button. Text only - the button
+       box stays wherever the theme's classes put it. */
+    .locksmith-section-replacement .locksmith-login-button { text-align: center; }
+  </style>{%if customer%}<style>
+  .gp-vault-hero {
+    background-image: url("YOUR-IMAGE-URL-HERE");
+    height: 420px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .gp-vault-hero-content {
+    max-width: 700px;
+    padding: 30px;
+  }
+
+  .gp-vault-hero h1 {
+    font-size: 56px;
+    margin-bottom: 15px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .gp-vault-hero {
+      height: 350px;
+    }
+
+    .gp-vault-hero h1 {
+      font-size: 40px;
+    }
+  }
+</style>
+
+<div class="gp-vault-hero">
+  <div class="gp-vault-hero-content">
+
+    <p>GET PIERCED VIP EXCLUSIVE</p>
+
+    <h1>VIP VAULT</h1>
+
+    <p>
+      Not subscribed?
+      <a href="/products/get-pierced-co-vip-club-subscription-box">
+        Join the VIP Club →
+      </a>
+    </p>
+
+  </div>
+</div>{%else%}{%capture locksmith_customer_login_form%}<p><a href="/customer_authentication/login?locale={{request.locale.iso_code}}&return_to={%if collection%}/collections/{{collection.handle}}{%endif%}/products/{{product.handle}}" class="locksmith-login-button btn button button button--full-width button--secondary">Log in to purchase</a></p>{%endcapture%}<style>
+  .gp-vault-hero {
+    background-image: url("YOUR-IMAGE-URL-HERE");
+    height: 420px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .gp-vault-hero-content {
+    max-width: 700px;
+    padding: 30px;
+  }
+
+  .gp-vault-hero h1 {
+    font-size: 56px;
+    margin-bottom: 15px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .gp-vault-hero {
+      height: 350px;
+    }
+
+    .gp-vault-hero h1 {
+      font-size: 40px;
+    }
+  }
+</style>
+
+<div class="gp-vault-hero">
+  <div class="gp-vault-hero-content">
+
+    <p>GET PIERCED VIP EXCLUSIVE</p>
+
+    <h1>VIP VAULT</h1>
+
+    <p>
+      Sign in to unlock your exclusive VIP jewelry.
+    </p>
+
+    <p>
+      Not subscribed?
+      <a href="/pages/YOUR-VIP-PAGE">
+        Join the VIP Club →
+      </a>
+    </p>
+
+  </div>
+</div>{%endif%}</div>{%endcapture%}{%endunless%}{%endunless%}{%endif%}{%if _0c contains _1k%}{%assign _s=_s|append:",845924,"%}{%unless _8 contains _1k%}{%assign _7k=_0s%}{%assign _5s=_o%}{%if _0o contains _7k%}{%assign _5s=_k%}{%endif%}{%if _5s%}{%assign _8=_8|append:",845924,"%}{%assign _w=_w|append:",1137803,"%}{%endif%}{%unless _8 contains _1k%}{%assign _08=_k%}{%endunless%}{%endunless%}{%unless _8 contains _1k%}{%unless _00%}{%capture _00%}<div class="locksmith-section-replacement">
+  <style>
+    /* spacing only, never layout: sibling margins deal the
+       rhythm flex gap did (8px within, matching the prompts;
+       12px around), but text nodes aren't elements -
+       a custom message written as bare inline flow keeps reading
+       as a sentence instead of stacking as flex items. In block
+       flow a theme margin that survives the zeroing below
+       collapses with ours (max, not sum), so interference
+       degrades to "slightly off" rather than doubled. The outer
+       margin guarantees breathing room against neighbors on
+       margin-reset themes and collapses on spacing-styled ones. */
+    .locksmith-section-replacement { margin: 12px 0; }
+    .locksmith-section-replacement > * + * { margin-top: 8px; }
+    /* this style tag is itself the wrapper's first child - keep
+       it from gifting the first visible element a stray 12px */
+    .locksmith-section-replacement > style + * { margin-top: 0; }
+    .locksmith-section-replacement p { margin: 0; padding: 0; }
+    /* a <button> centres its own label; an <a> does not. Where
+       the CTA is squeezed into a card column beside the theme's
+       own controls, the label wraps to two lines and reads
+       ragged-left inside its own button. Text only - the button
+       box stays wherever the theme's classes put it. */
+    .locksmith-section-replacement .locksmith-login-button { text-align: center; }
+  </style>{%if customer%}<style>
+  .gp-vault-hero {
+    background-image: url("YOUR-IMAGE-URL-HERE");
+    height: 420px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .gp-vault-hero-content {
+    max-width: 700px;
+    padding: 30px;
+  }
+
+  .gp-vault-hero h1 {
+    font-size: 56px;
+    margin-bottom: 15px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .gp-vault-hero {
+      height: 350px;
+    }
+
+    .gp-vault-hero h1 {
+      font-size: 40px;
+    }
+  }
+</style>
+
+<div class="gp-vault-hero">
+  <div class="gp-vault-hero-content">
+
+    <p>GET PIERCED VIP EXCLUSIVE</p>
+
+    <h1>VIP VAULT</h1>
+
+    <p>
+      Not subscribed?
+      <a href="/products/get-pierced-co-vip-club-subscription-box">
+        Join the VIP Club →
+      </a>
+    </p>
+
+  </div>
+</div>{%else%}{%capture locksmith_customer_login_form%}<p><a href="/customer_authentication/login?locale={{request.locale.iso_code}}&return_to={%if collection%}/collections/{{collection.handle}}{%endif%}/products/{{product.handle}}" class="locksmith-login-button btn button button button--full-width button--secondary">Log in to purchase</a></p>{%endcapture%}<style>
+  .gp-vault-hero {
+    background-image: url("YOUR-IMAGE-URL-HERE");
+    height: 420px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .gp-vault-hero-content {
+    max-width: 700px;
+    padding: 30px;
+  }
+
+  .gp-vault-hero h1 {
+    font-size: 56px;
+    margin-bottom: 15px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .gp-vault-hero {
+      height: 350px;
+    }
+
+    .gp-vault-hero h1 {
+      font-size: 40px;
+    }
+  }
+</style>
+
+<div class="gp-vault-hero">
+  <div class="gp-vault-hero-content">
+
+    <p>GET PIERCED VIP EXCLUSIVE</p>
+
+    <h1>VIP VAULT</h1>
+
+    <p>
+      Sign in to unlock your exclusive VIP jewelry.
+    </p>
+
+    <p>
+      Not subscribed?
+      <a href="/products/get-pierced-co-vip-club-subscription-box">
+        Join the VIP Club →
+      </a>
+    </p>
+
+  </div>
+</div>{%endif%}</div>{%endcapture%}{%endunless%}{%endunless%}{%endif%}{%if _0c contains _1g%}{%assign _s=_s|append:",845925,"%}{%unless _8 contains _1g%}{%assign _7o=_0s%}{%assign _3w=_o%}{%if _0o contains _7o%}{%assign _3w=_k%}{%endif%}{%if _3w%}{%assign _8=_8|append:",845925,"%}{%assign _w=_w|append:",1137805,"%}{%endif%}{%unless _8 contains _1g%}{%assign _08=_k%}{%endunless%}{%endunless%}{%unless _8 contains _1g%}{%unless _00%}{%capture _00%}<div class="locksmith-section-replacement">
+  <style>
+    /* spacing only, never layout: sibling margins deal the
+       rhythm flex gap did (8px within, matching the prompts;
+       12px around), but text nodes aren't elements -
+       a custom message written as bare inline flow keeps reading
+       as a sentence instead of stacking as flex items. In block
+       flow a theme margin that survives the zeroing below
+       collapses with ours (max, not sum), so interference
+       degrades to "slightly off" rather than doubled. The outer
+       margin guarantees breathing room against neighbors on
+       margin-reset themes and collapses on spacing-styled ones. */
+    .locksmith-section-replacement { margin: 12px 0; }
+    .locksmith-section-replacement > * + * { margin-top: 8px; }
+    /* this style tag is itself the wrapper's first child - keep
+       it from gifting the first visible element a stray 12px */
+    .locksmith-section-replacement > style + * { margin-top: 0; }
+    .locksmith-section-replacement p { margin: 0; padding: 0; }
+    /* a <button> centres its own label; an <a> does not. Where
+       the CTA is squeezed into a card column beside the theme's
+       own controls, the label wraps to two lines and reads
+       ragged-left inside its own button. Text only - the button
+       box stays wherever the theme's classes put it. */
+    .locksmith-section-replacement .locksmith-login-button { text-align: center; }
+  </style>{%if customer%}<style>
+  .gp-vault-hero {
+    background-image: url("YOUR-IMAGE-URL-HERE");
+    height: 420px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .gp-vault-hero-content {
+    max-width: 700px;
+    padding: 30px;
+  }
+
+  .gp-vault-hero h1 {
+    font-size: 56px;
+    margin-bottom: 15px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .gp-vault-hero {
+      height: 350px;
+    }
+
+    .gp-vault-hero h1 {
+      font-size: 40px;
+    }
+  }
+</style>
+
+<div class="gp-vault-hero">
+  <div class="gp-vault-hero-content">
+
+    <p>GET PIERCED VIP EXCLUSIVE</p>
+
+    <h1>VIP VAULT</h1>
+
+    <p>
+      Not subscribed?
+      <a href="/pages/YOUR-VIP-PAGE">
+        Join the VIP Club →
+      </a>
+    </p>
+
+  </div>
+</div>{%else%}{%capture locksmith_customer_login_form%}<p><a href="/customer_authentication/login?locale={{request.locale.iso_code}}&return_to={%if collection%}/collections/{{collection.handle}}{%endif%}/products/{{product.handle}}" class="locksmith-login-button btn button button button--full-width button--secondary">Log in to purchase</a></p>{%endcapture%}<style>
+  .gp-vault-hero {
+    background-image: url("YOUR-IMAGE-URL-HERE");
+    height: 420px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .gp-vault-hero-content {
+    max-width: 700px;
+    padding: 30px;
+  }
+
+  .gp-vault-hero h1 {
+    font-size: 56px;
+    margin-bottom: 15px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .gp-vault-hero {
+      height: 350px;
+    }
+
+    .gp-vault-hero h1 {
+      font-size: 40px;
+    }
+  }
+</style>
+
+<div class="gp-vault-hero">
+  <div class="gp-vault-hero-content">
+
+    <p>GET PIERCED VIP EXCLUSIVE</p>
+
+    <h1>VIP VAULT</h1>
+
+    <p>
+      Sign in to unlock your exclusive VIP jewelry.
+    </p>
+
+    <p>
+      Not subscribed?
+      <a href="/pages/YOUR-VIP-PAGE">
+        Join the VIP Club →
+      </a>
+    </p>
+
+  </div>
+</div>{%endif%}</div>{%endcapture%}{%endunless%}{%endunless%}{%endif%}{%if _0c contains _1w%}{%assign _s=_s|append:",845926,"%}{%unless _8 contains _1w%}{%assign _7s=_0s%}{%assign _48=_o%}{%if _0o contains _7s%}{%assign _48=_k%}{%endif%}{%if _48%}{%assign _8=_8|append:",845926,"%}{%assign _w=_w|append:",1137806,"%}{%endif%}{%unless _8 contains _1w%}{%assign _08=_k%}{%endunless%}{%endunless%}{%unless _8 contains _1w%}{%unless _00%}{%capture _00%}<div class="locksmith-section-replacement">
+  <style>
+    /* spacing only, never layout: sibling margins deal the
+       rhythm flex gap did (8px within, matching the prompts;
+       12px around), but text nodes aren't elements -
+       a custom message written as bare inline flow keeps reading
+       as a sentence instead of stacking as flex items. In block
+       flow a theme margin that survives the zeroing below
+       collapses with ours (max, not sum), so interference
+       degrades to "slightly off" rather than doubled. The outer
+       margin guarantees breathing room against neighbors on
+       margin-reset themes and collapses on spacing-styled ones. */
+    .locksmith-section-replacement { margin: 12px 0; }
+    .locksmith-section-replacement > * + * { margin-top: 8px; }
+    /* this style tag is itself the wrapper's first child - keep
+       it from gifting the first visible element a stray 12px */
+    .locksmith-section-replacement > style + * { margin-top: 0; }
+    .locksmith-section-replacement p { margin: 0; padding: 0; }
+    /* a <button> centres its own label; an <a> does not. Where
+       the CTA is squeezed into a card column beside the theme's
+       own controls, the label wraps to two lines and reads
+       ragged-left inside its own button. Text only - the button
+       box stays wherever the theme's classes put it. */
+    .locksmith-section-replacement .locksmith-login-button { text-align: center; }
+  </style>{%if customer%}<style>
+  .gp-vault-hero {
+    background-image: url("YOUR-IMAGE-URL-HERE");
+    height: 420px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .gp-vault-hero-content {
+    max-width: 700px;
+    padding: 30px;
+  }
+
+  .gp-vault-hero h1 {
+    font-size: 56px;
+    margin-bottom: 15px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .gp-vault-hero {
+      height: 350px;
+    }
+
+    .gp-vault-hero h1 {
+      font-size: 40px;
+    }
+  }
+</style>
+
+<div class="gp-vault-hero">
+  <div class="gp-vault-hero-content">
+
+    <p>GET PIERCED VIP EXCLUSIVE</p>
+
+    <h1>VIP VAULT</h1>
+
+    <p>
+      Not subscribed?
+      <a href="/products/get-pierced-co-vip-club-subscription-box">
+        Join the VIP Club →
+      </a>
+    </p>
+
+  </div>
+</div>{%else%}{%capture locksmith_customer_login_form%}<p><a href="/customer_authentication/login?locale={{request.locale.iso_code}}&return_to={%if collection%}/collections/{{collection.handle}}{%endif%}/products/{{product.handle}}" class="locksmith-login-button btn button button button--full-width button--secondary">Log in to purchase</a></p>{%endcapture%}<style>
+  .gp-vault-hero {
+    background-image: url("YOUR-IMAGE-URL-HERE");
+    height: 420px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .gp-vault-hero-content {
+    max-width: 700px;
+    padding: 30px;
+  }
+
+  .gp-vault-hero h1 {
+    font-size: 56px;
+    margin-bottom: 15px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .gp-vault-hero {
+      height: 350px;
+    }
+
+    .gp-vault-hero h1 {
+      font-size: 40px;
+    }
+  }
+</style>
+
+<div class="gp-vault-hero">
+  <div class="gp-vault-hero-content">
+
+    <p>GET PIERCED VIP EXCLUSIVE</p>
+
+    <h1>VIP VAULT</h1>
+
+    <p>
+      Sign in to unlock your exclusive VIP jewelry.
+    </p>
+
+    <p>
+      Not subscribed?
+      <a href="/products/get-pierced-co-vip-club-subscription-box">
+        Join the VIP Club →
+      </a>
+    </p>
+
+  </div>
+</div>{%endif%}</div>{%endcapture%}{%endunless%}{%endunless%}{%endif%}{%if _0c contains _20%}{%assign _s=_s|append:",845928,"%}{%unless _8 contains _20%}{%assign _8c=_0s%}{%assign _60=_o%}{%if _0o contains _8c%}{%assign _60=_k%}{%endif%}{%if _60%}{%assign _8=_8|append:",845928,"%}{%assign _w=_w|append:",1137807,"%}{%endif%}{%unless _8 contains _20%}{%assign _08=_k%}{%endunless%}{%endunless%}{%unless _8 contains _20%}{%unless _00%}{%capture _00%}<div class="locksmith-section-replacement">
+  <style>
+    /* spacing only, never layout: sibling margins deal the
+       rhythm flex gap did (8px within, matching the prompts;
+       12px around), but text nodes aren't elements -
+       a custom message written as bare inline flow keeps reading
+       as a sentence instead of stacking as flex items. In block
+       flow a theme margin that survives the zeroing below
+       collapses with ours (max, not sum), so interference
+       degrades to "slightly off" rather than doubled. The outer
+       margin guarantees breathing room against neighbors on
+       margin-reset themes and collapses on spacing-styled ones. */
+    .locksmith-section-replacement { margin: 12px 0; }
+    .locksmith-section-replacement > * + * { margin-top: 8px; }
+    /* this style tag is itself the wrapper's first child - keep
+       it from gifting the first visible element a stray 12px */
+    .locksmith-section-replacement > style + * { margin-top: 0; }
+    .locksmith-section-replacement p { margin: 0; padding: 0; }
+    /* a <button> centres its own label; an <a> does not. Where
+       the CTA is squeezed into a card column beside the theme's
+       own controls, the label wraps to two lines and reads
+       ragged-left inside its own button. Text only - the button
+       box stays wherever the theme's classes put it. */
+    .locksmith-section-replacement .locksmith-login-button { text-align: center; }
+  </style>{%if customer%}<style>
+  .gp-vault-hero {
+    background-image: url("YOUR-IMAGE-URL-HERE");
+    height: 420px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .gp-vault-hero-content {
+    max-width: 700px;
+    padding: 30px;
+  }
+
+  .gp-vault-hero h1 {
+    font-size: 56px;
+    margin-bottom: 15px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .gp-vault-hero {
+      height: 350px;
+    }
+
+    .gp-vault-hero h1 {
+      font-size: 40px;
+    }
+  }
+</style>
+
+<div class="gp-vault-hero">
+  <div class="gp-vault-hero-content">
+
+    <p>GET PIERCED VIP EXCLUSIVE</p>
+
+    <h1>VIP VAULT</h1>
+
+    <p>
+      Not subscribed?
+      <a href="/products/get-pierced-co-vip-club-subscription-box">
+        Join the VIP Club →
+      </a>
+    </p>
+
+  </div>
+</div>{%else%}{%capture locksmith_customer_login_form%}<p><a href="/customer_authentication/login?locale={{request.locale.iso_code}}&return_to={%if collection%}/collections/{{collection.handle}}{%endif%}/products/{{product.handle}}" class="locksmith-login-button btn button button button--full-width button--secondary">Log in to purchase</a></p>{%endcapture%}<style>
+  .gp-vault-hero {
+    background-image: url("YOUR-IMAGE-URL-HERE");
+    height: 420px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .gp-vault-hero-content {
+    max-width: 700px;
+    padding: 30px;
+  }
+
+  .gp-vault-hero h1 {
+    font-size: 56px;
+    margin-bottom: 15px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .gp-vault-hero {
+      height: 350px;
+    }
+
+    .gp-vault-hero h1 {
+      font-size: 40px;
+    }
+  }
+</style>
+
+<div class="gp-vault-hero">
+  <div class="gp-vault-hero-content">
+
+    <p>GET PIERCED VIP EXCLUSIVE</p>
+
+    <h1>VIP VAULT</h1>
+
+    <p>
+      Sign in to unlock your exclusive VIP jewelry.
+    </p>
+
+    <p>
+      Not subscribed?
+      <a href="/products/get-pierced-co-vip-club-subscription-box">
+        Join the VIP Club →
+      </a>
+    </p>
+
+  </div>
+</div>{%endif%}</div>{%endcapture%}{%endunless%}{%endunless%}{%endif%}{%if _0c contains _24%}{%assign _s=_s|append:",845929,"%}{%unless _8 contains _24%}{%assign _6g=_0s%}{%assign _4g=_o%}{%if _0o contains _6g%}{%assign _4g=_k%}{%endif%}{%if _4g%}{%assign _8=_8|append:",845929,"%}{%assign _w=_w|append:",1137809,"%}{%endif%}{%unless _8 contains _24%}{%assign _08=_k%}{%endunless%}{%endunless%}{%unless _8 contains _24%}{%unless _00%}{%capture _00%}<div class="locksmith-section-replacement">
+  <style>
+    /* spacing only, never layout: sibling margins deal the
+       rhythm flex gap did (8px within, matching the prompts;
+       12px around), but text nodes aren't elements -
+       a custom message written as bare inline flow keeps reading
+       as a sentence instead of stacking as flex items. In block
+       flow a theme margin that survives the zeroing below
+       collapses with ours (max, not sum), so interference
+       degrades to "slightly off" rather than doubled. The outer
+       margin guarantees breathing room against neighbors on
+       margin-reset themes and collapses on spacing-styled ones. */
+    .locksmith-section-replacement { margin: 12px 0; }
+    .locksmith-section-replacement > * + * { margin-top: 8px; }
+    /* this style tag is itself the wrapper's first child - keep
+       it from gifting the first visible element a stray 12px */
+    .locksmith-section-replacement > style + * { margin-top: 0; }
+    .locksmith-section-replacement p { margin: 0; padding: 0; }
+    /* a <button> centres its own label; an <a> does not. Where
+       the CTA is squeezed into a card column beside the theme's
+       own controls, the label wraps to two lines and reads
+       ragged-left inside its own button. Text only - the button
+       box stays wherever the theme's classes put it. */
+    .locksmith-section-replacement .locksmith-login-button { text-align: center; }
+  </style>{%if customer%}<style>
+  .gp-vault-hero {
+    background-image: url("YOUR-IMAGE-URL-HERE");
+    height: 420px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .gp-vault-hero-content {
+    max-width: 700px;
+    padding: 30px;
+  }
+
+  .gp-vault-hero h1 {
+    font-size: 56px;
+    margin-bottom: 15px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .gp-vault-hero {
+      height: 350px;
+    }
+
+    .gp-vault-hero h1 {
+      font-size: 40px;
+    }
+  }
+</style>
+
+<div class="gp-vault-hero">
+  <div class="gp-vault-hero-content">
+
+    <p>GET PIERCED VIP EXCLUSIVE</p>
+
+    <h1>VIP VAULT</h1>
+
+    <p>
+      Not subscribed?
+      <a href="/products/get-pierced-co-vip-club-subscription-box">
+        Join the VIP Club →
+      </a>
+    </p>
+
+  </div>
+</div>{%else%}{%capture locksmith_customer_login_form%}<p><a href="/customer_authentication/login?locale={{request.locale.iso_code}}&return_to={%if collection%}/collections/{{collection.handle}}{%endif%}/products/{{product.handle}}" class="locksmith-login-button btn button button button--full-width button--secondary">Log in to purchase</a></p>{%endcapture%}<style>
+  .gp-vault-hero {
+    background-image: url("YOUR-IMAGE-URL-HERE");
+    height: 420px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .gp-vault-hero-content {
+    max-width: 700px;
+    padding: 30px;
+  }
+
+  .gp-vault-hero h1 {
+    font-size: 56px;
+    margin-bottom: 15px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .gp-vault-hero {
+      height: 350px;
+    }
+
+    .gp-vault-hero h1 {
+      font-size: 40px;
+    }
+  }
+</style>
+
+<div class="gp-vault-hero">
+  <div class="gp-vault-hero-content">
+
+    <p>GET PIERCED VIP EXCLUSIVE</p>
+
+    <h1>VIP VAULT</h1>
+
+    <p>
+      Sign in to unlock your exclusive VIP jewelry.
+    </p>
+
+    <p>
+      Not subscribed?
+      <a href="/products/get-pierced-co-vip-club-subscription-box">
+        Join the VIP Club →
+      </a>
+    </p>
+
+  </div>
+</div>{%endif%}</div>{%endcapture%}{%endunless%}{%endunless%}{%endif%}{%if _0c contains _28%}{%assign _s=_s|append:",845932,"%}{%unless _8 contains _28%}{%assign _68=_0s%}{%assign _4c=_o%}{%if _0o contains _68%}{%assign _4c=_k%}{%endif%}{%if _4c%}{%assign _8=_8|append:",845932,"%}{%assign _w=_w|append:",1137812,"%}{%endif%}{%unless _8 contains _28%}{%assign _08=_k%}{%endunless%}{%endunless%}{%unless _8 contains _28%}{%unless _00%}{%capture _00%}<div class="locksmith-section-replacement">
+  <style>
+    /* spacing only, never layout: sibling margins deal the
+       rhythm flex gap did (8px within, matching the prompts;
+       12px around), but text nodes aren't elements -
+       a custom message written as bare inline flow keeps reading
+       as a sentence instead of stacking as flex items. In block
+       flow a theme margin that survives the zeroing below
+       collapses with ours (max, not sum), so interference
+       degrades to "slightly off" rather than doubled. The outer
+       margin guarantees breathing room against neighbors on
+       margin-reset themes and collapses on spacing-styled ones. */
+    .locksmith-section-replacement { margin: 12px 0; }
+    .locksmith-section-replacement > * + * { margin-top: 8px; }
+    /* this style tag is itself the wrapper's first child - keep
+       it from gifting the first visible element a stray 12px */
+    .locksmith-section-replacement > style + * { margin-top: 0; }
+    .locksmith-section-replacement p { margin: 0; padding: 0; }
+    /* a <button> centres its own label; an <a> does not. Where
+       the CTA is squeezed into a card column beside the theme's
+       own controls, the label wraps to two lines and reads
+       ragged-left inside its own button. Text only - the button
+       box stays wherever the theme's classes put it. */
+    .locksmith-section-replacement .locksmith-login-button { text-align: center; }
+  </style>{%if customer%}<style>
+  .gp-vault-hero {
+    background-image: url("YOUR-IMAGE-URL-HERE");
+    height: 420px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .gp-vault-hero-content {
+    max-width: 700px;
+    padding: 30px;
+  }
+
+  .gp-vault-hero h1 {
+    font-size: 56px;
+    margin-bottom: 15px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .gp-vault-hero {
+      height: 350px;
+    }
+
+    .gp-vault-hero h1 {
+      font-size: 40px;
+    }
+  }
+</style>
+
+<div class="gp-vault-hero">
+  <div class="gp-vault-hero-content">
+
+    <p>GET PIERCED VIP EXCLUSIVE</p>
+
+    <h1>VIP VAULT</h1>
+
+    <p>
+      Not subscribed?
+      <a href="/products/get-pierced-co-vip-club-subscription-box">
+        Join the VIP Club →
+      </a>
+    </p>
+
+  </div>
+</div>{%else%}{%capture locksmith_customer_login_form%}<p><a href="/customer_authentication/login?locale={{request.locale.iso_code}}&return_to={%if collection%}/collections/{{collection.handle}}{%endif%}/products/{{product.handle}}" class="locksmith-login-button btn button button button--full-width button--secondary">Log in to purchase</a></p>{%endcapture%}<style>
+  .gp-vault-hero {
+    background-image: url("YOUR-IMAGE-URL-HERE");
+    height: 420px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .gp-vault-hero-content {
+    max-width: 700px;
+    padding: 30px;
+  }
+
+  .gp-vault-hero h1 {
+    font-size: 56px;
+    margin-bottom: 15px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .gp-vault-hero {
+      height: 350px;
+    }
+
+    .gp-vault-hero h1 {
+      font-size: 40px;
+    }
+  }
+</style>
+
+<div class="gp-vault-hero">
+  <div class="gp-vault-hero-content">
+
+    <p>GET PIERCED VIP EXCLUSIVE</p>
+
+    <h1>VIP VAULT</h1>
+
+    <p>
+      Sign in to unlock your exclusive VIP jewelry.
+    </p>
+
+    <p>
+      Not subscribed?
+      <a href="/products/get-pierced-co-vip-club-subscription-box">
+        Join the VIP Club →
+      </a>
+    </p>
+
+  </div>
+</div>{%endif%}</div>{%endcapture%}{%endunless%}{%endunless%}{%endif%}{%if _0c contains _2c%}{%assign _s=_s|append:",845933,"%}{%unless _8 contains _2c%}{%assign _64=_0s%}{%assign _5k=_o%}{%if _0o contains _64%}{%assign _5k=_k%}{%endif%}{%if _5k%}{%assign _8=_8|append:",845933,"%}{%assign _w=_w|append:",1137813,"%}{%endif%}{%unless _8 contains _2c%}{%assign _08=_k%}{%endunless%}{%endunless%}{%unless _8 contains _2c%}{%unless _00%}{%capture _00%}<div class="locksmith-section-replacement">
+  <style>
+    /* spacing only, never layout: sibling margins deal the
+       rhythm flex gap did (8px within, matching the prompts;
+       12px around), but text nodes aren't elements -
+       a custom message written as bare inline flow keeps reading
+       as a sentence instead of stacking as flex items. In block
+       flow a theme margin that survives the zeroing below
+       collapses with ours (max, not sum), so interference
+       degrades to "slightly off" rather than doubled. The outer
+       margin guarantees breathing room against neighbors on
+       margin-reset themes and collapses on spacing-styled ones. */
+    .locksmith-section-replacement { margin: 12px 0; }
+    .locksmith-section-replacement > * + * { margin-top: 8px; }
+    /* this style tag is itself the wrapper's first child - keep
+       it from gifting the first visible element a stray 12px */
+    .locksmith-section-replacement > style + * { margin-top: 0; }
+    .locksmith-section-replacement p { margin: 0; padding: 0; }
+    /* a <button> centres its own label; an <a> does not. Where
+       the CTA is squeezed into a card column beside the theme's
+       own controls, the label wraps to two lines and reads
+       ragged-left inside its own button. Text only - the button
+       box stays wherever the theme's classes put it. */
+    .locksmith-section-replacement .locksmith-login-button { text-align: center; }
+  </style>{%if customer%}<style>
+  .gp-vault-hero {
+    background-image: url("YOUR-IMAGE-URL-HERE");
+    height: 420px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .gp-vault-hero-content {
+    max-width: 700px;
+    padding: 30px;
+  }
+
+  .gp-vault-hero h1 {
+    font-size: 56px;
+    margin-bottom: 15px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .gp-vault-hero {
+      height: 350px;
+    }
+
+    .gp-vault-hero h1 {
+      font-size: 40px;
+    }
+  }
+</style>
+
+<div class="gp-vault-hero">
+  <div class="gp-vault-hero-content">
+
+    <p>GET PIERCED VIP EXCLUSIVE</p>
+
+    <h1>VIP VAULT</h1>
+
+    <p>
+      Not subscribed?
+      <a href="/products/get-pierced-co-vip-club-subscription-box">
+        Join the VIP Club →
+      </a>
+    </p>
+
+  </div>
+</div>{%else%}{%capture locksmith_customer_login_form%}<p><a href="/customer_authentication/login?locale={{request.locale.iso_code}}&return_to={%if collection%}/collections/{{collection.handle}}{%endif%}/products/{{product.handle}}" class="locksmith-login-button btn button button button--full-width button--secondary">Log in to purchase</a></p>{%endcapture%}<style>
+  .gp-vault-hero {
+    background-image: url("YOUR-IMAGE-URL-HERE");
+    height: 420px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .gp-vault-hero-content {
+    max-width: 700px;
+    padding: 30px;
+  }
+
+  .gp-vault-hero h1 {
+    font-size: 56px;
+    margin-bottom: 15px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .gp-vault-hero {
+      height: 350px;
+    }
+
+    .gp-vault-hero h1 {
+      font-size: 40px;
+    }
+  }
+</style>
+
+<div class="gp-vault-hero">
+  <div class="gp-vault-hero-content">
+
+    <p>GET PIERCED VIP EXCLUSIVE</p>
+
+    <h1>VIP VAULT</h1>
+
+    <p>
+      Sign in to unlock your exclusive VIP jewelry.
+    </p>
+
+    <p>
+      Not subscribed?
+      <a href="/products/get-pierced-co-vip-club-subscription-box">
+        Join the VIP Club →
+      </a>
+    </p>
+
+  </div>
+</div>{%endif%}</div>{%endcapture%}{%endunless%}{%endunless%}{%endif%}{%if _0c contains _2g%}{%assign _s=_s|append:",847247,"%}{%unless _8 contains _2g%}{%assign _6c=_0s%}{%assign _54=_o%}{%if _0o contains _6c%}{%assign _54=_k%}{%endif%}{%if _54%}{%assign _8=_8|append:",847247,"%}{%assign _w=_w|append:",1139542,"%}{%endif%}{%unless _8 contains _2g%}{%assign _08=_k%}{%endunless%}{%endunless%}{%unless _8 contains _2g%}{%unless _00%}{%capture _00%}<div class="locksmith-section-replacement">
+  <style>
+    /* spacing only, never layout: sibling margins deal the
+       rhythm flex gap did (8px within, matching the prompts;
+       12px around), but text nodes aren't elements -
+       a custom message written as bare inline flow keeps reading
+       as a sentence instead of stacking as flex items. In block
+       flow a theme margin that survives the zeroing below
+       collapses with ours (max, not sum), so interference
+       degrades to "slightly off" rather than doubled. The outer
+       margin guarantees breathing room against neighbors on
+       margin-reset themes and collapses on spacing-styled ones. */
+    .locksmith-section-replacement { margin: 12px 0; }
+    .locksmith-section-replacement > * + * { margin-top: 8px; }
+    /* this style tag is itself the wrapper's first child - keep
+       it from gifting the first visible element a stray 12px */
+    .locksmith-section-replacement > style + * { margin-top: 0; }
+    .locksmith-section-replacement p { margin: 0; padding: 0; }
+    /* a <button> centres its own label; an <a> does not. Where
+       the CTA is squeezed into a card column beside the theme's
+       own controls, the label wraps to two lines and reads
+       ragged-left inside its own button. Text only - the button
+       box stays wherever the theme's classes put it. */
+    .locksmith-section-replacement .locksmith-login-button { text-align: center; }
+  </style>{%if customer%}<style>
+  .gp-vault-section {
+    background: #f8f4ee;
+    padding: 75px 20px;
+  }
+
+  .gp-vault-card {
+    max-width: 950px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 3px solid #111111;
+    box-shadow: 14px 14px 0 #D65E93;
+    padding: 65px 50px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gp-vault-badge {
+    display: inline-block;
+    background: #D65E93;
+    color: #ffffff;
+    padding: 10px 22px;
+    margin-bottom: 28px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .gp-vault-title-wrap {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 26px;
+  }
+
+  .gp-vault-card h1 {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    font-size: 72px;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -3px;
+    color: #111111;
+  }
+
+  .gp-vault-underline {
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    bottom: -5px;
+    height: 16px;
+    background: #f7c7dd;
+    border-radius: 50%;
+    transform: rotate(-1deg);
+    z-index: 1;
+  }
+
+  .gp-vault-main-text {
+    font-size: 23px;
+    line-height: 1.4;
+    max-width: 650px;
+    margin: 0 auto 14px;
+    color: #111111;
+  }
+
+  .gp-vault-sub-text {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #555555;
+    margin: 0 auto 30px;
+  }
+
+  .gp-vault-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .gp-vault-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 240px;
+    padding: 17px 28px;
+    border: 2px solid #111111;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+  }
+
+  .gp-vault-login {
+    background: #D65E93;
+    color: #ffffff;
+  }
+
+  .gp-vault-login:hover {
+    background: #111111;
+    color: #ffffff;
+    transform: translateY(-3px);
+  }
+
+  .gp-vault-join {
+    background: #ffffff;
+    color: #111111;
+  }
+
+  .gp-vault-join:hover {
+    background: #111111;
+    color: #ffffff;
+    transform: translateY(-3px);
+  }
+
+  .gp-vault-footer {
+    margin-top: 38px;
+    font-size: 22px;
+    font-style: italic;
+    color: #111111;
+  }
+
+  .gp-vault-footer-heart {
+    color: #D65E93;
+    font-style: normal;
+  }
+
+  .gp-doodle {
+    position: absolute;
+    color: #D65E93;
+    font-weight: 700;
+    pointer-events: none;
+  }
+
+  .gp-sparkle-one {
+    top: 35px;
+    left: 45px;
+    font-size: 42px;
+  }
+
+  .gp-sparkle-two {
+    bottom: 36px;
+    right: 45px;
+    font-size: 38px;
+  }
+
+  .gp-heart {
+    top: 40px;
+    right: 50px;
+    font-size: 44px;
+    transform: rotate(-8deg);
+  }
+
+  .gp-lock {
+    position: absolute;
+    bottom: 38px;
+    left: 45px;
+    width: 75px;
+    height: 65px;
+    border: 5px solid #111111;
+    border-radius: 8px;
+    box-sizing: border-box;
+  }
+
+  .gp-lock:before {
+    content: "";
+    position: absolute;
+    width: 42px;
+    height: 38px;
+    border: 5px solid #111111;
+    border-bottom: 0;
+    border-radius: 24px 24px 0 0;
+    left: 11px;
+    top: -39px;
+    box-sizing: border-box;
+  }
+
+  .gp-lock:after {
+    content: "♥";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -48%);
+    color: #111111;
+    font-size: 25px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .gp-vault-section {
+      padding: 45px 18px;
+    }
+
+    .gp-vault-card {
+      padding: 55px 22px 45px;
+      box-shadow: 8px 8px 0 #D65E93;
+    }
+
+    .gp-vault-badge {
+      font-size: 11px;
+      letter-spacing: 2px;
+      padding: 9px 14px;
+    }
+
+    .gp-vault-card h1 {
+      font-size: 46px;
+      letter-spacing: -2px;
+    }
+
+    .gp-vault-main-text {
+      font-size: 18px;
+    }
+
+    .gp-vault-sub-text {
+      font-size: 14px;
+    }
+
+    .gp-vault-buttons {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .gp-vault-btn {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .gp-vault-footer {
+      font-size: 17px;
+      margin-top: 30px;
+    }
+
+    .gp-sparkle-one {
+      top: 20px;
+      left: 18px;
+      font-size: 28px;
+    }
+
+    .gp-sparkle-two {
+      bottom: 18px;
+      right: 18px;
+      font-size: 26px;
+    }
+
+    .gp-heart {
+      top: 20px;
+      right: 18px;
+      font-size: 30px;
+    }
+
+    .gp-lock {
+      display: none;
+    }
+  }
+</style>
+
+<div class="gp-vault-section">
+  <div class="gp-vault-card">
+
+    <div class="gp-doodle gp-sparkle-one">✦</div>
+    <div class="gp-doodle gp-heart">♡</div>
+    <div class="gp-doodle gp-sparkle-two">✦ ✧</div>
+    <div class="gp-lock"></div>
+
+    <div class="gp-vault-badge">
+      Get Pierced VIP Exclusive
+    </div>
+
+    <div class="gp-vault-title-wrap">
+      <h1>VIP VAULT</h1>
+      <div class="gp-vault-underline"></div>
+    </div>
+
+    <p class="gp-vault-main-text">
+      This jewelry is locked up tight. 🔐<br>
+      VIP members get access to shop the Vault.
+    </p>
+
+    <p class="gp-vault-sub-text">
+      Already a VIP? Log in to unlock your exclusive jewelry.
+    </p>
+
+    <div class="gp-vault-buttons">
+      <a
+        href="/account/login"
+        class="gp-vault-btn gp-vault-login"
+      >
+        Log In →
+      </a>
+
+      <a
+        href="/products/get-pierced-co-vip-club-subscription-box"
+        class="gp-vault-btn gp-vault-join"
+      >
+        Join the VIP Club
+      </a>
+    </div>
+
+    <div class="gp-vault-footer">
+      VIP status looks good on you.
+      <span class="gp-vault-footer-heart">♡</span>
+    </div>
+
+  </div>
+</div>{%else%}{%capture locksmith_customer_login_form%}<p><a href="/customer_authentication/login?locale={{request.locale.iso_code}}&return_to={%if collection%}/collections/{{collection.handle}}{%endif%}/products/{{product.handle}}" class="locksmith-login-button btn button button button--full-width button--secondary">Log in to purchase</a></p>{%endcapture%}{%assign locksmith_customer_login_form=nil%}<style>
+  .gp-vault-section {
+    background: #f8f4ee;
+    padding: 75px 20px;
+  }
+
+  .gp-vault-card {
+    max-width: 950px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 3px solid #111111;
+    box-shadow: 14px 14px 0 #D65E93;
+    padding: 65px 50px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gp-vault-badge {
+    display: inline-block;
+    background: #D65E93;
+    color: #ffffff;
+    padding: 10px 22px;
+    margin-bottom: 28px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .gp-vault-title-wrap {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 26px;
+  }
+
+  .gp-vault-card h1 {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    font-size: 72px;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -3px;
+    color: #111111;
+  }
+
+  .gp-vault-underline {
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    bottom: -5px;
+    height: 16px;
+    background: #f7c7dd;
+    border-radius: 50%;
+    transform: rotate(-1deg);
+    z-index: 1;
+  }
+
+  .gp-vault-main-text {
+    font-size: 23px;
+    line-height: 1.4;
+    max-width: 650px;
+    margin: 0 auto 14px;
+    color: #111111;
+  }
+
+  .gp-vault-sub-text {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #555555;
+    margin: 0 auto 30px;
+  }
+
+  .gp-vault-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .gp-vault-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 240px;
+    padding: 17px 28px;
+    border: 2px solid #111111;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+  }
+
+  .gp-vault-login {
+    background: #D65E93;
+    color: #ffffff;
+  }
+
+  .gp-vault-login:hover {
+    background: #111111;
+    color: #ffffff;
+    transform: translateY(-3px);
+  }
+
+  .gp-vault-join {
+    background: #ffffff;
+    color: #111111;
+  }
+
+  .gp-vault-join:hover {
+    background: #111111;
+    color: #ffffff;
+    transform: translateY(-3px);
+  }
+
+  .gp-vault-footer {
+    margin-top: 38px;
+    font-size: 22px;
+    font-style: italic;
+    color: #111111;
+  }
+
+  .gp-vault-footer-heart {
+    color: #D65E93;
+    font-style: normal;
+  }
+
+  .gp-doodle {
+    position: absolute;
+    color: #D65E93;
+    font-weight: 700;
+    pointer-events: none;
+  }
+
+  .gp-sparkle-one {
+    top: 35px;
+    left: 45px;
+    font-size: 42px;
+  }
+
+  .gp-sparkle-two {
+    bottom: 36px;
+    right: 45px;
+    font-size: 38px;
+  }
+
+  .gp-heart {
+    top: 40px;
+    right: 50px;
+    font-size: 44px;
+    transform: rotate(-8deg);
+  }
+
+  .gp-lock {
+    position: absolute;
+    bottom: 38px;
+    left: 45px;
+    width: 75px;
+    height: 65px;
+    border: 5px solid #111111;
+    border-radius: 8px;
+    box-sizing: border-box;
+  }
+
+  .gp-lock:before {
+    content: "";
+    position: absolute;
+    width: 42px;
+    height: 38px;
+    border: 5px solid #111111;
+    border-bottom: 0;
+    border-radius: 24px 24px 0 0;
+    left: 11px;
+    top: -39px;
+    box-sizing: border-box;
+  }
+
+  .gp-lock:after {
+    content: "♥";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -48%);
+    color: #111111;
+    font-size: 25px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .gp-vault-section {
+      padding: 45px 18px;
+    }
+
+    .gp-vault-card {
+      padding: 55px 22px 45px;
+      box-shadow: 8px 8px 0 #D65E93;
+    }
+
+    .gp-vault-badge {
+      font-size: 11px;
+      letter-spacing: 2px;
+      padding: 9px 14px;
+    }
+
+    .gp-vault-card h1 {
+      font-size: 46px;
+      letter-spacing: -2px;
+    }
+
+    .gp-vault-main-text {
+      font-size: 18px;
+    }
+
+    .gp-vault-sub-text {
+      font-size: 14px;
+    }
+
+    .gp-vault-buttons {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .gp-vault-btn {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .gp-vault-footer {
+      font-size: 17px;
+      margin-top: 30px;
+    }
+
+    .gp-sparkle-one {
+      top: 20px;
+      left: 18px;
+      font-size: 28px;
+    }
+
+    .gp-sparkle-two {
+      bottom: 18px;
+      right: 18px;
+      font-size: 26px;
+    }
+
+    .gp-heart {
+      top: 20px;
+      right: 18px;
+      font-size: 30px;
+    }
+
+    .gp-lock {
+      display: none;
+    }
+  }
+</style>
+
+<div class="gp-vault-section">
+  <div class="gp-vault-card">
+
+    <div class="gp-doodle gp-sparkle-one">✦</div>
+    <div class="gp-doodle gp-heart">♡</div>
+    <div class="gp-doodle gp-sparkle-two">✦ ✧</div>
+    <div class="gp-lock"></div>
+
+    <div class="gp-vault-badge">
+      Get Pierced VIP Exclusive
+    </div>
+
+    <div class="gp-vault-title-wrap">
+      <h1>VIP VAULT</h1>
+      <div class="gp-vault-underline"></div>
+    </div>
+
+    <p class="gp-vault-main-text">
+      This jewelry is locked up tight. 🔐<br>
+      VIP Flat back Subscription members get access to shop the Vault.
+    </p>
+
+    <p class="gp-vault-sub-text">
+      Already a VIP? Log in to unlock your exclusive jewelry.
+    </p>
+
+    <div class="gp-vault-buttons">
+      <a
+        href="/account/login"
+        class="gp-vault-btn gp-vault-login"
+      >
+        Log In →
+      </a>
+
+      <a
+        href="/products/get-pierced-co-vip-club-subscription-box"
+        class="gp-vault-btn gp-vault-join"
+      >
+        Join the VIP Club
+      </a>
+    </div>
+
+    <div class="gp-vault-footer">
+      VIP status looks good on you.
+      <span class="gp-vault-footer-heart">♡</span>
+    </div>
+
+  </div>
+</div>{%endif%}</div>{%endcapture%}{%endunless%}{%endunless%}{%endif%}{%assign _s=_s|remove_first:","|replace:",,", ","|split:","%}{%assign _8=_8|remove_first:","|replace:",,", ","|split:","%}{%assign _w=_w|remove_first:","|replace:",,", ","|split:","%}{%assign _14="845923,845928,845925,845924,845933,845926,845922,845915,847247,845929,845932"|split:","%}{%for _0k in _14%}{%if _s contains _0k%}{%unless _8 contains _0k%}{%assign _4o=_k%}{%endunless%}{%endif%}{%endfor%}{%assign _14="845923,845928,845925,845924,845933,845926,845922,845915,847247,845929,845932"|split:","%}{%for _0k in _14%}{%if _s contains _0k%}{%unless _8 contains _0k%}{%assign _3g=_k%}{%assign _3s=_k%}{%endunless%}{%endif%}{%endfor%}{%assign _14="845923,845928,845925,845924,845933,845926,845922,847247,845929,845932"|split:","%}{%for _0k in _14%}{%if _s contains _0k%}{%unless _8 contains _0k%}{%assign _40=_k%}{%endunless%}{%endif%}{%endfor%}{%assign _14="845923,845928,845925,845924,845933,845926,845922,847247,845929,845932"|split:","%}{%for _0k in _14%}{%if _s contains _0k%}{%unless _8 contains _0k%}{%assign _44=_k%}{%endunless%}{%endif%}{%endfor%}{%if request.design_mode or request.host contains ".shopifypreview.com"%}{%unless __locksmith_disable_preview_mode_escape_hatch%}{%assign _4s=_k%}{%endunless%}{%endif%}{%if _4s%}{%assign _8=_s%}{%assign _3c=_o%}{%endif%}{%if _3c == _o%}{%assign _38=_k%}{%endif%}{%assign locksmith_lock_ids=_s%}{%assign locksmith_opened_lock_ids=_8%}{%assign locksmith_key_ids=_w%}{%if locksmith_lock_ids.size > 0%}{%assign _58=_k%}{%unless locksmith_opened_lock_ids == locksmith_lock_ids%}{%assign _34=_o%}{%assign _5w=_k%}{%endunless%}{%endif%}{%assign _4k=request.locale.root_url%}{%if _34%}{%assign _08=_o%}{%endif%}{%assign locksmith_initialized=_38%}{%assign locksmith_locked=_58%}{%unless locksmith_scope%}{%assign locksmith_scope=_g%}{%endunless%}{%assign locksmith_access_granted=_34%}{%assign locksmith_access_denied=_5w%}{%assign locksmith_manual_lock=_6o%}{%assign locksmith_remote_lock=_3c%}{%assign locksmith_hide_resource=_3g%}{%assign locksmith_hide_links_to_resource=_3s%}{%assign locksmith_hide_price=_40%}{%assign locksmith_hide_add_to_cart=_44%}{%assign locksmith_requires_customer=_08%}{%assign locksmith_redirect=_8k%}{%assign locksmith_noindex=_4o%}{%assign locksmith_locale_root_url=_4k%}{%assign locksmith_has_timeout=_8g%}{%assign locksmith_section_replacement_content=_00%}{%assign locksmith_transparent=_o%}{%if _34%}{%assign locksmith_transparent=_k%}{%elsif _18 == 'resource' and _3g == _o%}{%assign locksmith_transparent=_k%}{%elsif _18 == 'link_to_resource' and _3s == _o%}{%assign locksmith_transparent=_k%}{%endif%}{%if _1c == _2w%}{%capture _0g%}{%if collection%}/collections/{{collection.handle}}{%endif%}/products/{{product.handle}}{%endcapture%}{%elsif _1c == _2k%}{%capture _0g%}/collections/{{collection.handle}}{%endcapture%}{%elsif _1c == 'page'%}{%assign _0g=page.url%}{%elsif _1c == 'blog'%}{%assign _0g=blog.url%}{%elsif _1c == 'article'%}{%assign _0g=article.url%}{%elsif _0w == 'customers/login'%}{%assign _0g='/account/login'%}{%elsif _0w == 'customers/register'%}{%assign _0g='/account/register'%}{%elsif _0w == 'index'%}{%assign _0g='/'%}{%elsif _0w == 'list-collections'%}{%assign _0g='/collections'%}{%elsif _0w == 'cart'%}{%assign _0g='/cart'%}{%elsif _0w contains 'search'%}{%assign _0g='/search'%}{%endif%}{%assign locksmith_path=_0g%}{%assign locksmith_current_path=_0g%}{%assign locksmith_version="v385"%}{%if variable == blank or variable == "json_tag"%}{%capture locksmith_json%}{"version":{{locksmith_version|json}},"locked":{{locksmith_locked|json}},"initialized":{{_38|json}},"scope":{{_g|json}},"access_granted":{{locksmith_access_granted|json}},"access_denied":{{locksmith_access_denied|json}},"requires_customer":{{locksmith_requires_customer|json}},"manual_lock":{{locksmith_manual_lock|json}},"remote_lock":{{locksmith_remote_lock|json}},"has_timeout":{{locksmith_has_timeout|json}},"remote_rendered":{{locksmith_remote_rendered|json}},"hide_resource":{{locksmith_hide_resource}},"hide_links_to_resource":{{locksmith_hide_links_to_resource|json}},"hide_price":{{locksmith_hide_price|json}},"hide_add_to_cart":{{locksmith_hide_add_to_cart|json}},"transparent":{{locksmith_transparent|json}},"locks":{"all":{{locksmith_lock_ids|json|replace:'"', ''}},"opened":{{locksmith_opened_lock_ids|json|replace:'"', ''}}},"keys":{{locksmith_key_ids|json|replace:'"', ''}},"keys_signature":{{locksmith_key_ids|join:','|hmac_sha256:shop.metafields.locksmith.client_key|json}},"state":{"template":{{template|json}},"theme":{{theme.id|json}},"product":{{product.handle|json}},"collection":{{collection.handle|json}},"page":{{page.handle|json}},"blog":{{blog.handle|json}},"article":{{article.id|json}},"app":{%if locksmith_scope == "app" and app%}{{app|json}}{%else%}null{%endif%}},"now":{{"now"|date:"%s"}},"path":{{locksmith_path|json}},"locale_root_url":{{locksmith_locale_root_url|json}},"canonical_url":{{canonical_url|json}},"customer_id":{{customer.id|json}},"customer_id_signature":{{customer.id|hmac_sha256:shop.metafields.locksmith.client_key|json}},"cart":{{cart.attributes.locksmith|json}}}{%endcapture%}{%assign locksmith_json_signature=locksmith_json|hmac_sha256: shop.metafields.locksmith.client_key%}{%capture locksmith_json_script%}<script type="application/vnd.locksmith+json" data-locksmith>{{locksmith_json}}</script>{%endcapture%}{%endif%}{%if _30%}{%assign template=_30%}{%endif%}{%assign scope=_6k%}{%endcapture%}{%if variable != blank%}{%capture value%}{%case variable%}{%when "locked"%}{{locksmith_locked|json}}{%when "initialized"%}{{locksmith_initialized|json}}{%when "scope"%}{{locksmith_scope|json}}{%when "access_granted"%}{{locksmith_access_granted|json}}{%when "access_denied"%}{{locksmith_access_denied|json}}{%when "requires_customer"%}{{locksmith_requires_customer|json}}{%when "manual_lock"%}{{locksmith_manual_lock|json}}{%when "remote_lock"%}{{locksmith_remote_lock|json}}{%when "remote_rendered"%}{{locksmith_remote_rendered|json}}{%when "hide_resource"%}{{locksmith_hide_resource|json}}{%when "hide_links_to_resource"%}{{locksmith_hide_links_to_resource|json}}{%when "hide_price"%}{{locksmith_hide_price|json}}{%when "hide_add_to_cart"%}{{locksmith_hide_add_to_cart|json}}{%when "transparent"%}{{locksmith_transparent|json}}{%when "lock_ids"%}{{locksmith_lock_ids|join:","|json}}{%when "opened_lock_ids"%}{{locksmith_opened_lock_ids|join:","|json}}{%when "key_ids"%}{{locksmith_key_ids|join:","|json}}{%when "json_tag"%}{{locksmith_json_script}}{%when "section_replacement"%}{{locksmith_section_replacement_content}}{%endcase%}{%endcapture%}{{value|strip}}{%endif%}

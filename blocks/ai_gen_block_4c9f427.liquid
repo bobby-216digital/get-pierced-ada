@@ -1,0 +1,542 @@
+{% doc %}
+  @prompt
+    I just want a photo (i have my own text) with a button at the bottom right of the photo that says shop now. The photo should span the whole width for desktop and the proper dimensions for mobile as well. , the desktop version is still massive; I need it smaller. , can we add a header? , Please add a separate image option for desktop and mobile. , Move "Shop Now" button slightly left. 
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-image-with-button-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    margin: 0;
+  }
+
+  .ai-image-with-button__wrapper-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    display: block;
+  }
+
+  .ai-image-with-button__image-{{ ai_gen_id }} {
+    width: 100%;
+    height: auto;
+    display: block;
+    max-height: {{ block.settings.max_height_desktop }}px;
+    object-fit: cover;
+  }
+
+  .ai-image-with-button__image--mobile-{{ ai_gen_id }} {
+    display: none;
+  }
+
+  .ai-image-with-button__placeholder-{{ ai_gen_id }} {
+    background-color: #f4f4f4;
+    width: 100%;
+    height: {{ block.settings.max_height_desktop }}px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .ai-image-with-button__placeholder-{{ ai_gen_id }} svg {
+    width: 100%;
+    height: 100%;
+    max-width: 500px;
+    max-height: 500px;
+  }
+
+  .ai-image-with-button__empty-state-{{ ai_gen_id }} {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 20px;
+    font-size: 14px;
+    color: #666;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .ai-image-with-button__content-overlay-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: {{ block.settings.content_padding }}px;
+  }
+
+  .ai-image-with-button__header-{{ ai_gen_id }} {
+    text-align: {{ block.settings.heading_alignment }};
+  }
+
+  .ai-image-with-button__heading-{{ ai_gen_id }} {
+    margin: 0;
+    font-size: {{ block.settings.heading_size }}px;
+    color: {{ block.settings.heading_color }};
+    text-transform: {{ block.settings.heading_text_case }};
+    letter-spacing: {{ block.settings.heading_letter_spacing }}px;
+    line-height: 1.2;
+  }
+
+  .ai-image-with-button__button-wrapper-{{ ai_gen_id }} {
+    text-align: right;
+    padding-right: {{ block.settings.button_offset_right }}px;
+  }
+
+  .ai-image-with-button__button-{{ ai_gen_id }} {
+    display: inline-block;
+    padding: {{ block.settings.button_padding_vertical }}px {{ block.settings.button_padding_horizontal }}px;
+    background-color: {{ block.settings.button_background_color }};
+    color: {{ block.settings.button_text_color }};
+    text-decoration: none;
+    font-size: {{ block.settings.button_font_size }}px;
+    font-weight: 600;
+    border-radius: {{ block.settings.button_border_radius }}px;
+    transition: all 0.3s ease;
+    text-transform: {{ block.settings.button_text_case }};
+    letter-spacing: {{ block.settings.button_letter_spacing }}px;
+  }
+
+  .ai-image-with-button__button-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.button_hover_background_color }};
+    color: {{ block.settings.button_hover_text_color }};
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-image-with-button__image--desktop-{{ ai_gen_id }} {
+      display: none;
+    }
+
+    .ai-image-with-button__image--mobile-{{ ai_gen_id }} {
+      display: block;
+    }
+
+    .ai-image-with-button__image-{{ ai_gen_id }} {
+      max-height: {{ block.settings.max_height_mobile }}px;
+    }
+
+    .ai-image-with-button__placeholder-{{ ai_gen_id }} {
+      height: {{ block.settings.max_height_mobile }}px;
+    }
+
+    .ai-image-with-button__content-overlay-{{ ai_gen_id }} {
+      padding: {{ block.settings.content_padding_mobile }}px;
+    }
+
+    .ai-image-with-button__heading-{{ ai_gen_id }} {
+      font-size: {{ block.settings.heading_size_mobile }}px;
+    }
+
+    .ai-image-with-button__button-wrapper-{{ ai_gen_id }} {
+      padding-right: {{ block.settings.button_offset_right_mobile }}px;
+    }
+
+    .ai-image-with-button__button-{{ ai_gen_id }} {
+      padding: {{ block.settings.button_padding_vertical_mobile }}px {{ block.settings.button_padding_horizontal_mobile }}px;
+      font-size: {{ block.settings.button_font_size_mobile }}px;
+    }
+  }
+{% endstyle %}
+
+<div
+  class="ai-image-with-button-{{ ai_gen_id }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="ai-image-with-button__wrapper-{{ ai_gen_id }}">
+    {% if block.settings.image_desktop or block.settings.image_mobile %}
+      {% if block.settings.image_desktop %}
+        <img
+          src="{{ block.settings.image_desktop | image_url: width: 2000 }}"
+          srcset="{{ block.settings.image_desktop | image_url: width: 750 }} 750w,
+                  {{ block.settings.image_desktop | image_url: width: 1500 }} 1500w,
+                  {{ block.settings.image_desktop | image_url: width: 2000 }} 2000w"
+          sizes="100vw"
+          alt="{{ block.settings.image_desktop.alt | escape }}"
+          loading="lazy"
+          width="{{ block.settings.image_desktop.width }}"
+          height="{{ block.settings.image_desktop.height }}"
+          class="ai-image-with-button__image-{{ ai_gen_id }} ai-image-with-button__image--desktop-{{ ai_gen_id }}"
+        >
+      {% endif %}
+
+      {% if block.settings.image_mobile %}
+        <img
+          src="{{ block.settings.image_mobile | image_url: width: 1000 }}"
+          srcset="{{ block.settings.image_mobile | image_url: width: 375 }} 375w,
+                  {{ block.settings.image_mobile | image_url: width: 750 }} 750w,
+                  {{ block.settings.image_mobile | image_url: width: 1000 }} 1000w"
+          sizes="100vw"
+          alt="{{ block.settings.image_mobile.alt | escape }}"
+          loading="lazy"
+          width="{{ block.settings.image_mobile.width }}"
+          height="{{ block.settings.image_mobile.height }}"
+          class="ai-image-with-button__image-{{ ai_gen_id }} ai-image-with-button__image--mobile-{{ ai_gen_id }}"
+        >
+      {% elsif block.settings.image_desktop %}
+        <img
+          src="{{ block.settings.image_desktop | image_url: width: 1000 }}"
+          srcset="{{ block.settings.image_desktop | image_url: width: 375 }} 375w,
+                  {{ block.settings.image_desktop | image_url: width: 750 }} 750w,
+                  {{ block.settings.image_desktop | image_url: width: 1000 }} 1000w"
+          sizes="100vw"
+          alt="{{ block.settings.image_desktop.alt | escape }}"
+          loading="lazy"
+          width="{{ block.settings.image_desktop.width }}"
+          height="{{ block.settings.image_desktop.height }}"
+          class="ai-image-with-button__image-{{ ai_gen_id }} ai-image-with-button__image--mobile-{{ ai_gen_id }}"
+        >
+      {% endif %}
+    {% else %}
+      <div class="ai-image-with-button__placeholder-{{ ai_gen_id }}">
+        {{ 'hero-apparel-1' | placeholder_svg_tag }}
+        <div class="ai-image-with-button__empty-state-{{ ai_gen_id }}">
+          Add an image to get started
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="ai-image-with-button__content-overlay-{{ ai_gen_id }}">
+      {% if block.settings.heading != blank %}
+        <div class="ai-image-with-button__header-{{ ai_gen_id }}">
+          <h2 class="ai-image-with-button__heading-{{ ai_gen_id }}">
+            {{ block.settings.heading }}
+          </h2>
+        </div>
+      {% else %}
+        <div></div>
+      {% endif %}
+
+      {% if block.settings.button_link != blank %}
+        <div class="ai-image-with-button__button-wrapper-{{ ai_gen_id }}">
+          <a
+            href="{{ block.settings.button_link }}"
+            class="ai-image-with-button__button-{{ ai_gen_id }}"
+          >
+            {{ block.settings.button_text }}
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Image with button",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_desktop",
+      "label": "Desktop image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile image",
+      "info": "Optional. If not set, desktop image will be used."
+    },
+    {
+      "type": "range",
+      "id": "max_height_desktop",
+      "min": 300,
+      "max": 900,
+      "step": 50,
+      "unit": "px",
+      "label": "Maximum height (desktop)",
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "max_height_mobile",
+      "min": 300,
+      "max": 800,
+      "step": 50,
+      "unit": "px",
+      "label": "Maximum height (mobile)",
+      "default": 500
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 20,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Size (desktop)",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Size (mobile)",
+      "default": 36
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "heading_text_case",
+      "label": "Text case",
+      "options": [
+        {
+          "value": "none",
+          "label": "Normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "min": -2,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "label": "Letter spacing",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "range",
+      "id": "button_offset_right",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Offset from right (desktop)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "button_offset_right_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Offset from right (mobile)",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "button_background_color",
+      "label": "Background color",
+      "default": "#ffd4eb"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Text color",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_background_color",
+      "label": "Hover background color",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_text_color",
+      "label": "Hover text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size (desktop)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "button_font_size_mobile",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size (mobile)",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "button_text_case",
+      "label": "Text case",
+      "options": [
+        {
+          "value": "none",
+          "label": "Normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "range",
+      "id": "button_letter_spacing",
+      "min": -2,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "label": "Letter spacing",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "button_padding_horizontal",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Horizontal padding (desktop)",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "button_padding_vertical",
+      "min": 8,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Vertical padding (desktop)",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "button_padding_horizontal_mobile",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "label": "Horizontal padding (mobile)",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "button_padding_vertical_mobile",
+      "min": 8,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Vertical padding (mobile)",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "content_padding",
+      "min": 20,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "label": "Content padding (desktop)",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "content_padding_mobile",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Content padding (mobile)",
+      "default": 20
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image with button"
+    }
+  ]
+}
+{% endschema %}

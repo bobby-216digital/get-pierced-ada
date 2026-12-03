@@ -1,0 +1,137 @@
+{% doc %}
+  @prompt
+    brand new collection highlight with links to shop all. 
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-collection-highlight-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    color: {{ block.settings.text_color }};
+    background: {{ block.settings.background_color }};
+  }
+  .ai-collection-highlight-{{ ai_gen_id }} .ai-collection-highlight__inner-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 48px;
+    padding: 32px;
+  }
+  .ai-collection-highlight-{{ ai_gen_id }} .ai-collection-highlight__media-{{ ai_gen_id }} {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: #f2f0ed;
+  }
+  .ai-collection-highlight-{{ ai_gen_id }} .ai-collection-highlight__media-{{ ai_gen_id }} img,
+  .ai-collection-highlight-{{ ai_gen_id }} .ai-collection-highlight__media-{{ ai_gen_id }} svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ai-collection-highlight-{{ ai_gen_id }} .ai-collection-highlight__copy-{{ ai_gen_id }} {
+    max-width: 540px;
+  }
+  .ai-collection-highlight-{{ ai_gen_id }} .ai-collection-highlight__eyebrow-{{ ai_gen_id }} {
+    margin: 0 0 14px;
+    color: {{ block.settings.accent_color }};
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .ai-collection-highlight-{{ ai_gen_id }} .ai-collection-highlight__title-{{ ai_gen_id }} {
+    margin: 0 0 16px;
+    color: inherit;
+    font-size: clamp(30px, 4vw, {{ block.settings.heading_size }}px);
+    line-height: 1.08;
+  }
+  .ai-collection-highlight-{{ ai_gen_id }} .ai-collection-highlight__description-{{ ai_gen_id }} {
+    margin: 0 0 26px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .ai-collection-highlight-{{ ai_gen_id }} .ai-collection-highlight__link-{{ ai_gen_id }} {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 24px;
+    border: 1px solid {{ block.settings.button_background }};
+    background: {{ block.settings.button_background }};
+    color: {{ block.settings.button_text }};
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: opacity 0.2s ease;
+  }
+  .ai-collection-highlight-{{ ai_gen_id }} .ai-collection-highlight__link-{{ ai_gen_id }}:hover { opacity: 0.82; }
+  .ai-collection-highlight-{{ ai_gen_id }} .ai-collection-highlight__link-{{ ai_gen_id }}:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  @media screen and (max-width: 749px) {
+    .ai-collection-highlight-{{ ai_gen_id }} { width: 100%; }
+    .ai-collection-highlight-{{ ai_gen_id }} .ai-collection-highlight__inner-{{ ai_gen_id }} {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding: 20px;
+    }
+    .ai-collection-highlight-{{ ai_gen_id }} .ai-collection-highlight__copy-{{ ai_gen_id }} { max-width: none; }
+  }
+{% endstyle %}
+
+<div class="ai-collection-highlight-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-collection-highlight__inner-{{ ai_gen_id }}">
+    <div class="ai-collection-highlight__media-{{ ai_gen_id }}">
+      {% if block.settings.image != blank %}
+        <img src="{{ block.settings.image | image_url: width: 1600 }}" alt="{{ block.settings.image.alt | default: block.settings.heading | escape }}" loading="lazy" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}">
+      {% else %}
+        {{ 'collection-apparel-1' | placeholder_svg_tag }}
+      {% endif %}
+    </div>
+    <div class="ai-collection-highlight__copy-{{ ai_gen_id }}">
+      {% if block.settings.eyebrow != blank %}<p class="ai-collection-highlight__eyebrow-{{ ai_gen_id }}">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+      {% if block.settings.heading != blank %}<h2 class="ai-collection-highlight__title-{{ ai_gen_id }}">{{ block.settings.heading | escape }}</h2>{% endif %}
+      {% if block.settings.description != blank %}<div class="ai-collection-highlight__description-{{ ai_gen_id }}">{{ block.settings.description }}</div>{% endif %}
+      {% if block.settings.collection != blank %}
+        <a class="ai-collection-highlight__link-{{ ai_gen_id }}" href="{{ block.settings.collection.url }}">{{ block.settings.button_label | escape }}</a>
+      {% elsif block.settings.collection_link != blank %}
+        <a class="ai-collection-highlight__link-{{ ai_gen_id }}" href="{{ block.settings.collection_link }}">{{ block.settings.button_label | escape }}</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "New collection highlight",
+  "settings": [
+    { "type": "header", "content": "Collection content" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Just launched" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Discover the new collection" },
+    { "type": "richtext", "id": "description", "label": "Description", "default": "<p>Explore considered silhouettes and signature details, designed for everyday wear.</p>" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "url", "id": "collection_link", "label": "Fallback collection link" },
+    { "type": "text", "id": "button_label", "label": "Link label", "default": "Shop all" },
+    { "type": "image_picker", "id": "image", "label": "Collection image" },
+    { "type": "header", "content": "Style" },
+    { "type": "range", "id": "desktop_width_percent", "label": "Desktop width", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 100 },
+    { "type": "range", "id": "heading_size", "label": "Heading size", "min": 30, "max": 60, "step": 5, "unit": "px", "default": 40 },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#FCF9F6" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#1C1C1C" },
+    { "type": "color", "id": "accent_color", "label": "Eyebrow", "default": "#35382E" },
+    { "type": "color", "id": "button_background", "label": "Button background", "default": "#1C1C1C" },
+    { "type": "color", "id": "button_text", "label": "Button text", "default": "#FFFFFF" }
+  ],
+  "presets": [{ "name": "New collection highlight" }],
+  "tag": null,
+  "class": "collection-highlight-block"
+}
+{% endschema %}

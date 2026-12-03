@@ -1,0 +1,86 @@
+{% comment %}
+  Accepts:
+
+  - id: {String} ID to be applied to the input (required)
+  - name: {String} the name attribute of the input (required)
+  - has_label: {Boolean} use if the input should be accompanied by a label
+  - hint_text: {String} the text to display as a hint (optional)
+  - label: {String} the text to display as the label (required)
+  - required: {Boolean} use if the input cannot be submitted unless a value is provided
+  - form_id: {String} the form id to be used for the form attribute (optional)
+  - secondary_label: {String} the text to display as a secondary label. The label will be positioned below the input (optional)
+{% endcomment %}
+
+{% liquid 
+  assign label_formatted = label | remove: ' *'
+%}
+
+{% if label != blank %}
+  <safe-load-scripts class="hidden">
+    <script src="{{ 'component-file-upload.js' | asset_url }}" defer="defer" type="module" data-flow-load-key="file-upload"></script>
+  </safe-load-scripts>
+  
+  <file-upload 
+    class="product-block-upload-field input-wrapper text-link-animated"
+    data-error-message="{{ 'general.forms.required_upload_error_with_label' | t: label: label_formatted | escape }}"
+  >
+    {% if has_label == true %}
+      <label class="label-font" for="{{ id }}">{{ label }}</label>
+    {% endif %}
+
+    {% if hint_text != blank %}
+      <div class="form-input-hint">{{ hint_text }}</div>
+    {% endif %}
+
+    <div class="errors" data-input-error></div>
+    <div class="input-error-container"></div>
+
+    {% unless has_label %}
+      <label class="sr-only" for="{{ id }}">{{ label }}</label>
+    {% endunless %}
+
+    <div class="file-upload">
+      <input 
+        data-file-input
+        type="file" 
+        id="{{ id }}" 
+        name="{{ name }}"
+        {% if form_id != blank %} form="{{ form_id }}"{% endif %}
+        {% if required == true %} required aria-required="true"{% endif %}
+      >
+
+      <div data-drag-drop class="drag-drop text-link-animated custom-input">
+        {% render 'theme-icon' with icon, icon: 'upload', iconSize: 20 %}
+        <p class="large-hide">{{ 'products.general.file_upload_browse_html' | t }}</p>
+        <p class="small-hide">{{ 'products.general.file_upload_html' | t }}</p>
+      </div>
+
+      <div data-file-list>
+        <div data-file-list-content>
+          <div data-file-icon>{% render 'theme-icon' with icon, icon: 'clipboard', iconSize: 16 %}</div>
+          <div data-file-list-item class="file-list-item"></div>
+          <button aria-label="{{ 'cart.general.remove' | t }}" class="button-unstyled" data-file-remove>{% render 'theme-icon' with icon, icon: 'close', iconSize: 16 %}</button>
+        </div>
+      </div>
+    </div>
+
+    {% if secondary_label != '' %}
+      <label class="input-label--secondary">{{ secondary_label }}</label>
+    {% endif %}
+  </file-upload>
+{% endif %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'theme-icon' with icon: 'upload', iconSize: 20 %}"
+  to: "{% render 'theme-icon' with icon, icon: 'upload', iconSize: 20 %}"
+  position: 1957..2022
+- from: "{% render 'theme-icon' with icon: 'clipboard', iconSize: 16 %}"
+  to: "{% render 'theme-icon' with icon, icon: 'clipboard', iconSize: 16 %}"
+  position: 2298..2366
+- from: "{% render 'theme-icon' with icon: 'close', iconSize: 16 %}"
+  to: "{% render 'theme-icon' with icon, icon: 'close', iconSize: 16 %}"
+  position: 2542..2606
+{%- endcomment -%}

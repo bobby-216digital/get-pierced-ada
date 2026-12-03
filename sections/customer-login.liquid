@@ -1,0 +1,162 @@
+<!-- /sections/customer-login.liquid -->
+
+{{ 'template-customer-accounts.min.css' | asset_url | stylesheet_tag: preload: true }}
+
+{% if section.settings.enable_shop_login_button == false %}
+  {% assign hide_shop_login_button = true %}
+{% endif %}
+
+<div class="{{ section.settings.custom_class }} wrapper-spacing--v--template {%  if section.settings.show_image != true  %}%}wrapper-spacing--h{% endif %}">
+  <div class="grid page-main--wrapper">
+    {% if section.settings.show_image %}
+      <div class="left-image grid__item large--one-half small-hide">
+        {% if section.settings.left_image != blank %}
+          {{ section.settings.left_image | image_url: width: "500", height: "500"| image_tag  }}
+        {% endif %}
+      </div>
+    {% endif %}
+    
+    <div class="grid__item grid__item--customer-accounts {% if section.settings.show_image %} large--one-half {% else %} large--one-third push--large--one-third {% endif %} text-center">
+      <div class="right-form">
+      <div class="note form-success" id="ResetSuccess" style="display:none;">
+        {{ 'customer.recover_password.success' | t }}
+      </div>
+
+      <div id="CustomerLoginForm" class="form-vertical">
+        {% form 'customer_login' %}
+
+          <div class="template-title--wrapper">
+
+            <h1 class="page--title template-title">{{ 'customer.login.title' | t }}</h1>
+            {% if section.settings.description != blank %}
+              <div class="login-content">{{ section.settings.description }}</div>
+            {% endif %}
+          </div>
+
+          <div role="alert">
+            {{ form.errors | default_errors }}
+          </div>
+
+          <!-- Sign in with Shop button -->
+          {% if shop.features.login_with_shop_classic_customer_accounts? %}
+            <div class="customer-login--sign-in-with-shop">
+              {{ shop | login_button: hide_button: hide_shop_login_button }}
+    
+              {% unless hide_shop_login_button %}
+                <p>
+                  {{ 'customer.login.alternate_provider_separator' | t }}
+                </p>
+              {% endunless %}
+            </div>
+          {% endif %}
+
+          <div class="input_fields">
+            <div class="input_field">
+              <label for="CustomerEmail" class="form-label">{{ 'customer.login.email' | t }}</label>
+              <input type="email" name="customer[email]" id="CustomerEmail" class="input-full{% if form.errors contains 'email' %} error{% endif %}" placeholder="{{ 'customer.login.email' | t }}" autocorrect="off" autocapitalize="off" ref="customerEmail" autofocus pattern=".+@.+\..+" title="{{ 'general.forms.email_must_be_formatted_as_an_email' | t }}">
+            </div>
+            
+            <div class="input_field">
+              {% if form.password_needed %}
+                <label for="CustomerPassword" class="form-label">{{ 'customer.login.password' | t }}</label>
+                <input type="password" value="" name="customer[password]" id="CustomerPassword" class="input-full{% if form.errors contains 'password' %} error{% endif %}" placeholder="{{ 'customer.login.password' | t }}">
+              {% endif %}
+              
+              {% if form.password_needed %}
+                <p class="forgot-password--wrapper nav-link-animated--custom"><a class="animated-link--item" href="#recover" id="RecoverPassword">{{ 'customer.login.forgot_password' | t }}</a></p>
+              {% endif %}      
+            </div>
+            
+            <div class="input_field">
+              <button type="submit" class="btn btn--full account-section--btn">{{ 'customer.login.sign_in' | t }}</button>
+            </div>
+            
+          </div>
+          {% comment %} <p class="login-form-cancel--wrapper nav-link-animated--custom"><a href="{{ routes.root_url }}" class="login-form-cancel animated-link--item">{{ 'customer.login.cancel' | t }}</a></p> {% endcomment %}
+          <p class="register-link--wrapper">Don’t have an account? {{ 'layout.customer.create_account' | t | customer_register_link }}</p>
+          
+
+        {% endform %}
+      </div>
+
+      <div id="RecoverPasswordForm" style="display: none;">
+
+        <div class="sitewide--title-wrapper">
+
+          <h2 class="page--title">{{ 'customer.recover_password.title' | t }}</h2>
+        </div>
+        <p>{{ 'customer.recover_password.subtext' | t }}</p>
+
+        <div class="form-vertical">
+          {% form 'recover_customer_password' %}
+
+            {{ form.errors | default_errors }}
+
+            <label for="RecoverEmail" class="hidden-label">{{ 'customer.recover_password.email' | t }}</label>
+            <input type="email" value="" name="email" id="RecoverEmail" class="input-full" placeholder="{{ 'customer.recover_password.email' | t }}" autocorrect="off" autocapitalize="off">
+
+            <p>
+              <button type="submit" class="btn btn--full account-section--btn">{{ 'customer.recover_password.submit' | t }}</button>
+            </p>
+            <p class="recover-password-cancel--wrapper nav-link-animated--custom">
+              <a tabindex="0" id="HideRecoverPasswordLink" class="text-link animated-link--item">{{ 'customer.recover_password.cancel' | t }}</a>
+            </p>
+          {% endform %}
+        </div>
+
+      </div>
+
+      {% comment %}
+        If accounts are set as optional, the following will be shown as an option
+        during checkout, not on the default /login page.
+      {% endcomment %}
+      {% if shop.checkout.guest_login %}
+        <hr>
+
+        <h2>{{ 'customer.login.guest_title' | t }}</h2>
+
+        {% form 'guest_login' %}
+          <button type="submit" class="btn">{{ 'customer.login.guest_continue' | t }}</button>
+        {% endform %}
+      {% endif %}
+
+    </div>
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.customer-login.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom Class"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show Image",
+      "default":false
+    },
+    {
+      "type": "image_picker",
+      "id": "left_image",
+      "label": "Image"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_shop_login_button",
+      "label": "t:sections.customer-login.settings.enable_shop_login_button",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

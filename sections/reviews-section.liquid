@@ -1,0 +1,349 @@
+{{ 'section-text-testimonials.min.css' | asset_url | stylesheet_tag }}
+<style>
+  .testimonials-block {
+    width: 400px;
+}
+  </style>
+<div
+  class="wrapper-spacing--v wrapper-spacing--h color-scheme--{{ section.settings.colors }}{% if section.settings.circle_images %} testimonial--circle-images{% endif %} {{ section.settings.class }}"
+  data-wetheme-section-type="text--testimonials" 
+  data-wetheme-section-id="{{ section.id }}"
+  style="--padding-section-top: {{ section.settings.section_padding_top }}px; --padding-section-bottom: {{ section.settings.section_padding_bottom }}px;"
+>
+
+<div class="wrapper width--content{% if request.visual_preview_mode %} section-preview{% else %} show-on-scroll{% endif %}">
+    {% if section.settings.title != blank or section.settings.description != blank %}
+      <div class="section-title--wrapper">
+        {% if section.settings.title != blank %}
+          <h2 class="section-title text-link-animated" data-animate data-animate-order="1">{{ section.settings.title }}</h2>
+        {% endif %}
+        {% if section.settings.description != blank %}
+          <div class="section-description subdued-text text-link-animated" data-animate data-animate-order="{% if section.settings.title != blank %}2{% else %}1{% endif %}">{{ section.settings.description }}</div>
+        {% endif %}
+        <div class="slider-counter">
+          <button class="{{ section.id }} slick-arrow slick-prev">{% render 'theme-icon', icon: 'slider_arrow_left' %}</button>
+          <button class="{{ section.id }} slick-arrow slick-next">{% render 'theme-icon', icon: 'slider_arrow_right' %}</button>
+      </div>
+      </div>
+    {% endif %}
+    <div 
+        class="grid-uniform product-grid--wrapper product-grid--slider-enabled"
+        data-grid-slider-wrapper
+      >
+         <grid-slider 
+            class="slide-show {{ section.id }}"
+            
+          >
+            {% for block in section.blocks %}
+            {%- assign testimonial_has_link = false -%}
+            {% if block.settings.link != blank %}
+                {%- assign testimonial_has_link = true -%}
+            {% endif %}
+
+            
+              <div class="testimonials-block" >
+                {% if testimonial_has_link %}
+                <a href="{{ block.settings.link }}">
+                {% endif %}
+
+                {% if block.settings.image != blank %}
+                <div class="testimonial-section--image">
+                    {% render 'responsive-image' with block.settings.image, crop: 'center', default_size: '200x200', force_height: 200, force_aspect: 1, allow_stretch: true %}
+                </div>
+                {% endif %}
+
+                {% if testimonial_has_link %}
+                </a>
+                {% endif %}
+
+                {% if block.settings.stars > 0 %}
+                {% if testimonial_has_link %}
+                    <a href="{{ block.settings.link }}">
+                {% endif %}
+
+                
+
+                {% if testimonial_has_link %}
+                    </a>
+                {% endif %}
+                {% endif %}
+                {% if block.settings.subtext != blank %}
+                  <div class="testimonials--subtext">
+                      {{ block.settings.subtext }}
+                  </div>
+                {% endif %}
+                {% if block.settings.testimonial_text != blank %}
+                <div class="testimonials--text-wrapper text-inline-link-animated">
+                    {{ block.settings.testimonial_text }}
+                </div> 
+                {% endif %}
+                <div class="icon-customer-wrap">
+                  <div class="testimonials--star-wrapper inline-icon--wrapper">
+                      {% assign star_total = block.settings.stars %}
+                      {% for i in (1..star_total) %}
+                      {% render 'theme-icon' with icon, icon: 'star-filled-sharp', iconAttributes: 'aria-hidden="true"', iconSize: 17 %}
+                      {% endfor %}
+                  </div>
+
+                  {% if block.settings.customer_name != blank %}
+                  {% if testimonial_has_link %}
+                      <a href="{{ block.settings.link }}">
+                  {% endif %}
+
+                  <p class="testimonial_name">{{ block.settings.customer_name | escape }}</p>
+                  
+                  {% if testimonial_has_link %}
+                      </a>
+                  {% endif %}
+                  {% endif %}
+                </div>
+              </div>
+            {% endfor %}
+      </grid-slider> 
+  </div>
+</div>
+</div>
+<script>
+  var $slider = $('.{{ section.id }}.slide-show');
+  $slider.slick({
+      slidesToShow: {{ section.settings.grid-desktop}},
+      slidesToScroll: 1,
+      infinite: false,
+      dots: false, 
+      prevArrow: '.{{ section.id }}.slick-prev',
+      nextArrow: '.{{ section.id }}.slick-next',
+      responsive: [
+      {
+        breakpoint: 1200,
+        settings: {
+          slidesToShow: {{ section.settings.grid-desktop }},
+          slidesToScroll: 1,
+        },
+      },
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1,
+        },
+      },
+      {
+        breakpoint: 768,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: {{ section.settings.grid-mobile }},
+        },
+      }
+    ]
+  });
+
+</script>
+{% schema %}
+{
+  "name": "Reviews Section",
+  "class": "section--testimonials-wrapper section--review-wrapper",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:all.section_heading"
+    },
+    {
+      "type": "text",
+      "id": "class",
+      "label": "Class"
+    },    
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "t:all.Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:all.Description"
+    },
+    {
+      "type": "header",
+      "content": "t:all.Image"
+    },
+    {
+      "type": "checkbox",
+      "id": "circle_images",
+      "label": "t:sections.text--testimonials.settings.circle_images.label",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "grid-desktop",
+      "min": 1,
+      "max": 5,
+      "step": 0.1,
+      "label": "t:all.Product_per_row_desktop",
+      "default": 4
+    },
+    {
+      "type": "radio",
+      "id": "grid-mobile",
+      "label": "t:all.Product_per_row_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:all.1"
+        },
+        {
+          "value": "2",
+          "label": "t:all.2"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "header",
+      "content": "t:all.Layout"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "t:all.Spacing_top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "t:all.px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "t:all.Spacing_bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "t:all.px",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "t:all.Color"
+    },
+    {
+      "type": "select",
+      "id": "colors",
+      "label": "t:all.Color_scheme",
+      "default": "white",
+      "options": [
+        {
+          "value": "white",
+          "label": "t:all.Default"
+        },
+        {
+          "value": "light",
+          "label": "t:all.First"
+        },
+        {
+          "value": "accent",
+          "label": "t:all.Second"
+        },
+        {
+          "value": "dark",
+          "label": "t:all.Third"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "t:all.Testimonial",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:all.Image",
+          "info": "t:all.1600_x_1600px_recommended"
+        },
+        {
+          "type": "range",
+          "id": "stars",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "label": "t:sections.text--testimonials.blocks.text.settings.stars.label",
+          "default": 0
+        },
+        {
+          "type": "richtext",
+          "id": "subtext",
+          "label": "Sub Text"
+        },
+        {
+          "type": "richtext",
+          "id": "testimonial_text",
+          "label": "t:sections.text--testimonials.blocks.text.settings.review.label",
+          "default": "<p>\"This is the best product I’ve ever used.\"</p>"
+        },
+        {
+          "type": "text",
+          "id": "customer_name",
+          "label": "t:sections.text--testimonials.blocks.text.settings.customer_name.label",
+          "info": "t:all.Optional"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:all.Link",
+          "info": "t:all.Optional"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Reviews Section",
+      "blocks": [
+        {
+          "type": "text",
+          "settings": {
+            "testimonial_text": "<p>\"Show off incredible feedback from your customers\"</p>",
+            "customer_name": "John Smith",
+            "stars": 5
+          }
+        },
+        {
+          "type": "text",
+          "settings": {
+            "testimonial_text": "<p>\"Show off incredible feedback from your customers\"</p>",
+            "customer_name": "John Smith",
+            "stars": 5
+          }
+        },
+        {
+          "type": "text",
+          "settings": {
+            "testimonial_text": "<p>\"Show off incredible feedback from your customers\"</p>",
+            "customer_name": "John Smith",
+            "stars": 5
+          }
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "custom.overlay"
+    ]
+  }
+}
+{% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: '{% render ''theme-icon'' with icon: ''star-filled-sharp'', iconAttributes:
+    ''aria-hidden="true"'', iconSize: 17 %}'
+  to: '{% render ''theme-icon'' with icon, icon: ''star-filled-sharp'', iconAttributes:
+    ''aria-hidden="true"'', iconSize: 17 %}'
+  position: 3824..3938
+{% endcomment %}

@@ -1,0 +1,125 @@
+{% liquid 
+  assign block = mega-menu
+
+  assign block_grid_cols = '1fr'
+  assign links_grid_cols = 'repeat(5, 1fr)'
+  if link.links.size > 0 and block.settings.mega_image_1 != blank and block.settings.mega_image_2 != blank
+    assign block_grid_cols = '1fr 1fr'
+    assign links_grid_cols = 'repeat(3, 1fr)'
+  elsif link.links.size > 0 and block.settings.mega_image_1 != blank or block.settings.mega_image_2 != blank
+    assign block_grid_cols = '2fr 1fr'
+    assign links_grid_cols = 'repeat(4, 1fr)'
+  elsif link.links.size == 0 and block.settings.mega_image_1 != blank or block.settings.mega_image_2 != blank
+    assign block_grid_cols = 'repeat(5, 1fr)'
+  endif
+%}
+
+{% style %}
+  [data-mega-menu-block-id="{{ block.id }}"] {
+    grid-template-columns: {{ block_grid_cols }};
+  }
+
+  [data-mega-menu-block-id="{{ block.id }}"] .mega-menu--links {
+    grid-template-columns: {{ links_grid_cols }};
+  }
+
+  .mega-menu-block .block-id-{{ block.id }} .overlay-text-on-image-promo-1,
+  .mega-menu-block .block-id-{{ block.id }} .overlay-text-on-image-promo-1 a:hover {
+    color: rgba({{ block.settings.overlay_text_color_promo_1.rgba }}) !important;
+  }
+
+  .mega-menu-block .block-id-{{ block.id }} .overlay-text-on-image-promo-2,
+  .mega-menu-block .block-id-{{ block.id }} .overlay-text-on-image-promo-2 a:hover {
+    color: rgba({{ block.settings.overlay_text_color_promo_2.rgba }}) !important;
+  }
+{% endstyle %}
+
+<div class="mega-menu-block{% if link.links.size == 0 and block.settings.mega_image_1 == blank and block.settings.mega_image_2 == blank %} no--content{% if request.design_mode %} no--content-design-mode{% endif %}{% endif %}" data-mega-menu-block-id="{{ block.id }}" {{ block.shopify_attributes }}>
+  {% if link.links.size == 0 %}
+    {% if block.settings.mega_image_1 == blank and block.settings.mega_image_2 == blank %}
+      <p class="mega-menu--empty" {% unless request.design_mode %}style="visibility:hidden;"{% endunless %}>
+        {{ 'layout.header.mega_menu_empty' | t }}
+      </p>
+    {% endif %}
+  {% endif %}
+
+  {% if link.links.size > 0 %}
+    <div class="mega-menu--links">
+      {% for sub_link in link.links %}
+        {%- comment %}<locksmith:8fc6>{% endcomment -%}
+          {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: sub_link, subject_parent: link, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+        {%- comment %}</locksmith:8fc6>{% endcomment -%}
+        <li class="dropdown-submenu nav-link-animated--custom" aria-haspopup="true">
+          <div class="inner">
+            <p class="h4 mega-menu-link--title"><a class="animated-link--item" href="{{ sub_link.url }}">{{ sub_link.title | escape }}</a></p>
+            <ul class="menu-link">
+              {% for sub_sub_link in sub_link.links %}
+                {%- comment %}<locksmith:1595>{% endcomment -%}
+                  {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: sub_sub_link, subject_parent: sub_link, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+                {%- comment %}</locksmith:1595>{% endcomment -%}
+                <li>
+                  <a class="animated-link--item" href="{{ sub_sub_link.url }}">{{ sub_sub_link.title | escape }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </li>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if block.settings.mega_image_1 or block.settings.mega_image_2 %}
+    <div class="mega-menu--promos">
+      {% if block.settings.mega_image_1 %}
+        <div>
+          {% render 'mega-menu-promo-card' with promo_wrapper_classes, promo_wrapper_classes: "dropdown-submenu", promo_block_id: block.id, promo_wrapper_attr: "aria-haspopup='true'", promo_img: block.settings.mega_image_1, promo_img_crop: block.settings.image_1_aspect_ratio, promo_text_overlay: block.settings.overlay_text_on_image_promo_1, promo_text_heading: block.settings.mega_image_header_1, promo_text_subheading: block.settings.mega_image_subheader_1, promo_text_color: block.settings.overlay_text_color_promo_1, promo_link: block.settings.mega_image_link_1 %}
+        </div>
+      {% endif %}
+
+      {% if block.settings.mega_image_2 %}
+        <div>
+          {% render 'mega-menu-promo-card' with promo_wrapper_classes, promo_wrapper_classes: "dropdown-submenu", promo_block_id: block.id, promo_wrapper_attr: "aria-haspopup='true'", promo_img: block.settings.mega_image_2, promo_img_crop: block.settings.image_2_aspect_ratio, promo_text_overlay: block.settings.overlay_text_on_image_promo_2, promo_text_heading: block.settings.mega_image_header_2, promo_text_subheading: block.settings.mega_image_subheader_2, promo_text_color: block.settings.overlay_text_color_promo_2, promo_link: block.settings.mega_image_link_2 %}
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'mega-menu-promo-card' with \n            promo_wrapper_classes:
+    \"dropdown-submenu\",\n            promo_block_id: block.id,\n            promo_wrapper_attr:
+    \"aria-haspopup='true'\",\n            promo_img: block.settings.mega_image_1,\n
+    \           promo_img_crop: block.settings.image_1_aspect_ratio,\n            promo_text_overlay:
+    block.settings.overlay_text_on_image_promo_1,\n            promo_text_heading:
+    block.settings.mega_image_header_1,\n            promo_text_subheading: block.settings.mega_image_subheader_1,\n
+    \           promo_text_color: block.settings.overlay_text_color_promo_1,\n            promo_link:
+    block.settings.mega_image_link_1\n          %}"
+  to: '{% render ''mega-menu-promo-card'' with promo_wrapper_classes, promo_wrapper_classes:
+    "dropdown-submenu", promo_block_id: block.id, promo_wrapper_attr: "aria-haspopup=''true''",
+    promo_img: block.settings.mega_image_1, promo_img_crop: block.settings.image_1_aspect_ratio,
+    promo_text_overlay: block.settings.overlay_text_on_image_promo_1, promo_text_heading:
+    block.settings.mega_image_header_1, promo_text_subheading: block.settings.mega_image_subheader_1,
+    promo_text_color: block.settings.overlay_text_color_promo_1, promo_link: block.settings.mega_image_link_1
+    %}'
+  position: 3645..4204
+- from: "{% render 'mega-menu-promo-card' with \n            promo_wrapper_classes:
+    \"dropdown-submenu\",\n            promo_block_id: block.id,\n            promo_wrapper_attr:
+    \"aria-haspopup='true'\",\n            promo_img: block.settings.mega_image_2,\n
+    \           promo_img_crop: block.settings.image_2_aspect_ratio,\n            promo_text_overlay:
+    block.settings.overlay_text_on_image_promo_2,\n            promo_text_heading:
+    block.settings.mega_image_header_2,\n            promo_text_subheading: block.settings.mega_image_subheader_2,\n
+    \           promo_text_color: block.settings.overlay_text_color_promo_2,\n            promo_link:
+    block.settings.mega_image_link_2\n          %}"
+  to: '{% render ''mega-menu-promo-card'' with promo_wrapper_classes, promo_wrapper_classes:
+    "dropdown-submenu", promo_block_id: block.id, promo_wrapper_attr: "aria-haspopup=''true''",
+    promo_img: block.settings.mega_image_2, promo_img_crop: block.settings.image_2_aspect_ratio,
+    promo_text_overlay: block.settings.overlay_text_on_image_promo_2, promo_text_heading:
+    block.settings.mega_image_header_2, promo_text_subheading: block.settings.mega_image_subheader_2,
+    promo_text_color: block.settings.overlay_text_color_promo_2, promo_link: block.settings.mega_image_link_2
+    %}'
+  position: 4306..4865
+{% endcomment %}

@@ -1,0 +1,1170 @@
+{{ 'section-product-info-columns.min.css' | asset_url | stylesheet_tag }}
+
+{% style %}
+  .section-{{ section.id }} .info-cols--slider {
+    text-align: {{ section.settings.text_alignment_mobile }};
+  }
+
+  @media (min-width: 768px) {
+    .section-{{ section.id }} .info-cols--slider {
+      text-align: {{ section.settings.text_alignment }};
+    }
+  }
+
+  /* Section buttons styling */
+  .section-{{ section.id }} .info-cols--section-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: start; 
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .section-{{ section.id }} .info-cols--section-button {
+    margin: 0;
+  }
+
+  @media (max-width: 767px) {
+    .section-{{ section.id }} .info-cols--section-buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+  /* Section direction styling */
+  .section-{{ section.id }}.info-cols--direction-horizontal {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    width: 100%;
+  }
+
+  .section-{{ section.id }}.info-cols--direction-horizontal .info-cols--section-wrapper {
+    flex: 1;
+    width: 50%;
+  }
+
+  .section-{{ section.id }}.info-cols--direction-horizontal .info-cols__slider-wrapper {
+    flex: 0 0 auto;
+    margin: 0;
+    width: 50%;
+  }
+
+  .section-{{ section.id }}.info-cols--direction-vertical {
+    text-align: center;
+  }
+
+  .section-{{ section.id }}.info-cols--direction-vertical .info-cols--section-wrapper {
+    margin-bottom: 3rem;
+  }
+
+  /* Mobile responsive adjustments */
+  @media (max-width: 767px) {
+    .section-{{ section.id }}.info-cols--direction-horizontal {
+      flex-direction: column;
+      text-align: center;
+      gap: 2rem;
+      width: 100%;
+    } 
+    
+    .section-{{ section.id }}.info-cols--direction-horizontal .info-cols__slider-wrapper {
+      justify-content: center;
+      width: 100%;  
+    }
+  }
+
+  /* Sort dropdown styling */
+  .section-{{ section.id }}.info-cols--sort-wrapper {
+    margin-top: 1.5rem;
+    text-align: center;
+  }
+
+  .section-{{ section.id }}.info-cols--sort-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: inherit;
+  }
+
+  .section-{{ section.id }}.info-cols--sort-container {
+    position: relative;
+    display: inline-block;
+  }
+
+  .section-{{ section.id }}.info-cols--sort-select {
+    padding: 0.75rem 1rem;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font-size: inherit;
+    cursor: pointer;
+    min-width: 200px;
+    appearance: none;
+    padding-right: 2.5rem;
+  }
+
+  .section-{{ section.id }}.info-cols--sort-icon {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: inherit;
+    opacity: 0.7;
+  }
+
+  .section-{{ section.id }}.info-cols--sort-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .section-{{ section.id }}.info-cols--sort-select:focus {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  .section-{{ section.id }}.info-cols--sort-select option {
+    background: var(--color-background);
+    color: var(--color-text);
+    padding: 0.5rem;
+  }
+{% endstyle %}
+
+{% assign grid_item_id = 'grid-item--' | append: section.id %}
+
+{% if section.settings.override_button_colors %}
+  {% render 'button-color-overrides' with id, id: grid_item_id, style: section.settings.buttons_style, text_color: section.settings.button_text_color, background_color: section.settings.button_background_color %}
+{% endif %}
+
+{% assign radius_type = 'block' %}
+{% if section.settings.maximum_width < 105 %}
+  {% assign radius_type = 'thumbnail' %}
+{% endif %}
+{% if section.settings.override_border_radius %}
+  {% assign radius_type = 'square' %}
+{% endif %}
+{% assign placeholder_classes = 'icon icon--placeholder ' | append: radius_type | append: '-radius' %}
+
+<safe-load-scripts class="hidden">
+  <script src="{{ 'component-deferred-media.js' | asset_url }}" defer="defer" type="module" data-flow-load-key="deferred-media"></script>
+</safe-load-scripts>
+
+<safe-load-scripts class="hidden">
+  <script src="{{ 'component-info-columns.js' | asset_url }}" defer="defer" type="module" data-flow-load-key="info-columns"></script>
+</safe-load-scripts>
+
+<info-columns
+	class="wrapper-spacing--v wrapper-spacing--h {{ section.settings.class }} color-scheme--{{ section.settings.colors }} info-cols section-{{ section.id }} info-cols--direction-{{ section.settings.section_direction }}{% if request.visual_preview_mode %} section-preview{% else %} show-on-scroll{% endif %}"
+  data-wetheme-section-type="template--product--info-columns"
+	data-wetheme-section-id="{{ section.id }}"
+	data-slides-per-row="{{ section.settings.columns_per_row }}"
+  data-grid-spacing="{{ settings.grid_spacing }}"
+  style="--padding-section-top: {{ section.settings.section_padding_top }}px; --padding-section-bottom: {{ section.settings.section_padding_bottom }}px;"
+>
+  <div class="info-cols--section-wrapper">
+  {% comment %} Section title and description {% endcomment %}
+  {% render 'dynamic-section-header' with section_title, section_title: section.settings.title, section_description: section.settings.description %}
+
+  {% comment %} Section buttons {% endcomment %}
+  {% if section.settings.show_section_buttons and section.settings.button_1_text != blank or section.settings.button_2_text != blank %}
+    <div class="info-cols--section-buttons">
+      {% if section.settings.button_1_text != blank %}
+        {% assign button_1_id = 'section-button-1--' | append: section.id %}
+        {% if section.settings.override_button_1_colors %}
+          {% render 'button-color-overrides' with id, id: button_1_id, style: section.settings.button_1_style, text_color: section.settings.button_1_text_color, background_color: section.settings.button_1_background_color %}
+        {% endif %}
+        {% render 'dynamic-section-button' with id, id: button_1_id, link: section.settings.button_1_link, label: section.settings.button_1_text, style: section.settings.button_1_style, div_classes: 'info-cols--section-button' %}
+      {% endif %}
+      
+      {% if section.settings.button_2_text != blank %}
+        {% assign button_2_id = 'section-button-2--' | append: section.id %}
+        {% if section.settings.override_button_2_colors %}
+          {% render 'button-color-overrides' with id, id: button_2_id, style: section.settings.button_2_style, text_color: section.settings.button_2_text_color, background_color: section.settings.button_2_background_color %}
+        {% endif %}
+        {% render 'dynamic-section-button' with id, id: button_2_id, link: section.settings.button_2_link, label: section.settings.button_2_text, style: section.settings.button_2_style, div_classes: 'info-cols--section-button' %}
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% comment %} Sort dropdown {% endcomment %}
+  {% if section.settings.show_sort_dropdown %}
+    <div class="info-cols--sort-wrapper">
+      <label for="sort-by-{{ section.id }}" class="info-cols--sort-label">{{ section.settings.sort_label_text | default: 'Sort by' }}</label>
+      <div class="info-cols--sort-container">
+        <select id="sort-by-{{ section.id }}" class="info-cols--sort-select" data-sort-select>
+          <option value="">{{ section.settings.sort_placeholder_text | default: 'Sort by' }}</option>
+          {% if collection.sort_options %}
+            {%- for option in collection.sort_options -%}
+              <option value="{{ option.value | escape }}"{% if option.value == collection.sort_by %} selected="selected"{% endif %}>{{ option.name | escape }}</option>
+            {%- endfor -%}
+          {% else %}
+            <option value="manual">Featured</option>
+            <option value="best-selling">Best selling</option>
+            <option value="title-ascending">Alphabetically, A-Z</option>
+            <option value="title-descending">Alphabetically, Z-A</option>
+            <option value="price-ascending">Price, low to high</option>
+            <option value="price-descending">Price, high to low</option>
+            <option value="created-ascending">Date, old to new</option>
+            <option value="created-descending">Date, new to old</option>
+          {% endif %}
+        </select>
+        <div class="info-cols--sort-icon">
+          {% render 'theme-icon', icon: 'slider_arrow_down' %}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+  </div>
+
+	<div class="info-cols__slider-wrapper{% if section.settings.section_width == 'content' %} width--content{% endif %}" data-grid-slider-wrapper>
+
+    {% if section.blocks.size > section.settings.columns_per_row %}
+			<!-- navigation -->
+      {% assign navigation_id = 'navigation--' | append: section.id %}
+      {% if section.settings.override_button_colors %}
+        {% render 'button-color-overrides' with id, id: navigation_id, style: 'filled', text_color: section.settings.button_text_color, background_color: section.settings.button_background_color %}
+      {% endif %} 
+      
+      <div class="swiper-btn--wrapper small-hide swiper-btn-layout__{{ section.settings.hover_navigation_desktop }}">
+        <div class="swiper-button--prev btn dynamic-section-button--{{ navigation_id }}">
+          {% render 'theme-icon', icon: 'slider_arrow_left' %}
+        </div>
+        <div class="swiper-button--next btn dynamic-section-button--{{ navigation_id }}">
+          {% render 'theme-icon', icon: 'slider_arrow_right' %}
+        </div>
+      </div>
+		{% endif %}
+
+		<div class="swiper info-cols--slider" data-number-of-slides="{{ section.blocks.size }}" data-animate-overflow-container>
+			<div class="swiper-wrapper vertical-align--{{ section.settings.vertical_alignment }}">
+				{% for block in section.blocks %}
+
+					<div
+            class="info-cols--{{ block.type }}-column grid__item swiper-slide info-block-{{ block.id }}" 
+            {{ block.shopify_attributes }} 
+            data-swiper-slide-index="{{ forloop.index0 }}"
+            data-animate
+            data-animate-order="{% render 'block-animation-offset', 
+              title: section.settings.title, 
+              description: section.settings.description, 
+              base: forloop.index 
+            %}"
+            data-animate-overflow-item
+          >
+						{% case block.type %}
+							{% when 'image_and_text' %}
+							
+								{% if block.settings.button_link != blank %}
+									<a aria-label="{{ block.settings.heading }}" href="{{ block.settings.button_link }}" class="info-cols--image-is-link"><span class="sr-only">{{ block.settings.heading }}</span>
+								{% endif %}
+
+								<div 
+                  class="info-cols--image info-cols--media info-cols--media__desktop-alignment--{{ section.settings.text_alignment }} info-cols--media__mobile-alignment--{{ section.settings.text_alignment_mobile }}{% if block.settings.grid_image_size != 'natural' %} info-cols--media__aspect-ratio--{{ block.settings.grid_image_size }}{% endif %}" 
+                  aria-hidden="true"
+                >
+									{% if block.settings.image == blank %}
+										<div style="max-width: {{ section.settings.maximum_width }}px;width:100%;"{% unless block.settings.grid_image_size == 'circle' %} class="{{ radius_type }}-radius-clip"{% endunless %}{% if block.settings.button_link != blank %} data-animate-hover-zoom{% endif %}>
+                      {{ 'image' | placeholder_svg_tag: placeholder_classes }}
+                    </div>
+									{% else %}
+                    <div style="max-width: {{ section.settings.maximum_width }}px;"{% unless block.settings.grid_image_size == 'circle' %} class="{{ radius_type }}-radius-clip"{% endunless %}{% if block.settings.button_link != blank %} data-animate-hover-zoom{% endif %}>
+										  {% render 'responsive-image' with block.settings.image, allow_stretch: true %}
+                    </div>
+									{% endif %}
+								</div>
+
+								{% if block.settings.button_link != blank %}
+									</a>
+								{% endif %}
+
+								{% if block.settings.heading != '' %}
+									<h3 class="info-cols--title h6">{{ block.settings.heading }}</h3>
+								{% endif %}
+
+								{% if block.settings.text != '' %}
+									<div class="info-cols--text text-link-animated">{{ block.settings.text }}</div>
+								{% endif %}
+
+								{% if block.settings.button_text != '' %}
+                  {% render 'dynamic-section-button' with id, id: grid_item_id, link: block.settings.button_link, label: block.settings.button_text, style: section.settings.buttons_style, div_classes: 'info-cols--link--wrapper' %}
+								{% endif %}
+
+							{% when 'video_and_text' %}
+
+								{% assign type = 'mp4' %}
+								{% unless block.settings.video %}
+									{% assign type = block.settings.video_url.type %}
+								{% endunless %}
+							
+								{% if block.settings.button_link != blank %}
+									<a aria-label="{{ block.settings.heading }}" href="{{ block.settings.button_link }}" class="info-cols--image-is-link"><span class="sr-only">{{ block.settings.heading }}</span>
+								{% endif %}
+
+                <div class="info-cols--media info-cols--media__desktop-alignment--{{ section.settings.text_alignment }} info-cols--media__mobile-alignment--{{ section.settings.text_alignment_mobile }}">
+                  <div 
+                    class="info-cols--video-wrapper info-cols--media__aspect-ratio--{{ block.settings.grid_video_size }}{% unless block.settings.grid_video_size == 'circle' %} {{ radius_type }}-radius-clip{% endunless %}"
+                    style="max-width: {{ section.settings.maximum_width }}px;"
+                  >
+                    <div class="info-cols--video type-{{ type }} size-{{ block.settings.grid_video_size }}">
+                      {% liquid 
+                        if block.settings.video != blank
+                          assign video = block.settings.video
+                        elsif block.settings.video_url != blank
+                          assign video = block.settings.video_url
+                        endif
+                
+                        assign loop = true
+                        assign autoplay = true
+                        assign mute = true
+                        assign show_controls = false
+
+                        assign is_background_media = true
+                        if block.settings.grid_video_size == 'original'
+                          assign is_background_media = false
+                        endif
+                      %}
+                      {% if video %}
+                        {% render 'deferred-media', 
+                          delayed_media: video, 
+                          section_id: section.id, 
+                          enable_video_loop: loop, 
+                          enable_autoplay: autoplay, 
+                          mute: mute, 
+                          show_controls: show_controls,
+                          is_product_media: false,
+                          aspect_ratio: 'original',
+                          media_type: 'grid',
+                          video_alt_text: block.settings.video_alt_text,
+                          is_background_media: is_background_media
+                        %}
+                      {% else %}
+                        {{ 'lifestyle-1' | placeholder_svg_tag: placeholder_classes | replace: '<svg', '<svg preserveAspectRatio="xMinYMin slice"' }}
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+
+								{% if block.settings.button_link != blank %}
+									</a>
+								{% endif %}
+
+								{% if block.settings.heading != '' %}
+									<h3 class="info-cols--title">{{ block.settings.heading }}</h3>
+								{% endif %}
+
+								{% if block.settings.text != '' %}
+									<div class="info-cols--text text-link-animated">{{ block.settings.text }}</div>
+								{% endif %}
+
+								{% if block.settings.button_text != '' %}
+                  {% render 'dynamic-section-button' with id, id: grid_item_id, link: block.settings.button_link, label: block.settings.button_text, style: section.settings.buttons_style, div_classes: 'info-cols--link--wrapper' %}
+								{% endif %}
+
+							{% when 'text' %}
+							
+								{% if block.settings.button_text == '' and block.settings.button_link != blank %}
+									<a href="{{ block.settings.button_link }}">
+								{% endif %}
+
+								{% if block.settings.heading != '' %}
+									<h3 class="info-cols--title">{{ block.settings.heading }}</h3>
+								{% endif %}
+
+								{% if block.settings.text != '' %}
+									<div class="info-cols--text text-link-animated">{{ block.settings.text }}</div>
+								{% endif %}
+
+								{% if block.settings.button_text == '' and block.settings.button_link != blank %}
+									</a>
+								{% endif %}
+
+								{% if block.settings.button_text != '' %}
+                  {% render 'dynamic-section-button' with id, id: grid_item_id, link: block.settings.button_link, label: block.settings.button_text, style: section.settings.buttons_style, div_classes: 'info-cols--link--wrapper' %}
+								{% endif %}
+
+						{% endcase %}
+					</div>
+
+				{% endfor %}
+			</div>
+
+			{% if section.blocks.size > 1 %}
+				<div class="swiper-pagination" style="display:block;"></div>
+			{% endif %}
+
+			{% if section.blocks.size == 0 %}
+				<div class="placeholder-noblocks">
+					{{ 'general.onboarding.no_content' | t }}
+				</div>
+			{% endif %}
+
+		</div>
+	</div>
+</info-columns>
+
+{% schema %}
+{
+  "name": "t:sections.template--product--info-columns.name",
+  "class": "product-section--info-columns",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:all.section_heading"
+    },
+    {
+      "type": "text",
+      "id": "class",
+      "label": "Class"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:all.Heading",
+      "default": "Info columns"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:all.Description",
+      "default": "<p>Emphasise your messaging</p>"
+    },
+    {
+      "type": "header",
+      "content": "Section Buttons"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section_buttons",
+      "label": "Show section buttons",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "button_1_text",
+      "label": "Button 1 text"
+    },
+    {
+      "type": "url",
+      "id": "button_1_link",
+      "label": "Button 1 link"
+    },
+    {
+      "type": "select",
+      "id": "button_1_style",
+      "label": "Button 1 style",
+      "default": "underlined",
+      "options": [
+        {
+          "value": "filled",
+          "label": "Filled"
+        },
+        {
+          "value": "outlined",
+          "label": "Outlined"
+        },
+        {
+          "value": "underlined",
+          "label": "Underlined"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "override_button_1_colors",
+      "label": "Override Button 1 colors",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "button_1_background_color",
+      "label": "Button 1 background color",
+      "default": "#E68819"
+    },
+    {
+      "type": "color",
+      "id": "button_1_text_color",
+      "label": "Button 1 text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "button_2_text",
+      "label": "Button 2 text"
+    }, 
+    {
+      "type": "url",
+      "id": "button_2_link",
+      "label": "Button 2 link"
+    },
+    {
+      "type": "select",
+      "id": "button_2_style",
+      "label": "Button 2 style",
+      "default": "underlined",
+      "options": [
+        {
+          "value": "filled",
+          "label": "Filled"
+        },
+        {
+          "value": "outlined",
+          "label": "Outlined"
+        },
+        {
+          "value": "underlined",
+          "label": "Underlined"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "override_button_2_colors",
+      "label": "Override Button 2 colors",
+      "default": false
+    }, 
+    {
+      "type": "color",
+      "id": "button_2_background_color",
+      "label": "Button 2 background color",
+      "default": "#E68819"
+    },
+    {
+      "type": "color",
+      "id": "button_2_text_color",
+      "label": "Button 2 text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Sort Dropdown"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sort_dropdown",
+      "label": "Show sort dropdown",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "sort_label_text",
+      "label": "Sort label text",
+      "default": "Sort by"
+    },
+    {
+      "type": "text",
+      "id": "sort_placeholder_text",
+      "label": "Sort placeholder text",
+      "default": "Sort by"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.template--product--info-columns.settings.image_or_video.label"
+    },
+    {
+      "type": "range",
+      "id": "maximum_width",
+      "min": 50,
+      "max": 500,
+      "step": 5,
+      "unit": "px",
+      "label": "t:sections.template--product--info-columns.settings.image_or_video.maximum_width",
+      "default": 500
+    },
+    {
+      "type": "checkbox",
+      "id": "override_border_radius",
+      "label": "t:all.override_border_radius",
+      "info": "t:all.override_border_radius_info",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:all.Buttons"
+    },
+    {
+      "type": "select",
+      "id": "buttons_style",
+      "label": "t:all.button_style",
+      "default": "underlined",
+      "options": [ 
+        {
+          "value": "filled",
+          "label": "t:all.Filled"
+        }, 
+        {
+          "value": "outlined",
+          "label": "t:all.Outlined"
+        },
+        {
+          "value": "underlined",
+          "label": "t:all.underlined"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "override_button_colors",
+      "label": "t:all.Button_color_override",
+      "default": false,
+      "info": "t:all.Button_color_override_info"
+    },
+    {
+      "type": "color",
+      "id": "button_background_color",
+      "label": "t:all.Primary_color",
+      "default": "#E68819"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "t:all.Secondary_color",
+      "default": "#ffffff",
+      "info": "t:all.Secondary_button_color_info"
+    },
+    {
+      "type": "header",
+      "content": "t:all.Desktop"
+    },
+    {
+      "type": "radio",
+      "id": "hover_navigation_desktop",
+      "label": "t:sections.template--product--info-columns.settings.slider_navigation_style.label",
+      "options": [
+        {
+          "value": "left-and-right",
+          "label": "t:settings_schema.Product_card.settings.hover_navigation_desktop.options.left_and_right"
+        },
+        {
+          "value": "right",
+          "label": "t:settings_schema.Product_card.settings.hover_navigation_desktop.options.right"
+        },
+        {
+          "value": "above",
+          "label": "t:settings_schema.Product_card.settings.hover_navigation_desktop.options.above"
+        },
+        {
+          "value": "none",
+          "label": "t:settings_schema.Product_card.settings.hover_navigation_desktop.options.none"
+        }
+      ],
+      "default": "left-and-right"
+    },
+    {
+      "type": "range",
+      "id": "columns_per_row",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "label": "t:sections.template--product--info-columns.settings.columns_per_row.label",
+      "default": 3
+    },
+    {
+      "type": "radio",
+      "id": "vertical_alignment",
+      "label": "t:all.Content_position",
+      "options": [
+        {
+          "value": "top",
+          "label": "t:all.Top"
+        },
+        {
+          "value": "center",
+          "label": "t:all.Center"
+        },
+        {
+          "value": "bottom",
+          "label": "t:all.Bottom"
+        }
+      ],
+      "default": "top"
+    },
+    {
+      "type": "radio",
+      "id": "text_alignment",
+      "label": "t:all.Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:all.Left"
+        },
+        {
+          "value": "center",
+          "label": "t:all.Center"
+        },
+        {
+          "value": "right",
+          "label": "t:all.Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "t:all.Mobile"
+    },
+    {
+      "type": "radio",
+      "id": "text_alignment_mobile",
+      "label": "t:all.Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:all.Left"
+        },
+        {
+          "value": "center",
+          "label": "t:all.Center"
+        },
+        {
+          "value": "right",
+          "label": "t:all.Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "t:all.Layout"
+    },
+    {
+      "type": "radio",
+      "id": "section_direction",
+      "label": "Section Direction",
+      "options": [
+        {
+          "value": "vertical",
+          "label": "Vertical"
+        },
+        {
+          "value": "horizontal",
+          "label": "Horizontal"
+        } 
+      ],
+      "default": "vertical"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:all.Width",
+      "default": "full",
+      "options": [
+        {
+          "value": "content",
+          "label": "t:all.Content_width"
+        },
+        {
+          "value": "full",
+          "label": "t:all.Full_width"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "t:all.Spacing_top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "t:all.px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "t:all.Spacing_bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "t:all.px",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "t:all.Color"
+    },
+    {
+      "type": "select",
+      "id": "colors",
+      "label": "t:all.Color_scheme",
+      "default": "white",
+      "options": [
+        {
+          "value": "white",
+          "label": "t:all.Default"
+        },
+        {
+          "value": "light",
+          "label": "t:all.First"
+        },
+        {
+          "value": "accent",
+          "label": "t:all.Second"
+        },
+        {
+          "value": "dark",
+          "label": "t:all.Third"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image_and_text",
+      "name": "t:sections.template--product--info-columns.blocks.image_and_text.name",
+      "settings": [
+        {
+          "type": "header",
+          "content": "t:all.Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:all.Image",
+          "info": "t:all.1600_x_1600px_recommended"
+        },
+        {
+          "type": "select",
+          "id": "grid_image_size",
+          "label": "t:all.Shape",
+          "default": "square",
+          "options": [
+            {
+              "value": "natural",
+              "label": "t:all.Original"
+            },
+            {
+              "value": "circle",
+              "label": "t:all.Circle"
+            },
+            {
+              "value": "square",
+              "label": "t:all.Square"
+            },
+            {
+              "value": "tall",
+              "label": "t:all.Tall"
+            },
+            {
+              "value": "wide",
+              "label": "t:all.Wide"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "t:all.Text"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:all.Heading",
+          "default": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:all.Text",
+          "default": "<p>Use text paired with images to create a captivating brand story, explain details of your products, or highlight store promotions.</p>"
+        },
+        {
+          "type": "header",
+          "content": "t:all.Button"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:all.Link"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "t:all.Button_label",
+          "info": "t:all.Required_to_show_the_button",
+          "default": "Learn more"
+        }
+      ]
+    },
+    {
+      "type": "video_and_text",
+      "name": "t:sections.template--product--info-columns.blocks.video_and_text.name",
+      "settings": [
+        {
+          "type": "header",
+          "content": "t:all.Shopify_hosted_video"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "t:all.Video"
+        },
+        {
+          "type": "header",
+          "content": "t:all.Or_embed_video_from_URL"
+        },
+        {
+          "type": "paragraph",
+          "content": "t:all.Embedded_video_info"
+        },
+        {
+          "id": "video_url",
+          "type": "video_url",
+          "label": "t:all.Video_URL",
+          "info": "t:all.Accepts_YouTube_and_Vimeo__Learn_morehttps___support_eightthemes_com_hc_en_us_articles_360020109497_Product_Mediaheading_2",
+          "accept": [
+            "youtube",
+            "vimeo"
+          ]
+        },
+        {
+          "type": "text",
+          "id": "video_alt_text",
+          "label": "t:all.Video_alt_text",
+          "info": "t:all.Video_alt_text_info"
+        },
+        {
+          "type": "select",
+          "id": "grid_video_size",
+          "label": "t:all.Shape",
+          "default": "square",
+          "options": [
+            {
+              "value": "original",
+              "label": "t:all.Original"
+            },
+            {
+              "value": "circle",
+              "label": "t:all.Circle"
+            },
+            {
+              "value": "square",
+              "label": "t:all.Square"
+            },
+            {
+              "value": "tall",
+              "label": "t:all.Tall"
+            },
+            {
+              "value": "wide",
+              "label": "t:all.Wide"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "t:all.Text"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:all.Heading",
+          "default": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:all.Text",
+          "default": "<p>Use text paired with images to create a captivating brand story, explain details of your products, or highlight store promotions.</p>"
+        },
+        {
+          "type": "header",
+          "content": "t:all.Button"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:all.Link"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "t:all.Button_label",
+          "info": "t:all.Required_to_show_the_button",
+          "default": "Learn more"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "t:all.Text",
+      "settings": [
+        {
+          "type": "header",
+          "content": "t:all.Text"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:all.Heading",
+          "default": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:all.Text",
+          "default": "<p>Use text paired with images to create a captivating brand story, explain details of your products, or highlight store promotions.</p>"
+        },
+        {
+          "type": "header",
+          "content": "t:all.Button"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:all.Link"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "t:all.Button_label",
+          "info": "t:all.Required_to_show_the_button",
+          "default": "Learn more"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.template--product--info-columns.presets.name",
+      "blocks": [
+        {
+          "type": "image_and_text"
+        },
+        {
+          "type": "image_and_text"
+        },
+        {
+          "type": "image_and_text"
+        },
+        {
+          "type": "image_and_text"
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "custom.overlay"
+    ]
+  }
+}
+{% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: |-
+    {% render 'button-color-overrides' with
+        id: grid_item_id,
+        style: section.settings.buttons_style,
+        text_color: section.settings.button_text_color,
+        background_color: section.settings.button_background_color
+      %}
+  to: "{% render 'button-color-overrides' with id, id: grid_item_id, style: section.settings.buttons_style,
+    text_color: section.settings.button_text_color, background_color: section.settings.button_background_color
+    %}"
+  position: 3280..3490
+- from: "{% render 'dynamic-section-header' with section_title: section.settings.title,
+    section_description: section.settings.description %}"
+  to: "{% render 'dynamic-section-header' with section_title, section_title: section.settings.title,
+    section_description: section.settings.description %}"
+  position: 5028..5174
+- from: |-
+    {% render 'button-color-overrides' with
+                id: button_1_id,
+                style: section.settings.button_1_style,
+                text_color: section.settings.button_1_text_color,
+                background_color: section.settings.button_1_background_color
+              %}
+  to: "{% render 'button-color-overrides' with id, id: button_1_id, style: section.settings.button_1_style,
+    text_color: section.settings.button_1_text_color, background_color: section.settings.button_1_background_color
+    %}"
+  position: 5607..5821
+- from: |-
+    {% render 'dynamic-section-button' with
+              id: button_1_id,
+              link: section.settings.button_1_link,
+              label: section.settings.button_1_text,
+              style: section.settings.button_1_style,
+              div_classes: 'info-cols--section-button'
+            %}
+  to: "{% render 'dynamic-section-button' with id, id: button_1_id, link: section.settings.button_1_link,
+    label: section.settings.button_1_text, style: section.settings.button_1_style,
+    div_classes: 'info-cols--section-button' %}"
+  position: 5850..6071
+- from: |-
+    {% render 'button-color-overrides' with
+                id: button_2_id,
+                style: section.settings.button_2_style,
+                text_color: section.settings.button_2_text_color,
+                background_color: section.settings.button_2_background_color
+              %}
+  to: "{% render 'button-color-overrides' with id, id: button_2_id, style: section.settings.button_2_style,
+    text_color: section.settings.button_2_text_color, background_color: section.settings.button_2_background_color
+    %}"
+  position: 6298..6512
+- from: |-
+    {% render 'dynamic-section-button' with
+              id: button_2_id,
+              link: section.settings.button_2_link,
+              label: section.settings.button_2_text,
+              style: section.settings.button_2_style,
+              div_classes: 'info-cols--section-button'
+            %}
+  to: "{% render 'dynamic-section-button' with id, id: button_2_id, link: section.settings.button_2_link,
+    label: section.settings.button_2_text, style: section.settings.button_2_style,
+    div_classes: 'info-cols--section-button' %}"
+  position: 6541..6762
+- from: |-
+    {% render 'button-color-overrides' with
+              id: navigation_id,
+              style: 'filled',
+              text_color: section.settings.button_text_color,
+              background_color: section.settings.button_background_color
+            %}
+  to: "{% render 'button-color-overrides' with id, id: navigation_id, style: 'filled',
+    text_color: section.settings.button_text_color, background_color: section.settings.button_background_color
+    %}"
+  position: 8777..8966
+- from: |-
+    {% render 'dynamic-section-button' with
+                        id: grid_item_id,
+                        link: block.settings.button_link,
+                        label: block.settings.button_text,
+                        style: section.settings.buttons_style,
+                        div_classes: 'info-cols--link--wrapper'
+                      %}
+  to: "{% render 'dynamic-section-button' with id, id: grid_item_id, link: block.settings.button_link,
+    label: block.settings.button_text, style: section.settings.buttons_style, div_classes:
+    'info-cols--link--wrapper' %}"
+  position: 12320..12532
+- from: |-
+    {% render 'dynamic-section-button' with
+                        id: grid_item_id,
+                        link: block.settings.button_link,
+                        label: block.settings.button_text,
+                        style: section.settings.buttons_style,
+                        div_classes: 'info-cols--link--wrapper'
+                      %}
+  to: "{% render 'dynamic-section-button' with id, id: grid_item_id, link: block.settings.button_link,
+    label: block.settings.button_text, style: section.settings.buttons_style, div_classes:
+    'info-cols--link--wrapper' %}"
+  position: 15883..16095
+- from: |-
+    {% render 'dynamic-section-button' with
+                        id: grid_item_id,
+                        link: block.settings.button_link,
+                        label: block.settings.button_text,
+                        style: section.settings.buttons_style,
+                        div_classes: 'info-cols--link--wrapper'
+                      %}
+  to: "{% render 'dynamic-section-button' with id, id: grid_item_id, link: block.settings.button_link,
+    label: block.settings.button_text, style: section.settings.buttons_style, div_classes:
+    'info-cols--link--wrapper' %}"
+  position: 16799..17011
+{% endcomment %}

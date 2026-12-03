@@ -1,0 +1,130 @@
+{% doc %}
+  @prompt
+    I would like a timer counting down the days until November 2, 2026 at 10:00 AM. I would like a place for a photo as well as a button that says "Be the first to know when it drops." Language around what the item is..
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-drop-countdown-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    margin: 0 auto;
+    background: {{ block.settings.background_color }};
+    color: {{ block.settings.text_color }};
+    padding: 32px;
+    box-sizing: border-box;
+  }
+  .ai-drop-countdown-{{ ai_gen_id }}__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 36px;
+  }
+  .ai-drop-countdown-{{ ai_gen_id }}__image-wrap { position: relative; overflow: hidden; background: #f1efec; }
+  .ai-drop-countdown-{{ ai_gen_id }}__image-wrap img,
+  .ai-drop-countdown-{{ ai_gen_id }}__image-wrap svg { display: block; width: 100%; height: 100%; min-height: 300px; object-fit: cover; }
+  .ai-drop-countdown-{{ ai_gen_id }}__placeholder-note { position: absolute; left: 12px; right: 12px; bottom: 12px; text-align: center; color: #242424; font-size: 13px; }
+  .ai-drop-countdown-{{ ai_gen_id }}__content { text-align: {{ block.settings.alignment }}; }
+  .ai-drop-countdown-{{ ai_gen_id }}__eyebrow { margin: 0 0 10px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+  .ai-drop-countdown-{{ ai_gen_id }}__title { margin: 0 0 14px; font-size: clamp(26px, 4vw, 44px); line-height: 1.12; color: inherit; }
+  .ai-drop-countdown-{{ ai_gen_id }}__description { margin: 0 0 22px; font-size: 16px; line-height: 1.55; }
+  .ai-drop-countdown-{{ ai_gen_id }}__timer { display: flex; justify-content: {% if block.settings.alignment == 'center' %}center{% elsif block.settings.alignment == 'right' %}flex-end{% else %}flex-start{% endif %}; gap: 12px; margin: 0 0 24px; }
+  .ai-drop-countdown-{{ ai_gen_id }}__unit { min-width: 68px; padding: 12px 10px; border: 1px solid {{ block.settings.text_color }}; text-align: center; }
+  .ai-drop-countdown-{{ ai_gen_id }}__number { display: block; font-size: 27px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .ai-drop-countdown-{{ ai_gen_id }}__label { display: block; margin-top: 5px; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+  .ai-drop-countdown-{{ ai_gen_id }}__button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 22px; background: {{ block.settings.button_background }}; color: {{ block.settings.button_text }}; border: 1px solid {{ block.settings.button_background }}; text-decoration: none; font-size: 14px; line-height: 1.3; }
+  .ai-drop-countdown-{{ ai_gen_id }}__button:hover { background: {{ block.settings.button_hover_background }}; border-color: {{ block.settings.button_hover_background }}; color: {{ block.settings.button_text }}; }
+  .ai-drop-countdown-{{ ai_gen_id }}__button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .ai-drop-countdown-{{ ai_gen_id }}__ended { margin: 0 0 24px; font-weight: 600; }
+  @media screen and (max-width: 749px) {
+    .ai-drop-countdown-{{ ai_gen_id }} { padding: 22px 16px; }
+    .ai-drop-countdown-{{ ai_gen_id }}__layout { grid-template-columns: 1fr; gap: 24px; }
+    .ai-drop-countdown-{{ ai_gen_id }}__image-wrap img, .ai-drop-countdown-{{ ai_gen_id }}__image-wrap svg { min-height: 230px; max-height: 420px; }
+    .ai-drop-countdown-{{ ai_gen_id }}__unit { min-width: 56px; padding: 10px 7px; }
+    .ai-drop-countdown-{{ ai_gen_id }}__number { font-size: 23px; }
+  }
+{% endstyle %}
+
+<drop-countdown-{{ ai_gen_id }} class="ai-drop-countdown-{{ ai_gen_id }}" data-deadline="2026-11-02T10:00:00-06:00" {{ block.shopify_attributes }}>
+  <div class="ai-drop-countdown-{{ ai_gen_id }}__layout">
+    <div class="ai-drop-countdown-{{ ai_gen_id }}__image-wrap">
+      {% if block.settings.image %}
+        <img src="{{ block.settings.image | image_url: width: 1200 }}" alt="{{ block.settings.image.alt | default: block.settings.title | escape }}" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">
+      {% else %}
+        {{ 'image' | placeholder_svg_tag }}
+        <div class="ai-drop-countdown-{{ ai_gen_id }}__placeholder-note">Add a product or campaign photo in the block settings.</div>
+      {% endif %}
+    </div>
+    <div class="ai-drop-countdown-{{ ai_gen_id }}__content">
+      {% if block.settings.eyebrow != blank %}<p class="ai-drop-countdown-{{ ai_gen_id }}__eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+      <h2 class="ai-drop-countdown-{{ ai_gen_id }}__title">{{ block.settings.title | escape }}</h2>
+      <div class="ai-drop-countdown-{{ ai_gen_id }}__description">{{ block.settings.description }}</div>
+      <div class="ai-drop-countdown-{{ ai_gen_id }}__timer" role="timer" aria-label="Time remaining until launch">
+        <div class="ai-drop-countdown-{{ ai_gen_id }}__unit"><span class="ai-drop-countdown-{{ ai_gen_id }}__number" data-days>00</span><span class="ai-drop-countdown-{{ ai_gen_id }}__label">Days</span></div>
+        <div class="ai-drop-countdown-{{ ai_gen_id }}__unit"><span class="ai-drop-countdown-{{ ai_gen_id }}__number" data-hours>00</span><span class="ai-drop-countdown-{{ ai_gen_id }}__label">Hours</span></div>
+        <div class="ai-drop-countdown-{{ ai_gen_id }}__unit"><span class="ai-drop-countdown-{{ ai_gen_id }}__number" data-minutes>00</span><span class="ai-drop-countdown-{{ ai_gen_id }}__label">Minutes</span></div>
+        <div class="ai-drop-countdown-{{ ai_gen_id }}__unit"><span class="ai-drop-countdown-{{ ai_gen_id }}__number" data-seconds>00</span><span class="ai-drop-countdown-{{ ai_gen_id }}__label">Seconds</span></div>
+      </div>
+      <p class="ai-drop-countdown-{{ ai_gen_id }}__ended" data-ended hidden>{{ block.settings.ended_text | escape }}</p>
+      {% if block.settings.button_link != blank %}<a class="ai-drop-countdown-{{ ai_gen_id }}__button" href="{{ block.settings.button_link }}">{{ block.settings.button_label | escape }}</a>{% endif %}
+    </div>
+  </div>
+</drop-countdown-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    const tagName = 'drop-countdown-{{ ai_gen_id }}';
+    if (customElements.get(tagName)) return;
+    class DropCountdown extends HTMLElement {
+      connectedCallback() {
+        this.deadline = new Date(this.dataset.deadline).getTime();
+        this.updateTimer();
+        this.interval = window.setInterval(() => this.updateTimer(), 1000);
+      }
+      disconnectedCallback() { window.clearInterval(this.interval); }
+      updateTimer() {
+        const remaining = Math.max(0, this.deadline - Date.now());
+        const days = Math.floor(remaining / 86400000);
+        const hours = Math.floor((remaining % 86400000) / 3600000);
+        const minutes = Math.floor((remaining % 3600000) / 60000);
+        const seconds = Math.floor((remaining % 60000) / 1000);
+        this.querySelector('[data-days]').textContent = String(days).padStart(2, '0');
+        this.querySelector('[data-hours]').textContent = String(hours).padStart(2, '0');
+        this.querySelector('[data-minutes]').textContent = String(minutes).padStart(2, '0');
+        this.querySelector('[data-seconds]').textContent = String(seconds).padStart(2, '0');
+        if (remaining === 0) {
+          this.querySelector('[data-ended]').hidden = false;
+          this.querySelector('[role="timer"]').hidden = true;
+          window.clearInterval(this.interval);
+        }
+      }
+    }
+    customElements.define(tagName, DropCountdown);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Product drop countdown",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "range", "id": "desktop_width_percent", "label": "Desktop width", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 100 },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Coming soon" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "A new signature style is almost here" },
+    { "type": "richtext", "id": "description", "label": "Description", "default": "<p>Meet your next everyday favorite: thoughtfully designed jewelry with a distinctive silhouette. Be among the first to discover the new arrival when it launches.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Be the first to know when it drops" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "ended_text", "label": "After countdown", "default": "The new style is here." },
+    { "type": "select", "id": "alignment", "label": "Text alignment", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "left" },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#FCF9F6" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#1C1C1C" },
+    { "type": "color", "id": "button_background", "label": "Button background", "default": "#1C1C1C" },
+    { "type": "color", "id": "button_text", "label": "Button text", "default": "#FFFFFF" },
+    { "type": "color", "id": "button_hover_background", "label": "Button hover background", "default": "#35382E" }
+  ],
+  "presets": [{ "name": "Product drop countdown" }],
+  "tag": null,
+  "class": "product-drop-countdown"
+}
+{% endschema %}

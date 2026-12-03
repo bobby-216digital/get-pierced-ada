@@ -1,0 +1,308 @@
+<div class="faq-tabs-section">
+  <div class="faq-tabs-title wrapper-spacing--h wrapper-spacing--v--template">
+
+    <div class="section-title--wrapper">
+      <h2 class="section-title">{{ section.settings.heading }}<em>.</em></h2>
+      {% if section.settings.subheading != blank %}
+        <div class="section-description subdued-text">
+          <p>{{ section.settings.subheading }}</p>
+        </div>
+      {% endif %}
+    </div>
+    <ul class="faq-tab-list">
+      {% for block in section.blocks %}
+        <li class="faq-tab{% if forloop.first %} active{% endif %}" data-tab="tab-{{ block.id }}">
+          {{ block.settings.tab_title }}
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="wrapper-spacing--h">
+
+
+    <!-- Tab Content -->
+    <div class="faq-tab-content">
+      {% for block in section.blocks %}
+        <div class="faq-content-item{% if forloop.first %} active{% endif %}" id="tab-{{ block.id }}">
+          {% assign content = block.settings.faq_richtext %}
+          
+          {% comment %}
+            Split content by <h4> tags (each question starts with <h4>)
+          {% endcomment %}
+          {% assign parts = content | split: '<h4>' %}
+          
+          {% for part in parts %}
+            {% if part contains '</h4>' %}
+              {% assign question = part | split: '</h4>' | first %}
+              {% assign answer = part | split: '</h4>' | last %}
+              {% assign answer_text = answer | remove_first: '<p>' | remove: '</p>' %}
+              
+              <div class="faq-accordion-item">
+                <button class="accordion-question">
+                  {{ question }}
+                  <span class="icon-chevron"><svg width="18" height="11" viewBox="0 0 18 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16.498 0.957031C16.6323 0.954671 16.7661 0.979987 16.8906 1.03027C17.0149 1.08057 17.1278 1.15519 17.2227 1.25C17.3175 1.34481 17.3921 1.45774 17.4424 1.58203C17.4927 1.70653 17.518 1.84036 17.5156 1.97461C17.5133 2.10887 17.4834 2.24159 17.4287 2.36426C17.3753 2.48405 17.2982 2.5914 17.2031 2.68164L9.7041 10.1826H9.70312C9.51568 10.3697 9.26191 10.4746 8.99707 10.4746C8.76513 10.4746 8.54119 10.3947 8.36328 10.249L8.29004 10.1826L0.78418 2.67676L0.966797 2.50586L0.78418 2.67578C0.607614 2.48623 0.511055 2.23557 0.515625 1.97656C0.520257 1.71758 0.625433 1.47027 0.808594 1.28711C0.991796 1.10399 1.23905 0.99871 1.49805 0.994141C1.75704 0.989589 2.00773 1.08614 2.19727 1.2627L2.2041 1.26855L8.99707 8.06152L15.79 1.26855C15.8803 1.17345 15.9886 1.09737 16.1084 1.04395C16.2311 0.989289 16.3638 0.9594 16.498 0.957031Z" fill="currentColor" stroke="currentColor" stroke-width="0.5"/></svg></span>
+                </button>
+                <div class="accordion-answer">
+                  <p>{{ answer_text }}</p>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<style>
+.faq-tabs-title {
+  background-color: var(--clr_light_banner_bg)
+}
+.faq-tabs-title .section-title--wrapper {
+	align-items: center;
+  text-align: center;
+  margin-block-end: 40px;
+}
+.faq-tab-list {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 0;
+  list-style: none;
+  max-width: 900px;
+  margin-inline: auto;
+  margin-bottom: 0;
+  flex-wrap: wrap;
+}
+.faq-tab {
+  padding: 13px 24px;
+  border: 1px solid #D4D4D4;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 0;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--clr_text);
+}
+.faq-tab:hover {
+  border-color: var(--color-scheme-dark-text);
+}
+.faq-tab.active {
+  background-color: var(--color-scheme-dark-text);
+  color: var(--color-primary-background);
+  border-color: var(--color-scheme-dark-text);
+}
+.faq-content-item {
+  display: none;
+}
+.faq-content-item.active {
+  display: block;
+}
+.faq-tab-content {
+  max-width: 900px;
+  margin-inline: auto;
+  padding-block-start: var(--section_v_padding);
+}
+.faq-accordion-item {
+  border-bottom: 1px solid var(--header-border-color);
+  padding-block: 26px 27px;
+}
+.faq-accordion-item:first-child {
+  padding-block-start: 0;
+}
+.faq-accordion-item:last-child {
+  padding-block-end: 0;
+  border-bottom: none;
+}
+.accordion-question {
+  font-size: 20px;
+  font-weight: 500;
+  cursor: pointer;
+  position: relative;
+  padding-right: 40px;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  line-height: 1.3;
+  display: block;
+}
+.accordion-question .icon-chevron {
+	position: absolute;
+	right: 0;
+	top: 8px;
+	line-height: 0;
+}
+.accordion-question .icon-chevron svg {
+	max-width: 18px;
+  transition: var(--transition);
+}
+.accordion-question.active .icon-chevron svg {
+  transform: rotate(-180deg);
+}
+.accordion-answer {
+	max-height: 0;
+	overflow: hidden;
+	transition: max-height 0.3s ease, padding 0.3s ease;
+	color: var(--clr_text);
+	line-height: 1.3;
+}
+.accordion-answer p:first-child {
+  padding-top: 20px;
+}
+.accordion-answer p:last-child {
+  margin-bottom: 0;
+}
+.accordion-answer a {
+	color: var(--clr_primary);
+	font-weight: 500;
+	display: inline;
+	text-decoration: none;
+	position: relative;
+	background: linear-gradient(to top,var(--link-border-color) 0,var(--link-border-color) 0),linear-gradient(to top,currentColor 0,currentColor 0);
+	background-size: 100% 2px,0 2px;
+	background-position: 100% 100%,0 100%;
+	background-repeat: no-repeat;
+	transition-property: background-size;
+	transition-timing-function: ease;
+	transition-duration: .25s;
+	--link-border-color: color-mix(in srgb, var(--clr_primary), transparent 50%);
+}
+.accordion-answer a:hover {
+	background-size: 0 2px,100% 2px;
+}
+@media only screen and (width < 992px) {
+  .faq-tab-list {
+    gap: 10px;
+  }
+  .faq-tab {
+    padding: 10px 16px;
+    font-size: 15px;
+  }
+}
+@media only screen and (width < 768px) {
+  .faq-tabs-title .section-title--wrapper {
+    margin-block-end: 24px;
+  }
+  .faq-tab-list {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: calc(var(--page_padding) * -1);
+    padding-inline: var(--page_padding);
+    scrollbar-width: none;
+  }
+  .faq-tab-list::-webkit-scrollbar {
+    display:none
+  }
+  .faq-tab {
+    min-width: max-content;
+  }
+  .faq-accordion-item {
+    padding-block: 19px;
+  }
+  .accordion-question {
+    font-size: 16px;
+    padding-right: 32px;
+  }
+  .accordion-answer p:first-child {
+    padding-top: 16px;
+  }
+  .accordion-question .icon-chevron svg {
+  	max-width: 14px;
+  }
+  .accordion-question .icon-chevron {
+    top: 5px;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const tabs = document.querySelectorAll('.faq-tab');
+  const contents = document.querySelectorAll('.faq-content-item');
+
+  // Tabs functionality
+  tabs.forEach(tab => {
+    tab.addEventListener('click', function() {
+      const target = this.getAttribute('data-tab');
+      tabs.forEach(t => t.classList.remove('active'));
+      contents.forEach(c => c.classList.remove('active'));
+
+      this.classList.add('active');
+      document.getElementById(target).classList.add('active');
+    });
+  });
+
+  // Accordion functionality
+  document.addEventListener('click', function(e) {
+    if (e.target.closest('.accordion-question')) {
+      const btn = e.target.closest('.accordion-question');
+      const answer = btn.nextElementSibling;
+
+      if (btn.classList.contains('active')) {
+        btn.classList.remove('active');
+        answer.style.maxHeight = null;
+        answer.classList.remove('open');
+      } else {
+        btn.closest('.faq-content-item').querySelectorAll('.accordion-question').forEach(q => {
+          q.classList.remove('active');
+          q.nextElementSibling.style.maxHeight = null;
+          q.nextElementSibling.classList.remove('open');
+        });
+        btn.classList.add('active');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+        answer.classList.add('open');
+      }
+    }
+  });
+});
+</script>
+{% schema %}
+{
+  "name": "Tabbed FAQ with Accordion",
+  "class": "tabbed-faq-with-acord",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "FREQUENTLY ASKED QUESTIONS."
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "You'll find the answers to the questions we get most in the drop-downs below."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "FAQ Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_title",
+          "label": "Tab Title",
+          "default": "General Questions"
+        },
+        {
+          "type": "richtext",
+          "id": "faq_richtext",
+          "label": "FAQ Content (use heading for question, paragraph for answer)",
+          "default": "<h4>What is your return policy?</h4><p>You can return products within 30 days of purchase.</p><h4>Do you offer international shipping?</h4><p>Yes, we ship worldwide.</p>"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "Tabbed FAQ",
+      "category": "Text"
+    }
+  ]
+}
+{% endschema %}

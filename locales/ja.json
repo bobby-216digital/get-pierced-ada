@@ -1,0 +1,651 @@
+{
+  "general": {
+    "404": {
+      "title": "404 ページが見つかりません",
+      "subtext_html": "リクエストしたページは存在しません。"
+    },
+    "meta": {
+      "tags": "「{{ tags }}」でタグ付け",
+      "page": "ページ {{ page }}"
+    },
+    "forms": {
+      "required_input_error": "このフィールドに入力してください。",
+      "required_input_error_with_label": "「{{ label }}」フィールドに入力してください。",
+      "required_upload_error": "ファイルをアップロードしてください。",
+      "required_upload_error_with_label": "「{{ label }}」フィールドのファイルをアップロードしてください。",
+      "required_checkbox_error": "続行する場合はこのボックスをチェックしてください。",
+      "required_checkbox_error_with_label": "続行する場合は、「{{ label }}」ボックスにチェックを入れてください。",
+      "required_dropdown_error": "ドロップダウンからオプションを選択してください。",
+      "required_dropdown_error_with_label": "「{{ label }}」ドロップダウンからオプションを選択してください。",
+      "max_filesize_20mb": "最大ファイルサイズ: 20MB。",
+      "max_filesize_error": "このファイルは大きすぎます。ファイルの最大サイズは 20 MB です。",
+      "quantity_max_error": "{{ variant }}の利用可能な在庫はすべてカートに追加されました。",
+      "choose_an_option": "オプションを選択",
+      "form_input": "フォーム入力",
+      "email_must_be_formatted_as_an_email": "電子メールは電子メールとしてフォーマットする必要があります。"
+    },
+    "continue_shopping": "買い物を続ける",
+    "breadcrumbs": {
+      "home": "ホーム",
+      "home_link_title": "フロントページに戻る",
+      "shop": "ショップ"
+    },
+    "newsletter_form": {
+      "newsletter_email": "email@example.com",
+      "submit": "登録",
+      "confirmation": "ご登録ありがとうございます"
+    },
+    "newsletter_form_section": {
+      "header": "メーリングリストに参加",
+      "header_text": "メールアドレス：",
+      "newsletter_text": "メールを入力",
+      "submit": "参加",
+      "thanks": "ご登録ありがとうございます",
+      "newsletter_email": "顧客のメール",
+      "already_subscribed": "メールはすでに登録されています"
+    },
+    "search": {
+      "no_results_html": "「{{ terms }}」の検索結果がありませんでした。",
+      "results_for_html": "「{{ terms }}」の検索結果は以下の通りです：",
+      "title": "検索",
+      "submit": "検索",
+      "products": "商品",
+      "articles": "記事",
+      "suggestions": "提案",
+      "pages": "ページ",
+      "collections": "コレクション",
+      "results": "結果",
+      "view_all": "すべての結果を表示",
+      "clear": "クリア",
+      "no_results": "結果が見つかりませんでした。別のクエリでもう一度お試しください。",
+      "other": "他の",
+      "read_more": "続きを読む"
+    },
+    "social": {
+      "share_the_love": "愛を共有"
+    },
+    "onboarding": {
+      "modal_title": "もう少し...",
+      "no_products_html": "ホームページのコレクションに商品がありません。このプレースホルダーは、<a href=\"/admin/collections?tutorial=Frontpage\">このコレクションに商品を追加</a>するまで表示されます。",
+      "add_product": "商品を追加",
+      "product_title": "商品のタイトル",
+      "product_description": "この領域は商品の詳細を説明するために使用されます。製品の外観、質感、スタイルについての情報、色、使用された材料、サイズ、製造地などをお客様に伝えてください。",
+      "no_collections_html": "表示するコレクションはありません。<a href=\"/admin/custom_collections\">コレクションを追加</a>して、デフォルトのホームページに合わせましょう。",
+      "add_collection": "コレクションを追加",
+      "collection_title": "コレクションのタイトル",
+      "blog_title": "投稿のタイトル",
+      "blog_post": "ブログ投稿",
+      "featured_blog_posts": "注目のブログ投稿",
+      "blog_excerpt": "ブログは、新製品の発売、ヒント、または顧客と共有したいその他のニュースについて話すために使用できます。Shopify の e コマース ブログをチェックして、独自のストアとブログのインスピレーションとアドバイスを得ることができます。",
+      "blog_excerpt_alt": "注目のブログ コンテンツを紹介して、新製品の発売、ヒント、その他のニュースを顧客と共有します。",
+      "blog_tag_1": "ヒント",
+      "blog_tag_2": "ニュース",
+      "blog_author": "著者",
+      "no_content": "このセクションには現在コンテンツが含まれていません。サイドバーを使用してこのセクションにコンテンツを追加してください。"
+    },
+    "verification_popup": {
+      "return_text": "戻る"
+    },
+    "video_popup": {
+      "replay": "リプレイ"
+    },
+    "localization": {
+      "country_label": "国／地域",
+      "language_label": "言語",
+      "update_language": "言語を更新",
+      "update_country": "国／地域を更新"
+    },
+    "accessibility": {
+      "skip_to_content": "コンテンツにスキップ",
+      "back_to_top": {
+        "scroll_to_top": "ページの先頭にスクロール"
+      },
+      "3d_model": {
+        "load_3d_model": "3Dモデルを読み込む"
+      },
+      "play_icon": {
+        "play_media": "メディアを再生"
+      },
+      "quantity": {
+        "increase_quantity": "数量を増やす",
+        "decrease_quantity": "数量を減らす"
+      },
+      "social_media": {
+        "facebook": "Facebook",
+        "x": "X",
+        "instagram": "Instagram",
+        "tumblr": "Tumblr",
+        "pinterest": "Pinterest",
+        "youtube": "YouTube",
+        "vimeo": "Vimeo",
+        "flickr": "Flickr",
+        "snapchat": "Snapchat",
+        "houzz": "Houzz",
+        "linkedin": "LinkedIn",
+        "tiktok": "TikTok"
+      },
+      "dismiss": {
+        "close": "閉じる"
+      },
+      "contact_form": {
+        "submit": "送信"
+      },
+      "pagination": {
+        "page": "{{ page }} ページに移動",
+        "previous": "前のページへ戻る",
+        "next": "次のページへ"
+      },
+      "navigation": {
+        "go_to_item": "アイテム{{ number }}へ移動"
+      },
+      "video_popup": {
+        "name": "ビデオポップアップ",
+        "play_video": "ビデオを再生: {{ video }}",
+        "replay": "ビデオを再生"
+      },
+      "remove_filter": "フィルターを削除 {{ filter }}",
+      "clear_all_filters": "すべてのフィルターをクリア",
+      "copy": "コピー"
+    },
+    "time": {
+      "days": "日",
+      "hours": "時間",
+      "minutes": "分",
+      "seconds": "秒"
+    },
+    "numbers": {
+      "number_1": "一",
+      "number_2": "二",
+      "number_3": "三",
+      "number_4": "四",
+      "number_5": "五",
+      "number_6": "六",
+      "number_7": "七",
+      "number_8": "八",
+      "number_9": "九",
+      "number_10": "十",
+      "number_11": "十一",
+      "number_12": "十二"
+    }
+  },
+  "blogs": {
+    "article": {
+      "author_on_date_html": "投稿者：{{ author }}（{{ date }}）",
+      "older_post": "過去の投稿",
+      "newer_post": "新しい投稿",
+      "tags": "タグ",
+      "all": "全て",
+      "comment_meta_html": "{{ author }}（{{ date }}）",
+      "read_more": "続きを読む"
+    },
+    "comments": {
+      "title": "コメントを残す",
+      "name": "名前",
+      "email": "メール",
+      "message": "メッセージ",
+      "post": "コメントを投稿",
+      "moderated": "コメントは公開前に承認される必要があります",
+      "success_moderated": "コメントは正常に投稿されました。ブログはモデレートされているため、しばらくしてから公開されます。",
+      "success": "コメントが正常に投稿されました！ありがとうございます！",
+      "with_count": {
+        "one": "{{ count }} 件のコメント",
+        "other": "{{ count }} 件のコメント"
+      }
+    },
+    "sidebar": {
+      "recent_articles": "最新の記事",
+      "popular_articles": "人気記事",
+      "categories": "カテゴリー"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "ショッピングカート",
+      "remove": "削除",
+      "note": "注文メモ",
+      "add_note": "注文メモを追加",
+      "edit_note": "注文メモを編集",
+      "save_note": "注文メモを保存",
+      "add_gift_note": "ギフトメッセージを追加",
+      "edit_gift_note": "ギフトメッセージを編集",
+      "save_gift_note": "ギフトメッセージを保存する",
+      "save": "保存",
+      "see_more": "詳細を見る",
+      "subtotal": "小計",
+      "regular_subtotal": "通常の小計",
+      "sale_subtotal": "売上小計",
+      "taxes_and_shipping_at_checkout": "税金および配送料はチェックアウト時に計算されます",
+      "taxes_and_shipping_policy_at_checkout_html": "税金および<a href=\"{{ link }}\">配送料</a>はチェックアウト時に計算されます",
+      "taxes_included_but_shipping_at_checkout": "税金込み、配送料はチェックアウト時に計算されます",
+      "taxes_included_and_shipping_policy_html": "税金込み。 <a href=\"{{ link }}\">配送料</a>はチェックアウト時に計算されます。",
+      "update": "カートを更新",
+      "checkout": "チェックアウト",
+      "empty": "現在、カートは空です。",
+      "close_cart": "カートを閉じる",
+      "view_cart": "カートを見る",
+      "savings_html": "{{ price }} を節約しています",
+      "return_to_shop": "ショップに戻る"
+    },
+    "label": {
+      "product": "商品",
+      "price": "価格",
+      "quantity": "数量",
+      "total": "合計"
+    }
+  },
+  "collections": {
+    "general": {
+      "all_of_collection": "{{ collection }}のすべて",
+      "product_collections": "商品コレクション",
+      "no_matches": "申し訳ありません、このコレクションには商品がありません",
+      "link_title": "{{ title }}コレクションを閲覧",
+      "see_more": "もっと見る",
+      "grid_view": "グリッド表示",
+      "list_view": "リスト表示",
+      "view_all": "すべて表示",
+      "view_all_label": "{{ collection_name }}コレクション内のすべての商品を表示",
+      "items_with_count": {
+        "one": "{{ count }}アイテム",
+        "other": "{{ count }}アイテム"
+      }
+    },
+    "sidebar": {
+      "tags": "タグ"
+    },
+    "sorting": {
+      "title": "並び替え",
+      "featured": "おすすめ",
+      "best_selling": "ベストセラー",
+      "az": "アルファベット順（A-Z）",
+      "za": "アルファベット逆順（Z-A）",
+      "price_ascending": "価格の低い順",
+      "price_descending": "価格の高い順",
+      "date_descending": "新しい順",
+      "date_ascending": "古い順"
+    },
+    "filters": {
+      "title_tags": "フィルター",
+      "all_tags": "すべての商品",
+      "clear_all": "すべてクリア"
+    },
+    "onboarding": {
+      "modal_title": "このページにはストアのすべての商品が表示されます",
+      "no_products_html": "まだ商品がありませんが、追加し始めればコレクションに関係なくここに表示されます。",
+      "add_product": "商品を追加"
+    },
+    "paginate": {
+      "youve_viewed": "表示した商品は{{ x }}件中{{ y }}件です",
+      "loading": "読み込み中...",
+      "load_more": "もっと読み込む"
+    }
+  },
+  "sections": {
+    "collection_template": {
+      "new_color_selected": "新しい色が選択されました",
+      "color_label": "カラー名",
+      "apply": "適用",
+      "clear": "クリア",
+      "clear_all": "すべてクリア",
+      "empty": "商品が見つかりません",
+      "from": "から",
+      "filter_and_sort": "フィルター/並べ替え",
+      "filter_by_label": "フィルター条件",
+      "filter_button": "フィルター",
+      "filters_selected": {
+        "one": "{{ count }}件選択中",
+        "other": "{{ count }}件選択中"
+      },
+      "max_price": "最高価格は{{ price }}です",
+      "product_count": {
+        "one": "商品{{ count }}件中{{ product_count }}件表示",
+        "other": "商品{{ count }}件中{{ product_count }}件表示"
+      },
+      "reset": "リセット",
+      "sort_button": "ソート",
+      "sort_by_label": "ソート順",
+      "title": "コレクション",
+      "to": "から",
+      "use_fewer_filters_html": "フィルターを減らすか、<a class=\"{{ class }}\" href=\"{{ link }}\">すべてクリア</a>"
+    },
+    "events_calendar": {
+      "tbc_text": "未定"
+    },
+    "map": {
+      "address_error": "住所を調べる際にエラーが発生しました",
+      "address_no_results": "その住所は見つかりませんでした",
+      "address_query_limit_html": "Google APIの使用量の制限を超えました。<a href=\"https://developers.google.com/maps/premium/usage-limits\">プレミアムプラン</a>へのアップグレードをご検討ください。",
+      "auth_error_html": "あなたのGoogle Mapsのアカウント認証で問題が発生しました。"
+    },
+    "shop_the_look": {
+      "view_products": "商品を見る",
+      "product_one": "製品一",
+      "product_two": "製品二",
+      "product_three": "製品三",
+      "product_four": "製品四"
+    }
+  },
+  "contact": {
+    "form": {
+      "name": "名前",
+      "email": "メール",
+      "phone": "電話番号",
+      "message": "メッセージ",
+      "send": "送信",
+      "post_success": "お問い合わせいただきありがとうございます。できるだけ早くご返信させていただきます。"
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "マイアカウント",
+      "details": "アカウントの詳細",
+      "view_addresses": "住所を表示",
+      "return": "アカウント詳細に戻る"
+    },
+    "activate_account": {
+      "title": "アカウントを有効化",
+      "subtext": "アカウントを有効化するためにパスワードを作成してください。",
+      "password": "パスワード",
+      "password_confirm": "パスワードの確認",
+      "submit": "アカウントを有効化",
+      "cancel": "招待を辞退"
+    },
+    "addresses": {
+      "title": "あなたの住所",
+      "default": "デフォルト",
+      "add_new": "新しい住所を追加",
+      "edit_address": "住所を編集",
+      "first_name": "名",
+      "last_name": "姓",
+      "company": "会社",
+      "address1": "住所1",
+      "address2": "住所2",
+      "city": "市町村",
+      "country": "国",
+      "province": "州",
+      "zip": "郵便番号",
+      "phone": "電話",
+      "set_default": "デフォルトの住所に設定",
+      "add": "住所を追加",
+      "update": "住所を更新",
+      "cancel": "キャンセル",
+      "edit": "編集",
+      "delete": "削除"
+    },
+    "login": {
+      "title": "ログイン",
+      "email": "メール",
+      "password": "パスワード",
+      "forgot_password": "パスワードをお忘れですか？",
+      "sign_in": "サインイン",
+      "cancel": "ストアに戻る",
+      "guest_title": "ゲストとして続行",
+      "guest_continue": "続行",
+      "alternate_provider_separator": "または"
+    },
+    "orders": {
+      "title": "注文履歴",
+      "order_number": "注文番号",
+      "date": "日付",
+      "payment_status": "支払い状況",
+      "fulfillment_status": "発送状況",
+      "total": "合計",
+      "none": "まだ注文がありません。"
+    },
+    "order": {
+      "title": "注文 {{ name }}",
+      "date": "{{ date }}に注文",
+      "cancelled": "{{ date }}に注文がキャンセルされました",
+      "cancelled_reason": "理由：{{ reason }}",
+      "billing_address": "請求先住所",
+      "payment_status": "支払い状況",
+      "shipping_address": "発送先住所",
+      "fulfillment_status": "発送状況",
+      "discount": "割引",
+      "shipping": "配送料",
+      "tax": "税金",
+      "product": "商品",
+      "sku": "SKU",
+      "price": "価格",
+      "quantity": "数量",
+      "total": "合計",
+      "fulfilled_at_html": "{{ date }}に発送済み",
+      "subtotal": "小計"
+    },
+    "recover_password": {
+      "title": "パスワードをリセット",
+      "email": "メール",
+      "submit": "送信",
+      "cancel": "キャンセル",
+      "subtext": "パスワードをリセットするためのリンクを含むメールを送信します。",
+      "success": "パスワードを更新するためのリンクを含むメールを送信しました。"
+    },
+    "reset_password": {
+      "title": "アカウントのパスワードをリセット",
+      "subtext": "{{ email }}の新しいパスワードを入力してください",
+      "password": "パスワード",
+      "password_confirm": "パスワードの確認",
+      "submit": "パスワードをリセット"
+    },
+    "register": {
+      "title": "アカウントを作成",
+      "first_name": "名",
+      "last_name": "姓",
+      "email": "メール",
+      "password": "パスワード",
+      "submit": "作成",
+      "cancel": "ストアに戻る"
+    }
+  },
+  "homepage": {
+    "sections": {
+      "frontpage_title": "フロントページコレクション",
+      "featured_title": "注目コレクション",
+      "news_title": "最新ニュース"
+    },
+    "onboarding": {
+      "modal_title": "もう少しで完了...",
+      "no_products_html": "このプレースホルダは、このコレクションに商品を追加するまで表示されます。",
+      "add_product": "商品を追加",
+      "product_title": "商品名",
+      "product_vendor": "ベンダー",
+      "no_collections_html": "ここに表示するコレクションがありません。<a href=\"/admin/custom_collections\">いくつかのコレクションを追加</a>してデフォルトのフロントページに追加してください。",
+      "add_collection": "コレクションを追加",
+      "collection_title": "コレクション名",
+      "no_content": "このセクションには現在コンテンツが含まれていません。サイドバーを使用してコンテンツを追加してください。"
+    }
+  },
+  "layout": {
+    "navigation": {
+      "menu": "ナビゲーション"
+    },
+    "drawers": {
+      "browse": "閲覧",
+      "close_menu": "メニューを閉じる",
+      "close": "閉じる"
+    },
+    "cart": {
+      "title": "カート",
+      "items_count": {
+        "one": "アイテム",
+        "other": "アイテム"
+      }
+    },
+    "customer": {
+      "account": "アカウント",
+      "logged_in_as_html": "{{ first_name }}としてログイン中",
+      "log_out": "ログアウト",
+      "log_in": "ログイン",
+      "create_account": "アカウントを作成"
+    },
+    "header": {
+      "search": "検索",
+      "account": "アカウント",
+      "your_cart": "カート",
+      "offers_drawer": "オファードロワー",
+      "currency": "通貨",
+      "language": "言語",
+      "mega_menu_empty": "このメガ メニューには現在コンテンツがありません。Shopify 管理画面の「オンライン ストア > メニュー」でメガ メニューにコンテンツを追加してください。"
+    }
+  },
+  "products": {
+    "general": {
+      "previous_product_html": "前の商品 &larr;",
+      "next_product_html": "次の商品 &rarr;",
+      "from_text": "出品者",
+      "sale_price": "セール価格",
+      "regular_price": "通常価格",
+      "product_reviews": "商品レビュー",
+      "yes": "はい",
+      "giftwrap_label": "ギフト包装",
+      "giftwrap_note": "ギフトメッセージ",
+      "giftwrap_note_placeholder": "ギフトメッセージをこちらに追加",
+      "from_text_html": "{{ price }} から",
+      "file_upload_html": "アップロードするファイルをドラッグアンドドロップまたは<a aria-label=\"browse\" href=\"#\" onclick=\"event.preventDefault();\">参照します</a>",
+      "file_upload_browse_html": "アップロードするファイルを<a aria-label=\"Browse\" href=\"#\" onclick=\"event.preventDefault();\">参照</a>",
+      "add_product_to_cart": "{{ product }} をカートに追加",
+      "product_added_to_cart": "{{ product }} がカートに追加されました",
+      "preorder_product": "{{ product }} を予約注文する",
+      "view_options_for_product": "{{ product }} のオプションを表示",
+      "view_details": "詳細を表示"
+    },
+    "product": {
+      "sold_out": "売り切れ",
+      "preorder": "予約注文",
+      "on_sale": "セール中",
+      "on_sale_from_html": "{{ price }}からセール中",
+      "sale": "セール",
+      "unavailable": "利用不可",
+      "compare_at": "比較価格",
+      "quantity": "数量",
+      "add_to_cart": "カートに追加",
+      "view_options": "オプションを表示",
+      "added": "追加済み",
+      "add": "追加",
+      "loading": "読み込み中",
+      "choose_option": "オプションを選択",
+      "is_not_available": "は利用できません",
+      "quick_shop": "クイックビュー",
+      "size_guide": "サイズガイド",
+      "tags": "タグ",
+      "category": "カテゴリ",
+      "type": "種類",
+      "include_taxes": "税込み。",
+      "shipping_policy_html": "<a href=\"{{ link }}\">配送</a>はチェックアウト時に計算されます。",
+      "quote": "見積もり",
+      "preorder_today": "今すぐ予約注文",
+      "in_stock": "在庫あり",
+      "low_stock": "在庫が少ない",
+      "out_of_stock": "在庫切れ",
+      "stock_left": "個残り",
+      "out_of_stock_html": "{{ product }} - {{ variant }} が利用可能になった際にメールでお知らせするには<a href=\"#\"><strong>ここ</strong></a>をクリックしてください。",
+      "wrong_email": "有効なメールアドレスを提供してください。",
+      "out_of_stock_success": "ありがとうございます！この商品が利用可能になった際にお知らせいたします。",
+      "read_more_html": "もっと読む",
+      "read_less_html": "もっと少なく読む",
+      "view_in_space": "自分のスペースで表示",
+      "view_in_space_label": "自分のスペースで表示、拡張現実ウィンドウにアイテムを読み込みます",
+      "video_thumbnail_alt": "ギャラリービューアでビデオを読み込んで再生、{{ imageAlt }}",
+      "model_thumbnail_alt": "ギャラリービューアで3Dモデルを読み込む、{{ imageAlt }}",
+      "reviews_rating": "レビュー評価 - {{ value }} / {{ max }} 星",
+      "reviews": "レビュー",
+      "review": "レビュー",
+      "no_reviews": "レビューなし"
+    }
+  },
+  "store_availability": {
+    "general": {
+      "view_store_info": "店舗情報を表示",
+      "check_other_stores": "他の店舗での在庫を確認",
+      "pickup_availability": "ピックアップの可用性",
+      "pick_up_available": "店頭受け取り可能",
+      "pick_up_currently_unavailable": "現在店頭受け取り不可",
+      "pick_up_available_at_html": "{{ location_name }}で店頭受け取り可能",
+      "pick_up_unavailable_at_html": "{{ location_name }}で現在店頭受け取り不可"
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "heading": "ギフトカードはこちらです!",
+      "heading_guest": "{{ customer }} のギフト カードです!",
+      "heading_print": "{{ shop_name }} のギフトカードをお届けします!",
+      "disabled": "無効",
+      "expired": "期限切れ",
+      "expires": "期限切れ",
+      "redeem": "このコードを使用して、チェックアウト時にギフトカードを引き換えてください",
+      "shop_link": "ショッピングを始める",
+      "print": "印刷",
+      "add_to_apple_wallet": "Apple Walletに追加",
+      "balance": "バランス",
+      "copy": "コピー",
+      "placeholder_expiry_date": "12.3.28",
+      "qr_code_text": "または店舗内のQRコード:",
+      "qr_image_alt": "QRコード - スキャンしてギフトカードを引き換えます"
+    },
+    "recipient": {
+      "checkbox": "ギフトとして送る",
+      "email_label": "受取人のメール",
+      "name_label": "受取人の名前（オプション）",
+      "message_label": "メッセージ（オプション）",
+      "max_characters": "最大{{ max }}文字"
+    }
+  },
+  "coming_soon": {
+    "general": {
+      "title": "ログインしてください",
+      "opening_soon": "間もなくオープンします...",
+      "thanks_mailing": "サインアップありがとうございます！",
+      "find_out": "オープン通知を受け取る",
+      "password": "パスワードを入力してストアにアクセス",
+      "enter_password": "パスワードを入力してください",
+      "store_owner": "ストアのオーナーですか？",
+      "store_owner_html": "<a href=\"/admin\">こちらからログイン</a>",
+      "continue": "続行",
+      "powered_by_html": "このストアは<a href=\"http://www.shopify.com\">Shopify</a>によって提供されます"
+    }
+  },
+  "pagefly": {
+    "products": {
+      "product": {
+        "regular_price": "Regular price",
+        "sold_out": "Sold out",
+        "unavailable": "Unavailable",
+        "on_sale": "Sale",
+        "quantity": "Quantity",
+        "add_to_cart": "Add to cart",
+        "back_to_collection": "Back to {{ title }}",
+        "view_details": "View details"
+      }
+    },
+    "article": {
+      "tags": "Tags:",
+      "all_topics": "All topics",
+      "by_author": "by {{ author }}",
+      "posted_in": "Posted in",
+      "read_more": "Read more",
+      "back_to_blog": "Back to {{ title }}"
+    },
+    "comments": {
+      "title": "Leave a comment",
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "post": "Post comment",
+      "moderated": "Please note, comments must be approved before they are published",
+      "success_moderated": "Your comment was posted successfully. We will publish it in a little while, as our blog is moderated.",
+      "success": "Your comment was posted successfully! Thank you!",
+      "comments_with_count": {
+        "one": "{{ count }} comment",
+        "other": "{{ count }} comments"
+      }
+    },
+    "password_page": {
+      "login_form_message": "Enter store using password:",
+      "login_form_password_label": "Password",
+      "login_form_password_placeholder": "Your password",
+      "login_form_submit": "Enter",
+      "signup_form_email_label": "Email",
+      "signup_form_success": "We will send you an email right before we open!",
+      "password_link": "Enter using password"
+    }
+  }
+}

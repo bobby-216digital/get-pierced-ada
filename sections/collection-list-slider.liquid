@@ -1,0 +1,598 @@
+{{ 'section-collection-list.min.css' | asset_url | stylesheet_tag }}
+
+{% unless section.settings.content-position == 'below-image' %}
+    {% assign stretch_img = true %}
+    <style>
+        .section--{{ section.id }} .homepage-collection-grid-inner {
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-template-rows: 1fr;
+        }
+
+        .section--{{ section.id }} .homepage-collection-grid-inner .grid-image,
+        .section--{{ section.id }} .homepage-collection-grid-inner .grid-item-details--hover,
+        .section--{{ section.id }} .homepage-collection-grid-inner .grid-item-details--overlay {
+            grid-column: 1 / 2;
+            grid-row: 1 / 2;
+        }
+
+        .section--{{ section.id }} .homepage-collection-grid-inner .responsive-image-wrapper,
+        .section--{{ section.id }} .homepage-collection-grid-inner .responsive-image-wrapper img {
+            height: 100%;
+        }
+
+        /***********custom css*************/
+       
+      .{{ section.id }}.collection-slide-show .slick-slide {
+             margin-right: 20px; 
+      } 
+      .{{ section.settings.custom_class }} .slider_container_xhg{
+              width:50%;
+      }   
+      .{{ section.settings.custom_class }} .homepage-collections-background{
+            display:flex;
+            align-items:center;
+            gap:3rem;
+      }
+/***********custom css*************/
+    </style>
+{% else %}
+    {% assign stretch_img = false %}
+{% endunless %}
+
+{% if section.settings.remove-spacing and section.settings.section-width == 'full' %}
+    {% assign no-spacing = ' no-spacing' %}
+{% else %}
+    {% assign no-spacing = '' %}
+{% endif %}
+
+{% if section.settings.override_button_colors %}
+  
+  {% render 'button-color-overrides' with id, id: section.id, style: section.settings.buttons_style, text_color: section.settings.button_text_color, background_color: section.settings.button_background_color %}
+{% endif %}
+
+<div
+  class="{{ section.settings.custom_class }} wrapper-spacing--v wrapper-spacing--h color-scheme--{{ section.settings.colors }}{{ no-spacing }}{% if request.visual_preview_mode %} section-preview{% else %} show-on-scroll{% endif %}"
+  data-wetheme-section-type="collection--collection-list"
+  data-wetheme-section-id="{{ section.id }}"
+  style="--padding-section-top: {{ section.settings.section_padding_top }}px; --padding-section-bottom: {{ section.settings.section_padding_bottom }}px;"
+>
+
+	{%- assign items-per-row = section.settings.items-per-row -%}
+
+  {% render 'dynamic-section-header' with section_title, section_title: section.settings.title, section_description: section.settings.description %}
+	<div class="homepage-collections-background{% if section.settings.section-width == 'content' %} width--content{% endif %}">
+
+    {% comment %} Section title and description {% endcomment %}
+ <div class="left_box">
+        {% if section.settings.left_img != blank %}
+          {{ section.settings.left_img | image_url: width: 581, height:600 | image_tag }}
+        {% endif %}
+      </div>
+    <div class="section--{{ section.id }} slider_container_xhg">
+      {% liquid 
+        assign content_placement = 'overlay'
+        if section.settings.content-position == 'below-image'
+          assign content_placement = 'below'
+        endif
+      %}
+
+      <div class="{{ section.id }} collection-slide-show
+         collection-grid {%comment%}grid{% endcomment %} collection-grid--items-{{ items-per-row }}{% if section.settings.remove-spacing %} remove-spacing expand-grid{% else %} keep-spacing{% endif %}{% if content_placement == 'below' %} content-below-image{% endif %}">
+     
+        {%- comment %}<locksmith:a4e7>{% endcomment -%}
+          {%- assign locksmith_6f03_forloop__size = 0 %}{% for block in section.blocks %}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: block.settings.collection, subject_parent: section, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_6f03_forloop__size = locksmith_6f03_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_6f03_forloop__index = nil -%}
+        {%- comment %}</locksmith:a4e7>{% endcomment -%}
+        {% for block in section.blocks %}
+          {%- comment %}<locksmith:dc2f>{% endcomment -%}
+            {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: block.settings.collection, subject_parent: section, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_6f03_forloop__index == nil %}{% assign locksmith_6f03_forloop__index = 1 %}{% assign locksmith_6f03_forloop__index0 = 0 %}{% else %}{% assign locksmith_6f03_forloop__index = locksmith_6f03_forloop__index | plus: 1 %}{% assign locksmith_6f03_forloop__index0 = locksmith_6f03_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_6f03_forloop__index == 1 %}{% assign locksmith_6f03_forloop__first = true %}{% else %}{% assign locksmith_6f03_forloop__first = false %}{% endif %}{% if locksmith_6f03_forloop__index == locksmith_6f03_forloop__size %}{% assign locksmith_6f03_forloop__last = true %}{% else %}{% assign locksmith_6f03_forloop__last = false %}{% endif %}{% assign locksmith_6f03_forloop__rindex = locksmith_6f03_forloop__size | minus: locksmith_6f03_forloop__index | minus: 1 %}{% assign locksmith_6f03_forloop__rindex0 = locksmith_6f03_forloop__size | minus: locksmith_6f03_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
+          {%- comment %}</locksmith:dc2f>{% endcomment -%}
+          {% liquid 
+            assign overlay_color_30 = 'color-mix(in srgb, rgba(' | append: block.settings.overlay_color.rgba | append: '), transparent 70%)'
+            assign overlay_color_80 = 'color-mix(in srgb, rgba(' | append: block.settings.overlay_color.rgba | append: '), transparent 20%)'
+          %}
+       <div>
+          <style>
+            .section--{{ section.id }} .block-section--{{ block.id }} .grid-item-details--background-gradient,
+            .section--{{ section.id }} .block-section--{{ block.id }} .hover-outer .hover-inner::before {
+              background: -webkit-linear-gradient(top, {{ overlay_color_30 }} 0%, {{ overlay_color_80 }} 75%);
+              background: linear-gradient(to bottom, {{ overlay_color_30 }} 0%, {{ overlay_color_80 }} 75%);
+            }
+
+            {% unless section.settings.content-position == 'below-image' %}
+              .section--{{ section.id }} .block-section--{{ block.id }} .grid-item__subheading,
+              .section--{{ section.id }} .block-section--{{ block.id }} .grid-item__title {
+                color: rgba({{ block.settings.overlay_font_color.rgba }}) !important;
+              }
+            {% endunless %}
+
+
+
+          </style>
+     
+          {%- assign collection = collections[block.settings.collection] -%}
+          {% capture collection_title %}{{ collection.title | escape }}{% endcapture %}
+
+          {% if collection == empty %}
+            {% comment %}add default state for collection block in storefront editor{% endcomment %}
+            {% capture collection_title %}{{ 'homepage.onboarding.collection_title' | t }}{% endcapture %}
+          {% else %}
+            {% capture collection_title %}{{ collection.title }}{% endcapture %}
+          {% endif %}
+
+          <div
+            class="gird__item homepage-collection-grid-item-1 homepage-collection-grid-item--{{ section.settings.content-position }} block-section--{{ block.id }}"
+            data-animate
+            data-animate-order="{% render 'block-animation-offset', 
+              title: section.settings.title, 
+              description: section.settings.description, 
+              base: locksmith_6f03_forloop__index 
+            %}"
+            {{ block.shopify_attributes }}
+          >
+
+              <div class="homepage-collection-grid-inner{% unless section.settings.content-position == 'below-image' or section.settings.remove-spacing %} block-radius-clip{% endunless %}"{% if section.settings.content-position != 'below-image' and block.settings.overlay-btn-text == blank %} data-animate-hover-zoom{% endif %}>
+
+                <div class="grid-image{% if section.settings.content-position == 'below-image' and section.settings.remove-spacing == false %} block-radius-clip{% endif %}"{% if block.settings.collection == blank and section.settings.content-position == 'below-image' %} data-animate-hover-zoom{% endif %}>
+                  {% if block.settings.collection != blank and section.settings.content-position == 'below-image' %}
+                  <a href="{{ collection.url }}" class="grid-image--centered" tabindex="-1" title="" data-animate-hover-zoom>
+                  {% endif %}
+
+                    {% if collection == empty %}
+                      {% if block.settings.collection_img %}
+                        {% render 'responsive-image' with block.settings.collection_img, class: class, allow_stretch: stretch_img %}
+                      {% else %}
+                        {% capture current %}{% cycle 1, 2, 3, 4, 5, 6 %}{% endcapture %}
+                        {% assign svg_placeholder_classes = 'icon icon--placeholder' %}
+                        {% if section.settings.remove-spacing == false %}
+                          {% assign svg_placeholder_classes = svg_placeholder_classes | append: ' block-radius' %}
+                        {% endif %}
+                        {% unless section.settings.content-position == 'below-image' %}
+                          {% assign svg_placeholder_classes = svg_placeholder_classes | append: ' icon--placeholder--subdued' %}
+                        {% endunless %}
+                        {{ 'collection-' | append: current | placeholder_svg_tag: svg_placeholder_classes }}
+                      {% endif %}
+                    {% else %}
+                      {% if block.settings.collection_img %}
+                        {% assign image = block.settings.collection_img %}
+                      {% elsif collection.image %}
+                        {% assign image = collection.image %}
+                      {% elsif collection.products.size > 0 %}
+                        {% assign product = collection.products | first %}
+                        {% assign image = product.media[0].preview_image %}
+                      {% else %}
+                        {% assign image = nil %}
+                      {% endif %}
+
+                      {% if section.blocks.size == 1 %}
+                        {% assign class = 'homepage-collection-grid-image-single' %}
+                      {% else %}
+                        {% assign class = '' %}
+                      {% endif %}
+
+                      {% render 'responsive-image' with image, class: class, allow_stretch: stretch_img %}
+                    {% endif %}
+
+                  {% if block.settings.collection != blank and section.settings.content-position == 'below-image' %}
+                  </a>
+                  {% endif %}
+                </div>
+
+                <div
+                  class="grid-item-details--{{ section.settings.content-position }}{% if block.settings.show-gradient-overlay and section.settings.content-position != 'below-image' %} grid-item-details--background-gradient{% endif %}{% if section.settings.content-position == 'hover' %} data-animate-hover{% endif %}"
+                  {% if section.settings.content-position == 'hover' %}data-animate-hover{% endif %}
+                  {% unless section.settings.content-position == 'below-image' %}style="position:relative;"{% endunless %}
+                >
+                  {% if section.settings.content-position != 'below-image' and block.settings.overlay-btn-text == blank and block.settings.collection != blank %}
+                    <a href="{{ collection.url }}" class="" tabindex="-1" style="width: 100%;">
+                  {% endif %}
+
+                    <div class="grid-item__content">
+                      {% assign animation_order = 1 %}
+                      {% if block.settings.subheading != blank %}
+                        {% if section.settings.content-position == 'below-image' and block.settings.collection != blank %}
+                          <a href="{{ collection.url }}" class="grid-item__subheading" tabindex="-1">
+                        {% endif %}
+                          <div class="grid-item__subheading"{% if section.settings.content-position == 'hover' %} data-animate-hover-block data-animate-order="{{ animation_order }}"{% endif %}>{{ block.settings.subheading }}</div>
+                        {% if section.settings.content-position == 'below-image' and block.settings.collection != blank %}
+                          </a>
+                        {% endif %}
+                        {% assign animation_order = animation_order | plus: 1 %}
+                      {% endif %}
+
+                      {% if section.settings.content-position == 'below-image' and block.settings.collection != blank %}
+                        <a href="{{ collection.url }}" tabindex="-1">
+                      {% endif %}
+                        <h3 class="grid-item__title"{% if section.settings.content-position == 'hover' %} data-animate-hover-block data-animate-order="{{ animation_order }}"{% endif %}>{{ collection_title }}</h3>
+                      {% if section.settings.content-position == 'below-image' and block.settings.collection != blank %}
+                        </a>
+                      {% endif %}
+                      {% assign animation_order = animation_order | plus: 1 %}
+
+                      {% if block.settings.overlay-btn-text != blank %}
+                        {% assign aria_label = block.settings.overlay-btn-text | append: ' - ' | append: collection_title %}
+
+                        {% if section.settings.content-position == 'hover' %}
+                          {% capture button_attr %}
+                            data-animate-hover-block
+                            data-animate-order="{{ animation_order }}"
+                          {% endcapture %}
+                        {% endif %}
+
+                        {% render 'dynamic-section-button' with id, id: section.id, link: collection.url, label: block.settings.overlay-btn-text, style: section.settings.buttons_style, a_classes: 'homepage-featured-box-btn', aria_label: aria_label, attributes: button_attr %}
+                      {% endif %}
+                    </div>
+
+                  {% if section.settings.content-position != 'below-image' and block.settings.overlay-btn-text == blank and block.settings.collection != blank %}
+                    </a>
+                  {% endif %}
+                </div>
+
+              </div>
+
+          </div>
+          </div>
+        {% endfor %}
+        {% if section.blocks.size == 0 %}
+          <div class="placeholder-noblocks">
+            {{ 'homepage.onboarding.no_content' | t }}
+          </div>
+        {% endif %}
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+  
+
+<script>
+  var $slider = $('.{{ section.id }}.collection-slide-show');
+  $slider.slick({
+      slidesToShow: 4,
+      slidesToScroll: 1,
+      infinite: false,
+      dots: false, 
+      arrow:true,
+      prevArrow: '.{{ section.id }}.slick-prev',
+      nextArrow: '.{{ section.id }}.slick-next',
+      responsive: [
+      {
+        breakpoint: 1200,
+        settings: {
+          slidesToShow: {{ items-per-row }},
+          slidesToScroll: 1,
+        },
+      },
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: {{ items-per-row }},
+          slidesToScroll: 1,
+        },
+      },
+      {
+        breakpoint: 768,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1,
+        },
+      }
+    ]
+  });
+
+</script>
+
+{% schema %}
+{
+  "name": "Collection List Slider",
+  "class": "featured-collections-wrapper",
+  "max_blocks": 9,
+  "settings": [
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom Class"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_img",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "t:all.section_heading"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "t:all.Heading",
+      "default": "Featured Collections"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:all.Description"
+    },
+    {
+      "type": "header",
+      "content": "t:all.Content"
+    },
+    {
+      "type": "range",
+      "id": "items-per-row",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "label": "t:sections.collection--collection-list.settings.items-per-row.label",
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "content-position",
+      "label": "t:all.Content_position",
+      "default": "overlay",
+      "options": [
+        {
+          "value": "hover",
+          "label": "t:all.On_hover"
+        },
+        {
+          "value": "overlay",
+          "label": "t:all.Overlay"
+        },
+        {
+          "value": "below-image",
+          "label": "t:all.Below_image"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:all.Buttons"
+    },
+    {
+      "type": "select",
+      "id": "buttons_style",
+      "label": "t:all.button_style",
+      "default": "filled",
+      "options": [
+        {
+          "value": "filled",
+          "label": "t:all.Filled"
+        },
+        {
+          "value": "outlined",
+          "label": "t:all.Outlined"
+        },
+        {
+          "value": "underlined",
+          "label": "t:all.underlined"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "override_button_colors",
+      "label": "t:all.Button_color_override",
+      "default": false,
+      "info": "t:all.Button_color_override_info"
+    },
+    {
+      "type": "color",
+      "id": "button_background_color",
+      "label": "t:all.Primary_color",
+      "default": "#E68819"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "t:all.Secondary_color",
+      "default": "#ffffff",
+      "info": "t:all.Secondary_button_color_info"
+    },
+    {
+      "type": "header",
+      "content": "t:all.Layout"
+    },
+    {
+      "type": "select",
+      "id": "section-width",
+      "label": "t:all.Width",
+      "default": "full",
+      "options": [
+        {
+          "value": "full",
+          "label": "t:all.Full_width"
+        },
+        {
+          "value": "content",
+          "label": "t:all.Content_width"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "t:all.Spacing_top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "t:all.px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "t:all.Spacing_bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "t:all.px",
+      "default": 60
+    },
+    {
+      "type": "checkbox",
+      "id": "remove-spacing",
+      "default": false,
+      "label": "t:all.Remove_spacing"
+    },
+    {
+      "type": "header",
+      "content": "t:all.Color"
+    },
+    {
+      "type": "select",
+      "id": "colors",
+      "label": "t:all.Color_scheme",
+      "default": "light",
+      "options": [
+        {
+          "value": "white",
+          "label": "t:all.Default"
+        },
+        {
+          "value": "light",
+          "label": "t:all.First"
+        },
+        {
+          "value": "accent",
+          "label": "t:all.Second"
+        },
+        {
+          "value": "dark",
+          "label": "t:all.Third"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "featured_collection",
+      "name": "t:all.Collection",
+      "settings": [
+        {
+          "label": "t:all.Collection",
+          "id": "collection",
+          "type": "collection"
+        },
+        {
+          "id": "collection_img",
+          "type": "image_picker",
+          "label": "t:all.Image",
+          "info": "t:sections.collection--collection-list.blocks.featured_collection.settings.collection_img.info"
+        },
+        {
+          "type": "text",
+          "id": "subheading",
+          "label": "t:all.Subheading",
+          "default": "Subheading"
+        },
+        {
+          "type": "text",
+          "id": "overlay-btn-text",
+          "label": "t:all.Button_label",
+          "default": "Shop now"
+        },
+        {
+          "type": "header",
+          "content": "t:all.Color"
+        },
+        {
+          "type": "paragraph",
+          "content": "t:all.Overlay_info_label"
+        },
+        {
+          "type": "checkbox",
+          "id": "show-gradient-overlay",
+          "default": false,
+          "label": "t:all.Enable_overlay_gradient"
+        },
+        {
+          "type": "color",
+          "id": "overlay_font_color",
+          "label": "t:all.Text",
+          "default": "#FFFFFF"
+        },
+        {
+          "type": "color",
+          "id": "overlay_color",
+          "label": "t:all.Overlay",
+          "default": "#242424"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection List Slider",
+      "blocks": [
+        {
+          "type": "featured_collection"
+        },
+        {
+          "type": "featured_collection"
+        },
+        {
+          "type": "featured_collection"
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "404",
+      "article",
+      "blog",
+      "cart",
+      "collection",
+      "index",
+      "page",
+      "password",
+      "product",
+      "search"
+    ]
+  }
+}
+{% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: |-
+    {% render 'button-color-overrides' with
+        id: section.id,
+        style: section.settings.buttons_style,
+        text_color: section.settings.button_text_color,
+        background_color: section.settings.button_background_color
+      %}
+  to: "{% render 'button-color-overrides' with id, id: section.id, style: section.settings.buttons_style,
+    text_color: section.settings.button_text_color, background_color: section.settings.button_background_color
+    %}"
+  position: 1719..1927
+- from: "{% render 'dynamic-section-header' with section_title: section.settings.title,
+    section_description: section.settings.description %}"
+  to: "{% render 'dynamic-section-header' with section_title, section_title: section.settings.title,
+    section_description: section.settings.description %}"
+  position: 2504..2650
+- from: |-
+    {% render 'dynamic-section-button' with
+                              id: section.id,
+                              link: collection.url,
+                              label: block.settings.overlay-btn-text,
+                              style: section.settings.buttons_style,
+                              a_classes: 'homepage-featured-box-btn',
+                              aria_label: aria_label,
+                              attributes: button_attr
+                            %}
+  to: "{% render 'dynamic-section-button' with id, id: section.id, link: collection.url,
+    label: block.settings.overlay-btn-text, style: section.settings.buttons_style,
+    a_classes: 'homepage-featured-box-btn', aria_label: aria_label, attributes: button_attr
+    %}"
+  position: 14066..14317
+{% endcomment %}

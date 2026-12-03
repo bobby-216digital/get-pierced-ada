@@ -1,0 +1,392 @@
+{% comment %}
+  Renders a grid of product media items. This snippet is used in the product template to display the product media items in a grid layout.
+
+  Accepts:
+    - product: {Object} The product object (required)
+    - section: {Object} The section object (required)
+{% endcomment %}
+
+{{ 'component-product-media-grid.min.css' | asset_url | stylesheet_tag }}
+
+{% liquid 
+  assign is_odd = true
+  assign even_or_odd = product.media.size | modulo: 2
+  if even_or_odd == 0
+    assign is_odd = false
+  endif
+
+  assign last_media = product.media.last
+
+  assign custom_aspect_ratio = false
+  if section.settings.image_shape != 'original'
+    assign custom_aspect_ratio = true
+  endif
+
+  if section.settings.image_shape == 'adapt_to_first_image'
+    assign first_image_ratio = product.media.first.preview_image.aspect_ratio
+    assign adapt_ratio = 1 | divided_by: first_image_ratio | times: 100
+  endif
+
+  assign enable_autoplay = section.settings.enable_autoplay
+  assign enable_video_loop = section.settings.enable_video_loop
+  assign show_video_controls = section.settings.show_video_controls
+
+  comment
+    Product badges
+  endcomment
+  assign preorder_string = 'products.product.preorder' | t | downcase
+  assign preorder_product = false
+
+  for tag in product.tags
+    assign lowercase_tag = tag | downcase
+    if lowercase_tag contains preorder_string
+      assign preorder_product = true
+    endif
+    assign lowercase_tag = tag | downcase
+    if lowercase_tag contains preorder_string
+      assign preorder_product = true
+    endif
+    if preorder_product == false and tag contains '_badge:'
+      assign custom_badge = tag | remove: '_badge:'
+    endif
+  endfor
+%}
+
+<safe-load-scripts class="hidden">
+  <script src="{{ 'component-deferred-media.js' | asset_url }}" defer="defer" type="module" data-flow-load-key="deferred-media"></script>
+</safe-load-scripts>
+
+<safe-load-scripts class="hidden">
+  <script src="{{ 'component-product-media-grid.js' | asset_url }}" defer="defer" type="module" data-flow-load-key="product-media"></script>
+</safe-load-scripts>
+
+{% if settings.show_badges %}
+  {% capture product_badge %}
+    {% if product != blank %}
+      {% if product.available %}
+        {% if preorder_product %}
+          {% render 'badge' with badge, badge: 'preorder', preorder_badge: preorder_string %}
+        {% elsif custom_badge %}
+          {% render 'badge' with badge, badge: 'custom', custom_badge: custom_badge %}
+        {% else %}
+          {% render 'badge' with badge, badge: 'sale', badge_product: product, use_variant: true %}
+        {% endif %}
+      {% else %}
+        {% render 'badge' with badge, badge: 'sold-out', badge_product: product %}
+      {% endif %}
+    {% else %}
+      {% render 'badge' with badge, badge: 'sold-out' %}
+    {% endif %}
+  {% endcapture %}
+{% endif %}
+
+{% if product.media.size > 0 %}
+  <product-media-grid id="{{ section.id }}" class="product-media--grid-wrapper small--hide medium--hide" data-media-type="{{ type }}">
+    {% comment %} ==== BADGES ==== {% endcomment %}
+    <div data-product-badge>
+      {% if product_badge %}
+      {{ product_badge }}
+      {% else %}
+        {% if product.metafields.custom.sale_badge != blank %}
+            {%- comment %}<locksmith-lean:57c3>{% endcomment -%}{% capture var %}{% render 'locksmith-variables', variable: 'hide_price', scope: 'subject', subject: product %}{% endcapture %}{% unless var == 'true' %}{%- comment %}</locksmith-lean:57c3>{% endcomment -%}<div class="custom-sale-badge" style="background-color:{{ product.metafields.custom.sale_badge.value.background_color }}; color:{{ product.metafields.custom.sale_badge.value.color }};">
+              {{ product.metafields.custom.sale_badge.value.title }}
+            </div>{%- comment %}<locksmith-lean:e68a>{% endcomment -%}{% endunless %}{%- comment %}</locksmith-lean:e68a>{% endcomment -%}
+        {% endif %}
+      {% endif %}
+    </div>
+
+    {% comment %} ==== IMAGES ==== {% endcomment %}
+    <div data-media-main class="product-all-list-media {% if product.media.size == 1 %} media--single{% endif %}{% if custom_aspect_ratio %} custom-aspect-ratio{% endif %}">      
+
+      {% if product.media.size > 0 %}
+        {% assign prod_images = 0 %}
+        {% for media in product.media %} 
+          
+          {% assign alt_array = media.alt | split: ' ' %}
+
+          {% if alt_array contains 'default_image1' %}
+            {% capture default_image  %}
+              
+              <div class="product-media-col default_image"  data-alt="{{media.alt}}" data-media-id="{{ media.id }}">
+                {% if media.media_type == 'image' %}
+                  <a 
+                    data-main-media-link
+                    href="{{ media.preview_image | image_url: width: 1445 }}"
+                    data-pswp-width="{{ media.width }}"
+                    data-pswp-height="{{ media.height }}"
+                    target="_blank"
+                    class="block-radius-clip "
+                    style="{% if adapt_ratio %}padding-bottom: {{ adapt_ratio }}%;{% endif %}"
+                  >
+                    
+                    <img
+                      class="theme-img media-ratio--{{ section.settings.image_shape }}"
+                      src="{{ media.preview_image | image_url: width: 1445 }}"
+                      alt="{% if media.alt != product.title %}{{ media.alt }}{% endif %}"
+                      width="{{ media.width }}"
+                      height="{{ media.height }}"
+                      sizes="calc(100vw / 4)"
+                      loading="eager"
+                    />
+                  
+                  </a>
+                {% else %}
+                  {% render 'deferred-media' with delayed_media, delayed_media: media, section_id: section.id, enable_video_loop: enable_video_loop, media_wrapper_classes: 'product-single__media__wrapper', aspect_ratio: section.settings.image_shape, enable_autoplay: enable_autoplay, media_product: product, media_type: 'grid', show_controls: show_video_controls %}
+                {% endif %}
+              </div> 
+
+            {% endcapture %}
+
+            {% assign default_images = default_images | append: default_image %}
+
+          {% else %}
+         
+
+            {% assign prod_images = prod_images | plus: 1 %}           
+            <div class="product-media-col {% if media.id == product.selected_or_first_available_variant.featured_media.id %}active{% endif %}"  data-alt="{{media.alt}}" data-media-id="{{ media.id }}">
+              {% if media.media_type == 'image' %}
+                <a 
+                  data-main-media-link
+                  href="{{ media.preview_image | image_url: width: 1445 }}"
+                  data-pswp-width="{{ media.width }}"
+                  data-pswp-height="{{ media.height }}"
+                  target="_blank"
+                  class="block-radius-clip "
+                  style="{% if adapt_ratio %}padding-bottom: {{ adapt_ratio }}%;{% endif %}"
+                >
+                  
+                  <img
+                    class="theme-img 123 media-ratio--{{ section.settings.image_shape }}"
+                    src="{{ media.preview_image | image_url: width: 1445 }}"
+                    alt="{% if media.alt != product.title %}{{ media.alt }}{% endif %}"
+                    width="{{ media.width }}"
+                    height="{{ media.height }}"
+                    sizes="calc(100vw / 4)"
+                    loading="eager"
+                  />
+                
+                </a>
+              {% else %}
+                {% render 'deferred-media' with delayed_media, delayed_media: media, section_id: section.id, enable_video_loop: enable_video_loop, media_wrapper_classes: 'product-single__media__wrapper', aspect_ratio: section.settings.image_shape, enable_autoplay: enable_autoplay, media_product: product, media_type: 'grid', show_controls: show_video_controls %}
+              {% endif %}
+            </div> 
+          {% endif %}
+        {% endfor %}
+        {{ default_images }}
+        {% comment %}
+        {% comment %} ==== ODD IMAGES ==== {% endcomment %}
+        <div class="media-column--odd">
+            {% assign odd_images = 0 %}
+          {% for media in product.media %}            
+              {% unless media == last_media and custom_aspect_ratio %}
+                {% liquid 
+                  assign index_is_odd = true
+                  assign index_even_or_odd = forloop.index | modulo: 2
+                  if index_even_or_odd == 0
+                    assign index_is_odd = false
+                  endif
+                %}
+
+                {% if index_is_odd %}
+                    {% assign odd_images = odd_images | plus: 1 %}
+                  {% if media.media_type == 'image' %}
+                    <a 
+                      data-main-media-link
+                      href="{{ media.preview_image | image_url: width: 1445 }}"
+                      data-pswp-width="{{ media.width }}"
+                      data-pswp-height="{{ media.height }}"
+                      target="_blank"
+                      class="block-radius-clip {% if odd_images > 2 %} hidden-product-media {% endif %}"
+                      style="{% if adapt_ratio %}padding-bottom: {{ adapt_ratio }}%;{% endif %}{% if odd_images > 2 %} display:none; {% endif %}"
+                    >
+                      
+                      <img
+                        class="theme-img media-ratio--{{ section.settings.image_shape }}"
+                        src="{{ media.preview_image | image_url: width: 1445 }}"
+                        alt="{% if media.alt != product.title %}{{ media.alt }}{% endif %}"
+                        width="{{ media.width }}"
+                        height="{{ media.height }}"
+                        sizes="calc(100vw / 4)"
+                        loading="eager"
+                      />
+                    
+                    </a>
+                  {% else %}
+                    {% render 'deferred-media' with delayed_media: media, hide_images: odd_images, section_id: section.id, enable_video_loop: enable_video_loop, media_wrapper_classes: 'product-single__media__wrapper', aspect_ratio: section.settings.image_shape, enable_autoplay: enable_autoplay, media_product: product, media_type: 'grid', show_controls: show_video_controls %}
+                  {% endif %}
+                {% endif %}
+              {% endunless %}            
+          {% endfor %}
+        </div>
+
+        {% comment %} ==== EVEN IMAGES ==== {% endcomment %}
+        <div class="media-column--even">
+          {% assign even_images = 0 %}
+          {% for media in product.media %}            
+              {% liquid 
+                assign index_is_odd = true
+                assign index_even_or_odd = forloop.index | modulo: 2
+                if index_even_or_odd == 0
+                  assign index_is_odd = false
+                endif
+              %}
+
+              {% unless index_is_odd %}
+                {% assign even_images = even_images | plus: 1 %}
+                {% if media.media_type == 'image' %}
+                  <a
+                    data-main-media-link
+                    href="{{ media.preview_image | image_url: width: 1445 }}"
+                    data-pswp-width="{{ media.width }}"
+                    data-pswp-height="{{ media.height }}"
+                    target="_blank"
+                    class="block-radius-clip {% if even_images > 2 %} hidden-product-media {% endif %}"
+                    style="{% if adapt_ratio %}padding-bottom: {{ adapt_ratio }}%;{% endif %}{% if even_images > 2 %} display:none; {% endif %}"
+                  >
+                    
+                    <img
+                      class="theme-img media-ratio--{{ section.settings.image_shape }}"
+                      src="{{ media.preview_image | image_url: width: 1445 }}"
+                      alt="{% if media.alt != product.title %}{{ media.alt }}{% endif %}"
+                      width="{{ media.width }}"
+                      height="{{ media.height }}"
+                      sizes="calc(100vw / 4)"
+                      loading="eager"
+                    />
+                  
+                  </a>
+                {% else %}
+                  {% render 'deferred-media' with delayed_media: media, hide_images: odd_images, section_id: section.id, enable_video_loop: enable_video_loop, media_wrapper_classes: 'product-single__media__wrapper', aspect_ratio: section.settings.image_shape, enable_autoplay: enable_autoplay, media_product: product, media_type: 'grid', show_controls: show_video_controls %}
+                {% endif %}
+              {% endunless %}            
+          {% endfor %}
+        </div>
+        {% endcomment %}
+      {% endif %}
+     
+      {% comment %} hide full grid media 
+        {% if is_odd and custom_aspect_ratio or product.media.size == 1   %}
+            {% comment %} ==== LAST ODD IMAGE ==== {% endcomment %}
+            <div class="media-column--odd-full">
+            {% for media in product.media %}
+                {% if media == last_media %}
+                {% if media.media_type == 'image' %}
+                    <a
+                    data-main-media-link
+                    href="{{ media.preview_image | image_url: width: 1445 }}"
+                    data-pswp-width="{{ media.width }}"
+                    data-pswp-height="{{ media.height }}"
+                    target="_blank"
+                    style="{% if adapt_ratio %}padding-bottom: {{ adapt_ratio }}%;{% endif %}{% if odd_images > 2 %} display:none; {% endif %}"
+                    class="block-radius-clip{% if product.media.size == 1 and settings.animations_enabled %} kb-enabled{% endif %} {% if even_images > 2 %} hidden-product-media {% endif %}"
+                    >
+        
+                    <img
+                        class="theme-img media-ratio--{{ section.settings.image_shape }}"
+                        src="{{ media.preview_image | image_url: width: 1445 }}"
+                        alt="{% if media.alt != product.title %}{{ media.alt }}{% endif %}"
+                        width="{{ media.width }}"
+                        height="{{ media.height }}"
+                        sizes="calc(100vw / 4)"
+                        loading="eager"
+                    />
+                    
+                    </a>
+                {% else %}
+                    {% render 'deferred-media' with delayed_media: media, hide_images: odd_images, section_id: section.id, enable_video_loop: enable_video_loop, media_wrapper_classes: 'product-single__media__wrapper', aspect_ratio: section.settings.image_shape, enable_autoplay: enable_autoplay, media_product: product, media_type: 'grid', show_controls: show_video_controls %}
+                {% endif %}
+                {% endif %}
+            {% endfor %}
+            </div>
+        {% endif %}
+      {% endcomment %}
+        {% comment %} {% if prod_images > 15 %}
+        <div class="see-all-images">
+            <button class="btn button--outline">
+            <span>LOAD MORE IMAGES +</span>
+            </button>
+        </div>
+      {% endif %} {% endcomment %}
+    </div>
+  </product-media-grid>
+{% else %}
+  <product-media-grid class="product-media--grid-wrapper small--hide medium--hide">
+    <div data-product-badge>
+      {% if product_badge %}
+      {{ product_badge }}
+      {% else %}
+        {% if product.metafields.custom.sale_badge != blank %}
+            {%- comment %}<locksmith-lean:8c6c>{% endcomment -%}{% capture var %}{% render 'locksmith-variables', variable: 'hide_price', scope: 'subject', subject: product %}{% endcapture %}{% unless var == 'true' %}{%- comment %}</locksmith-lean:8c6c>{% endcomment -%}<div class="custom-sale-badge" style="background-color:{{ product.metafields.custom.sale_badge.value.background_color }}; color:{{ product.metafields.custom.sale_badge.value.color }};">
+              {{ product.metafields.custom.sale_badge.value.title }}
+            </div>{%- comment %}<locksmith-lean:6be9>{% endcomment -%}{% endunless %}{%- comment %}</locksmith-lean:6be9>{% endcomment -%}
+        {% endif %}
+      {% endif %}
+    </div>
+    
+    {% if onboarding %}
+      <div data-media-main {% if custom_aspect_ratio %}class="custom-aspect-ratio"{% endif %}>
+        {% assign svg_classes = 'icon icon--placeholder block-radius media-ratio--' | append: section.settings.image_shape %}
+        {% for i in (1..3) %}
+          <div class="media-column--odd{% if i == 3 %}-full{% endif %}">
+            {% assign svg_name = 'product-' | append: i %}
+            {{ svg_name | placeholder_svg_tag: svg_classes }}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div data-media-main class="product-media--grid">
+        <div class="product-media--grid__item">
+          {% assign svg_classes = 'icon icon--placeholder block-radius media-ratio--' | append: section.settings.image_shape %}
+          {{ 'product-1' | append: current | placeholder_svg_tag: svg_classes }}
+        </div>
+      </div>
+    {% endif %}
+  </product-media-grid>
+{% endif %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'badge' with badge: 'preorder', preorder_badge: preorder_string
+    %}"
+  to: "{% render 'badge' with badge, badge: 'preorder', preorder_badge: preorder_string
+    %}"
+  position: 2235..2318
+- from: "{% render 'badge' with badge: 'custom', custom_badge: custom_badge %}"
+  to: "{% render 'badge' with badge, badge: 'custom', custom_badge: custom_badge %}"
+  position: 2362..2438
+- from: "{% render 'badge' with badge: 'sale', badge_product: product, use_variant:
+    true %}"
+  to: "{% render 'badge' with badge, badge: 'sale', badge_product: product, use_variant:
+    true %}"
+  position: 2468..2557
+- from: "{% render 'badge' with badge: 'sold-out', badge_product: product %}"
+  to: "{% render 'badge' with badge, badge: 'sold-out', badge_product: product %}"
+  position: 2603..2677
+- from: "{% render 'badge' with badge: 'sold-out' %}"
+  to: "{% render 'badge' with badge, badge: 'sold-out' %}"
+  position: 2717..2767
+- from: "{% render 'deferred-media' with delayed_media: media, section_id: section.id,
+    enable_video_loop: enable_video_loop, media_wrapper_classes: 'product-single__media__wrapper',
+    aspect_ratio: section.settings.image_shape, enable_autoplay: enable_autoplay,
+    media_product: product, media_type: 'grid', show_controls: show_video_controls
+    %}"
+  to: "{% render 'deferred-media' with delayed_media, delayed_media: media, section_id:
+    section.id, enable_video_loop: enable_video_loop, media_wrapper_classes: 'product-single__media__wrapper',
+    aspect_ratio: section.settings.image_shape, enable_autoplay: enable_autoplay,
+    media_product: product, media_type: 'grid', show_controls: show_video_controls
+    %}"
+  position: 5662..6009
+- from: "{% render 'deferred-media' with delayed_media: media, section_id: section.id,
+    enable_video_loop: enable_video_loop, media_wrapper_classes: 'product-single__media__wrapper',
+    aspect_ratio: section.settings.image_shape, enable_autoplay: enable_autoplay,
+    media_product: product, media_type: 'grid', show_controls: show_video_controls
+    %}"
+  to: "{% render 'deferred-media' with delayed_media, delayed_media: media, section_id:
+    section.id, enable_video_loop: enable_video_loop, media_wrapper_classes: 'product-single__media__wrapper',
+    aspect_ratio: section.settings.image_shape, enable_autoplay: enable_autoplay,
+    media_product: product, media_type: 'grid', show_controls: show_video_controls
+    %}"
+  position: 7535..7882
+{%- endcomment -%}

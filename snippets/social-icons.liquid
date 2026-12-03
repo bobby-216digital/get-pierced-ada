@@ -1,0 +1,136 @@
+{% comment %}
+  Accepts the following options:
+  - wrapper_classes: Add Additional classes to icons' ul wrapper
+  - icon_wrapper_classes: Add additional classes to svg's wrapper
+  - icon_classes: Additional classes to add to the icon
+  - icon_width: The width of the icon
+  - icon_height: The height of the icon
+  - icon_fill: The fill color of the icon
+{% endcomment %}
+
+{% if
+  settings.sm_facebook_link != blank or
+  settings.sm_x_link != blank or
+  settings.sm_youtube_link != blank or
+  settings.sm_flickr_link != blank or
+  settings.sm_pinterest_link != blank or
+  settings.sm_instagram_link != blank or
+  settings.sm_tumblr_link != blank or
+  settings.sm_pinterest_link != blank or
+  settings.sm_youtube_link != blank or
+  settings.sm_vimeo_link != blank or
+  settings.sm_flickr_link != blank or
+  settings.sm_snapchat_link != blank or
+  settings.sm_houzz_link != blank or
+  settings.sm_linkedin_link != blank or
+  settings.sm_tiktok_link != blank %}
+
+<ul id="sm-icons" class="clearfix {{ wrapper_classes }}">
+
+  {% if settings.sm_facebook_link != blank %}
+    <li id="sm-facebook"><a class="standalone-icon--wrapper {{ icon_wrapper_classes }}" href="{{ settings.sm_facebook_link }}" target="_blank" aria-label="{{ 'general.accessibility.social_media.facebook' | t }}">{% render 'theme-icon' with icon, icon: 'facebook', iconClasses: icon_classes %}</a></li>
+  {% endif %}
+
+  {% if settings.sm_x_link != blank %}
+    <li id="sm-x"><a class="standalone-icon--wrapper {{ icon_wrapper_classes }}" href="{{ settings.sm_x_link }}" target="_blank" aria-label="{{ 'general.accessibility.social_media.x' | t }}">{% render 'theme-icon' with icon, icon: 'x', iconClasses: icon_classes %}</a></li>
+  {% endif %}
+
+  {% if settings.sm_instagram_link != blank %}
+    <li id="sm-instagram"><a class="standalone-icon--wrapper {{ icon_wrapper_classes }}" href="{{ settings.sm_instagram_link }}" target="_blank" aria-label="{{ 'general.accessibility.social_media.instagram' | t }}">{% render 'theme-icon' with icon, icon: 'instagram', iconClasses: icon_classes %}</a></li>
+  {% endif %}
+
+  {% if settings.sm_tumblr_link != blank %}
+    <li id="sm-tumblr"><a class="standalone-icon--wrapper {{ icon_wrapper_classes }}" href="{{ settings.sm_tumblr_link }}" target="_blank" aria-label="{{ 'general.accessibility.social_media.tumblr' | t }}">{% render 'theme-icon' with icon, icon: 'tumblr', iconClasses: icon_classes %}</a></li>
+  {% endif %}
+
+  {% if settings.sm_pinterest_link != blank %}
+    <li id="sm-pinterest"><a class="standalone-icon--wrapper {{ icon_wrapper_classes }}" href="{{ settings.sm_pinterest_link }}" target="_blank" aria-label="{{ 'general.accessibility.social_media.pinterest' | t }}">{% render 'theme-icon' with icon, icon: 'pinterest', iconClasses: icon_classes %}</a></li>
+  {% endif %}
+
+  {% if settings.sm_youtube_link != blank %}
+    <li id="sm-youtube"><a class="standalone-icon--wrapper {{ icon_wrapper_classes }}" href="{{ settings.sm_youtube_link }}" target="_blank" aria-label="{{ 'general.accessibility.social_media.youtube' | t }}">{% render 'theme-icon' with icon, icon: 'youtube', iconClasses: icon_classes %}</a></li>
+  {% endif %}
+
+  {% if settings.sm_vimeo_link != blank %}
+    <li id="sm-vimeo"><a class="standalone-icon--wrapper {{ icon_wrapper_classes }}" href="{{ settings.sm_vimeo_link }}" target="_blank" aria-label="{{ 'general.accessibility.social_media.vimeo' | t }}">{% render 'theme-icon' with icon, icon: 'vimeo', iconClasses: icon_classes %}</a></li>
+  {% endif %}
+
+  {% if settings.sm_flickr_link != blank %}
+    <li id="sm-flickr"><a class="standalone-icon--wrapper {{ icon_wrapper_classes }}" href="{{ settings.sm_flickr_link }}" target="_blank" aria-label="{{ 'general.accessibility.social_media.flickr' | t }}">{% render 'theme-icon' with icon, icon: 'flickr', iconClasses: icon_classes %}</a></li>
+  {% endif %}
+
+  {% if settings.sm_snapchat_link != blank %}
+    <li id="sm-snapchat"><a class="standalone-icon--wrapper {{ icon_wrapper_classes }}" href="{{ settings.sm_snapchat_link }}" target="_blank" aria-label="{{ 'general.accessibility.social_media.snapchat' | t }}">{% render 'theme-icon' with icon, icon: 'snapchat', iconClasses: icon_classes %}</a></li>
+  {% endif %}
+
+  {% if settings.sm_houzz_link != blank %}
+    <li id="sm-houzz"><a class="standalone-icon--wrapper {{ icon_wrapper_classes }}" href="{{ settings.sm_houzz_link }}" target="_blank" aria-label="{{ 'general.accessibility.social_media.houzz' | t }}">{% render 'theme-icon' with icon, icon: 'houzz', iconClasses: icon_classes %}</a></li>
+  {% endif %}
+
+  {% if settings.sm_linkedin_link != blank %}
+    <li id="sm-linkedin"><a class="standalone-icon--wrapper {{ icon_wrapper_classes }}" href="{{ settings.sm_linkedin_link }}" target="_blank" aria-label="{{ 'general.accessibility.social_media.linkedin' | t }}">{% render 'theme-icon' with icon, icon: 'linkedin', iconClasses: icon_classes %}</a></li>
+  {% endif %}
+
+  {% if settings.sm_tiktok_link != blank %}
+    <li id="sm-tiktok"><a class="standalone-icon--wrapper {{ icon_wrapper_classes }}" href="{{ settings.sm_tiktok_link }}" target="_blank" class="tiktok-wrapper" aria-label="{{ 'general.accessibility.social_media.tiktok' | t }}">{% render 'theme-icon' with icon, icon: 'tiktok', iconClasses: icon_classes %}</a></li>
+  {% endif %}
+
+</ul>
+
+{% endif %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'theme-icon' with icon: 'facebook', iconClasses: icon_classes %}"
+  to: "{% render 'theme-icon' with icon, icon: 'facebook', iconClasses: icon_classes
+    %}"
+  position: 1276..1356
+- from: "{% render 'theme-icon' with icon: 'x', iconClasses: icon_classes %}"
+  to: "{% render 'theme-icon' with icon, icon: 'x', iconClasses: icon_classes %}"
+  position: 1611..1684
+- from: "{% render 'theme-icon' with icon: 'instagram', iconClasses: icon_classes
+    %}"
+  to: "{% render 'theme-icon' with icon, icon: 'instagram', iconClasses: icon_classes
+    %}"
+  position: 1971..2052
+- from: "{% render 'theme-icon' with icon: 'tumblr', iconClasses: icon_classes %}"
+  to: "{% render 'theme-icon' with icon, icon: 'tumblr', iconClasses: icon_classes
+    %}"
+  position: 2327..2405
+- from: "{% render 'theme-icon' with icon: 'pinterest', iconClasses: icon_classes
+    %}"
+  to: "{% render 'theme-icon' with icon, icon: 'pinterest', iconClasses: icon_classes
+    %}"
+  position: 2692..2773
+- from: "{% render 'theme-icon' with icon: 'youtube', iconClasses: icon_classes %}"
+  to: "{% render 'theme-icon' with icon, icon: 'youtube', iconClasses: icon_classes
+    %}"
+  position: 3052..3131
+- from: "{% render 'theme-icon' with icon: 'vimeo', iconClasses: icon_classes %}"
+  to: "{% render 'theme-icon' with icon, icon: 'vimeo', iconClasses: icon_classes
+    %}"
+  position: 3402..3479
+- from: "{% render 'theme-icon' with icon: 'flickr', iconClasses: icon_classes %}"
+  to: "{% render 'theme-icon' with icon, icon: 'flickr', iconClasses: icon_classes
+    %}"
+  position: 3754..3832
+- from: "{% render 'theme-icon' with icon: 'snapchat', iconClasses: icon_classes %}"
+  to: "{% render 'theme-icon' with icon, icon: 'snapchat', iconClasses: icon_classes
+    %}"
+  position: 4115..4195
+- from: "{% render 'theme-icon' with icon: 'houzz', iconClasses: icon_classes %}"
+  to: "{% render 'theme-icon' with icon, icon: 'houzz', iconClasses: icon_classes
+    %}"
+  position: 4466..4543
+- from: "{% render 'theme-icon' with icon: 'linkedin', iconClasses: icon_classes %}"
+  to: "{% render 'theme-icon' with icon, icon: 'linkedin', iconClasses: icon_classes
+    %}"
+  position: 4826..4906
+- from: "{% render 'theme-icon' with icon: 'tiktok', iconClasses: icon_classes %}"
+  to: "{% render 'theme-icon' with icon, icon: 'tiktok', iconClasses: icon_classes
+    %}"
+  position: 5204..5282
+{% endcomment %}

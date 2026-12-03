@@ -1,0 +1,743 @@
+{% doc %}
+  @prompt
+    add a section that will highlight two different locations, hours of operation, a note field, and a couple button fields., Can we add a little area for location/address with a pin icon? Also allow the note field to have line breaks/enter 
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-locations-{{ ai_gen_id }} {
+    display: block;
+    width: 100%;
+    padding: 40px 20px;
+    background-color: {{ block.settings.background_color }};
+  }
+
+  .ai-locations-container-{{ ai_gen_id }} {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: {{ block.settings.desktop_width_percent }}%;
+  }
+
+  .ai-locations-grid-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: {{ block.settings.spacing }}px;
+  }
+
+  .ai-location-card-{{ ai_gen_id }} {
+    background-color: {{ block.settings.card_background_color }};
+    border-radius: {{ block.settings.border_radius }}px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .ai-location-header-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ai-location-title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.title_size }}px;
+    color: {{ block.settings.text_color }};
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .ai-location-address-{{ ai_gen_id }} {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: {{ block.settings.body_size }}px;
+    color: {{ block.settings.text_color }};
+  }
+
+  .ai-location-pin-icon-{{ ai_gen_id }} {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: {{ block.settings.pin_icon_color }};
+  }
+
+  .ai-location-address-text-{{ ai_gen_id }} {
+    flex: 1;
+    line-height: 1.5;
+  }
+
+  .ai-location-hours-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ai-location-hours-title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.subtitle_size }}px;
+    color: {{ block.settings.text_color }};
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .ai-location-hours-list-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .ai-location-hours-item-{{ ai_gen_id }} {
+    display: flex;
+    justify-content: space-between;
+    font-size: {{ block.settings.body_size }}px;
+    color: {{ block.settings.text_color }};
+  }
+
+  .ai-location-day-{{ ai_gen_id }} {
+    font-weight: 500;
+  }
+
+  .ai-location-time-{{ ai_gen_id }} {
+    opacity: 0.8;
+  }
+
+  .ai-location-note-{{ ai_gen_id }} {
+    font-size: {{ block.settings.body_size }}px;
+    color: {{ block.settings.text_color }};
+    padding: 15px;
+    background-color: {{ block.settings.note_background_color }};
+    border-radius: {{ block.settings.note_border_radius }}px;
+    margin: 0;
+    white-space: pre-line;
+    line-height: 1.6;
+  }
+
+  .ai-location-buttons-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ai-location-button-{{ ai_gen_id }} {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: {{ block.settings.button_border_radius }}px;
+    font-size: {{ block.settings.button_size }}px;
+    transition: all 0.3s ease;
+    text-align: center;
+  }
+
+  .ai-location-button-primary-{{ ai_gen_id }} {
+    background-color: {{ block.settings.button_primary_bg }};
+    color: {{ block.settings.button_primary_text }};
+  }
+
+  .ai-location-button-primary-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.button_primary_hover_bg }};
+    color: {{ block.settings.button_primary_hover_text }};
+  }
+
+  .ai-location-button-secondary-{{ ai_gen_id }} {
+    background-color: {{ block.settings.button_secondary_bg }};
+    color: {{ block.settings.button_secondary_text }};
+  }
+
+  .ai-location-button-secondary-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.button_secondary_hover_bg }};
+    color: {{ block.settings.button_secondary_hover_text }};
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-locations-container-{{ ai_gen_id }} {
+      width: 100%;
+    }
+
+    .ai-locations-grid-{{ ai_gen_id }} {
+      grid-template-columns: 1fr;
+    }
+
+    .ai-location-card-{{ ai_gen_id }} {
+      padding: 20px;
+    }
+  }
+{% endstyle %}
+
+<location-highlights-{{ ai_gen_id }} class="ai-locations-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-locations-container-{{ ai_gen_id }}">
+    <div class="ai-locations-grid-{{ ai_gen_id }}">
+      <div class="ai-location-card-{{ ai_gen_id }}">
+        <div class="ai-location-header-{{ ai_gen_id }}">
+          <h3 class="ai-location-title-{{ ai_gen_id }}">{{ block.settings.location_1_title }}</h3>
+          {% if block.settings.location_1_address != blank %}
+            <div class="ai-location-address-{{ ai_gen_id }}">
+              <svg class="ai-location-pin-icon-{{ ai_gen_id }}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <div class="ai-location-address-text-{{ ai_gen_id }}">{{ block.settings.location_1_address }}</div>
+            </div>
+          {% endif %}
+        </div>
+
+        {% if block.settings.location_1_show_hours %}
+          <div class="ai-location-hours-{{ ai_gen_id }}">
+            <h4 class="ai-location-hours-title-{{ ai_gen_id }}">{{ block.settings.hours_heading }}</h4>
+            <div class="ai-location-hours-list-{{ ai_gen_id }}">
+              {% if block.settings.location_1_monday != blank %}
+                <div class="ai-location-hours-item-{{ ai_gen_id }}">
+                  <span class="ai-location-day-{{ ai_gen_id }}">Monday</span>
+                  <span class="ai-location-time-{{ ai_gen_id }}">{{ block.settings.location_1_monday }}</span>
+                </div>
+              {% endif %}
+              {% if block.settings.location_1_tuesday != blank %}
+                <div class="ai-location-hours-item-{{ ai_gen_id }}">
+                  <span class="ai-location-day-{{ ai_gen_id }}">Tuesday</span>
+                  <span class="ai-location-time-{{ ai_gen_id }}">{{ block.settings.location_1_tuesday }}</span>
+                </div>
+              {% endif %}
+              {% if block.settings.location_1_wednesday != blank %}
+                <div class="ai-location-hours-item-{{ ai_gen_id }}">
+                  <span class="ai-location-day-{{ ai_gen_id }}">Wednesday</span>
+                  <span class="ai-location-time-{{ ai_gen_id }}">{{ block.settings.location_1_wednesday }}</span>
+                </div>
+              {% endif %}
+              {% if block.settings.location_1_thursday != blank %}
+                <div class="ai-location-hours-item-{{ ai_gen_id }}">
+                  <span class="ai-location-day-{{ ai_gen_id }}">Thursday</span>
+                  <span class="ai-location-time-{{ ai_gen_id }}">{{ block.settings.location_1_thursday }}</span>
+                </div>
+              {% endif %}
+              {% if block.settings.location_1_friday != blank %}
+                <div class="ai-location-hours-item-{{ ai_gen_id }}">
+                  <span class="ai-location-day-{{ ai_gen_id }}">Friday</span>
+                  <span class="ai-location-time-{{ ai_gen_id }}">{{ block.settings.location_1_friday }}</span>
+                </div>
+              {% endif %}
+              {% if block.settings.location_1_saturday != blank %}
+                <div class="ai-location-hours-item-{{ ai_gen_id }}">
+                  <span class="ai-location-day-{{ ai_gen_id }}">Saturday</span>
+                  <span class="ai-location-time-{{ ai_gen_id }}">{{ block.settings.location_1_saturday }}</span>
+                </div>
+              {% endif %}
+              {% if block.settings.location_1_sunday != blank %}
+                <div class="ai-location-hours-item-{{ ai_gen_id }}">
+                  <span class="ai-location-day-{{ ai_gen_id }}">Sunday</span>
+                  <span class="ai-location-time-{{ ai_gen_id }}">{{ block.settings.location_1_sunday }}</span>
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+
+        {% if block.settings.location_1_note != blank %}
+          <div class="ai-location-note-{{ ai_gen_id }}">{{ block.settings.location_1_note }}</div>
+        {% endif %}
+
+        <div class="ai-location-buttons-{{ ai_gen_id }}">
+          {% if block.settings.location_1_button_1_text != blank %}
+            <a href="{{ block.settings.location_1_button_1_link }}" class="ai-location-button-{{ ai_gen_id }} ai-location-button-primary-{{ ai_gen_id }}">
+              {{ block.settings.location_1_button_1_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.location_1_button_2_text != blank %}
+            <a href="{{ block.settings.location_1_button_2_link }}" class="ai-location-button-{{ ai_gen_id }} ai-location-button-secondary-{{ ai_gen_id }}">
+              {{ block.settings.location_1_button_2_text }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="ai-location-card-{{ ai_gen_id }}">
+        <div class="ai-location-header-{{ ai_gen_id }}">
+          <h3 class="ai-location-title-{{ ai_gen_id }}">{{ block.settings.location_2_title }}</h3>
+          {% if block.settings.location_2_address != blank %}
+            <div class="ai-location-address-{{ ai_gen_id }}">
+              <svg class="ai-location-pin-icon-{{ ai_gen_id }}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <div class="ai-location-address-text-{{ ai_gen_id }}">{{ block.settings.location_2_address }}</div>
+            </div>
+          {% endif %}
+        </div>
+
+        {% if block.settings.location_2_show_hours %}
+          <div class="ai-location-hours-{{ ai_gen_id }}">
+            <h4 class="ai-location-hours-title-{{ ai_gen_id }}">{{ block.settings.hours_heading }}</h4>
+            <div class="ai-location-hours-list-{{ ai_gen_id }}">
+              {% if block.settings.location_2_monday != blank %}
+                <div class="ai-location-hours-item-{{ ai_gen_id }}">
+                  <span class="ai-location-day-{{ ai_gen_id }}">Monday</span>
+                  <span class="ai-location-time-{{ ai_gen_id }}">{{ block.settings.location_2_monday }}</span>
+                </div>
+              {% endif %}
+              {% if block.settings.location_2_tuesday != blank %}
+                <div class="ai-location-hours-item-{{ ai_gen_id }}">
+                  <span class="ai-location-day-{{ ai_gen_id }}">Tuesday</span>
+                  <span class="ai-location-time-{{ ai_gen_id }}">{{ block.settings.location_2_tuesday }}</span>
+                </div>
+              {% endif %}
+              {% if block.settings.location_2_wednesday != blank %}
+                <div class="ai-location-hours-item-{{ ai_gen_id }}">
+                  <span class="ai-location-day-{{ ai_gen_id }}">Wednesday</span>
+                  <span class="ai-location-time-{{ ai_gen_id }}">{{ block.settings.location_2_wednesday }}</span>
+                </div>
+              {% endif %}
+              {% if block.settings.location_2_thursday != blank %}
+                <div class="ai-location-hours-item-{{ ai_gen_id }}">
+                  <span class="ai-location-day-{{ ai_gen_id }}">Thursday</span>
+                  <span class="ai-location-time-{{ ai_gen_id }}">{{ block.settings.location_2_thursday }}</span>
+                </div>
+              {% endif %}
+              {% if block.settings.location_2_friday != blank %}
+                <div class="ai-location-hours-item-{{ ai_gen_id }}">
+                  <span class="ai-location-day-{{ ai_gen_id }}">Friday</span>
+                  <span class="ai-location-time-{{ ai_gen_id }}">{{ block.settings.location_2_friday }}</span>
+                </div>
+              {% endif %}
+              {% if block.settings.location_2_saturday != blank %}
+                <div class="ai-location-hours-item-{{ ai_gen_id }}">
+                  <span class="ai-location-day-{{ ai_gen_id }}">Saturday</span>
+                  <span class="ai-location-time-{{ ai_gen_id }}">{{ block.settings.location_2_saturday }}</span>
+                </div>
+              {% endif %}
+              {% if block.settings.location_2_sunday != blank %}
+                <div class="ai-location-hours-item-{{ ai_gen_id }}">
+                  <span class="ai-location-day-{{ ai_gen_id }}">Sunday</span>
+                  <span class="ai-location-time-{{ ai_gen_id }}">{{ block.settings.location_2_sunday }}</span>
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+
+        {% if block.settings.location_2_note != blank %}
+          <div class="ai-location-note-{{ ai_gen_id }}">{{ block.settings.location_2_note }}</div>
+        {% endif %}
+
+        <div class="ai-location-buttons-{{ ai_gen_id }}">
+          {% if block.settings.location_2_button_1_text != blank %}
+            <a href="{{ block.settings.location_2_button_1_link }}" class="ai-location-button-{{ ai_gen_id }} ai-location-button-primary-{{ ai_gen_id }}">
+              {{ block.settings.location_2_button_1_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.location_2_button_2_text != blank %}
+            <a href="{{ block.settings.location_2_button_2_link }}" class="ai-location-button-{{ ai_gen_id }} ai-location-button-secondary-{{ ai_gen_id }}">
+              {{ block.settings.location_2_button_2_text }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</location-highlights-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class LocationHighlights{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+      }
+
+      connectedCallback() {
+      }
+    }
+
+    customElements.define('location-highlights-{{ ai_gen_id }}', LocationHighlights{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Location highlights",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "General"
+    },
+    {
+      "type": "text",
+      "id": "hours_heading",
+      "label": "Hours heading",
+      "default": "Hours of operation"
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "spacing",
+      "label": "Space between cards",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Location 1"
+    },
+    {
+      "type": "text",
+      "id": "location_1_title",
+      "label": "Title",
+      "default": "Downtown Location"
+    },
+    {
+      "type": "textarea",
+      "id": "location_1_address",
+      "label": "Address",
+      "default": "123 Main Street\nCity, State 12345"
+    },
+    {
+      "type": "checkbox",
+      "id": "location_1_show_hours",
+      "label": "Show hours",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "location_1_monday",
+      "label": "Monday hours",
+      "default": "9:00 AM - 6:00 PM"
+    },
+    {
+      "type": "text",
+      "id": "location_1_tuesday",
+      "label": "Tuesday hours",
+      "default": "9:00 AM - 6:00 PM"
+    },
+    {
+      "type": "text",
+      "id": "location_1_wednesday",
+      "label": "Wednesday hours",
+      "default": "9:00 AM - 6:00 PM"
+    },
+    {
+      "type": "text",
+      "id": "location_1_thursday",
+      "label": "Thursday hours",
+      "default": "9:00 AM - 6:00 PM"
+    },
+    {
+      "type": "text",
+      "id": "location_1_friday",
+      "label": "Friday hours",
+      "default": "9:00 AM - 6:00 PM"
+    },
+    {
+      "type": "text",
+      "id": "location_1_saturday",
+      "label": "Saturday hours",
+      "default": "10:00 AM - 4:00 PM"
+    },
+    {
+      "type": "text",
+      "id": "location_1_sunday",
+      "label": "Sunday hours",
+      "default": "Closed"
+    },
+    {
+      "type": "textarea",
+      "id": "location_1_note",
+      "label": "Note",
+      "default": "Walk-ins welcome!\nAppointments recommended for piercings."
+    },
+    {
+      "type": "text",
+      "id": "location_1_button_1_text",
+      "label": "Button 1 text",
+      "default": "Book appointment"
+    },
+    {
+      "type": "url",
+      "id": "location_1_button_1_link",
+      "label": "Button 1 link"
+    },
+    {
+      "type": "text",
+      "id": "location_1_button_2_text",
+      "label": "Button 2 text",
+      "default": "Get directions"
+    },
+    {
+      "type": "url",
+      "id": "location_1_button_2_link",
+      "label": "Button 2 link"
+    },
+    {
+      "type": "header",
+      "content": "Location 2"
+    },
+    {
+      "type": "text",
+      "id": "location_2_title",
+      "label": "Title",
+      "default": "Westside Location"
+    },
+    {
+      "type": "textarea",
+      "id": "location_2_address",
+      "label": "Address",
+      "default": "456 West Avenue\nCity, State 12345"
+    },
+    {
+      "type": "checkbox",
+      "id": "location_2_show_hours",
+      "label": "Show hours",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "location_2_monday",
+      "label": "Monday hours",
+      "default": "10:00 AM - 7:00 PM"
+    },
+    {
+      "type": "text",
+      "id": "location_2_tuesday",
+      "label": "Tuesday hours",
+      "default": "10:00 AM - 7:00 PM"
+    },
+    {
+      "type": "text",
+      "id": "location_2_wednesday",
+      "label": "Wednesday hours",
+      "default": "10:00 AM - 7:00 PM"
+    },
+    {
+      "type": "text",
+      "id": "location_2_thursday",
+      "label": "Thursday hours",
+      "default": "10:00 AM - 7:00 PM"
+    },
+    {
+      "type": "text",
+      "id": "location_2_friday",
+      "label": "Friday hours",
+      "default": "10:00 AM - 7:00 PM"
+    },
+    {
+      "type": "text",
+      "id": "location_2_saturday",
+      "label": "Saturday hours",
+      "default": "11:00 AM - 5:00 PM"
+    },
+    {
+      "type": "text",
+      "id": "location_2_sunday",
+      "label": "Sunday hours",
+      "default": "Closed"
+    },
+    {
+      "type": "textarea",
+      "id": "location_2_note",
+      "label": "Note",
+      "default": "Walk-ins welcome!\nAppointments recommended for piercings."
+    },
+    {
+      "type": "text",
+      "id": "location_2_button_1_text",
+      "label": "Button 1 text",
+      "default": "Book appointment"
+    },
+    {
+      "type": "url",
+      "id": "location_2_button_1_link",
+      "label": "Button 1 link"
+    },
+    {
+      "type": "text",
+      "id": "location_2_button_2_text",
+      "label": "Button 2 text",
+      "default": "Get directions"
+    },
+    {
+      "type": "url",
+      "id": "location_2_button_2_link",
+      "label": "Button 2 link"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_background_color",
+      "label": "Card background",
+      "default": "#f9f8f4"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "pin_icon_color",
+      "label": "Pin icon",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "note_background_color",
+      "label": "Note background",
+      "default": "#ebe8dd"
+    },
+    {
+      "type": "header",
+      "content": "Button style"
+    },
+    {
+      "type": "color",
+      "id": "button_primary_bg",
+      "label": "Primary background",
+      "default": "#ffd4eb"
+    },
+    {
+      "type": "color",
+      "id": "button_primary_text",
+      "label": "Primary text",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "button_primary_hover_bg",
+      "label": "Primary hover background",
+      "default": "#ffc2e3"
+    },
+    {
+      "type": "color",
+      "id": "button_primary_hover_text",
+      "label": "Primary hover text",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "button_secondary_bg",
+      "label": "Secondary background",
+      "default": "#ebe8dd"
+    },
+    {
+      "type": "color",
+      "id": "button_secondary_text",
+      "label": "Secondary text",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "button_secondary_hover_bg",
+      "label": "Secondary hover background",
+      "default": "#ddd9cc"
+    },
+    {
+      "type": "color",
+      "id": "button_secondary_hover_text",
+      "label": "Secondary hover text",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "Button border radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title size",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size",
+      "label": "Subtitle size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Body size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "button_size",
+      "label": "Button size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Card border radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "note_border_radius",
+      "label": "Note border radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Location highlights"
+    }
+  ]
+}
+{% endschema %}

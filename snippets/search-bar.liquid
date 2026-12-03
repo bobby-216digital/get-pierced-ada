@@ -1,0 +1,47 @@
+<!-- /snippets/search-bar.liquid -->
+{% comment %}
+
+  A snippet to include a search bar anywhere in your theme.
+  Note we are using 'input-group' for the layout. Look under Forms > Input Groups for some demos.
+
+  More information:
+   - http://docs.shopify.com/themes/liquid-variables/search
+
+  To return only products in results:
+    - http://docs.shopify.com/manual/configuration/store-customization/return-only-product-in-storefront-search-results
+    - Or manually add type=product to the search URL as a query parameter
+    - Uncomment hidden input with value="product" below
+
+{% endcomment %}
+
+{{ 'template-search.min.css' | asset_url | stylesheet_tag: preload: true }}
+
+<form action="{{ routes.search_url }}" method="get" class="input-group search-bar" role="search">
+  <div class="search-bar-input-group">
+    {% comment %}<input type="hidden" name="type" value="product">{% endcomment %}
+    <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ settings.search_input_label }}" class="input-group-field" aria-label="{{ settings.search_input_label }}">
+    <button type="button" aria-label="{{ 'general.search.clear' | t }}" class="search-drawer--clear icon-fallback-text standalone-icon--wrapper" tabindex="-1">
+      <span class="fallback-text">{{ 'general.search.clear' | t }}</span>
+      {% render 'theme-icon' with icon, icon: 'close', iconSize: 20 %}
+    </button>
+  </div>
+  <span class="input-group-btn">
+    <button type="submit" class="search-input--btn icon-fallback-text standalone-icon--wrapper" aria-label="{{ 'layout.header.search' | t }}">
+      {% render 'theme-icon' with icon, icon: 'search', iconSize: 20 %}
+      <span class="fallback-text">{{ 'general.search.submit' | t }}</span>
+    </button>
+  </span>
+</form>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'theme-icon' with icon: 'close', iconSize: 20 %}"
+  to: "{% render 'theme-icon' with icon, icon: 'close', iconSize: 20 %}"
+  position: 1328..1392
+- from: "{% render 'theme-icon' with icon: 'search', iconSize: 20 %}"
+  to: "{% render 'theme-icon' with icon, icon: 'search', iconSize: 20 %}"
+  position: 1598..1663
+{% endcomment %}

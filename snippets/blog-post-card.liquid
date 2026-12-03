@@ -1,0 +1,158 @@
+{% comment %}
+  Usage:
+  {% render 'blog-post-card',
+    post: article,
+    show_date: section.settings.blog_show_date,
+    show_image: section.settings.show_image,
+    show_excerpt: section.settings.show_excerpt,
+    image_shape: section.settings.image_aspect_ratio,
+    show_read_more: section.settings.show_read_more,
+    heading_font: section.settings.heading_font,
+    heading_font_size: section.settings.heading_font_size,
+    alignment: section.settings.alignment,
+    show_author: section.settings.show_author_name,
+    show_tags: section.settings.show_tags
+  %}
+{% endcomment %}
+
+{% if show_tags and post.tags.size > 0 %}
+  {% capture post_tags %}
+    <div class="blog-post-card__tags">
+      {% for tag in post.tags %}
+        <a class="blog-post-card__tag custom-badge badge" href="{{ blog.url }}/tagged/{{ tag | handle }}">{{ tag }}</a>
+      {% endfor %}
+    </div>
+  {% endcapture %}
+{% endif %}
+
+<div class="blog-post-card blog-post-card--{{ alignment }}">
+  {% assign no_image = true %}
+  {% if post.image and show_image %}
+    {% assign no_image = false %}
+    {% if post.image and show_image %}
+      {% assign no_image = false %}
+
+      <div class="blog-post-card__image-wrap">
+        {% assign mobile_image = post.metafields.custom.mobile_featured_image %}
+        {% assign desktop_image = post.metafields.custom.desktop_featured_image %}
+
+        {% comment %}
+          {%- if mobile_image != blank -%}
+               <a href="{{ post.url }}"
+                  class="blog-post-card__image-link blog-post-card__image-link--mobile"
+                  tabindex="-1"
+                  data-animate-hover-zoom>
+                 {{ mobile_image
+                   | image_url: width: 900
+                   | image_tag:
+                       class: 'blog-post-card__image blog-post-card__image--mobile block-radius-clip',
+                       loading: 'lazy',
+                       alt: post.title
+                 }}
+               </a>
+             {%- endif -%}
+          {%- if desktop_image != blank -%}
+               <a href="{{ post.url }}"
+                  class="blog-post-card__image-link blog-post-card__image-link--desktop"
+                  tabindex="-1"
+                  data-animate-hover-zoom>
+                 {{ desktop_image
+                   | image_url: width: 1600
+                   | image_tag:
+                       class: 'blog-post-card__image blog-post-card__image--desktop block-radius-clip',
+                       loading: 'lazy',
+                       alt: post.title
+                 }}
+               </a>
+             {%- endif -%}
+        {% endcomment %}
+
+        {% comment %} {%- if mobile_image == blank and desktop_image == blank -%} {% endcomment %}
+        <a
+          href="{{ post.url }}"
+          tabindex="-1"
+          data-animate-hover-zoom
+        >
+          {% render 'responsive-image' with post.image, allow_stretch: true %}
+        </a>
+        {% comment %} {%- endif -%} {% endcomment %}
+      </div>
+    {% endif %}
+
+    {% comment %}
+      {%- if desktop_image != blank -%}
+        <a href="{{ post.url }}"
+           class="blog-post-card__image-link blog-post-card__image-link--desktop"
+           tabindex="-1"
+           data-animate-hover-zoom>
+          {{ desktop_image
+            | image_url: width: 1600
+            | image_tag:
+              class: 'blog-post-card__image blog-post-card__image--desktop block-radius-clip',
+              loading: 'lazy',
+              alt: post.title
+          }}
+        </a>
+      {%- endif -%}
+
+      {%- if mobile_image == blank and desktop_image == blank -%}
+        <a href="{{ post.url }}" tabindex="-1" data-animate-hover-zoom>
+          {% render 'responsive-image' with post.image, allow_stretch: true %}
+        </a>
+      {%- endif -%}
+    </div>
+    {% endcomment %}
+  {% endif %}
+
+  {% if no_image and show_tags and post.tags.size > 0 %}
+    <div class="blog-post-card__tags-block">
+      {{ post_tags }}
+    </div>
+  {% endif %}
+
+  <div class="blog-post-card__header">
+    {% if show_date or show_author %}
+      <div class="blog-post-card__meta">
+        {% if show_date %}
+          <time class="blog-post-card__date" datetime="{{ post.published_at | date: '%Y-%m-%d' }}">
+            <svg width="18" height="20" viewBox="0 0 18 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16.5 2H14.25V1.25C14.25 1.05109 14.171 0.860322 14.0303 0.71967C13.8897 0.579018 13.6989 0.5 13.5 0.5C13.3011 0.5 13.1103 0.579018 12.9697 0.71967C12.829 0.860322 12.75 1.05109 12.75 1.25V2H5.25V1.25C5.25 1.05109 5.17098 0.860322 5.03033 0.71967C4.88968 0.579018 4.69891 0.5 4.5 0.5C4.30109 0.5 4.11032 0.579018 3.96967 0.71967C3.82902 0.860322 3.75 1.05109 3.75 1.25V2H1.5C1.10218 2 0.720644 2.15804 0.43934 2.43934C0.158035 2.72064 0 3.10218 0 3.5V18.5C0 18.8978 0.158035 19.2794 0.43934 19.5607C0.720644 19.842 1.10218 20 1.5 20H16.5C16.8978 20 17.2794 19.842 17.5607 19.5607C17.842 19.2794 18 18.8978 18 18.5V3.5C18 3.10218 17.842 2.72064 17.5607 2.43934C17.2794 2.15804 16.8978 2 16.5 2ZM3.75 3.5V4.25C3.75 4.44891 3.82902 4.63968 3.96967 4.78033C4.11032 4.92098 4.30109 5 4.5 5C4.69891 5 4.88968 4.92098 5.03033 4.78033C5.17098 4.63968 5.25 4.44891 5.25 4.25V3.5H12.75V4.25C12.75 4.44891 12.829 4.63968 12.9697 4.78033C13.1103 4.92098 13.3011 5 13.5 5C13.6989 5 13.8897 4.92098 14.0303 4.78033C14.171 4.63968 14.25 4.44891 14.25 4.25V3.5H16.5V6.5H1.5V3.5H3.75ZM16.5 18.5H1.5V8H16.5V18.5Z" fill="currentColor"/>
+            </svg>
+            {{ post.published_at | time_tag: format: 'date' -}}
+          </time>
+        {% endif %}
+        {% if show_author and post.author %}
+          {% if show_date %}
+            <span class="blog-post-card__meta-separator"></span>
+          {% endif %}
+          <span class="blog-post-card__author">{{ post.author }}</span>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <h5
+      class="blog-post-card__title{% if heading_font == 'body' %} blog-post-card__title--body{% endif %}"
+      {% if heading_font_size %}
+        style="font-size: {{ heading_font_size }}px;"
+      {% endif %}
+    >
+      <a href="{{ post.url }}">{{ post.title }}</a>
+    </h5>
+  </div>
+
+  {% if show_excerpt %}
+    <div class="blog-post-card__excerpt rte">
+      {% if post.excerpt.size > 0 %}
+        {{ post.excerpt }}
+      {% else %}
+        <p>{{ post.content | strip_html | truncatewords: 20 }}</p>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% if show_read_more %}
+    <div class="blog-btn-wrapper">
+      <a class="btn homepage-section-btn" href="{{ post.url }}">{{ 'blogs.article.read_more' | t }}</a>
+    </div>
+  {% endif %}
+</div>

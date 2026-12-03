@@ -1,0 +1,44 @@
+{%- comment -%}
+  Shared quick-add exclusion rule for cards and the product data section.
+  Returns only true or false. Product tags also support bulk exclusions.
+{%- endcomment -%}
+{%- liquid
+  assign gp_excluded = false
+  assign gp_product_type = quick_add_product.type | downcase
+  assign gp_bundle = false
+  if gp_product_type == 'bundle' or quick_add_product.tags contains 'bundle-product' or quick_add_product.template_suffix contains 'bundle'
+    assign gp_bundle = true
+  endif
+  if gp_bundle
+    if settings.gp_quick_add_enabled == false or settings.gp_quick_add_bundles_enabled == false
+      assign gp_excluded = true
+    endif
+  endif
+  for gp_excluded_product in settings.gp_quick_add_excluded_products
+    comment
+      <locksmith:efc6> Code added automatically by the Locksmith app. Do not modify or remove.
+    endcomment
+    capture var
+      render 'locksmith-variables', scope: 'subject', subject: gp_excluded_product, subject_parent: settings, variable: 'transparent'
+    endcapture
+    if var == "true"
+    else
+      continue
+    endif
+    comment
+      </locksmith:efc6> End Locksmith code block.
+    endcomment
+    if gp_excluded_product.id == quick_add_product.id
+      assign gp_excluded = true
+      break
+    endif
+  endfor
+  for gp_product_tag in quick_add_product.tags
+    assign gp_normalized_tag = gp_product_tag | strip | downcase
+    if gp_normalized_tag == 'no-quick-add'
+      assign gp_excluded = true
+      break
+    endif
+  endfor
+-%}
+{{- gp_excluded -}}

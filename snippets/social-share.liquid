@@ -1,0 +1,68 @@
+{% assign permalinkURL = '' %}
+{% assign shareTitle = '' %}
+{% assign shareImage = '' %}
+{% assign current_variant = product.selected_or_first_available_variant %}
+{% if template contains 'article' %}
+
+  {% capture permalinkURL %}{{ shop.url }}{{ article.url }}{% endcapture %}
+  {% capture shareTitle %}{{ article.title }}{% endcapture %}
+  {% if article.featured_image %}
+    {% capture shareImage %}{{ article.featured_image | image_url: width: 1200 }}{% endcapture %}
+  {% elsif settings.share_image %}
+    {% capture shareImage %}{{ settings.share_image | image_url: width: 1200 }}{% endcapture %}
+  {% endif %}
+
+{% elsif template contains 'product' %}
+
+  {% capture permalinkURL %}{{ shop.url }}{{ product.url }}{% unless product.has_only_default_variant %}?variant={{ current_variant.id }}{% endunless %}{% endcapture %}
+  {% capture shareTitle %}{{ product.title }}{% unless product.has_only_default_variant %} - {{ current_variant.title }}{% endunless %}{% endcapture %}
+
+  {% capture shareImage %}
+    {% if current_variant.featured_media.preview_image %}
+      {{ current_variant.featured_media.preview_image | image_url: width: 1200 }}
+    {% elsif product.featured_media.preview_image %}
+      {{ product.featured_media.preview_image | image_url: width: 1200 }}
+    {% elsif settings.share_image %}
+      {% capture shareImage %}{{ settings.share_image | image_url: width: 1200 }}{% endcapture %}
+    {% endif %}
+  {% endcapture %}
+{% endif %}
+
+<div id="sharing" class="social-sharing" data-permalink="{{ permalinkURL }}">
+
+  <div class="label-font">{{ settings.social_sharing_title }}</div>
+
+  {% if settings.share_facebook %}
+  <a class="standalone-icon--wrapper" href="//www.facebook.com/sharer.php?u={{ permalinkURL }}" target="_blank" rel="noopener" aria-label="Share on Facebook">
+    {% render 'theme-icon' with icon, icon: 'facebook' %}
+  </a>
+  {% endif %}
+
+  {% if settings.share_x %}
+  <a class="standalone-icon--wrapper" href="//x.com/share?url={{ permalinkURL }}&amp;text={{ shareTitle | escape }}" target="_blank" rel="noopener" aria-label="Share on X">
+    {% render 'theme-icon' with icon, icon: 'x' %}
+  </a>
+  {% endif %}
+
+  {% if settings.share_pinterest and shareImage %}
+  <a class="standalone-icon--wrapper" href="//pinterest.com/pin/create/button/?url={{ permalinkURL }}&amp;media={{ shareImage | escape }}&amp;description={{ product.title | escape }}" target="_blank" rel="noopener" aria-label="Share on Pinterest">
+    {% render 'theme-icon' with icon, icon: 'pinterest' %}
+  </a>
+  {% endif %}
+</div>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'theme-icon' with icon: 'facebook' %}"
+  to: "{% render 'theme-icon' with icon, icon: 'facebook' %}"
+  position: 1804..1857
+- from: "{% render 'theme-icon' with icon: 'x' %}"
+  to: "{% render 'theme-icon' with icon, icon: 'x' %}"
+  position: 2085..2131
+- from: "{% render 'theme-icon' with icon: 'pinterest' %}"
+  to: "{% render 'theme-icon' with icon, icon: 'pinterest' %}"
+  position: 2457..2511
+{% endcomment %}

@@ -1,0 +1,888 @@
+<style>
+      .pick-a-card__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+    .pick-a-card__item .pick-a-card__inner {
+    cursor: pointer;
+    }
+    .pick-a-card__item:hover .pick-a-card__inner {
+    animation: none;
+    transform: rotateY(22deg) translateY(-3px);
+    transition: transform 0.2s ease;
+
+    }
+     div#smile-ui-lite-launcher-frame-container {
+      display: none;
+     }
+     div#redo-chat-widget {
+      display: none;
+      }
+    div#accessiblyAppWidgetButton {
+        display: none;
+    }
+    div#rebuy-cart {
+      display: none;
+  }
+    #alia-root-321401{
+      display:none !important;
+    }
+    [id*="alia-root"] {
+      display: none !important;
+  }
+  .needsclick.kl-private-reset-css-Xuajs1 {
+      display: none;
+  }
+    body#flip-to-win:has([id*="alia-root"]) {
+      overflow: auto !important;
+    }
+
+    @media screen and (max-width: 767px) {
+      .pick-a-card__grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+    }
+
+
+    .pick-a-card__item.is-flipped {
+      cursor: default;
+    }
+
+    .pick-a-card__item.is-disabled {
+      cursor: default;
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    .pick-a-card__inner {
+      position: relative;
+      width: 100%;
+      padding-bottom: 100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+
+    .pick-a-card__item.is-flipped .pick-a-card__inner {
+      transform: rotateY(180deg);
+    }
+
+    .pick-a-card__back,
+    .pick-a-card__front {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 6px;
+      box-sizing: border-box;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+
+      border-radius: var(--block-border-radius);
+      backface-visibility: hidden;
+    }
+
+    .pick-a-card__back {
+      background: var(--pick-a-card-back-color);
+      color: var(--pick-a-card-accent-color);
+    }
+
+    .pick-a-card__front {
+      background: var(--pick-a-card-front-color);
+      color: var(--pick-a-card-text-color);
+      transform: rotateY(180deg);
+    }
+
+    /* Icons */
+    .pick-a-card__flower-icon {
+        width: 100%;
+        height: auto;
+        max-width: 60px;
+    }
+
+    .pick-a-card__star-icon {
+
+      display: block;
+    }
+
+    .pick-a-card__icon img {
+        display: block;
+        max-width: 42px;
+        margin-bottom: 7px;
+        width: 100%;
+        height: 42px;
+        object-fit: contain;
+    }
+
+    /* Decorative Dots */
+    .pick-a-card__dot {
+      position: static;
+      line-height: 0;
+    }
+
+    .pick-a-card__dot--tl svg {
+        top: 4px;
+        left: 4px;
+    }
+    .pick-a-card__inner .pick-a-card__star-icon {
+        width: 8px;
+        height: 8px;
+    }
+
+    .pick-a-card__grid {
+        display: grid;
+        gap: 24px;
+        justify-content: center;
+        margin-bottom: 30px;
+    }
+
+    .pick-a-card__inner {
+        position: relative;
+        width: 130px;
+        height: 139px;
+        padding-bottom: 0;
+        transition: transform 0.6s;
+        transform-style: preserve-3d;
+    }
+    .pick-a-card__dot--br {
+      bottom: 4px;
+      right: 4px;
+    }
+
+    /* Card Content */
+    .pick-a-card__text, .pick-a-card__heading{
+        font-size: 10px;
+        line-height: normal;
+        font-weight: 700;
+        opacity: 0.9;
+    }
+
+    /* Footer */
+    .pick-a-card__footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .pick-a-card__continue {
+      min-width: 200px;
+      text-align: center;
+      transition: opacity 0.2s ease;
+    }
+
+    .pick-a-card__continue.is-locked {
+      opacity: 0.55;
+      cursor: default;
+      background: #fff;
+    }
+    a.btn.pick-a-card__continue {
+        font-size: 14px;
+    }
+
+    .pick-a-card__progress {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 500;
+        color: #1A1A1A99;
+    }
+
+    .pick-a-card__progress span {
+        font-weight: 500;
+        color: #D65E93;
+    }
+
+    /* Section Wrapper */
+    .pick-a-card__section-wrapper .section-title--wrapper {
+      align-items: center;
+    }
+
+    .pick-a-card__section-wrapper .width--content {
+        width: 100%;
+        padding: 50px 70px;
+        box-sizing: border-box;
+        background-color: #EBE8DD;
+        max-width: 552px;
+        position: relative;
+    }
+    .pick-a-card__section-wrapper .section-title--wrapper .section-title {
+        font-size: 40px;
+    }
+    .pick-a-card__section-wrapper .section-description {
+        font-size: 14px;
+        font-weight: 500;
+        margin-top: 2px;
+    }
+    .pick-a-card__section-wrapper .section-title--wrapper {
+        margin-bottom: 33px;
+    }
+
+    .pick-a-card__dot {
+        z-index: 2;
+    }
+    span.pick-a-card__dot.pick-a-card__dot--tl svg.pick-a-card__star-icon {
+        position: absolute;
+        left: 4px;
+        top: 4px;
+    }
+    span.pick-a-card__dot.pick-a-card__dot--br svg.pick-a-card__star-icon {
+        position: absolute;
+        right: 4px;
+        top: auto;
+        bottom: 4px;
+    }
+    .pick-a-card__dot--tl::after {
+        content: "";
+        position: absolute;
+        top: auto;
+        left: 5px;
+        width: calc(100% - 20px);
+        height: 1px;
+        background: #FFFFFF;
+        transform: translateY(-50%);
+        bottom: 7px;
+    }
+    .pick-a-card__dot--br::before {
+        content: "";
+        position: absolute;
+        top: 8px;
+        right: 5px;
+        width: calc(100% - 20px);
+        height: 1px;
+        background: #FFFFFF;
+        transform: translateY(-50%);
+    }
+    .pick-a-card__front .pick-a-card__dot--br::before,
+    .pick-a-card__front .pick-a-card__dot--tl::after {
+      background: #1A1A1A33;
+    }
+    .pick-a-card__heading-highlight {
+        position: relative;
+        z-index: 1;
+    }
+    .pick-a-card__heading-highlight::before {
+        content: "";
+        position: absolute;
+        left: -15px;
+        right: -15px;
+        top: auto;
+        height: 15px;
+        background: #fff;
+        transform: translateY(-50%);
+        z-index: -1;
+        bottom: 0;
+    }
+
+    .ftw2-confetti-piece {
+      position: fixed;
+      width: 8px;
+      height: 14px;
+      top: -20px;
+      animation: ftw2-confetti-fall linear forwards;
+    }
+
+    @keyframes ftw2-confetti-fall {
+      0%   { opacity: 1; }
+      85%  { opacity: 1; }
+      100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+    .pick-a-card__item  {
+        transform-style: preserve-3d;
+        animation: card-peek 4s ease-in-out infinite;
+    }
+
+    .pick-a-card__card:nth-child(1) {
+        animation-delay: 0s;
+    }
+
+    .pick-a-card__card:nth-child(2) {
+        animation-delay: -1s;
+    }
+
+    .pick-a-card__card:nth-child(3) {
+        animation-delay: -2s;
+    }
+
+    .pick-a-card__card:nth-child(4) {
+        animation-delay: -3s;
+    }
+
+    @keyframes card-peek {
+        0% {
+            transform: rotateY(0deg);
+        }
+
+        10% {
+            transform: rotateY(20deg);
+        }
+
+        20% {
+            transform: rotateY(0deg);
+        }
+
+        30% {
+            transform: rotateY(-10deg);
+        }
+
+        40% {
+            transform: rotateY(0deg);
+        }
+
+        100% {
+            transform: rotateY(0deg);
+        }
+    }
+
+    span.icon-top-left {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+    }
+    span.icon-top-right {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+    }
+    span.icon-bottom-left {
+        position: absolute;
+        bottom: 8px;
+        left: 8px;
+    }
+    span.icon-bottom-right {
+        position: absolute;
+        bottom: 8px;
+        right: 8px;
+    }
+    svg.pick-a-card__star-icon {
+        width: 12px;
+        height: 12px;
+    }
+    svg.pick-a-card__star-icon path {
+        opacity: 0.5;
+    }
+    .pick-a-card__inner svg.pick-a-card__star-icon path {
+        opacity: 1;
+    }
+    .width--content {
+        position: relative;
+    }
+
+    .width--content::before {
+        content: "";
+        position: absolute;
+        inset: 10px;
+        border: 2px solid rgba(26, 26, 26, 0.24);
+        pointer-events: none;
+        z-index: 10;
+    }
+    span.icon-top-left,
+    span.icon-bottom-right,
+    span.icon-bottom-left,
+    span.icon-top-right {
+      z-index: 999;
+      background: #EBE8DD;
+      width: 18px;
+      height: 18px;
+    }
+    span.icon-top-left,
+    span.icon-bottom-left {
+      width: 18px;
+      height: 18px;
+    }
+    span.icon-top-right {
+        justify-content: flex-end;
+        display: flex;
+        align-items: flex-start;
+    }
+    span.icon-bottom-left {
+        display: flex;
+        justify-content: flex-start;
+        align-items: flex-end;
+    }
+    span.icon-bottom-right {
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+    }
+    body:has(.pick-a-card__section-wrapper) .site-header {
+        border: 0;
+    }
+    body:has(.pick-a-card__section-wrapper) .site-header {
+        display: block;
+    }
+    @media screen and (max-width: 749px) {
+      .pick-a-card__section-wrapper .width--content {
+        padding: 31px 24px 37px;
+      }
+      .pick-a-card__flower-icon {
+        max-width: 40px;
+      }
+      .pick-a-card__inner {
+        width: 100%;
+        height: 100%;
+      }
+      .pick-a-card__item {
+        aspect-ratio: 1 / 1;
+      }
+      .pick-a-card__icon img {
+        max-width: 24px;
+        margin-bottom: 1px;
+        height: 24px;
+      }
+      .pick-a-card__heading {
+        margin-top: 2px;
+      }
+      .pick-a-card__text {
+        font-size: 8px;
+      }
+      .pick-a-card__section-wrapper .section-title--wrapper .section-title {
+        font-size: 28px;
+      }
+      .pick-a-card__section-wrapper .section-description {
+        font-size: 12px;
+      }
+      .pick-a-card__section-wrapper .section-title--wrapper {
+        margin-bottom: 22px;
+      }
+      .pick-a-card__grid {
+        gap: 10px;
+      }
+      body:has(.pick-a-card__section-wrapper) {
+        min-height: auto;
+      }
+      .pick-a-card__inner .pick-a-card__star-icon {
+        width: 10px;
+        height: 10px;
+      }
+      .pick-a-card__footer {
+          gap: 7px;
+      }
+    }
+</style>
+
+<section
+  class="wrapper-spacing--v wrapper-spacing--h color-scheme--{{ section.settings.color_scheme }} section--{{ section.id }}{% if request.visual_preview_mode %} section-preview{% else %} show-on-scroll{% endif %}"
+  style="--pick-a-card-back-color:{{ section.settings.card_back_color }};--pick-a-card-front-color:{{ section.settings.card_front_color }};--pick-a-card-text-color:{{ section.settings.card_text_color }};--pick-a-card-accent-color:{{ section.settings.accent_color }};--padding-section-top:{{ section.settings.section_padding_top }}px;--padding-section-bottom:{{ section.settings.section_padding_bottom }}px;--pick-a-card-section-bg:{{ section.settings.section_background_color }};--pick-a-card-section-border-color:{{ section.settings.section_border_color }};--pick-a-card-section-border-width:{{ section.settings.section_border_width }}px;--pick-a-card-section-radius:{{ section.settings.section_border_radius }}px;"
+  data-pick-a-card
+>
+  <div class="width--content">
+    <span class="icon-top-left">
+      {% render 'pick-a-card', icon: 'black-star', class: 'pick-a-card__star-icon', fill: '#1A1A1A' %}
+    </span>
+    <span class="icon-top-right">
+      {% render 'pick-a-card', icon: 'black-star', class: 'pick-a-card__star-icon', fill: '#1A1A1A' %}
+    </span>
+
+    <div class="section-title--wrapper">
+      {% if section.settings.heading != blank %}
+        <h2 class="section-title">
+          <span class="pick-a-card__heading-highlight">{{ section.settings.heading }}</span>
+        </h2>
+      {% endif %}
+      {% if section.settings.subheading != blank %}
+        <div class="section-description">{{ section.settings.subheading }}</div>
+      {% endif %}
+    </div>
+
+    <div class="pick-a-card__grid">
+      {% for i in (1..section.settings.total_cards) %}
+        <div class="pick-a-card__item" data-pick-a-card-item data-animate data-animate-order="{{ i }}">
+          <div class="pick-a-card__inner">
+            <div class="pick-a-card__back">
+              <span class="pick-a-card__dot pick-a-card__dot--tl">
+                {% render 'pick-a-card', icon: 'black-star', class: 'pick-a-card__star-icon', fill: '#FFE381' %}
+              </span>
+              <span class="pick-a-card__dot pick-a-card__dot--br">
+                {% render 'pick-a-card', icon: 'black-star', class: 'pick-a-card__star-icon', fill: '#FFE381' %}
+              </span>
+              {% render 'pick-a-card', icon: 'piercing', class: 'pick-a-card__flower-icon' %}
+            </div>
+            <div class="pick-a-card__front">
+              <span class="pick-a-card__dot pick-a-card__dot--tl">
+                {% render 'pick-a-card', icon: 'black-star', class: 'pick-a-card__star-icon', fill: '#1A1A1A' %}
+              </span>
+              <span class="pick-a-card__dot pick-a-card__dot--br">
+                {% render 'pick-a-card', icon: 'black-star', class: 'pick-a-card__star-icon', fill: '#1A1A1A' %}
+              </span>
+              <div class="pick-a-card__icon"></div>
+              <div class="pick-a-card__heading"></div>
+              <div class="pick-a-card__text"></div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="hide">
+      {% for block in section.blocks %}
+        <div
+          data-prize
+          data-icon="{% if block.settings.icon %}{{ block.settings.icon | image_url: width: 200 }}{% endif %}"
+          data-heading="{{ block.settings.heading | escape }}"
+          data-text="{{ block.settings.text | escape }}"
+          {{ block.shopify_attributes }}
+        ></div>
+      {% endfor %}
+    </div>
+
+    <div class="pick-a-card__footer">
+      <a
+        href="{{ section.settings.button_link | default: '#' }}"
+        class="btn pick-a-card__continue is-locked"
+        data-pick-a-card-continue
+        aria-disabled="true"
+      >
+        {{ section.settings.button_label }}
+      </a>
+      <p class="pick-a-card__progress">
+        You've collected <span data-pick-a-card-progress>0</span><span>/</span
+        ><span>{{ section.blocks.size }}</span> prizes!
+      </p>
+    </div>
+    <span class="icon-bottom-left">
+      {% render 'pick-a-card', icon: 'black-star', class: 'pick-a-card__star-icon', fill: '#1A1A1A' %}
+    </span>
+    <span class="icon-bottom-right">
+      {% render 'pick-a-card', icon: 'black-star', class: 'pick-a-card__star-icon', fill: '#1A1A1A' %}
+    </span>
+  </div>
+</section>
+<script>
+  if (!customElements.get('confetti-burst')) {
+    class ConfettiBurst extends HTMLElement {
+      connectedCallback() {
+        if (this.fired) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        this.fired = true;
+        this.colors = [
+          '#F01020',
+          '#ffd4eb',
+          '#F0E020',
+          '#FFCC2F',
+          '#10A0E0',
+          '#80C030',
+          '#902090',
+          '#9070B0',
+          '#FFF7DF',
+        ];
+        this.injectStyles();
+        requestAnimationFrame(this.launch.bind(this));
+      }
+      injectStyles() {
+        if (document.getElementById('confetti-burst-styles')) return;
+        var style = document.createElement('style');
+        style.id = 'confetti-burst-styles';
+        style.textContent =
+          '.confetti-burst-piece{position:fixed;top:-20px;width:8px;height:14px;' +
+          'pointer-events:none;z-index:9999;border-radius:1px;will-change:transform,opacity;' +
+          'animation:confetti-burst-fall linear forwards}' +
+          '@keyframes confetti-burst-fall{0%{opacity:1}85%{opacity:1}' +
+          '100%{transform:translateY(110vh) rotate(720deg);opacity:0}}';
+        document.head.appendChild(style);
+      }
+      launch() {
+        for (var i = 0; i < 90; i++) {
+          window.setTimeout(this.spawnPiece.bind(this), i * 25);
+        }
+      }
+      spawnPiece() {
+        var el = document.createElement('div');
+        el.className = 'confetti-burst-piece';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.background = this.colors[Math.floor(Math.random() * this.colors.length)];
+        el.style.width = 6 + Math.random() * 6 + 'px';
+        el.style.height = 10 + Math.random() * 8 + 'px';
+        el.style.borderRadius = Math.random() > 0.5 ? '50%' : '1px';
+        el.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+        el.style.animationDuration = 1.6 + Math.random() * 1.8 + 's';
+        el.style.animationDelay = Math.random() * 0.4 + 's';
+        document.body.appendChild(el);
+        el.addEventListener('animationend', function () {
+          el.remove();
+        });
+      }
+    }
+    customElements.define('confetti-burst', ConfettiBurst);
+  }
+</script>
+
+<script>
+  (function () {
+    var section = document.querySelector('.section--{{ section.id }}');
+    if (!section) return;
+
+    var items = Array.prototype.slice.call(section.querySelectorAll('[data-pick-a-card-item]'));
+    var prizeEls = Array.prototype.slice.call(section.querySelectorAll('[data-prize]'));
+    var continueBtn = section.querySelector('[data-pick-a-card-continue]');
+    var progressEl = section.querySelector('[data-pick-a-card-progress]');
+    var finalLabel = continueBtn ? continueBtn.textContent.trim() : 'Continue';
+
+    var prizes = prizeEls.map(function (el) {
+      return {
+        icon: el.getAttribute('data-icon'),
+        heading: el.getAttribute('data-heading'),
+        text: el.getAttribute('data-text'),
+      };
+    });
+
+    var flipCount = 0;
+    var maxFlips = prizes.length;
+
+    function flipLabel(remaining) {
+      return 'FLIP ' + remaining + ' CARD' + (remaining === 1 ? '' : 'S') + '!';
+    }
+
+    function updateButton() {
+      if (!continueBtn) return;
+      var remaining = maxFlips - flipCount;
+      if (remaining > 0) {
+        continueBtn.textContent = flipLabel(remaining);
+        continueBtn.classList.add('is-locked');
+        continueBtn.setAttribute('aria-disabled', 'true');
+      } else {
+        continueBtn.textContent = finalLabel;
+        continueBtn.classList.remove('is-locked');
+        continueBtn.setAttribute('aria-disabled', 'false');
+      }
+    }
+
+    // Set initial button state on load
+    updateButton();
+
+    if (continueBtn) {
+      continueBtn.addEventListener('click', function (e) {
+        if (flipCount < maxFlips) {
+          e.preventDefault();
+        }
+      });
+    }
+
+    items.forEach(function (item) {
+      item.addEventListener('click', function () {
+        if (item.classList.contains('is-flipped') || item.classList.contains('is-disabled')) return;
+        if (flipCount >= maxFlips) return;
+
+        var prize = prizes[flipCount];
+        if (!prize) return;
+
+        var front = item.querySelector('.pick-a-card__front');
+        var iconWrap = front.querySelector('.pick-a-card__icon');
+        var headingWrap = front.querySelector('.pick-a-card__heading');
+        var textWrap = front.querySelector('.pick-a-card__text');
+
+        iconWrap.innerHTML = prize.icon
+          ? '<img src="' + prize.icon + '" alt="' + prize.heading + '" loading="lazy">'
+          : '';
+        headingWrap.textContent = prize.heading;
+        textWrap.textContent = prize.text;
+
+        item.classList.add('is-flipped');
+        flipCount++;
+        progressEl.textContent = flipCount;
+        updateButton();
+
+        if (flipCount >= maxFlips) {
+          items.forEach(function (otherItem) {
+            if (!otherItem.classList.contains('is-flipped')) {
+              otherItem.classList.add('is-disabled');
+            }
+          });
+          var confetti = document.createElement('confetti-burst');
+          confetti.setAttribute('aria-hidden', 'true');
+          document.body.appendChild(confetti);
+          setTimeout(function () {
+            window.location.href = '{{section.settings.button_link }}';
+          }, 10000);
+        }
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Pick a card",
+  "class": "pick-a-card__section-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Pick a card"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "for FREE GIFTS and DISCOUNTS"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "white", "label": "Default" },
+        { "value": "light", "label": "First" },
+        { "value": "accent", "label": "Second" },
+        { "value": "dark", "label": "Third" }
+      ],
+      "default": "white"
+    },
+    {
+      "type": "range",
+      "id": "total_cards",
+      "label": "Total cards shown",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "default": 9
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Spacing top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Spacing bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Section box"
+    },
+    {
+      "type": "color",
+      "id": "section_background_color",
+      "label": "Box background color",
+      "default": "#f0ece1"
+    },
+    {
+      "type": "color",
+      "id": "section_border_color",
+      "label": "Box border color",
+      "default": "#d8d2c2"
+    },
+    {
+      "type": "range",
+      "id": "section_border_width",
+      "label": "Box border width",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "section_border_radius",
+      "label": "Box corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Card colors"
+    },
+    {
+      "type": "color",
+      "id": "card_back_color",
+      "label": "Card back background",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "card_front_color",
+      "label": "Card front background",
+      "default": "#f6c9d9"
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Card front text",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#f6c9d9"
+    },
+    {
+      "type": "header",
+      "content": "Continue button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Continue"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "prize",
+      "name": "Prize",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Free"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Shipping"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "Pick a card",
+      "blocks": [
+        { "type": "prize", "settings": { "heading": "Free", "text": "Shipping" } },
+        { "type": "prize", "settings": { "heading": "Win", "text": "An Apple Watch" } },
+        { "type": "prize", "settings": { "heading": "Free", "text": "Insertion Tool" } },
+        { "type": "prize", "settings": { "heading": "Exclusive", "text": "Digital Guide" } },
+        { "type": "prize", "settings": { "heading": "Gift", "text": "Free $10 gift card" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

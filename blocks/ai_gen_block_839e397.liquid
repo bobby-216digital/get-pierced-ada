@@ -1,0 +1,223 @@
+{% doc %}
+  @prompt
+    I want a photo that links to a page :) Standard width and nothing too massive on desktop , use full width. just don't make it any taller., can you add both a mobile and desktop image? 
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-linked-image-{{ ai_gen_id }} {
+    display: block;
+    width: 100%;
+  }
+
+  .ai-linked-image-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    display: block;
+  }
+
+  .ai-linked-image-img-{{ ai_gen_id }} {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: {{ block.settings.border_radius }}px;
+  }
+
+  .ai-linked-image-desktop-{{ ai_gen_id }} {
+    display: none;
+  }
+
+  .ai-linked-image-mobile-{{ ai_gen_id }} {
+    display: block;
+  }
+
+  @media screen and (min-width: 750px) {
+    .ai-linked-image-desktop-{{ ai_gen_id }} {
+      display: block;
+    }
+
+    .ai-linked-image-mobile-{{ ai_gen_id }} {
+      display: none;
+    }
+  }
+
+  .ai-linked-image-placeholder-{{ ai_gen_id }} {
+    background-color: #f4f4f4;
+    width: 100%;
+    max-height: 400px;
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-radius: {{ block.settings.border_radius }}px;
+  }
+
+  .ai-linked-image-placeholder-{{ ai_gen_id }} svg {
+    width: 100%;
+    height: 100%;
+    max-width: 400px;
+    max-height: 400px;
+  }
+
+  .ai-linked-image-empty-state-{{ ai_gen_id }} {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 20px;
+    font-size: 14px;
+    color: #666;
+    text-align: center;
+    pointer-events: none;
+  }
+{% endstyle %}
+
+<div
+  class="ai-linked-image-{{ ai_gen_id }}"
+  {{ block.shopify_attributes }}
+>
+  {% if block.settings.link != blank %}
+    <a
+      href="{{ block.settings.link }}"
+      class="ai-linked-image-wrapper-{{ ai_gen_id }}"
+    >
+      <div class="ai-linked-image-desktop-{{ ai_gen_id }}">
+        {% if block.settings.image_desktop %}
+          <img
+            src="{{ block.settings.image_desktop | image_url: width: 2000 }}"
+            alt="{{ block.settings.image_desktop.alt | escape }}"
+            loading="lazy"
+            width="{{ block.settings.image_desktop.width }}"
+            height="{{ block.settings.image_desktop.height }}"
+            class="ai-linked-image-img-{{ ai_gen_id }}"
+          >
+        {% else %}
+          <div class="ai-linked-image-placeholder-{{ ai_gen_id }}">
+            {{ 'image' | placeholder_svg_tag }}
+            <div class="ai-linked-image-empty-state-{{ ai_gen_id }}">
+              Next, add a desktop image
+            </div>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="ai-linked-image-mobile-{{ ai_gen_id }}">
+        {% if block.settings.image_mobile %}
+          <img
+            src="{{ block.settings.image_mobile | image_url: width: 1000 }}"
+            alt="{{ block.settings.image_mobile.alt | escape }}"
+            loading="lazy"
+            width="{{ block.settings.image_mobile.width }}"
+            height="{{ block.settings.image_mobile.height }}"
+            class="ai-linked-image-img-{{ ai_gen_id }}"
+          >
+        {% else %}
+          <div class="ai-linked-image-placeholder-{{ ai_gen_id }}">
+            {{ 'image' | placeholder_svg_tag }}
+            <div class="ai-linked-image-empty-state-{{ ai_gen_id }}">
+              Next, add a mobile image
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </a>
+  {% else %}
+    <div class="ai-linked-image-wrapper-{{ ai_gen_id }}">
+      <div class="ai-linked-image-desktop-{{ ai_gen_id }}">
+        {% if block.settings.image_desktop %}
+          <img
+            src="{{ block.settings.image_desktop | image_url: width: 2000 }}"
+            alt="{{ block.settings.image_desktop.alt | escape }}"
+            loading="lazy"
+            width="{{ block.settings.image_desktop.width }}"
+            height="{{ block.settings.image_desktop.height }}"
+            class="ai-linked-image-img-{{ ai_gen_id }}"
+          >
+        {% else %}
+          <div class="ai-linked-image-placeholder-{{ ai_gen_id }}">
+            {{ 'image' | placeholder_svg_tag }}
+            <div class="ai-linked-image-empty-state-{{ ai_gen_id }}">
+              Next, add a desktop image
+            </div>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="ai-linked-image-mobile-{{ ai_gen_id }}">
+        {% if block.settings.image_mobile %}
+          <img
+            src="{{ block.settings.image_mobile | image_url: width: 1000 }}"
+            alt="{{ block.settings.image_mobile.alt | escape }}"
+            loading="lazy"
+            width="{{ block.settings.image_mobile.width }}"
+            height="{{ block.settings.image_mobile.height }}"
+            class="ai-linked-image-img-{{ ai_gen_id }}"
+          >
+        {% else %}
+          <div class="ai-linked-image-placeholder-{{ ai_gen_id }}">
+            {{ 'image' | placeholder_svg_tag }}
+            <div class="ai-linked-image-empty-state-{{ ai_gen_id }}">
+              Next, add a mobile image
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Linked image",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_desktop",
+      "label": "Desktop image"
+    },
+    {
+      "type": "header",
+      "content": "Mobile"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile image"
+    },
+    {
+      "type": "header",
+      "content": "Link"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Linked image"
+    }
+  ]
+}
+{% endschema %}

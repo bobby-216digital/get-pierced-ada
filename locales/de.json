@@ -1,0 +1,651 @@
+{
+  "general": {
+    "404": {
+      "title": "404 Seite nicht gefunden",
+      "subtext_html": "Die angeforderte Seite existiert nicht."
+    },
+    "meta": {
+      "tags": "Gekennzeichnet als \"{{ tags }}\"",
+      "page": "Seite {{ page }}"
+    },
+    "forms": {
+      "required_input_error": "Bitte füllen Sie dieses Feld aus.",
+      "required_input_error_with_label": "Bitte füllen Sie das Feld \"{{ label }}\" aus.",
+      "required_upload_error": "Bitte laden Sie eine Datei hoch.",
+      "required_upload_error_with_label": "Bitte laden Sie eine Datei für das Feld „{{ label }}“ hoch.",
+      "required_checkbox_error": "Bitte aktivieren Sie dieses Kontrollkästchen, wenn Sie fortfahren möchten.",
+      "required_checkbox_error_with_label": "Bitte aktivieren Sie das Kontrollkästchen „{{ label }}“, wenn Sie fortfahren möchten.",
+      "required_dropdown_error": "Bitte wählen Sie eine Option aus der Dropdown-Liste.",
+      "required_dropdown_error_with_label": "Bitte wählen Sie eine Option aus der Dropdown-Liste „{{ label }}“.",
+      "max_filesize_20mb": "Maximale Dateigröße: 20 MB.",
+      "max_filesize_error": "Diese Datei ist zu groß. Die maximale Dateigröße beträgt 20 MB.",
+      "quantity_max_error": "Der gesamte verfügbare Bestand für {{ variant }} wurde dem Warenkorb hinzugefügt.",
+      "choose_an_option": "Wähle eine Option",
+      "form_input": "Formulareingabe",
+      "email_must_be_formatted_as_an_email": "Die E-Mail muss als E-Mail formatiert sein."
+    },
+    "continue_shopping": "Einkauf fortsetzen",
+    "breadcrumbs": {
+      "home": "Startseite",
+      "home_link_title": "Zurück zur Startseite",
+      "shop": "Geschäft"
+    },
+    "newsletter_form": {
+      "newsletter_email": "email@example.com",
+      "submit": "Abonnieren",
+      "confirmation": "Vielen Dank, dass Sie sich angemeldet haben"
+    },
+    "newsletter_form_section": {
+      "header": "Treten Sie unserem Mailing-Liste bei",
+      "header_text": "E-Mail-Adresse:",
+      "newsletter_text": "E-Mail eingeben",
+      "submit": "Beitreten",
+      "thanks": "Vielen Dank, dass Sie sich angemeldet haben",
+      "newsletter_email": "Kunden-E-Mail",
+      "already_subscribed": "E-Mail bereits abonniert"
+    },
+    "search": {
+      "no_results_html": "Ihre Suche nach \"{{ terms }}\" hat keine Ergebnisse ergeben.",
+      "results_for_html": "Ihre Suche nach \"{{ terms }}\" ergab folgende Ergebnisse:",
+      "title": "Suche",
+      "submit": "Suche",
+      "products": "Produkte",
+      "articles": "Artikel",
+      "suggestions": "Vorschläge",
+      "pages": "Seiten",
+      "collections": "Kollektionen",
+      "results": "Ergebnisse",
+      "view_all": "Alle Ergebnisse anzeigen",
+      "clear": "Löschen",
+      "no_results": "Es wurden keine Ergebnisse gefunden. Bitte versuchen Sie es mit einer anderen Abfrage erneut.",
+      "other": "Andere",
+      "read_more": "Mehr lesen"
+    },
+    "social": {
+      "share_the_love": "Liebe teilen"
+    },
+    "onboarding": {
+      "modal_title": "Fast geschafft...",
+      "no_products_html": "Sie haben keine Produkte in Ihrer Startseite-Sammlung. Dieser Platzhalter wird angezeigt, bis Sie <a href=\"/admin/collections?tutorial=Frontpage\">ein Produkt zu dieser Sammlung hinzufügen</a>.",
+      "add_product": "Produkt hinzufügen",
+      "product_title": "Produkttitel",
+      "product_description": "Dieser Bereich dient dazu, die Details Ihres Produkts zu beschreiben. Informieren Sie Kunden über das Aussehen, das Gefühl und den Stil Ihres Produkts. Fügen Sie Details zur Farbe, den verwendeten Materialien, den Größen und dem Herstellungsort hinzu.",
+      "no_collections_html": "Sie haben keine Sammlungen, die hier angezeigt werden sollen. <a href=\"/admin/custom_collections\">Fügen Sie einige Sammlungen hinzu</a>, um sie zusammen mit der Standard-Startseite anzuzeigen.",
+      "add_collection": "Sammlung hinzufügen",
+      "collection_title": "Sammlungstitel",
+      "blog_title": "Titel Ihres Beitrags",
+      "blog_post": "Blogbeitrag",
+      "featured_blog_posts": "Ausgewählte Blogbeiträge",
+      "blog_excerpt": "In einem Blog können Sie über neue Produkteinführungen, Tipps oder andere Neuigkeiten berichten, die Sie mit Ihren Kunden teilen möchten. Im E-Commerce-Blog von Shopify finden Sie Inspiration und Ratschläge für Ihren eigenen Shop und Blog.",
+      "blog_excerpt_alt": "Präsentieren Sie ausgewählte Blog-Inhalte, um Ihre Kunden über Produkteinführungen, Tipps oder andere Neuigkeiten zu informieren.",
+      "blog_tag_1": "Tipps",
+      "blog_tag_2": "Nachricht",
+      "blog_author": "Autor",
+      "no_content": "Dieser Abschnitt enthält derzeit keinen Inhalt. Fügen Sie Inhalte zu diesem Abschnitt über die Seitenleiste hinzu."
+    },
+    "verification_popup": {
+      "return_text": "Zurück"
+    },
+    "video_popup": {
+      "replay": "Wiederholung"
+    },
+    "localization": {
+      "country_label": "Land/Region",
+      "language_label": "Sprache",
+      "update_language": "Sprache aktualisieren",
+      "update_country": "Land/Region aktualisieren"
+    },
+    "accessibility": {
+      "skip_to_content": "Zum Inhalt springen",
+      "back_to_top": {
+        "scroll_to_top": "Zum Anfang der Seite scrollen"
+      },
+      "3d_model": {
+        "load_3d_model": "3D-Modell laden"
+      },
+      "play_icon": {
+        "play_media": "Medien abspielen"
+      },
+      "quantity": {
+        "increase_quantity": "Erhöhen Sie die Menge",
+        "decrease_quantity": "Verringern Sie die Menge"
+      },
+      "social_media": {
+        "facebook": "Facebook",
+        "x": "X",
+        "instagram": "Instagram",
+        "tumblr": "Tumblr",
+        "pinterest": "Pinterest",
+        "youtube": "YouTube",
+        "vimeo": "Vimeo",
+        "flickr": "Flickr",
+        "snapchat": "Snapchat",
+        "houzz": "Houzz",
+        "linkedin": "LinkedIn",
+        "tiktok": "TikTok"
+      },
+      "dismiss": {
+        "close": "Schließen"
+      },
+      "contact_form": {
+        "submit": "Senden"
+      },
+      "pagination": {
+        "page": "Gehe zu Seite {{ page }}",
+        "previous": "Zur vorherigen Seite gehen",
+        "next": "Zur nächsten Seite"
+      },
+      "navigation": {
+        "go_to_item": "Gehe zu Artikel {{ number }}"
+      },
+      "video_popup": {
+        "name": "Video-Popup",
+        "play_video": "Video abspielen: {{ video }}",
+        "replay": "Video wiederholen"
+      },
+      "remove_filter": "Filter entfernen {{ filter }}",
+      "clear_all_filters": "Alle Filter löschen",
+      "copy": "Kopie"
+    },
+    "time": {
+      "days": "Tage",
+      "hours": "Stunden",
+      "minutes": "Minuten",
+      "seconds": "Sekunden"
+    },
+    "numbers": {
+      "number_1": "Eins",
+      "number_2": "Zwei",
+      "number_3": "Drei",
+      "number_4": "Vier",
+      "number_5": "Fünf",
+      "number_6": "Sechs",
+      "number_7": "Sieben",
+      "number_8": "Acht",
+      "number_9": "Neun",
+      "number_10": "Zehn",
+      "number_11": "Elf",
+      "number_12": "Zwölf"
+    }
+  },
+  "blogs": {
+    "article": {
+      "author_on_date_html": "Veröffentlicht von {{ author }} am {{ date }}",
+      "older_post": "Älterer Beitrag",
+      "newer_post": "Neuerer Beitrag",
+      "tags": "Tags",
+      "all": "Alle",
+      "comment_meta_html": "{{ author }} am {{ date }}",
+      "read_more": "Mehr lesen"
+    },
+    "comments": {
+      "title": "Kommentar hinterlassen",
+      "name": "Name",
+      "email": "E-Mail",
+      "message": "Nachricht",
+      "post": "Kommentar veröffentlichen",
+      "moderated": "Bitte beachten Sie, dass Kommentare erst nach Genehmigung veröffentlicht werden dürfen.",
+      "success_moderated": "Ihr Kommentar wurde erfolgreich veröffentlicht. Wir werden ihn in Kürze veröffentlichen, da unser Blog moderiert wird.",
+      "success": "Ihr Kommentar wurde erfolgreich veröffentlicht! Danke!",
+      "with_count": {
+        "one": "{{ count }} Kommentar",
+        "other": "{{ count }} Kommentare"
+      }
+    },
+    "sidebar": {
+      "recent_articles": "Neueste Artikel",
+      "popular_articles": "Populäre Artikel",
+      "categories": "Kategorien"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Warenkorb",
+      "remove": "Entfernen",
+      "note": "Bestellhinweis",
+      "add_note": "Bestellhinweis hinzufügen",
+      "edit_note": "Bestellhinweis bearbeiten",
+      "save_note": "Bestellhinweis speichern",
+      "add_gift_note": "Geschenknachricht hinzufügen",
+      "edit_gift_note": "Geschenknachricht bearbeiten",
+      "save_gift_note": "Geschenknachricht speichern",
+      "save": "Speichern",
+      "see_more": "Mehr anzeigen",
+      "subtotal": "Zwischensumme",
+      "regular_subtotal": "Normale Zwischensumme",
+      "sale_subtotal": "Zwischensumme Verkauf",
+      "taxes_and_shipping_at_checkout": "Steuern und Versandkosten werden an der Kasse berechnet",
+      "taxes_and_shipping_policy_at_checkout_html": "Steuern und <a href=\"{{ link }}\">Versand</a> werden an der Kasse berechnet",
+      "taxes_included_but_shipping_at_checkout": "Steuer inklusive und Versandkosten werden an der Kasse berechnet",
+      "taxes_included_and_shipping_policy_html": "Steuer inklusive. <a href=\"{{ link }}\">Versand</a> wird an der Kasse berechnet.",
+      "update": "Warenkorb aktualisieren",
+      "checkout": "Zur Kasse",
+      "empty": "Ihr Warenkorb ist derzeit leer.",
+      "close_cart": "Warenkorb schließen",
+      "view_cart": "Warenkorb ansehen",
+      "savings_html": "Sie sparen {{ price }}",
+      "return_to_shop": "Zurück zum Shop"
+    },
+    "label": {
+      "product": "Produkt",
+      "price": "Preis",
+      "quantity": "Menge",
+      "total": "Gesamt"
+    }
+  },
+  "collections": {
+    "general": {
+      "all_of_collection": "Alle {{ collection }}",
+      "product_collections": "Produktsammlungen",
+      "no_matches": "Es tut uns leid, es gibt keine Produkte in dieser Sammlung",
+      "link_title": "{{ title }}-Kollektion durchsuchen",
+      "see_more": "Mehr anzeigen",
+      "grid_view": "Rasteransicht",
+      "list_view": "Listenansicht",
+      "view_all": "Alle anzeigen",
+      "view_all_label": "Alle Produkte in der {{ collection_name }}-Kollektion anzeigen",
+      "items_with_count": {
+        "one": "{{ count }} Artikel",
+        "other": "{{ count }} Artikel"
+      }
+    },
+    "sidebar": {
+      "tags": "Tags"
+    },
+    "sorting": {
+      "title": "Sortieren nach",
+      "featured": "Empfohlen",
+      "best_selling": "Bestseller",
+      "az": "Alphabetisch, A-Z",
+      "za": "Alphabetisch, Z-A",
+      "price_ascending": "Preis, aufsteigend",
+      "price_descending": "Preis, absteigend",
+      "date_descending": "Datum, neu zu alt",
+      "date_ascending": "Datum, alt zu neu"
+    },
+    "filters": {
+      "title_tags": "Filter",
+      "all_tags": "Alle Produkte",
+      "clear_all": "Alle löschen"
+    },
+    "onboarding": {
+      "modal_title": "Diese Seite zeigt alle Produkte Ihres Geschäfts",
+      "no_products_html": "Es gibt noch keine Produkte, aber sobald Sie welche hinzufügen, werden sie hier angezeigt, unabhängig davon, ob sie sich in einer Kollektion befinden.",
+      "add_product": "Produkt hinzufügen"
+    },
+    "paginate": {
+      "youve_viewed": "Sie haben {{ x }} von {{ y }} Produkten angesehen",
+      "loading": "Laden...",
+      "load_more": "Mehr laden"
+    }
+  },
+  "sections": {
+    "collection_template": {
+      "new_color_selected": "Neue Farbe ausgewählt",
+      "color_label": "Farbname",
+      "apply": "Anwenden",
+      "clear": "Löschen",
+      "clear_all": "Alles löschen",
+      "empty": "Keine Produkte gefunden",
+      "from": "Von",
+      "filter_and_sort": "Filtern/Sortieren",
+      "filter_by_label": "Filtern nach",
+      "filter_button": "Filtern",
+      "filters_selected": {
+        "one": "{{ count }} ausgewählt",
+        "other": "{{ count }} ausgewählt"
+      },
+      "max_price": "Der höchste Preis beträgt {{ price }}",
+      "product_count": {
+        "one": "{{ product_count }} von {{ count }} Produkt anzeigen",
+        "other": "{{ product_count }} von {{ count }} Produkten anzeigen"
+      },
+      "reset": "Zurücksetzen",
+      "sort_button": "Sortieren",
+      "sort_by_label": "Sortieren nach",
+      "title": "Kollektion",
+      "to": "Bis",
+      "use_fewer_filters_html": "Verwenden Sie weniger Filter oder <a class=\"{{ class }}\" href=\"{{ link }}\">löschen Sie alle</a>"
+    },
+    "events_calendar": {
+      "tbc_text": "Noch nicht bekannt"
+    },
+    "map": {
+      "address_error": "Kann die Adresse nicht finden",
+      "address_no_results": "Keine Ergebnisse für diese Adresse",
+      "address_query_limit_html": "Du hast die Nutzungsgrenze der Google-API überschritten. Du solltest über ein Upgrade auf einen <a href=\"https://developers.google.com/maps/premium/usage-limits\">Premium-Plan</a> nachdenken.",
+      "auth_error_html": "Es gab ein Problem bei Google Maps API Konto zu authentifizieren."
+    },
+    "shop_the_look": {
+      "view_products": "Produkte ansehen",
+      "product_one": "Produkt eins",
+      "product_two": "Produkt zwei",
+      "product_three": "Produkt drei",
+      "product_four": "Produkt vier"
+    }
+  },
+  "contact": {
+    "form": {
+      "name": "Name",
+      "email": "E-Mail",
+      "phone": "Telefonnummer",
+      "message": "Nachricht",
+      "send": "Schicken",
+      "post_success": "Vielen Dank für Ihre Kontaktaufnahme. Wir werden uns so schnell wie möglich bei Ihnen melden."
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Mein Konto",
+      "details": "Kontodetails",
+      "view_addresses": "Adressen anzeigen",
+      "return": "Zurück zu den Kontodetails"
+    },
+    "activate_account": {
+      "title": "Konto aktivieren",
+      "subtext": "Erstellen Sie Ihr Passwort, um Ihr Konto zu aktivieren.",
+      "password": "Passwort",
+      "password_confirm": "Passwort bestätigen",
+      "submit": "Konto aktivieren",
+      "cancel": "Einladung ablehnen"
+    },
+    "addresses": {
+      "title": "Ihre Adressen",
+      "default": "Standard",
+      "add_new": "Neue Adresse hinzufügen",
+      "edit_address": "Adresse bearbeiten",
+      "first_name": "Vorname",
+      "last_name": "Nachname",
+      "company": "Firma",
+      "address1": "Adresse 1",
+      "address2": "Adresse 2",
+      "city": "Stadt",
+      "country": "Land",
+      "province": "Bundesland",
+      "zip": "PLZ",
+      "phone": "Telefon",
+      "set_default": "Als Standardadresse festlegen",
+      "add": "Adresse hinzufügen",
+      "update": "Adresse aktualisieren",
+      "cancel": "Abbrechen",
+      "edit": "Bearbeiten",
+      "delete": "Löschen"
+    },
+    "login": {
+      "title": "Anmelden",
+      "email": "E-Mail",
+      "password": "Passwort",
+      "forgot_password": "Passwort vergessen?",
+      "sign_in": "Anmelden",
+      "cancel": "Zurück zum Shop",
+      "guest_title": "Weiter als Gast",
+      "guest_continue": "Weiter",
+      "alternate_provider_separator": "oder"
+    },
+    "orders": {
+      "title": "Bestellverlauf",
+      "order_number": "Bestellung",
+      "date": "Datum",
+      "payment_status": "Zahlungsstatus",
+      "fulfillment_status": "Versandstatus",
+      "total": "Gesamt",
+      "none": "Sie haben noch keine Bestellungen aufgegeben."
+    },
+    "order": {
+      "title": "Bestellung {{ name }}",
+      "date": "Aufgegeben am {{ date }}",
+      "cancelled": "Bestellung storniert am {{ date }}",
+      "cancelled_reason": "Grund: {{ reason }}",
+      "billing_address": "Rechnungsadresse",
+      "payment_status": "Zahlungsstatus",
+      "shipping_address": "Versandadresse",
+      "fulfillment_status": "Versandstatus",
+      "discount": "Rabatt",
+      "shipping": "Versand",
+      "tax": "Steuern",
+      "product": "Produkt",
+      "sku": "Artikelnummer",
+      "price": "Preis",
+      "quantity": "Menge",
+      "total": "Gesamt",
+      "fulfilled_at_html": "Erfüllt am {{ date }}",
+      "subtotal": "Zwischensumme"
+    },
+    "recover_password": {
+      "title": "Passwort zurücksetzen",
+      "email": "E-Mail",
+      "submit": "Absenden",
+      "cancel": "Abbrechen",
+      "subtext": "Wir senden Ihnen eine E-Mail, um Ihr Passwort zurückzusetzen.",
+      "success": "Wir haben Ihnen eine E-Mail mit einem Link zur Aktualisierung Ihres Passworts gesendet."
+    },
+    "reset_password": {
+      "title": "Konto-Passwort zurücksetzen",
+      "subtext": "Geben Sie ein neues Passwort für {{ email }} ein",
+      "password": "Passwort",
+      "password_confirm": "Passwort bestätigen",
+      "submit": "Passwort zurücksetzen"
+    },
+    "register": {
+      "title": "Konto erstellen",
+      "first_name": "Vorname",
+      "last_name": "Nachname",
+      "email": "E-Mail",
+      "password": "Passwort",
+      "submit": "Erstellen",
+      "cancel": "Zurück zum Shop"
+    }
+  },
+  "homepage": {
+    "sections": {
+      "frontpage_title": "Startseite Sammlung",
+      "featured_title": "Empfohlene Sammlungen",
+      "news_title": "Neueste Nachrichten"
+    },
+    "onboarding": {
+      "modal_title": "Fast geschafft...",
+      "no_products_html": "Dieser Platzhalter wird angezeigt, bis Sie ein Produkt zu dieser Sammlung hinzufügen.",
+      "add_product": "Produkt hinzufügen",
+      "product_title": "Produktname",
+      "product_vendor": "Hersteller",
+      "no_collections_html": "Sie haben keine Sammlungen zum Anzeigen. <a href=\"/admin/custom_collections\">Fügen Sie einige Sammlungen hinzu</a>, um sie mit der Standard-Startseite zu verwenden.",
+      "add_collection": "Sammlung hinzufügen",
+      "collection_title": "Sammlungstitel",
+      "no_content": "Dieser Abschnitt enthält derzeit keinen Inhalt. Fügen Sie Inhalte zu diesem Abschnitt über die Seitenleiste hinzu."
+    }
+  },
+  "layout": {
+    "navigation": {
+      "menu": "Navigation"
+    },
+    "drawers": {
+      "browse": "Durchsuchen",
+      "close_menu": "Menü schließen",
+      "close": "Schließen"
+    },
+    "cart": {
+      "title": "Warenkorb",
+      "items_count": {
+        "one": "Artikel",
+        "other": "Artikel"
+      }
+    },
+    "customer": {
+      "account": "Konto",
+      "logged_in_as_html": "Angemeldet als {{ first_name }}",
+      "log_out": "Abmelden",
+      "log_in": "Anmelden",
+      "create_account": "Konto erstellen"
+    },
+    "header": {
+      "search": "Suche",
+      "account": "Konto",
+      "your_cart": "Warenkorb",
+      "offers_drawer": "Angebote-Schublade",
+      "currency": "Währung",
+      "language": "Sprache",
+      "mega_menu_empty": "Dieses Mega-Menü hat derzeit keinen Inhalt. Fügen Sie im Shopify-Adminbereich unter „Onlineshop > Menü“ Inhalte zum Mega-Menü hinzu."
+    }
+  },
+  "products": {
+    "general": {
+      "previous_product_html": "&larr; Vorheriges Produkt",
+      "next_product_html": "Nächstes Produkt &rarr;",
+      "from_text": "Ab",
+      "sale_price": "Sonderpreis",
+      "regular_price": "Regulärer Preis",
+      "product_reviews": "Produktbewertungen",
+      "yes": "Ja",
+      "giftwrap_label": "Geschenkverpackung",
+      "giftwrap_note": "Geschenknachricht",
+      "giftwrap_note_placeholder": "Fügen Sie hier Ihre Geschenknachricht hinzu",
+      "from_text_html": "Ab {{ price }}",
+      "file_upload_html": "Ziehen Sie die hochzuladenden Dateien per Drag &amp; Drop oder <a aria-label=\"browse\" href=\"#\" onclick=\"event.preventDefault();\">durchsuchen Sie</a> sie",
+      "file_upload_browse_html": "<a aria-label=\"Browse\" href=\"#\" onclick=\"event.preventDefault();\">Durchsuchen Sie</a> die hochzuladenden Dateien",
+      "add_product_to_cart": "{{ product }} zum Warenkorb hinzufügen",
+      "product_added_to_cart": "{{ product }} zum Warenkorb hinzugefügt",
+      "preorder_product": "Vorbestellung {{ product }}",
+      "view_options_for_product": "Optionen für {{ product }} anzeigen",
+      "view_details": "Details anzeigen"
+    },
+    "product": {
+      "sold_out": "Ausverkauft",
+      "preorder": "Vorbestellen",
+      "on_sale": "Im Angebot",
+      "on_sale_from_html": "Im Angebot ab {{ price }}",
+      "sale": "Angebot",
+      "unavailable": "Nicht verfügbar",
+      "compare_at": "Vergleichspreis",
+      "quantity": "Menge",
+      "add_to_cart": "In den Warenkorb legen",
+      "view_options": "Optionen anzeigen",
+      "added": "Hinzugefügt",
+      "add": "Hinzufügen",
+      "loading": "Laden",
+      "choose_option": "Option auswählen",
+      "is_not_available": "ist nicht verfügbar",
+      "quick_shop": "Schnellansicht",
+      "size_guide": "Größenübersicht",
+      "tags": "Tags",
+      "category": "Kategorie",
+      "type": "Typ",
+      "include_taxes": "Inklusive Steuern.",
+      "shipping_policy_html": "<a href=\"{{ link }}\">Versand</a> wird beim Checkout berechnet.",
+      "quote": "Zitat",
+      "preorder_today": "Jetzt vorbestellen",
+      "in_stock": "Auf Lager",
+      "low_stock": "Niedriger Bestand",
+      "out_of_stock": "Ausverkauft",
+      "stock_left": "übrig",
+      "out_of_stock_html": "Klicken Sie <a href=\"#\"><strong>hier</strong></a>, um per E-Mail benachrichtigt zu werden, wenn {{ product }} - {{ variant }} wieder verfügbar ist.",
+      "wrong_email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+      "out_of_stock_success": "Danke! Wir benachrichtigen Sie, wenn dieses Produkt wieder verfügbar ist!",
+      "read_more_html": "Mehr lesen",
+      "read_less_html": "Weniger lesen",
+      "view_in_space": "In Ihrem Raum ansehen",
+      "view_in_space_label": "In Ihrem Raum ansehen, Artikel im erweiterten Realitätsfenster laden",
+      "video_thumbnail_alt": "Video in der Galerie ansehen und abspielen, {{ imageAlt }}",
+      "model_thumbnail_alt": "3D-Modell in der Galerie anzeigen, {{ imageAlt }}",
+      "reviews_rating": "Bewertung - {{ value }} von {{ max }} Sternen",
+      "reviews": "Bewertungen",
+      "review": "Bewertung",
+      "no_reviews": "Keine Bewertungen"
+    }
+  },
+  "store_availability": {
+    "general": {
+      "view_store_info": "Geschäftsinformationen anzeigen",
+      "check_other_stores": "Verfügbarkeit in anderen Geschäften prüfen",
+      "pickup_availability": "Abholverfügbarkeit",
+      "pick_up_available": "Abholung verfügbar",
+      "pick_up_currently_unavailable": "Abholung derzeit nicht verfügbar",
+      "pick_up_available_at_html": "Abholung verfügbar bei {{ location_name }}",
+      "pick_up_unavailable_at_html": "Abholung derzeit nicht verfügbar bei {{ location_name }}"
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "heading": "Hier ist Ihre Geschenkkarte!",
+      "heading_guest": "Hier ist Ihre Geschenkkarte {{ customer }}!",
+      "heading_print": "Hier ist Ihre Geschenkkarte für {{ shop_name }}!",
+      "disabled": "Deaktiviert",
+      "expired": "Abgelaufen",
+      "expires": "Läuft ab",
+      "redeem": "Verwenden Sie diesen Code, um Ihre Geschenkkarte an der Kasse einzulösen",
+      "shop_link": "Einkauf beginnen",
+      "print": "Drucken",
+      "add_to_apple_wallet": "Zu Apple Wallet hinzufügen",
+      "balance": "Gleichgewicht",
+      "copy": "Kopie",
+      "placeholder_expiry_date": "12.3.28",
+      "qr_code_text": "oder QR-Code im Geschäft:",
+      "qr_image_alt": "QR-Code – scannen, um Geschenkkarte einzulösen"
+    },
+    "recipient": {
+      "checkbox": "Ich möchte dies als Geschenk senden",
+      "email_label": "E-Mail des Empfängers",
+      "name_label": "Name des Empfängers (optional)",
+      "message_label": "Nachricht (optional)",
+      "max_characters": "{{ max }} Zeichen max"
+    }
+  },
+  "coming_soon": {
+    "general": {
+      "title": "Bitte einloggen",
+      "opening_soon": "Wird bald eröffnet...",
+      "thanks_mailing": "Vielen Dank für Ihre Anmeldung!",
+      "find_out": "Erfahren Sie, wann wir öffnen",
+      "password": "Geschäft mit Passwort betreten",
+      "enter_password": "Passwort eingeben",
+      "store_owner": "Sind Sie der Geschäftsinhaber?",
+      "store_owner_html": "<a href=\"/admin\">Hier einloggen</a>",
+      "continue": "Fortfahren",
+      "powered_by_html": "Dieses Geschäft wird von <a href=\"http://www.shopify.com\">Shopify</a> betrieben"
+    }
+  },
+  "pagefly": {
+    "products": {
+      "product": {
+        "regular_price": "Regular price",
+        "sold_out": "Sold out",
+        "unavailable": "Unavailable",
+        "on_sale": "Sale",
+        "quantity": "Quantity",
+        "add_to_cart": "Add to cart",
+        "back_to_collection": "Back to {{ title }}",
+        "view_details": "View details"
+      }
+    },
+    "article": {
+      "tags": "Tags:",
+      "all_topics": "All topics",
+      "by_author": "by {{ author }}",
+      "posted_in": "Posted in",
+      "read_more": "Read more",
+      "back_to_blog": "Back to {{ title }}"
+    },
+    "comments": {
+      "title": "Leave a comment",
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "post": "Post comment",
+      "moderated": "Please note, comments must be approved before they are published",
+      "success_moderated": "Your comment was posted successfully. We will publish it in a little while, as our blog is moderated.",
+      "success": "Your comment was posted successfully! Thank you!",
+      "comments_with_count": {
+        "one": "{{ count }} comment",
+        "other": "{{ count }} comments"
+      }
+    },
+    "password_page": {
+      "login_form_message": "Enter store using password:",
+      "login_form_password_label": "Password",
+      "login_form_password_placeholder": "Your password",
+      "login_form_submit": "Enter",
+      "signup_form_email_label": "Email",
+      "signup_form_success": "We will send you an email right before we open!",
+      "password_link": "Enter using password"
+    }
+  }
+}

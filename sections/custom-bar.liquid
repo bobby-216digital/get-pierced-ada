@@ -1,0 +1,223 @@
+{{ 'section-rich-text.min.css' | asset_url | stylesheet_tag }}
+
+{% case section.settings.section_width %}
+  {% when 'full-width' %}
+    {%- assign section_width = 'large--one whole' -%}
+  {% when 'narrow' %}
+    {%- assign section_width = 'width--narrow' -%}
+  {% when 'content' %}
+    {%- assign section_width = 'width--content' -%}
+{% endcase %}
+
+
+<div
+  class="custom-bar-wrapper wrapper-spacing--v wrapper-spacing--h color-scheme--{{ section.settings.colors }} {{ section.settings.class }}" 
+  data-wetheme-section-type="text--rich-text"
+  data-wetheme-section-id="{{ section.id }}"
+  style="--padding-section-top: {{ section.settings.section_padding_top }}px; --padding-section-bottom: {{ section.settings.section_padding_bottom }}px;"
+>
+  <div class="{% if request.visual_preview_mode %}section-preview{% else %}show-on-scroll{% endif %} custom-bar-wrapper-inner">
+    <div class="homepage-indiv-section-wrapper grid--full homepage-featured-content-wrapper">
+      <div class="homepage-featured-rich-text {{ section_width }} homepage-featured-rich-text__text-alignment-desktop--{{ section.settings.text_alignment_desktop }} homepage-featured-rich-text__text-alignment-mobile--{{ section.settings.text_alignment_mobile }}">
+        {% for block in section.blocks %}
+          {% case block.type %}
+            {% when 'richtext' %}
+              {% if block.settings.text != blank %}
+                <div
+                  class="rte featured-row__subtext textarea text-link-animated richtext-block"
+                  style="font-size: {{ block.settings.text_size }}px; padding-bottom: {{ block.settings.text_bottom_spacing }}px;"
+                  data-animate
+                  data-animate-order="{{ forloop.index }}"
+                  {{ block.shopify_attributes }}
+                >
+                  {% if block.settings.image != blank %}
+                      {{ block.settings.image | image_url: width: block.settings.image.width  | image_tag }} 
+                  {% endif %}
+
+                  {{ block.settings.text }}
+                </div>
+              {% endif %}
+          {% endcase %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Custom Bar",
+  "class": "custom-bar rich-text",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:all.Layout"
+    },
+    {
+      "type": "text",
+      "id": "class",
+      "label": "Class"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:all.Width",
+      "options": [
+        {
+          "value": "narrow",
+          "label": "t:all.Narrow"
+        },
+        {
+          "value": "content",
+          "label": "t:all.Content_width"
+        },
+        {
+          "value": "full-width",
+          "label": "t:all.Full_width"
+        }
+      ],
+      "default": "narrow"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment_desktop",
+      "label": "t:all.Alignment_desktop",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:all.Left"
+        },
+        {
+          "value": "center",
+          "label": "t:all.Center"
+        },
+        {
+          "value": "right",
+          "label": "t:all.Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment_mobile",
+      "label": "t:all.Alignment_mobile",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:all.Left"
+        },
+        {
+          "value": "center",
+          "label": "t:all.Center"
+        },
+        {
+          "value": "right",
+          "label": "t:all.Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "t:all.Spacing_top",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "t:all.px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "t:all.Spacing_bottom",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "t:all.px",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "t:all.Color"
+    },
+    {
+      "type": "select",
+      "id": "colors",
+      "label": "t:all.Color_scheme",
+      "default": "white",
+      "options": [
+        {
+          "value": "white",
+          "label": "t:all.Default"
+        },
+        {
+          "value": "light",
+          "label": "t:all.First"
+        },
+        {
+          "value": "accent",
+          "label": "t:all.Second"
+        },
+        {
+          "value": "dark",
+          "label": "t:all.Third"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "richtext",
+      "name": "t:all.Text",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:all.Text",
+          "default": "<p>Use this text block to show store announcements, advertise products and collections, or simply welcome visitors to your store.</p>"
+        },
+        {
+          "type": "range",
+          "id": "text_size",
+          "min": 12,
+          "max": 24,
+          "step": 2,
+          "unit": "t:all.px",
+          "label": "t:all.Font_size",
+          "default": 14
+        },
+        {
+          "type": "header",
+          "content": "t:all.Layout"
+        },
+        {
+          "type": "range",
+          "id": "text_bottom_spacing",
+          "label": "t:all.bottom_spacing",
+          "min": 0,
+          "max": 40,
+          "unit": "t:all.px",
+          "default": 20
+        }
+      ]
+    },
+  ],
+  "presets": [
+    {
+      "name": "Custom Bar",
+      "blocks": [
+        {
+          "type": "richtext"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

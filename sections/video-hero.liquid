@@ -1,0 +1,554 @@
+{{ 'section-video-hero.min.css' | asset_url | stylesheet_tag }}
+
+{% assign type = 'mp4' %}
+{% unless section.settings.video %}
+    {% assign type = section.settings.url.type %}
+{% endunless %}
+
+{% capture textalignment %}
+    {% case section.settings.textAlignment %}
+    {% when 'top-left' %}
+        text-align-top-left
+    {% when 'top-center' %}
+        text-align-top-center
+    {% when 'top-right' %}
+        text-align-top-right
+    {% when 'center-left' %}
+        text-align-center-left
+    {% when 'center' %}
+        text-align-center
+    {% when 'center-right' %}
+        text-align-center-right
+    {% when 'bottom-left' %}
+        text-align-bottom-left
+    {% when 'bottom-center' %}
+        text-align-bottom-center
+    {% when 'bottom-right' %}
+        text-align-bottom-right
+    {% endcase %}
+{% endcapture %}
+
+{% capture desktopheight %}
+    {% case section.settings.desktopHeight %}
+    {% when '450' %}
+        desktop-height-450
+    {% when '550' %}
+        desktop-height-550
+    {% when '650' %}
+        desktop-height-650
+    {% when '750' %}
+        desktop-height-750
+    {% when 'fullscreen' %}
+        desktop-height-fullscreen
+    {% endcase %}
+{% endcapture %}
+
+{% capture mobileheight %}
+    {% case section.settings.mobileHeight %}
+    {% when '250' %}
+        mobile-height-250
+    {% when '350' %}
+        mobile-height-350
+    {% when '450' %}
+        mobile-height-450
+    {% when '550' %}
+        mobile-height-550
+    {% when 'fullscreen' %}
+        mobile-height-fullscreen
+    {% when 'fit' %}
+        mobile-height-fit
+    {% endcase %}
+{% endcapture %}
+
+{% if request.visual_preview_mode %}
+  {% assign desktopheight = 'desktop-height-650' %}
+  {% assign mobileheight = 'mobile-height-350' %}
+{% endif %}
+
+{% capture isplaceholder %}
+    {% if section.settings.url contains "watch?v=_9VUPq3SxOc" %}
+        is-placeholder
+    {% endif %}
+{% endcapture %}
+
+{% capture media_icon %}
+    <svg viewBox="0 0 61 61">
+        <rect x="0.5" y="0.5" width="60" height="60" fill="none" stroke="currentColor" stroke-opacity="0.05" stroke-miterlimit="10"/>
+        <path d="M25,21.39a1,1,0,0,0-1.51.86V38.64a1,1,0,0,0,1.55.83l13.11-8.67a1,1,0,0,0,0-1.7Z" fill="currentColor"/>
+    </svg>
+{% endcapture %}
+
+{% assign buttonHidden = false %}
+{% if section.settings.link != blank and section.settings.button_label == blank %}
+    {% assign buttonHidden = true %}
+{% endif %}
+
+{% assign buttonEnabled = false %}
+{% if section.settings.link != blank and section.settings.button_label != blank %}
+    {% assign buttonEnabled = true %}
+{% endif %}
+
+{% assign animation_offset = 2 %}
+{% assign animation_order = 1 %}
+
+<section
+    class="wrapper-spacing--v{% if section.settings.section_width == 'content' %} wrapper-spacing--h{% endif %}{% if request.visual_preview_mode %} section-preview{% else %} show-on-scroll{% endif %}"
+    data-wetheme-section-type="video--video-hero"
+    data-wetheme-section-id="{{ section.id }}"
+    style="--margin-section-top: {{ section.settings.section_margin_top }}px; --margin-section-bottom: {{ section.settings.section_margin_bottom }}px;"
+>
+  <div{% if section.settings.section_width == 'content' %} class="width--content block-radius-clip"{% endif %}>
+    <div class="video-hero-wrapper">
+      <div class="homepage-content--{{ section.id }} hero-video {{ desktopheight | strip }} {{ mobileheight | strip }} {{ isplaceholder | strip }}{% if section.settings.link != blank and section.settings.button_label == blank %} is-link{% endif %}">
+        <div class="hero-video--wrapper">
+            <div class="hero-video--media type-{{ type }}">
+              {% liquid 
+                if section.settings.video != blank
+                  assign video = section.settings.video
+                elsif section.settings.url != blank
+                  assign video = section.settings.url
+                endif
+        
+                assign loop = true
+                assign autoplay = true
+                assign mute = true
+                assign show_controls = false
+              %}
+                {% if video %}
+                  <safe-load-scripts class="hidden">
+                    <script src="{{ 'component-deferred-media.js' | asset_url }}" defer="defer" type="module" data-flow-load-key="deferred-media"></script>
+                  </safe-load-scripts>
+                  
+                  {% render 'deferred-media', 
+                    delayed_media: video, 
+                    section_id: section.id, 
+                    enable_video_loop: loop, 
+                    enable_autoplay: autoplay, 
+                    mute: mute, 
+                    show_controls: show_controls,
+                    is_product_media: false,
+                    aspect_ratio: 'original',
+                    media_type: 'grid',
+                    video_alt_text: section.settings.video_alt_text,
+                    is_background_media: true
+                  %}
+                {% else %}
+                  {% assign placeholder_classes = 'icon icon--placeholder icon--placeholder--subdued' %}
+                  {% if section.settings.section_width == 'content' %}
+                    {% assign placeholder_classes = placeholder_classes | append: ' block-radius' %}
+                  {% endif %}
+                  {{ 'lifestyle-1' | placeholder_svg_tag: placeholder_classes | replace: '<svg', '<svg preserveAspectRatio="xMinYMin slice"' }}
+                {% endif %}
+            </div>
+              <div class="hero-video--text wrapper-spacing--h{% if request.visual_preview_mode %} hero-video--text--preview{% endif %}">
+                <div class="hero-video--text-content {{ textalignment | strip }}">
+                  {% unless section.settings.title == blank and section.settings.subheading == blank %}
+                    <div class="text-content--inner{% if section.settings.textShadow %} text-shadow{% endif %}">
+                      {% unless section.settings.title == blank %}
+                        <div class="hero-video--text-title" data-animate data-animate-order="{{ animation_order | plus: animation_offset }}">
+                            <h2 class="homepage-sections--title text-size-{{ section.settings.heading--text-size }}px" id="{{ section.id }}_title">
+                                {% if buttonHidden == true %}<a href="{{ section.settings.link }}">{% endif %}{{ section.settings.title | escape }}{% if buttonHidden == true %}</a>{% endif %}
+                            </h2>
+                        </div>
+                        {% assign animation_order = animation_order | plus: 1 %}
+                      {% endunless %}
+                      {% unless section.settings.subheading == blank %}
+                        <div class="hero-video--text-subtitle" data-animate data-animate-order="{{ animation_order | plus: animation_offset }}">
+                            <p class="text-size-{{ section.settings.subheading--text-size }}px">{{ section.settings.subheading }}</p>
+                        </div>
+                        {% assign animation_order = animation_order | plus: 1 %}
+                      {% endunless %}
+                        {% if section.settings.button_label != blank %}
+                          {% capture button_attr %}
+                            data-section-main-link
+                            data-animate
+                            data-animate-order="{{ animation_order | plus: animation_offset }}"
+                          {% endcapture %}
+                          {% render 'dynamic-section-button' with id, id: section.id, link: section.settings.link, label: section.settings.button_label, style: section.settings.buttons_style, div_classes: 'homepage-section-btn-container', a_classes: 'homepage-section-btn', attributes: button_attr %}
+                          {% if section.settings.override_button_colors %}
+                            {% render 'button-color-overrides' with id, id: section.id, style: section.settings.buttons_style, text_color: section.settings.button-text, background_color: section.settings.button-background %}
+                          {% endif %}
+                        {% endif %}
+                    </div>
+                  {% endunless %}
+                </div>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+    {% if section.settings.textColor != 'rgba(0,0,0,0)' %}
+      .homepage-content--{{ section.id }} .hero-video--text,
+      .homepage-content--{{ section.id }} .hero-video--text .hero-video--text-title a:not(.btn) {
+        color: rgba({{ section.settings.textColor.rgba }});
+      }
+    {% else %}
+      .homepage-content--{{ section.id }} .hero-video--text,
+      .homepage-content--{{ section.id }} .hero-video--text .hero-video--text-title a:not(.btn) {
+        color: var(--text-color);
+      }
+    {% endif %}
+
+		{% if section.settings.subheading == blank and buttonEnabled == false %}
+			.homepage-sections--title {
+				margin-bottom: 0;
+			}
+		{% endif %}
+
+		{% if buttonEnabled == false %}
+			.hero-video--text-content div.hero-video--text-subtitle {
+				margin-bottom: 0;
+			}
+			.hero-video--text-subtitle p {
+				margin-bottom: 0;
+			}
+		{% endif %}
+
+		{% if section.settings.title == blank and section.settings.subheading == blank %}
+			.hero-video--text-content .homepage-section-btn {
+				margin-top: 0;
+			}
+		{% endif %}
+</style>
+
+{% schema %}
+{
+  "name": "t:sections.video--video-hero.name",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:all.Shopify_hosted_video"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:all.Video"
+    },
+    {
+      "type": "header",
+      "content": "t:all.Or_embed_video_from_URL"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:all.Embedded_video_info"
+    },
+    {
+      "id": "url",
+      "type": "video_url",
+      "label": "t:all.Video_URL",
+      "info": "t:all.Accepts_YouTube_and_Vimeo__Learn_morehttps___support_eightthemes_com_hc_en_us_articles_360020109497_Product_Mediaheading_2",
+      "accept": [
+        "youtube",
+        "vimeo"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "video_alt_text",
+      "label": "t:all.Video_alt_text",
+      "info": "t:all.Video_alt_text_info"
+    },
+    {
+      "type": "select",
+      "id": "desktopHeight",
+      "label": "t:all.Section_height_desktop",
+      "default": "fullscreen",
+      "options": [
+        {
+          "value": "fullscreen",
+          "label": "t:all.Fullscreen"
+        },
+        {
+          "value": "450",
+          "label": "t:all.Small"
+        },
+        {
+          "value": "550",
+          "label": "t:all.Medium"
+        },
+        {
+          "value": "650",
+          "label": "t:all.Large"
+        },
+        {
+          "value": "750",
+          "label": "t:all.Extra_Large"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobileHeight",
+      "label": "t:all.Section_height_mobile",
+      "default": "fullscreen",
+      "options": [
+        {
+          "value": "fullscreen",
+          "label": "t:all.Fullscreen"
+        },
+        {
+          "value": "fit",
+          "label": "t:sections.video--video-hero.settings.mobileHeight.options.fit"
+        },
+        {
+          "value": "250",
+          "label": "t:all.Small"
+        },
+        {
+          "value": "350",
+          "label": "t:all.Medium"
+        },
+        {
+          "value": "450",
+          "label": "t:all.Large"
+        },
+        {
+          "value": "550",
+          "label": "t:all.Extra_large"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "textAlignment",
+      "label": "t:all.Content_position",
+      "default": "center",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "t:all.Top_left"
+        },
+        {
+          "value": "top-center",
+          "label": "t:all.Top_center"
+        },
+        {
+          "value": "top-right",
+          "label": "t:all.Top_right"
+        },
+        {
+          "value": "center-left",
+          "label": "t:all.Center_left"
+        },
+        {
+          "value": "center",
+          "label": "t:all.Center"
+        },
+        {
+          "value": "center-right",
+          "label": "t:all.Center_right"
+        },
+        {
+          "value": "bottom-left",
+          "label": "t:all.Bottom_left"
+        },
+        {
+          "value": "bottom-center",
+          "label": "t:all.Bottom_center"
+        },
+        {
+          "value": "bottom-right",
+          "label": "t:all.Bottom_right"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:all.section_link"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:all.Link"
+    },
+    {
+      "type": "header",
+      "content": "t:all.Text"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:all.Heading",
+      "default": "Share your story"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:all.Subheading",
+      "default": "Here's your chance to make a great first impression"
+    },
+    {
+      "type": "checkbox",
+      "id": "textShadow",
+      "label": "t:sections.video--video-hero.settings.textShadow.label",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "heading--text-size",
+      "min": 16,
+      "max": 100,
+      "step": 2,
+      "unit": "t:all.px",
+      "label": "t:all.Heading_size",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "subheading--text-size",
+      "min": 12,
+      "max": 30,
+      "step": 2,
+      "unit": "t:all.px",
+      "label": "t:sections.video--video-hero.settings.subheading--text-size.label",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "t:all.Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:all.Button_label"
+    },
+    {
+      "type": "select",
+      "id": "buttons_style",
+      "label": "t:all.button_style",
+      "default": "filled",
+      "options": [
+        {
+          "value": "filled",
+          "label": "t:all.Filled"
+        },
+        {
+          "value": "outlined",
+          "label": "t:all.Outlined"
+        },
+        {
+          "value": "underlined",
+          "label": "t:all.underlined"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "override_button_colors",
+      "label": "t:all.Button_color_override",
+      "default": false,
+      "info": "t:all.Button_color_override_info"
+    },
+    {
+      "type": "color",
+      "id": "button-background",
+      "label": "t:all.Primary_color",
+      "default": "#E68819"
+    },
+    {
+      "type": "color",
+      "id": "button-text",
+      "label": "t:all.Secondary_color",
+      "default": "#ffffff",
+      "info": "t:all.Secondary_button_color_info"
+    },
+    {
+      "type": "header",
+      "content": "t:all.Layout"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:all.Width",
+      "default": "full",
+      "options": [
+        {
+          "value": "content",
+          "label": "t:all.Content_width"
+        },
+        {
+          "value": "full",
+          "label": "t:all.Full_width"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top",
+      "label": "t:all.Spacing_top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "t:all.px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom",
+      "label": "t:all.Spacing_bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "t:all.px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:all.Color"
+    },
+    {
+      "type": "color",
+      "id": "textColor",
+      "label": "t:all.Text",
+      "default": "#FFFFFF"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.video--video-hero.presets.name"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "custom.overlay"
+    ]
+  }
+}
+{% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: |-
+    {% render 'dynamic-section-button' with
+                                id: section.id,
+                                link: section.settings.link,
+                                label: section.settings.button_label,
+                                style: section.settings.buttons_style,
+                                div_classes: 'homepage-section-btn-container',
+                                a_classes: 'homepage-section-btn',
+                                attributes: button_attr
+                              %}
+  to: "{% render 'dynamic-section-button' with id, id: section.id, link: section.settings.link,
+    label: section.settings.button_label, style: section.settings.buttons_style, div_classes:
+    'homepage-section-btn-container', a_classes: 'homepage-section-btn', attributes:
+    button_attr %}"
+  position: 7498..7772
+- from: |-
+    {% render 'button-color-overrides' with
+                                  id: section.id,
+                                  style: section.settings.buttons_style,
+                                  text_color: section.settings.button-text,
+                                  background_color: section.settings.button-background
+                                %}
+  to: "{% render 'button-color-overrides' with id, id: section.id, style: section.settings.buttons_style,
+    text_color: section.settings.button-text, background_color: section.settings.button-background
+    %}"
+  position: 7876..8072
+{% endcomment %}

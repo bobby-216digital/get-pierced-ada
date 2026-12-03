@@ -1,0 +1,427 @@
+/*============================================================================
+  #Breakpoint and Grid Variables
+==============================================================================*/
+/*================ The following are dependencies of csswizardry grid ================*/
+/*============================================================================
+  #Colors
+==============================================================================*/
+/*============================================================================
+  #General Variables
+==============================================================================*/
+/*============================================================================
+  Prefixer mixin for generating vendor prefixes:
+    - Based on https://github.com/thoughtbot/bourbon/blob/master/app/assets/stylesheets/addons/_prefixer.scss
+    - Usage:
+
+      // Input:
+      .element {
+        @include prefixer(transform, scale(1), ms webkit spec);
+      }
+
+      // Output:
+      .element {
+        -ms-transform: scale(1);
+        -webkit-transform: scale(1);
+        transform: scale(1);
+      }
+==============================================================================*/
+/*============================================================================
+  #Spacing Variables
+==============================================================================*/
+/*============================================================================
+  #Breakpoint and Grid Variables
+==============================================================================*/
+/*================ The following are dependencies of csswizardry grid ================*/
+/*============================================================================
+  #Colors
+==============================================================================*/
+/*============================================================================
+  #General Variables
+==============================================================================*/
+/*============================================================================
+  Prefixer mixin for generating vendor prefixes:
+    - Based on https://github.com/thoughtbot/bourbon/blob/master/app/assets/stylesheets/addons/_prefixer.scss
+    - Usage:
+
+      // Input:
+      .element {
+        @include prefixer(transform, scale(1), ms webkit spec);
+      }
+
+      // Output:
+      .element {
+        -ms-transform: scale(1);
+        -webkit-transform: scale(1);
+        transform: scale(1);
+      }
+==============================================================================*/
+/*============================================================================
+  #Spacing and widths
+==============================================================================*/
+/* Flex Container for Desktop Layout */
+@media (min-width: 768px) {
+  .social-proof-grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr;
+    align-items: center; /* Vertically centers the child elements */
+    justify-content: space-between;
+    column-gap: 1.5rem;
+    min-height: 80vh;
+    overflow: hidden;
+  }
+  .social-proof-grid-container .social-proof-content {
+    grid-column-start: 1;
+    grid-column-end: 2;
+    grid-row-start: 1;
+    grid-row-end: 2;
+  }
+  .social-proof-grid-container .social-proof-reviews {
+    grid-column-start: 2;
+    grid-column-end: 3;
+  }
+  .social-proof-grid-container.content-position--right .social-proof-content {
+    grid-column-start: 2;
+    grid-column-end: 3;
+    grid-row-start: 1;
+    grid-row-end: 2;
+  }
+  .social-proof-grid-container.content-position--right .social-proof-reviews {
+    grid-column-start: 1;
+    grid-column-end: 2;
+  }
+  .social-proof-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+/* Responsive Adjustments */
+@media (max-width: 767px) {
+  .social-proof-grid-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(2, minmax(0, auto));
+    row-gap: 1.5rem;
+  }
+  .social-proof-content, .social-proof-reviews {
+    width: 100%;
+  }
+}
+.section--social-proof-wrapper * {
+  word-wrap: break-word;
+}
+.section--social-proof-wrapper div:last-child,
+.section--social-proof-wrapper h2:last-child,
+.section--social-proof-wrapper p:last-child {
+  margin-bottom: 0;
+}
+.section--social-proof-wrapper .text-review-block,
+.section--social-proof-wrapper .video-block {
+  border: 1px solid var(--text-color-transparent25);
+}
+.section--social-proof-wrapper .social-proof-caption {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.section--social-proof-wrapper .social-proof-caption .social-proof-caption-image .responsive-image-wrapper img {
+  max-width: var(--caption-image-max-width) !important;
+  width: 100%;
+  max-height: none !important;
+}
+.section--social-proof-wrapper .social-proof-caption-text {
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+}
+.section--social-proof-wrapper .social-proof-description p {
+  margin: 0;
+}
+
+/* Container for the text review card */
+.text-review-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  border-radius: var(--block-border-radius);
+  padding: 1.5rem;
+  margin: 0;
+  color: var(--text-color);
+}
+.text-review-block .review-image-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--block-border-radius);
+  margin: 0;
+}
+.text-review-block .review-image-container.has-margin-bottom {
+  margin-bottom: 1rem;
+}
+.text-review-block .review-image-container img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.text-review-block .review-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.text-review-block .review-title.has-margin-bottom {
+  margin: 0 0 0.5rem;
+}
+.text-review-block .review-text {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-color-transparent8);
+}
+.text-review-block .review-text p {
+  margin: 0;
+}
+.text-review-block .review-text.has-margin-bottom {
+  margin: 0 0 1rem;
+}
+.text-review-block .review-text.has-margin-bottom p {
+  margin: 0 0 15px 0;
+}
+.text-review-block .review-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+  color: var(--text-color-transparent6);
+}
+.text-review-block .review-meta span {
+  display: inline-flex;
+  align-items: center;
+}
+.text-review-block .review-meta span + span::before {
+  content: "|";
+  margin: 0 0.5rem;
+  color: var(--text-color-transparent6);
+}
+.text-review-block .review-meta .review-author {
+  font-weight: 600; /* Slightly bolder for emphasis */
+  color: var(--text-color);
+}
+.text-review-block .review-meta .review-verified {
+  color: var(--verified-color);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Video block styling */
+.video-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: var(--block-border-radius);
+  overflow: hidden;
+  width: 100%;
+  padding: 1.5rem;
+  color: var(--text-color);
+}
+.video-block .video-thumbnail-container,
+.video-block [data-modal-button],
+.video-block theme-modal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.video-block .video-thumbnail-container {
+  width: 100%;
+}
+.video-block .video-thumbnail-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--block-border-radius);
+}
+.video-block .video-thumbnail-container.has-margin-bottom {
+  margin-bottom: 1rem;
+}
+.video-block .video-thumbnail-container .social-proof-video-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16/9;
+}
+.video-block .video-caption {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0;
+  color: var(--text-color-transparent8);
+}
+.video-block .video-caption p {
+  margin: 0;
+}
+.video-block .video-caption.has-margin-bottom {
+  margin-bottom: 1rem;
+}
+.video-block .video-caption.has-margin-bottom p {
+  margin: 0 0 15px 0;
+}
+.video-block .video-meta {
+  display: flex;
+  gap: 4px;
+  font-size: 0.875rem;
+  color: var(--text-color-transparent6);
+}
+
+/* Vertical Scrolling Banner */
+.social-proof-section {
+  position: relative;
+  height: 80vh; /* Default height for mobile */
+  overflow: hidden;
+  width: 100%;
+  transition: height 0.3s ease-in-out;
+}
+.social-proof-section social-proof-reviews {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.social-proof-section social-proof-reviews .vertical-banner {
+  display: flex;
+  width: 95%;
+  max-width: 95%;
+  flex-direction: column;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  gap: 48px;
+  margin: 0 auto;
+}
+@media (min-width: 768px) {
+  .social-proof-section social-proof-reviews .vertical-banner {
+    width: 90%;
+    max-width: 480px;
+  }
+}
+.social-proof-section social-proof-reviews .vertical-banner .vertical-banner-item {
+  margin: 0;
+  padding: 0;
+}
+.social-proof-section social-proof-reviews .vertical-banner-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 48px;
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .social-proof-section {
+    /* Height will be set dynamically via JS */
+    min-height: 80vh; /* Fallback if JS doesn't run */
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  social-proof-reviews .vertical-banner-wrapper {
+    animation: continuousScroll linear infinite;
+    will-change: transform;
+    --scroll-height: 0px;
+  }
+  social-proof-reviews:hover .vertical-banner-wrapper,
+  social-proof-reviews .vertical-banner-wrapper.video-active {
+    animation-play-state: paused;
+  }
+}
+@keyframes continuousScroll {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(calc(-1 * var(--scroll-height, 0px)));
+  }
+}
+/* Support for reduced motion preferences */
+@media (prefers-reduced-motion) {
+  social-proof-reviews .vertical-banner-wrapper {
+    animation: none !important;
+  }
+}
+/* Color Scheme Adjustments */
+.color-scheme--light .text-review-block,
+.color-scheme--light .video-block {
+  background-color: var(--color-scheme-light-background);
+  color: var(--color-scheme-light-text);
+  border: 1px solid var(--color-scheme-light-text-transparent25);
+}
+.color-scheme--light .text-review-block .review-text {
+  color: var(--color-scheme-light-text-transparent80);
+}
+.color-scheme--light .text-review-block .review-meta {
+  color: var(--color-scheme-light-text-transparent60);
+}
+.color-scheme--light .text-review-block .review-meta span + span::before {
+  color: var(--color-scheme-light-text-transparent60);
+}
+.color-scheme--light .video-block .video-caption {
+  color: var(--color-scheme-light-text-transparent80);
+}
+.color-scheme--light .video-block .video-meta {
+  color: var(--color-scheme-light-text-transparent60);
+}
+
+.color-scheme--accent .text-review-block,
+.color-scheme--accent .video-block {
+  background: var(--color-scheme-feature-background);
+  color: var(--color-scheme-feature-text);
+  border: 1px solid var(--color-scheme-feature-text-transparent25);
+}
+.color-scheme--accent .text-review-block .review-text {
+  color: var(--color-scheme-feature-text-transparent80);
+}
+.color-scheme--accent .text-review-block .review-meta {
+  color: var(--color-scheme-feature-text-transparent60);
+}
+.color-scheme--accent .text-review-block .review-meta span + span::before {
+  color: var(--color-scheme-feature-text-transparent60);
+}
+.color-scheme--accent .video-block .video-caption {
+  color: var(--color-scheme-feature-text-transparent80);
+}
+.color-scheme--accent .video-block .video-meta {
+  color: var(--color-scheme-feature-text-transparent60);
+}
+
+.color-scheme--dark .text-review-block,
+.color-scheme--dark .video-block {
+  background: var(--color-scheme-dark-background);
+  color: var(--color-scheme-dark-text);
+  border: 1px solid var(--color-scheme-dark-text-transparent25);
+}
+.color-scheme--dark .text-review-block .review-text {
+  color: var(--color-scheme-dark-text-transparent80);
+}
+.color-scheme--dark .text-review-block .review-meta {
+  color: var(--color-scheme-dark-text-transparent60);
+}
+.color-scheme--dark .text-review-block .review-meta span + span::before {
+  color: var(--color-scheme-dark-text-transparent60);
+}
+.color-scheme--dark .video-block .video-caption {
+  color: var(--color-scheme-dark-text-transparent80);
+}
+.color-scheme--dark .video-block .video-meta {
+  color: var(--color-scheme-dark-text-transparent60);
+}

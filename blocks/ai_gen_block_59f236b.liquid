@@ -1,0 +1,126 @@
+{% doc %}
+  @prompt
+    Hero that will fit perfectly in desktop and mobile. 
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-responsive-hero-{{ ai_gen_id }} {
+    display: block;
+    position: relative;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    overflow: hidden;
+    background: {{ block.settings.background_color }};
+    color: {{ block.settings.text_color }};
+  }
+  .ai-responsive-hero-{{ ai_gen_id }} .ai-responsive-hero__media-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    min-height: {{ block.settings.desktop_height }}px;
+  }
+  .ai-responsive-hero-{{ ai_gen_id }} .ai-responsive-hero__image-{{ ai_gen_id }},
+  .ai-responsive-hero-{{ ai_gen_id }} .ai-responsive-hero__placeholder-{{ ai_gen_id }} {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .ai-responsive-hero-{{ ai_gen_id }} .ai-responsive-hero__image-{{ ai_gen_id }} { object-fit: cover; }
+  .ai-responsive-hero-{{ ai_gen_id }} .ai-responsive-hero__placeholder-{{ ai_gen_id }} { background: #f2efeb; }
+  .ai-responsive-hero-{{ ai_gen_id }} .ai-responsive-hero__placeholder-{{ ai_gen_id }} svg { width: 100%; height: 100%; object-fit: cover; }
+  .ai-responsive-hero-{{ ai_gen_id }} .ai-responsive-hero__shade-{{ ai_gen_id }} {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, {{ block.settings.overlay_opacity | divided_by: 100.0 }});
+  }
+  .ai-responsive-hero-{{ ai_gen_id }} .ai-responsive-hero__content-{{ ai_gen_id }} {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: {{ block.settings.content_alignment }};
+    text-align: {{ block.settings.text_alignment }};
+    padding: clamp(24px, 6vw, 80px);
+    z-index: 1;
+  }
+  .ai-responsive-hero-{{ ai_gen_id }} .ai-responsive-hero__heading-{{ ai_gen_id }} {
+    max-width: 850px;
+    margin: 0 0 16px;
+    font-family: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
+    font-size: clamp(32px, 5.5vw, {{ block.settings.heading_size }}px);
+    line-height: 1.08;
+    color: inherit;
+  }
+  .ai-responsive-hero-{{ ai_gen_id }} .ai-responsive-hero__text-{{ ai_gen_id }} { max-width: 620px; font-size: clamp(16px, 2vw, 20px); line-height: 1.5; }
+  .ai-responsive-hero-{{ ai_gen_id }} .ai-responsive-hero__text-{{ ai_gen_id }} p { margin: 0; }
+  .ai-responsive-hero-{{ ai_gen_id }} .ai-responsive-hero__button-{{ ai_gen_id }} {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    margin-top: 24px;
+    padding: 12px 26px;
+    border: 2px solid {{ block.settings.button_background }};
+    background: {{ block.settings.button_background }};
+    color: {{ block.settings.button_text_color }};
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .ai-responsive-hero-{{ ai_gen_id }} .ai-responsive-hero__button-{{ ai_gen_id }}:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+  @media screen and (max-width: 749px) {
+    .ai-responsive-hero-{{ ai_gen_id }} { width: 100%; }
+    .ai-responsive-hero-{{ ai_gen_id }} .ai-responsive-hero__media-{{ ai_gen_id }} { min-height: {{ block.settings.mobile_height }}px; }
+    .ai-responsive-hero-{{ ai_gen_id }} .ai-responsive-hero__image-{{ ai_gen_id }} { object-position: {{ block.settings.mobile_image_position }}; }
+    .ai-responsive-hero-{{ ai_gen_id }} .ai-responsive-hero__content-{{ ai_gen_id }} { padding: 28px 22px; }
+  }
+{% endstyle %}
+
+<div class="ai-responsive-hero-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-responsive-hero__media-{{ ai_gen_id }}">
+    {% if block.settings.desktop_image != blank %}
+      <picture>
+        {% if block.settings.mobile_image != blank %}<source media="(max-width: 749px)" srcset="{{ block.settings.mobile_image | image_url: width: 1000 }}">{% endif %}
+        <img class="ai-responsive-hero__image-{{ ai_gen_id }}" src="{{ block.settings.desktop_image | image_url: width: 2400 }}" alt="{{ block.settings.desktop_image.alt | escape }}" width="{{ block.settings.desktop_image.width }}" height="{{ block.settings.desktop_image.height }}" loading="lazy">
+      </picture>
+    {% else %}
+      <div class="ai-responsive-hero__placeholder-{{ ai_gen_id }}">{{ 'hero-apparel-1' | placeholder_svg_tag }}</div>
+    {% endif %}
+    <div class="ai-responsive-hero__shade-{{ ai_gen_id }}"></div>
+    <div class="ai-responsive-hero__content-{{ ai_gen_id }}">
+      {% if block.settings.heading != blank %}<h1 class="ai-responsive-hero__heading-{{ ai_gen_id }}">{{ block.settings.heading | escape }}</h1>{% endif %}
+      {% if block.settings.description != blank %}<div class="ai-responsive-hero__text-{{ ai_gen_id }}">{{ block.settings.description }}</div>{% endif %}
+      {% if block.settings.button_label != blank and block.settings.button_link != blank %}<a class="ai-responsive-hero__button-{{ ai_gen_id }}" href="{{ block.settings.button_link }}">{{ block.settings.button_label | escape }}</a>{% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Responsive hero",
+  "settings": [
+    {"type":"image_picker","id":"desktop_image","label":"Desktop image"},
+    {"type":"image_picker","id":"mobile_image","label":"Mobile image"},
+    {"type":"range","id":"desktop_width_percent","label":"Desktop width","min":50,"max":100,"step":5,"unit":"%","default":100},
+    {"type":"range","id":"desktop_height","label":"Desktop height","min":300,"max":900,"step":50,"unit":"px","default":600},
+    {"type":"range","id":"mobile_height","label":"Mobile height","min":300,"max":800,"step":50,"unit":"px","default":500},
+    {"type":"select","id":"mobile_image_position","label":"Mobile image focus","options":[{"value":"center","label":"Center"},{"value":"top","label":"Top"},{"value":"bottom","label":"Bottom"},{"value":"left","label":"Left"},{"value":"right","label":"Right"}],"default":"center"},
+    {"type":"text","id":"heading","label":"Heading","default":"Jewelry made for you"},
+    {"type":"richtext","id":"description","label":"Description","default":"<p>Find your next everyday favorite.</p>"},
+    {"type":"text","id":"button_label","label":"Button label","default":"Shop now"},
+    {"type":"url","id":"button_link","label":"Button link"},
+    {"type":"range","id":"heading_size","label":"Heading size","min":32,"max":80,"step":4,"unit":"px","default":56},
+    {"type":"select","id":"text_alignment","label":"Text alignment","options":[{"value":"left","label":"Left"},{"value":"center","label":"Center"},{"value":"right","label":"Right"}],"default":"center"},
+    {"type":"select","id":"content_alignment","label":"Content position","options":[{"value":"flex-start","label":"Left"},{"value":"center","label":"Center"},{"value":"flex-end","label":"Right"}],"default":"center"},
+    {"type":"range","id":"overlay_opacity","label":"Image overlay","min":0,"max":80,"step":5,"unit":"%","default":30},
+    {"type":"color","id":"background_color","label":"Background","default":"#fcf9f6"},
+    {"type":"color","id":"text_color","label":"Text","default":"#ffffff"},
+    {"type":"color","id":"button_background","label":"Button background","default":"#1c1c1c"},
+    {"type":"color","id":"button_text_color","label":"Button text","default":"#ffffff"}
+  ],
+  "presets": [{"name":"Responsive hero"}],
+  "tag": null,
+  "class": "responsive-hero-block"
+}
+{% endschema %}

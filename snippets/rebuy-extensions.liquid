@@ -1,0 +1,2773 @@
+<!-- Rebuy Speed Load Script -->
+<!-- Rebuy extensions -->
+<script>
+const apiAccessToken = "44a4bfa5de2b9ba2f2f7fbbe2e517a60";
+window.theme = window.theme || {};
+const colors = {
+    "Silver": "#D3D3D3",
+    "Gold": "#D49A06",
+    "Beige": "#EAD8AB"
+};
+window.theme.colors = colors;
+
+const fetchSwatchColors = (product) => {
+  let metaobjectRefs = product?.metafields?.shopify?.["color-pattern"];
+
+  if (!metaobjectRefs) {
+    console.log(`[fetchSwatchColors] No metaobjects for ${product.title}`);
+    return;
+  }
+
+  // Parse JSON string if needed
+  if (typeof metaobjectRefs === "string") {
+    try {
+      metaobjectRefs = JSON.parse(metaobjectRefs);
+    } catch (e) {
+      console.error("[fetchSwatchColors] Failed to parse metafield JSON", e);
+      return;
+    }
+  }
+
+  if (!Array.isArray(metaobjectRefs)) {
+    console.error(
+      "[fetchSwatchColors] Metafield is not an array",
+      metaobjectRefs
+    );
+    return;
+  }
+
+  metaobjectRefs.forEach((metaobjectId) => {
+    const query = `{
+        metaobject(id: "${metaobjectId}") {
+          fields {
+            key
+            value
+          }
+        }
+      }`;
+
+    fetch(`https://${Rebuy.shop.myshopify_domain}/api/2023-10/graphql.json`, {
+      method: "POST",
+      body: JSON.stringify({ query }),
+      headers: {
+        "Content-Type": "application/json",
+        "X-Shopify-Storefront-Access-Token": apiAccessToken,
+      },
+    })
+      .then((res) => res.json())
+      .then((res) => {
+        const fields = res?.data?.metaobject?.fields || [];
+
+        // Convert into an object {key: value}
+        const fieldObj = fields.reduce((acc, f) => {
+          acc[f.key] = f.value;
+          return acc;
+        }, {});
+
+        // Use "label" as the swatch name and "color" as the hex
+        if (fieldObj.label && fieldObj.color) {
+          colors[fieldObj.label] = fieldObj.color;
+          window.theme.colors = { ...window.theme.colors, ...colors };
+          product.colorMap = {
+            ...(product.colorMap || {}),
+            [fieldObj.label]: fieldObj.color,
+          };
+
+          console.log(
+            `[fetchSwatchColors] Added mapping ${fieldObj.label} → ${fieldObj.color}`
+          );
+        }
+      })
+      .catch((err) =>
+        console.error("[fetchSwatchColors] Error fetching metaobject:", err)
+      );
+  });
+};
+
+// Hook into Rebuy lifecycle
+document.addEventListener("rebuy.ready", function (event) {
+  const widget = event.detail.widget;
+
+  widget.data.products.forEach((product) => {
+    fetchSwatchColors(product);
+  });
+});
+
+document.addEventListener("rebuy.productsChange", function (event) {
+  const widget = event.detail.widget;
+
+  widget.data.products.forEach((product) => {
+    fetchSwatchColors(product);
+  });
+});
+</script>
+
+<!-- Dynamic Bundle Template -->
+{% raw %}
+<script id="rebuy-widget-229614" type="text/template">
+  <div class="rebuy-widget"
+    v-cloak
+    v-on:click="stopPropagation($event)"
+    v-bind:id="'rebuy-widget-' + id"
+    v-bind:class="['widget-type-' + config.type.replace('_','-'), products.length > 0 ? 'is-visible' : 'is-hidden']">
+
+    <div
+      class="rebuy-widget-container"
+      v-bind:class="['widget-display-' + config.display_type, visible ? 'is-visible' : 'is-hidden' ]">
+      <div class="rebuy-widget-content">
+
+        <!-- Titles / Description -->
+        <h4 class="super-title" v-if="config.language.super_title != ''" v-html="config.language.super_title"></h4>
+        <h3 class="primary-title" v-if="config.language.title != ''" v-html="config.language.title"></h3>
+        <div class="description" v-if="config.language.description != ''" v-html="config.language.description"></div>
+
+        <div class="rebuy-bundle">
+          <!-- Product Items -->
+          <div class="rebuy-bundle__items">
+            <div class="rebuy-product-block"
+                 v-for="(product, product_index) in products"
+                 v-bind:class="[product.handle, 'product-id-' + product.id, cartHasProduct(product) ? 'cart-has-item' : '', productTagClasses(product), isInputProduct(product) ? 'is-input-product' : '' ,product.selected ? 'is-selected': '']">
+
+              <div class="rebuy-product-info">
+                <a class="rebuy-bundle__image-item bundle-single-image"
+                   v-bind:href="learnMoreURL(product)"
+                   v-bind:style="imageStyles"
+                   v-on:click="learnMore(product);"
+                   v-bind:class="[hasLearnMore() && !isInputProduct(product) ? 'clickable' : '' ]">
+                  <img v-bind:src="itemImage(product, product.selected_variant)" v-bind:alt="product.title">
+                </a>
+
+                <a class="rebuy-product-title"
+                   v-bind:href="learnMoreURL(product)"
+                   v-on:click="learnMore(product);"
+                   v-html="product.title"
+                   v-bind:class="[hasLearnMore() && !isInputProduct(product) ? 'clickable' : '']"></a>
+
+                <!-- Price -->
+                <div class="rebuy-product-price">
+                  <div v-if="variantOnSale(product, product.selected_variant)">
+                  {% endraw %}
+                    {%- comment %}<locksmith-lean:5cc5>{% endcomment -%}{% capture var %}{% render 'locksmith-variables', variable: 'hide_price', scope: 'subject', subject: product %}{% endcapture %}{% unless var == 'true' %}{%- comment %}</locksmith-lean:5cc5>{% endcomment -%}<span class="rebuy-money sale" v-html="formatMoney(variantPrice(product, product.selected_variant))"></span>{%- comment %}<locksmith-lean:d91d>{% endcomment -%}{% endunless %}{%- comment %}</locksmith-lean:d91d>{% endcomment -%}
+                     {% raw %}
+                    <span class="rebuy-money compare-at" v-html="formatMoney(variantCompareAtPrice(product, product.selected_variant))"></span>
+                  </div>
+                  <div v-else>
+                    <span class="rebuy-money" v-html="formatMoney(variantPrice(product, product.selected_variant))"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Variant Options -->
+              <div class="rebuy-product-options">
+
+                <!-- Color / Jewelry Material Swatches -->
+                <template v-for="(option, option_index) in product.options">
+                  <div v-if="option.name && ['color','jewelry material'].includes(option.name.toLowerCase())"
+                       class="rebuy-color-swatches">
+
+                    <div v-for="(value, value_index) in option.values" class="rebuy-color-swatch">
+                      <input
+                        :name="id + '-color-' + product_index"
+                        :id="id + '-color-' + option_index + '-' + value + '-' + value_index"
+                        :checked="value_index == 0"
+                        :value="value"
+                        type="radio"
+                        class="rebuy-color-input hide"
+                        v-on:change="selectVariantByColor(product, value, product_index)">
+
+                      <label
+                        :for="id + '-color-' + option_index + '-' + value + '-' + value_index"
+                        :style="{
+                          backgroundColor: product.colorMap?.[value] 
+                            ? product.colorMap[value] 
+                            : value
+                        }"
+                        :title="value"
+                        class="rebuy-color-label">
+                      </label>
+
+                      <!-- Optional: show color name -->
+                      <div class="rebuy-color-name">{{ value }}</div>
+                    </div>
+                  </div>
+                </template>
+
+                <!-- Size Swatches -->
+                <div v-if="option.name == 'Size' && settings.view_options.variant_selector == 'buttons'"
+                     v-for="(option, option_index) in product.options"
+                     class="mt-10 rebuy-size-swatches">
+                  <div v-for="(value, value_index) in option.values" class="rebuy-size-swatch">
+                    <input
+                      :name="id + '-size-' + product_index"
+                      :id="id + '-size-' + product_index + '-' + value"
+                      :checked="value_index == 0"
+                      :value="value"
+                      type="radio"
+                      class="rebuy-size-input hide"
+                      v-on:change="selectVariantBySize(product, value, product_index)">
+                    <label
+                      :for="id + '-size-' + product_index + '-' + value"
+                      class="rebuy-size-label">{{ value }}</label>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</script>
+{% endraw %}
+
+
+<!-- BEGIN SEPTEMBER 2025 LAUNCH WIDGET AND TEMPLATE INSTALLATION -->
+
+
+{% comment %} 
+<!--  Manual Widget Installs BELOW -->
+{% if template.name == "product" %}
+    <!-- Subscription Widget Install -->
+    <div data-rebuy-id="240720" data-rebuy-shopify-product-ids="{{ product.id }}"></div> 
+{% endif %}
+{% endcomment %}
+
+
+{% raw %}
+<!-- Install General Recommended Product Template -->
+<script id="rebuy-recommended-template" type="text/template">
+<div class="rebuy-widget"
+v-cloak
+v-on:click="stopPropagation($event)"
+v-bind:id="'rebuy-widget-' + id"
+v-bind:class="['widget-type-' + config.type.replace('_','-'), 'widget-display-' + config.display_type, products.length > 0 ? 'is-visible' : 'is-hidden', 'widget-layout-' + currentLayout()]">
+
+    <div
+        class="rebuy-widget-container"
+        v-cloak
+        v-bind:class="['widget-display-' + config.display_type, visible ? 'is-visible' : 'is-hidden' ]"
+        v-on:click.self="hide()">
+
+        <div class="rebuy-widget-content">
+            <div class="rebuy-modal-close" v-on:click="hide()" aria-label="close modal">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </div>
+
+            <div class="rebuy-timer" v-if="hasTimer()">
+                <p class="rebuy-timer-title" v-if="config.language.timer_title">
+                    <span v-html="config.language.timer_title"></span> <span class="rebuy-timer-minutes" v-html="config.timer.duration_minutes"></span>:<span class="rebuy-timer-seconds" v-html="config.timer.duration_seconds"></span>
+                </p>
+            </div>
+
+            <h3 class="super-title" v-if="config.language.super_title != ''" v-html="config.language.super_title"></h3>
+
+            <h4 class="primary-title" v-if="config.language.title != ''" v-html="config.language.title"></h4>
+
+            <div class="description" v-if="config.language.description != ''" v-html="config.language.description"></div>
+
+            <div class="rebuy-product-grid" v-bind:class="layoutClasses" tabindex="0" role="list">
+
+                <div
+                    v-for="(product, product_index) in products"
+                    v-bind:class="[
+                        product.handle,
+                        'product-id-' + product.id,
+                        cartHasProduct(product) ? 'cart-has-item' : '',
+                        productTagClasses(product),
+                        hasSplideCarousel ? 'splide__slide' : '',
+                    ]"
+                    aria-label="product"
+                    class="rebuy-product-block"
+                    role="listitem"
+                >
+
+                    <div class="rebuy-product-media">
+                        <a
+                            class="rebuy-product-image"
+                            tabindex="-1"
+                            v-bind:href="learnMoreURL(product)"
+                            v-bind:style="imageStyles"
+                            v-on:click="learnMore(product, $event);"
+                            v-bind:class="[hasLearnMore() ? 'clickable' : '']"
+                            rel="nofollow"
+                        >
+                            <img v-bind:loading="product_index > 1 ? 'lazy' : 'eager'" v-bind:src="itemImage(product, product.selected_variant, '400x400')" v-bind:alt="itemImageAlt(product, product.selected_variant)">
+                        </a>
+                    </div>
+                    <div class="rebuy-product-info">
+                        <a
+                            role="heading"
+                            aria-level="5"
+                            class="rebuy-product-title"
+                            v-bind:href="learnMoreURL(product)"
+                            v-on:click="learnMore(product, $event);"
+                            v-html="product.title"
+                            v-bind:class="[hasLearnMore() ? 'clickable' : '']"
+                            v-bind:aria-label="'View ' + product.title"
+                            rel="nofollow"
+                        ></a>
+                        <div class="rebuy-variant-title" v-if="showVariantTitle(product)" v-html="product.selected_variant.title"></div>
+                        <div class="rebuy-product-review" v-if="hasProductReviews(product)" aria-label="product star rating">
+                            <span class="rebuy-star-rating">
+                                <span
+                                    v-if="product.reviews.star_rating"
+                                    class="rebuy-star-rating-value sr-only"
+                                    v-html="product.reviews.star_rating + ' stars out of 5 stars'"
+                                >
+                                </span>
+                                <span class="rebuy-star-rating-background"></span>
+                                <span class="rebuy-star-rating-foreground" v-bind:style="{ width: productReviewRatingPercentage(product) }"></span>
+                            </span>
+                            <span class="rebuy-review-count" v-html="productReviewCount(product)"></span>
+                        </div>
+
+                        <div class="rebuy-product-price">
+                            <div v-if="variantOnSale(product, product.selected_variant)">
+                                <span class="rebuy-money sale">
+                                    <span class="sr-only">Sale price</span>
+                                    <span tabindex="0" v-html="formatMoney(variantPrice(product, product.selected_variant))"></span>
+                                </span>
+                                <span class="rebuy-money compare-at">
+                                    <span class="sr-only">Original price</span>
+                                    <span v-html="formatMoney(variantCompareAtPrice(product, product.selected_variant))"></span>
+                                </span>
+                            </div>
+                            <div v-if="!(variantOnSale(product, product.selected_variant))">
+                                <span class="rebuy-money">
+                                    <span class="sr-only">Price</span>
+                                    <span tabindex="0" v-html="formatMoney(variantPrice(product, product.selected_variant))"></span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="rebuy-product-description" v-if="showProductDescription(product)" v-html="text(product.body_html)"></div>
+                    </div>
+
+<!-- CUSTOM -->
+          <div
+            class="rebuy-product-options"
+            v-if="showVariantSelect(product)"
+            >
+            <div
+              class="rebuy-product-option"
+              v-bind:class="['product-option-' + option.name.toLowerCase() ]"
+              v-if="showVariantSelect(product)"
+              v-for="option in [...product.options].sort(function(a, b){
+                let x = a.name.toLowerCase();
+                let y = b.name.toLowerCase();
+                if (x < y) {return -1;}
+                if (x > y) {return 1;}
+                return 0;
+              })"
+            >
+
+            <!-- CUSTOM DISPLAY VARIANT NAMES ABOVE VARIANT SELECT -->
+                <div class="rebuy-option-title">
+                    <span class="rebuy-option-name" v-html="option.name"></span>    <span v-if="option.name.toLowerCase() == 'color'" class="rebuy-option-value" v-html="product.selected_variant[`option${option.position}`]"></span>
+                </div>
+            <!-- END CUSTOM -->              
+
+            <div
+              class="variant-option"
+              v-if="option.name.toLowerCase() == 'color'"
+            >
+            <div
+                class="option-swatch color"
+                v-bind:class="{ activeSwatch: product.selected_variant['option' + option.position] == value, unavailable: !variantOptionAvailable(product, 'option' + option.position, value) }"
+                v-for="(value, index) in option.values"
+                v-on:click="selectVariantOption(product, 'option' + option.position, value)"
+              >
+                  <div
+                    class="option-swatch color-container"
+                    :style="{ backgroundColor: window.theme.colors?.[value] 
+                            ? window.theme.colors[value] 
+                            : value
+                        }"
+                  ></div>
+              </div>
+            </div>
+
+            <div v-else>
+              <select
+                class="rebuy-select variant-select"
+                v-on:change="selectVariantOption(product, 'option' + option.position, $event.target.value)"
+              >
+                <option
+                  v-for="(value, index) in option.values"
+                  v-bind:value="value"
+                >
+                  {{ value }}
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <!-- CUSTOM QUANTITY PLACEMENT-->
+                        <div class="rebuy-product-option quantity" v-if="hasQuantityInputEnabled()">
+                            <div class="rebuy-select-wrapper">
+                                <div class="rebuy-option-title">Quantity</div>
+                                <select
+                                    class="rebuy-select"
+                                    aria-label="product quantity"
+                                    v-model="product.quantity">
+                                    <option v-for="n in [1,2]" v-bind:value="n" v-html="n == 1 ? 'Single' : 'Pair'"></option>
+                                </select>
+                            </div>
+                        </div>
+          <!-- END CUSTOM -->
+          
+        </div>
+<!-- CUSTOM -->
+
+                    <div class="rebuy-product-actions">
+                        <div class="subscription-checkbox" v-if="showSubscriptionOptions(product)">
+                            <label class="rebuy-checkbox-label">
+                                <input
+                                    class="checkbox-input rebuy-checkbox"
+                                    v-model="product.subscription"
+                                    v-on:change="toggleSubscription(product)"
+                                    type="checkbox"
+                                    :aria-label="upgradeToSubscriptionAriaLabel(product)"
+                                />
+                                <span class="checkbox-label" v-html="upgradeToSubscriptionLabel(product)"></span>
+                            </label>
+                        </div>
+
+                        <div class="subscription-frequency" v-if="showSubscriptionFrequency(product)">
+
+            <!-- CUSTOM DISPLAY LABEL ABOVE SELECT, SIMILAR TO VARIANT SELECT CUSTOMIZATION -->
+                <div class="rebuy-option-title"  v-html="'Delivery'">
+                </div>
+            <!-- END CUSTOM -->        
+
+                            <select
+                                class="rebuy-select"
+                                aria-label="subscription frequency"
+                                v-model="product.subscription_frequency"
+                                v-on:change="updateSubscriptionFrequency(product)">
+                                <option v-for="frequency in product.subscription_frequencies" v-bind:value="frequency">{{ frequencyLabel(frequency, product.subscription_interval) }}</option>
+                            </select>
+                        </div>
+                        {% endraw %}
+                        {%- comment %}<locksmith-lean:b3e3>{% endcomment -%}{% capture var %}{% render 'locksmith-variables', variable: 'hide_add_to_cart', scope: 'subject', subject: product %}{% endcapture %}{% unless var == 'true' %}{%- comment %}</locksmith-lean:b3e3>{% endcomment -%}<button
+                            class="rebuy-button"
+                            v-bind:class="{ working: (product.status != 'ready' && product.status != 'selecting') }"
+                            v-bind:disabled="!(variantAvailable(product.selected_variant)) || (product.status != 'ready' && product.status != 'selecting')"
+                            v-bind:aria-label="buttonAriaLabel(product)"
+                            v-on:click="addToCart(product)"
+                            type="button">
+                                <span v-html="buttonLabel(product)"></span>
+                        </button>{%- comment %}<locksmith-lean:7fbc>{% endcomment -%}{% endunless %}{%- comment %}</locksmith-lean:7fbc>{% endcomment -%}
+                         {% raw %}
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="rebuy-modal-actions" v-if="showContinueButton()">
+                <button
+                    class="rebuy-button decline"
+                    v-on:click="hide()"
+                    type="button">
+                        <span v-html="continueLabel()"></span>
+                </button>
+            </div>
+
+            <div class="powered-by-rebuy">
+                <a v-bind:href="'https://rebuyengine.com/?shop=' + config.shop.myshopify_domain" target="_blank" rel="noopener">
+                    Powered by Rebuy
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+</script>
+
+<!-- Install Add On Widget Template -->
+<script id="rebuy-product-addon-template" type="text/template">
+<div class="rebuy-widget"
+    v-cloak
+    v-on:click="stopPropagation($event)"
+    v-bind:id="'rebuy-widget-' + id"
+    v-bind:class="['widget-type-' + config.type.replace('_','-'), products.length > 0 ? 'is-visible' : 'is-hidden', 'widget-layout-' + currentLayout()]">
+
+    <div class="rebuy-widget-container">
+        <div class="rebuy-widget-content">
+            <div class="rebuy-timer" v-if="hasTimer()">
+                <p class="rebuy-timer-title" v-if="config.language.timer_title">
+                    <span v-html="config.language.timer_title"></span> <span class="rebuy-timer-minutes" v-html="config.timer.duration_minutes"></span>:<span class="rebuy-timer-seconds" v-html="config.timer.duration_seconds"></span>
+                </p>
+            </div>
+
+            <h3 class="super-title" v-if="config.language.super_title != ''" v-html="config.language.super_title"></h3>
+
+            <h4 class="primary-title" v-if="config.language.title != ''" v-html="config.language.title"></h4>
+
+            <div class="description" v-if="config.language.description != ''" v-html="config.language.description"></div>
+
+            <div class="rebuy-addon">
+
+                <div class="rebuy-addon__items">
+
+                    <div class="rebuy-addon__item" v-for="(product, product_index) in products">
+
+                        <div class="rebuy-addon__item-checkbox">
+                            <label class="rebuy-checkbox-label">
+                                <input
+                                    class="checkbox-input rebuy-checkbox"
+                                    v-model="product.selected"
+                                    type="checkbox" />
+                            </label>
+                        </div>
+
+                        <div class="rebuy-addon__item-image" v-on:click="toggleProductSelect(product)" v-bind:style="imageStyles">
+                            <img v-if="product.id == 8008701411569" v-bind:src="product.images[1].src" v-bind:alt="product.title">
+                            <img v-else v-bind:src="itemImage(product, product.selected_variant, '400x400')" v-bind:alt="product.title">
+                        </div>
+
+                        <div class="rebuy-addon__item-info">
+                        <div class="title-and-link">
+
+                            <div class="rebuy-addon__item-product-title rebuy-product-title" v-on:click="toggleProductSelect(product)" v-html="product.title" v-bind:alt="'View ' + product.title"></div>
+                            <div class="rebuy-addon__item-learn-more" v-if="hasLearnMore()">
+                                <a
+                                    class="rebuy-addon__item-learn-more-link"
+                                    v-bind:href="learnMoreURL(product)"
+                                    v-on:click="learnMore(product);"
+                                    v-html="config.language.learn_more_label"
+                                    rel="nofollow"
+                                ></a>
+                            </div>
+                        </div>
+                            
+                            
+                            
+                            <div
+                                class="rebuy-product-vendor-container"
+                                v-if="showProductVendor(product.vendor)"
+                            >
+                                <a
+                                    class="rebuy-product-vendor"
+                                    v-bind:class="[hasEnabledProductVendorLink() ? 'clickable' : '']"
+                                    v-html="product.vendor"
+                                    v-bind:href="vendorURL(product.vendor)"
+                                    v-bind:aria-label="'View ' + product.vendor + ' products'"
+                                    rel="nofollow"
+                                ></a>
+                            </div>
+                            <div class="rebuy-addon__item-variant-title rebuy-variant-title" v-if="showVariantTitle(product)" v-html="product.selected_variant.title"></div>
+                            <div class="rebuy-addon__item-product-review rebuy-product-review" v-if="hasProductReviews(product)" aria-label="product star rating">
+                                <span class="rebuy-star-rating">
+                                    <span
+                                        v-if="product.reviews.star_rating"
+                                        class="rebuy-star-rating-value sr-only"
+                                        v-html="product.reviews.star_rating + ' stars out of 5 stars'"
+                                    >
+                                    </span>
+                                    <span class="rebuy-star-rating-background"></span>
+                                    <span class="rebuy-star-rating-foreground" v-bind:style="{ width: productReviewRatingPercentage(product) }"></span>
+                                </span>
+                                <span class="rebuy-review-count" v-html="productReviewCount(product)"></span>
+                            </div>
+                            <div class="rebuy-addon__item-product-price rebuy-product-price">
+                                <div v-if="variantOnSale(product, product.selected_variant)">
+                                    <span class="rebuy-money sale">
+                                        <span class="sr-only">Sale price</span>
+                                        <span v-html="formatMoney(variantPrice(product, product.selected_variant))"></span>
+                                    </span>
+                                    <span class="rebuy-money compare-at">
+                                        <span class="sr-only">Original price</span>
+                                        <span v-html="formatMoney(variantCompareAtPrice(product, product.selected_variant))"></span>
+                                    </span>
+                                </div>
+                                <div v-if="!(variantOnSale(product, product.selected_variant))">
+                                    <span class="rebuy-money">
+                                        <span class="sr-only">Price</span>
+                                        <span v-html="formatMoney(variantPrice(product, product.selected_variant))"></span>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- CUSTOM -->
+                            
+                            <div class="rebuy-addon__item-product-options rebuy-product-options" v-if="showVariantSelect(product)">
+            <div
+              class="rebuy-product-option"
+              v-bind:class="['product-option-' + option.name.toLowerCase() ]"
+              v-if="showVariantSelect(product)"
+              v-for="option in [...product.options].sort(function(a, b){
+                let x = a.name.toLowerCase();
+                let y = b.name.toLowerCase();
+                if (x < y) {return -1;}
+                if (x > y) {return 1;}
+                return 0;
+              })"
+            >
+
+            <!-- CUSTOM DISPLAY VARIANT NAMES ABOVE VARIANT SELECT -->
+                <div class="rebuy-option-title">
+                    <span class="rebuy-option-name" v-html="option.name"></span>    <span v-if="option.name.toLowerCase() == 'color'" class="rebuy-option-value" v-html="product.selected_variant[`option${option.position}`]"></span>
+                </div>
+            <!-- END CUSTOM -->              
+
+            <div
+              class="variant-option"
+              v-if="option.name.toLowerCase() == 'color'"
+            >
+            <div
+                class="option-swatch color"
+                v-bind:class="{ activeSwatch: product.selected_variant['option' + option.position] == value, unavailable: !variantOptionAvailable(product, 'option' + option.position, value) }"
+                v-for="(value, index) in option.values"
+                v-on:click="selectVariantOption(product, 'option' + option.position, value)"
+              >
+                  <div
+                    class="option-swatch color-container"
+                    :style="{ backgroundColor: window.theme.colors?.[value] 
+                            ? window.theme.colors[value] 
+                            : value
+                        }"
+                  ></div>
+              </div>
+            </div>
+
+            <div v-else>
+              <select
+                class="rebuy-select variant-select"
+                v-on:change="selectVariantOption(product, 'option' + option.position, $event.target.value)"
+              >
+                <option
+                  v-for="(value, index) in option.values"
+                  v-bind:value="value"
+                >
+                  {{ value }}
+                </option>
+              </select>
+            </div>
+          </div>
+        </div>
+<!-- CUSTOM -->
+                         
+
+                            <div class="rebuy-addon__item-product-description rebuy-product-description" v-if="showProductDescription(product)" v-html="text(product.body_html)"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="rebuy-addon__subtotal" v-if="subtotal() > 0">
+                    <strong class="rebuy-addon__subtotal-label" v-html="config.language.total_price_label"></strong>
+                    <div class="rebuy-addon__subtotal-value" v-if="bundleOnSale()">
+                        <span class="rebuy-money sale">
+                            <span class="sr-only">Sale price</span>
+                            <span v-html="formatMoney(subtotal())"></span>
+                        </span>
+                        <span class="rebuy-money compare-at">
+                            <span class="sr-only">Original price</span>
+                            <span v-html="formatMoney(compareAtSubtotal())"></span>
+                        </span>
+                    </div>
+                    <div class="rebuy-addon__subtotal-value" v-if="!(bundleOnSale())">
+                        <span class="rebuy-money">
+                            <span class="sr-only">Price</span>
+                            <span v-html="formatMoney(subtotal())"></span>
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+</script>
+
+<!-- Install Bundle Builder Template -->
+<script id="disabled-rebuy-bundle-builder-template" type="text/template">
+    <div
+        class="rebuy-widget rebuy-bundle-builder"
+        v-bind:id="'rebuy-widget-' + id"
+    >
+        <div
+            class="rebuy-bundle-builder__main rebuy-bundle-builder-layout"
+            v-bind:class="['rebuy-bundle-builder__layout--' + config.layout.type]"
+            ref="stepTabsWrapper"
+            >
+
+            <!-- Page Header Section -->
+            <div v-if="hasBundleHeaderSection()" class="rebuy-bundle-builder__main-header">
+                <h1
+                    v-if="getBundleConfigLabel('super_title')"
+                    class="rebuy-bundle-builder__main-header-super-title"
+                    v-html="getBundleConfigLabel('super_title')"
+                >
+                </h1>
+
+                <h2
+                    v-if="getBundleConfigLabel('title')"
+                    class="rebuy-bundle-builder__main-header-title"
+                    v-html="getBundleConfigLabel('title')"
+                >
+                </h2>
+
+                <p
+                    v-if="getBundleConfigLabel('description')"
+                    class="rebuy-bundle-builder__main-header-description"
+                    v-html="getBundleConfigLabel('description')"
+                >
+                </p>
+            </div>
+            <!-- End Page Header Section -->
+
+            <!-- Sorting Section -->
+            <div v-if="hasBundleBuilderSorting()" class="rebuy-bundle-builder__header-utility-container">
+                <select
+                    aria-label="Sort By"
+                    name="selected_sorting_option"
+                    v-model="selected_sorting_option"
+                    v-on:change="handleBundleBuilderSortingOptionChange"
+                    class="rebuy-bundle-builder__header-utility-sorting rebuy-select"
+                >
+                    <option disabled value="">Sort By</option>
+                    <option v-for="option in sorting_options" :value="option.value" :key="option.value">{{ option.label }}</option>
+                </select>
+            </div>
+            <!-- End Sorting Section -->
+
+            <!-- Page Body Section -->
+            <div class="rebuy-bundle-builder__main-body">
+                <!-- Steps Section -->
+                <div class="rebuy-bundle-builder__steps-container">
+                    <!-- Step Tabs Section -->
+                    <div v-if="isBundleBuilderTabLayout()" class="rebuy-bundle-builder__step-tabs rebuy-bundle-builder__step-tabs--sticky">
+                        <div class="rebuy-bundle-builder__step-tabs-wrapper">
+                            <div
+                                v-for="(step, step_index) in config.steps"
+                                class="rebuy-bundle-builder__step-tab"
+                                v-bind:key="'rebuy-bundle-builder__step-tab-' + step_index"
+                                v-bind:class="['rebuy-bundle-builder__step-tab-' + step_index, active_step_index === step_index ? 'active' : '']"
+                                v-bind:aria-label="'Select step tab: ' + step.title"
+                                role="button"
+                                tabindex="0"
+                                v-on:click="handleSelectingBundleStep(step_index)"
+                                v-on:keydown.enter.space="handleSelectingBundleStep(step_index)"
+                            >
+                                <h3
+                                    v-if="step.title"
+                                    v-html="step.title"
+                                    class="rebuy-bundle-builder__step-tab-title">
+                                </h3>
+
+                                <p
+                                    v-if="step.description"
+                                    v-html="step.description"
+                                    class="rebuy-bundle-builder__step-tab-description">
+                                </p>
+                            </div>
+                        </div>
+
+                        <button
+                            v-on:click="scrollToTargetBundleElement('main', id)"
+                            class="rebuy-bundle-builder__scroll-to-button"
+                            aria-label="scroll to top"
+                            >
+                            <i class="far fa-chevron-up"></i>
+                            <span>Top</span>
+                        </button>
+                    </div>
+                    <!-- End Step Tabs Section -->
+
+                    <!-- Step Section -->
+                    <div
+                        v-for="(step, step_index) in config.steps"
+                        class="rebuy-bundle-builder__step-container"
+                        v-bind:key="'rebuy-bundle-builder__step-container-' + step_index"
+                        v-bind:class="[
+                            'rebuy-bundle-builder__step-container-' + step_index,
+                            step.unlocked ? '' : 'locked',
+                            isBundleBuilderCollapsibleLayout() ? 'rebuy-bundle-builder__step-container--collapsible' : '',
+                            !shouldRenderBundleStep(step_index) ? 'rebuy-bundle-builder__step-container--not-active' : 'rebuy-bundle-builder__step-container--active'
+                        ]"
+                        aria-label="step"
+                        role="listitem"
+                        >
+
+                        <!-- Step Header Section -->
+                        <div v-if="!isBundleBuilderTabLayout()" class="rebuy-bundle-builder__step-header">
+                            <div class="rebuy-bundle-builder__step-header-copy-container">
+                                <h3
+                                    v-if="step.title"
+                                    v-html="step.title"
+                                    class="rebuy-bundle-builder__step-header-title">
+                                </h3>
+
+                                <p
+                                    v-if="step.description"
+                                    v-html="step.description"
+                                    class="rebuy-bundle-builder__step-header-description">
+                                </p>
+                            </div>
+
+                            <div class="rebuy-bundle-builder__step-header-actions">
+                                <div v-if="isBundleBuilderCollapsibleLayout()">
+                                    <button
+                                        class="rebuy-bundle-builder__step-header-collapse-button"
+                                        v-on:click="handleCollapsingBundleStep(step_index)"
+                                        v-bind:aria-label="shouldRenderBundleStep(step_index) ? 'Collapse ' + step.title : 'Expand ' + step.title"
+                                    >
+                                        <i
+                                            class="rebuy-bundle-builder__step-header-collapse-button-icon"
+                                            :class="shouldRenderBundleStep(step_index) ? 'far fa-minus' : 'far fa-plus'"
+                                            aria-hidden="true">
+                                        </i>
+                                    </button>
+                                </div>
+
+                                <button
+                                    v-if="!isBundleBuilderCollapsibleLayout()"
+                                    v-on:click="scrollToTargetBundleElement('step', id, (step_index - (step_index === 0 ? 0 : 1)))"
+                                    :class="[
+                                        'rebuy-bundle-builder__scroll-to-button',
+                                        step_index === 0 ? 'rebuy-bundle-builder__top-button' : 'rebuy-bundle-builder__prev-button',
+                                        'rebuy-bundle-builder__step-button-' + step_index
+                                    ]"
+                                    aria-label="scroll to top"
+                                    >
+                                        <i class="far fa-chevron-up"></i>
+                                        <span v-html="step_index === 0 ? 'Top' : 'Prev'"></span>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- End Step Header Section -->
+
+                        <!-- Step Body Section -->
+                        <div
+                            class="rebuy-bundle-builder__step-body rebuy-product-grid start-column rebuy-product-grid-step-100"
+                            v-bind:class="[getBundleBuilderLayoutClasses(step), 'rebuy-product-grid__step-' + step_index]"
+                            >
+                            <!-- Step Product Section -->
+                            <div
+                                v-for="(product, product_index) in step.products"
+                                v-bind:class="[product.handle, 'product-id-' + product.id, productTagClasses(product), hasBundleBuilderStepSplideCarousel(step) ? 'splide__slide' : '']"
+                                class="rebuy-product-block"
+                                aria-label="product"
+                                role="listitem"
+                                >
+                                <div v-if="product.type !== 'placeholder'" class="rebuy-bundle-builder__step-product">
+                                    <!-- Product Image Section -->
+                                    <div class="rebuy-product-media">
+                                        <a
+                                            class="rebuy-product-image clickable"
+                                            v-bind:href="learnMoreURL(product)"
+                                            v-on:click="learnMore(product, $event);"
+                                            rel="nofollow"
+                                        >
+                                            <!-- Preload second img in the background hack, so on hover browser can serve the cached image -->
+                                            <img
+                                                v-if="product.hover_image"
+                                                class="rebuy-style__hidden-block"
+                                                v-bind:src="sizeImage(product.hover_image.src, '400x400')"
+                                                v-bind:alt="'View ' + product.title"
+                                            />
+
+                                            <img
+                                                class="rebuy-style__hover-transition"
+                                                v-bind:loading="product_index > 1 ? 'lazy' : 'eager'"
+                                                v-bind:src="getBundleBuilderProductImage(product)"
+                                                v-bind:alt="'View ' + product.title"
+                                                v-on:mouseover="handleProductImageHover(product, true)"
+                                                v-on:mouseleave="handleProductImageHover(product, false)"
+                                            />
+                                        </a>
+                                    </div>
+                                    <!-- End Product Image Section -->
+
+                                    <!-- Product Info Section -->
+                                    <div class="rebuy-product-info">
+                                        <a
+                                            role="heading"
+                                            aria-level="5"
+                                            class="rebuy-product-title clickable"
+                                            v-bind:href="learnMoreURL(product)"
+                                            v-on:click="learnMore(product, $event);"
+                                            v-html="product.title"
+                                            v-bind:aria-label="'View ' + product.title"
+                                            rel="nofollow">
+                                        </a>
+
+                                        <div class="rebuy-variant-title" v-if="showVariantTitle(product)" v-html="product.selected_variant.title.replaceAll('/','•')"></div>
+
+                                        <div class="rebuy-product-review" v-if="hasProductReviews(product)" aria-label="product star rating">
+                                            <span class="rebuy-star-rating">
+                                                <span
+                                                    v-if="product.reviews.star_rating"
+                                                    class="rebuy-star-rating-value sr-only"
+                                                    v-html="product.reviews.star_rating + ' stars out of 5 stars'"
+                                                >
+                                                </span>
+                                                <span class="rebuy-star-rating-background"></span>
+                                                <span class="rebuy-star-rating-foreground" v-bind:style="{ width: productReviewRatingPercentage(product) }"></span>
+                                            </span>
+                                            <span class="rebuy-review-count" v-html="productReviewCount(product)"></span>
+                                        </div>
+
+                                        <div class="rebuy-product-price">
+                                            <div v-if="bundleVariantOnSale(product, product.selected_variant)">
+                                                <span class="rebuy-money sale">
+                                                    <span class="sr-only">Sale price</span>
+                                                    <span tabindex="0" v-html="formatMoney(bundleVariantPrice(product, product.selected_variant))"></span>
+                                                </span>
+                                                <span class="rebuy-money compare-at">
+                                                    <span class="sr-only">Original price</span>
+                                                    <span v-html="formatMoney(bundleVariantCompareAtPrice(product, product.selected_variant))"></span>
+                                                </span>
+                                            </div>
+                                            <div v-if="!(bundleVariantOnSale(product, product.selected_variant))">
+                                                <span class="rebuy-money">
+                                                    <span class="sr-only">Price</span>
+                                                    <span tabindex="0" v-html="formatMoney(bundleVariantPrice(product, product.selected_variant))"></span>
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <div class="rebuy-product-description" v-if="showProductDescription(product)" v-html="text(product.body_html)"></div>
+                                    </div>
+                                    <!-- End Product Info Section -->
+
+<!-- CUSTOM -->
+          <div
+            class="rebuy-product-options"
+            v-if="showVariantSelect(product)"
+            >
+            <div
+              class="rebuy-product-option"
+              v-if="showVariantSelect(product)"
+              v-for="option in [...product.options].sort(function(a, b){
+                let x = a.name.toLowerCase();
+                let y = b.name.toLowerCase();
+                if (x < y) {return -1;}
+                if (x > y) {return 1;}
+                return 0;
+              })"
+            >
+
+            <!-- CUSTOM DISPLAY VARIANT NAMES ABOVE VARIANT SELECT -->
+                <div class="rebuy-option-title">
+                    <span class="rebuy-option-name" v-html="option.name"></span>    <span v-if="option.name.toLowerCase() == 'color'" class="rebuy-option-value" v-html="product.selected_variant[`option${option.position}`]"></span>
+                </div>
+            <!-- END CUSTOM -->              
+
+            <div
+              class="variant-option"
+              v-if="option.name.toLowerCase() == 'color'"
+            >
+            <div
+                class="option-swatch color"
+                v-bind:class="{ activeSwatch: product.selected_variant['option' + option.position] == value, unavailable: !variantOptionAvailable(product, 'option' + option.position, value) }"
+                v-for="(value, index) in option.values"
+                v-on:click="selectVariantOption(product, 'option' + option.position, value)"
+              >
+                  <div
+                    class="option-swatch color-container"
+                    :style="{ backgroundColor: window.theme.colors?.[value] 
+                            ? window.theme.colors[value] 
+                            : value
+                        }"
+                  ></div>
+              </div>
+            </div>
+
+            <div v-else>
+              <select
+                class="rebuy-select variant-select"
+                v-on:change="selectVariantOption(product, 'option' + option.position, $event.target.value)"
+              >
+                <option
+                  v-for="(value, index) in option.values"
+                  v-bind:value="value"
+                >
+                  {{ value }}
+                </option>
+              </select>
+            </div>
+          </div>
+        </div>
+<!-- CUSTOM -->
+
+                                    <!--  Product CTA Section -->
+                                    <div class="rebuy-bundle-builder__product-actions rebuy-product-actions">
+                                        <button
+                                            v-if="hasProductQuickViewEnabled()"
+                                            v-on:click="openVariantModal(product, step, step_index)"
+                                            class="rebuy-button secondary rebuy-bundle-builder__product-quick-view"
+                                            v-html="getBundleConfigLabel('quick_view_label')"
+                                        >
+                                        </button>
+
+                                        <div class="rebuy-bundle-builder__product-quantity">
+                                            <div v-if="foundStepProductInBundleHolder(product.selected_variant_id, step_index)">
+                                                <div class="rebuy-bundle-builder__item-quantity-widget">
+                                                    <button
+                                                        class="rebuy-bundle-builder__item-quantity-widget-button"
+                                                        v-on:click="removeLastAddedProductStep(product.selected_variant_id, step_index)"
+                                                        v-bind:aria-label="'Decrease quantity of ' + product.title"
+                                                        >
+                                                        <i class="fa fa-minus rebuy-grey" aria-hidden="true"></i>
+                                                    </button>
+
+                                                    <span
+                                                        class="rebuy-bundle-builder__item-quantity-widget-label"
+                                                        v-html="getBundleVariantQuantity(product.selected_variant_id, step_index)">
+                                                    </span>
+
+                                                    <button
+                                                        class="rebuy-bundle-builder__item-quantity-widget-button"
+                                                        v-on:click="addProductToBundle(product, step, step_index)"
+                                                        v-bind:aria-label="'Increase quantity of ' + product.title"
+                                                        v-bind:disabled="shouldDisableProductAddToBundle(product, step, step_index)"
+                                                        >
+                                                        <i class="fa fa-plus rebuy-grey" aria-hidden="true"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+
+
+                                            <button
+                                                v-if="!foundStepProductInBundleHolder(product.selected_variant_id, step_index)"
+                                                class="rebuy-button"
+                                                v-bind:disabled="shouldDisableProductAddToBundle(product, step, step_index)"
+                                                v-bind:aria-label="buttonAriaLabel(product)"
+                                                v-on:click="addProductToBundle(product, step, step_index)"
+                                                >
+                                                    <span v-html="getBundleConfigLabel('add_to_bundle', step)"></span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <!--  End Product CTA Section -->
+                                </div>
+
+                                <!--  Product Skeleton Section -->
+                                <div
+                                    v-if="product.type === 'placeholder'"
+                                    class="rebuy-bundle-builder__step-product-skeleton">
+                                    <span></span>
+                                </div>
+                                <!--  End Product Skeleton Section -->
+
+                            </div>
+                            <!-- End Step Product Section -->
+                        </div>
+                        <!-- End Step Body Section -->
+                    </div>
+                    <!-- End Step Section -->
+                </div>
+                <!-- End Steps Section -->
+
+                <!-- Product Group Section -->
+                <div
+                    class="rebuy-bundle-builder__group-container"
+                    v-bind:class="[has_container_expanded ? 'expanded' : 'default']">
+                    <div class="rebuy-bundle-builder__group-container-inner">
+                        <div class="rebuy-bundle-builder__group-container-header">
+                            <div class="rebuy-bundle-builder__group-container-header--left">
+                                <h3
+                                    class="rebuy-bundle-builder__group-container-header-title"
+                                    v-html="getBundleConfigLabel('bundle_container_title')"
+                                >
+                                </h3>
+
+                                <span class="rebuy-bundle-builder__group-container-header-title-count">
+                                    <span
+                                        class="rebuy-bundle-builder__group-container-header-products_count"
+                                        v-html="getBundleContainerHeaderValue('products_count')">
+                                    </span>
+
+                                    <span class="rebuy-bundle-builder__group-container-header-divider">/</span>
+
+                                    <span
+                                        class="rebuy-bundle-builder__group-container-header-container-length"
+                                        v-html="getBundleContainerHeaderValue('container_length')">
+                                    </span>
+                                </span>
+                            </div>
+
+                            <button
+                                class="rebuy-bundle-builder__group-container-header-expand"
+                                v-on:click="handleExpandingBundleContainer()"
+                                >
+                                <i v-if="hasBundleContainerExpanded()" class="far fa-chevron-down" aria-hidden="true"></i>
+
+                                <i v-if="!hasBundleContainerExpanded()" class="far fa-chevron-up" aria-hidden="true"></i>
+                            </button>
+                        </div>
+
+                        <div v-if="shouldDisplayBundleTierProgressBar()" class="rebuy-bundle-builder__group-container-progress-bar">
+                            <div
+                                class="rebuy-bundle-builder__group-progress-step-wrapper rebuy-bundle-builder__progress-step-wrapper"
+                                v-bind:class="[ 'count-' + config.discount.tiers.length  ]"
+                                >
+                                <div
+                                    v-for="(tier, tier_index) in config.discount.tiers"
+                                    class="rebuy-bundle-builder__progress-step"
+                                    v-bind:style="{ left: progressStepPosition(tier) }"
+                                    v-bind:class="[
+                                        progressTierReached(tier, products) ? 'complete' : '',
+                                        'rebuy-bundle-builder__progress-step--' + tier_index
+                                    ]"
+                                    >
+
+                                    <div
+                                        class="rebuy-bundle-builder__progress-step-icon"
+                                        v-bind:class="[ 'rebuy-bundle-builder__progress-step-icon-type-' + getBundleTierProgressStepType(tier) ]"
+                                    >
+                                        <span v-if="getBundleTierProgressStepType(tier) !== 'none'" v-html="formatBundleTierValue(tier.discount_value, tier.discount_type)"></span>
+                                    </div>
+
+                                    <span
+                                        class="rebuy-bundle-builder__progress-step-label"
+                                        v-html="formatBundleTierLabel(tier)">
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="rebuy-bundle-builder__progress-bar-wrapper">
+                                <div
+                                    class="rebuy-bundle-builder__progress-bar-meter"
+                                    v-bind:class="[hasTierProgress(products) ? 'has-progress' : 'no-progress']">
+                                    <div
+                                        class="rebuy-bundle-builder__progress-bar-meter-fill"
+                                        v-bind:style="{ width: tiersPercentageComplete(config.discount.tiers, products) }"
+                                        role="progressbar"
+                                        tabindex="0"
+                                        aria-valuemin="0"
+                                        aria-valuemax="100"
+                                        v-bind:aria-valuenow="tiersPercentageComplete(config.discount.tiers, products)"
+                                        aria-labelledby="rebuy-bundle-builder__progress-bar-meter-label"
+                                    >
+                                        <span class="sr-only"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="rebuy-bundle-builder__group-container-body"
+                            v-bind:class="[has_container_expanded ? 'expanded' : 'default']">
+                            <div class="rebuy-bundle-builder__group-container-body-items">
+                                <div
+                                    v-for="(product, product_index) in bundleProducts"
+                                    class="rebuy-bundle-builder__product-holder"
+                                    aria-label="product"
+                                    role="listitem"
+                                    >
+                                    <div
+                                        v-if="product.classification === 'placeholder'"
+                                        class="rebuy-bundle-builder__product-holder-template"
+                                        >
+                                        <div class="rebuy-bundle-builder__product-sign-holder">
+                                            <span class="rebuy-bundle-builder__product-holder-icon">
+                                                <i class="far fa-plus" aria-hidden="true"></i>
+                                            </span>
+                                        </div>
+
+                                        <div class="rebuy-bundle-builder__product-holder-detail">
+                                            <h3
+                                                class="rebuy-bundle-builder__product-holder-detail-title"
+                                                v-html="getBundleConfigLabel('select_product')">
+                                            </h3>
+
+                                            <p
+                                                v-if="product.label"
+                                                class="rebuy-bundle-builder__product-holder-detail-description"
+                                                v-html="product.label">
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div v-if="!product.classification" class="rebuy-bundle-builder__product-holder-data">
+                                        <div class="rebuy-bundle-builder__product-holder-info--left">
+                                            <!-- Product Image Section -->
+                                            <div class="rebuy-bundle-builder__product-holder-media rebuy-product-media">
+                                                <img
+                                                    v-bind:src="itemImage(product, product.selected_variant, '80x80')"
+                                                    v-bind:alt="'View ' + product.title"
+                                                />
+                                            </div>
+                                            <!-- End Product Image Section -->
+
+                                            <!-- Product Info Section -->
+                                            <div class="rebuy-bundle-builder__product-holder-info rebuy-product-info">
+                                                <h3 class="rebuy-bundle-builder__product-holder-info-title rebuy-product-title" v-html="product.title"></h3>
+
+                                                <p
+                                                    v-if="!shouldHideDefaultVariantTitle(product)"
+                                                    class="rebuy-bundle-builder__product-holder-info-variant rebuy-variant-title"
+                                                    v-html="product.selected_variant.title.replaceAll('/','•')"
+                                                    >
+                                                </p>
+
+                                                <div class="rebuy-bundle-builder__product-holder-info-price rebuy-product-price">
+                                                    <div v-if="bundleVariantOnSale(product, product.selected_variant, true)">
+                                                        <span class="rebuy-money sale">
+                                                            <span class="sr-only">Sale price</span>
+                                                            <span tabindex="0" v-html="formatMoney(bundleVariantPrice(product, product.selected_variant))"></span>
+                                                        </span>
+                                                        <span class="rebuy-money compare-at">
+                                                            <span class="sr-only">Original price</span>
+                                                            <span v-html="formatMoney(bundleVariantCompareAtPrice(product, product.selected_variant))"></span>
+                                                        </span>
+                                                        {%- comment %}<locksmith-lean:1f9f>{% endcomment -%}{% capture var %}{% render 'locksmith-variables', variable: 'hide_price', scope: 'subject', subject: product %}{% endcapture %}{% unless var == 'true' %}{%- comment %}</locksmith-lean:1f9f>{% endcomment -%}<div
+                                                            v-if="isFixedDiscountBundle()"
+                                                            class="rebuy-bundle-builder__fixed-discount-line-item-message"
+                                                            v-html="getBundleConfigLabel('fixed_tier_discount')">
+                                                        </div>{%- comment %}<locksmith-lean:8acb>{% endcomment -%}{% endunless %}{%- comment %}</locksmith-lean:8acb>{% endcomment -%}
+                                                    </div>
+                                                    <div v-if="!(bundleVariantOnSale(product, product.selected_variant, true))">
+                                                        <span class="rebuy-money">
+                                                            <span class="sr-only">Price</span>
+                                                            <span tabindex="0" v-html="formatMoney(bundleVariantPrice(product, product.selected_variant))"></span>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="rebuy-bundle-builder__product-holder-info--right">
+                                            <button
+                                                class="rebuy-bundle-builder__product-holder-info-delete"
+                                                v-on:click="handleRemovingProductFromBundle(product_index)"
+                                            >
+                                                <span>
+                                                    <i class="fal fa-times" aria-hidden="true"></i>
+                                                </span>
+                                            </button>
+                                        </div>
+                                        <!-- End Product Info Section -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Total Savings Amount -->
+                            <div
+                                v-if="hasBundleBuilderTotalSavingsEnabled() && getBundleTotalSavingAmount(products) > 0"
+                                class="rebuy-bundle-builder__total-savings-container">
+                                    {%- comment %}<locksmith-lean:33b2>{% endcomment -%}{% capture var %}{% render 'locksmith-variables', variable: 'hide_price', scope: 'subject', subject: product %}{% endcapture %}{% unless var == 'true' %}{%- comment %}</locksmith-lean:33b2>{% endcomment -%}<span class="rebuy-bundle-builder__total-savings-label">
+                                        Total Savings:
+                                    </span>{%- comment %}<locksmith-lean:3cf3>{% endcomment -%}{% endunless %}{%- comment %}</locksmith-lean:3cf3>{% endcomment -%}
+                                    {%- comment %}<locksmith-lean:9607>{% endcomment -%}{% capture var %}{% render 'locksmith-variables', variable: 'hide_price', scope: 'subject', subject: product %}{% endcapture %}{% unless var == 'true' %}{%- comment %}</locksmith-lean:9607>{% endcomment -%}<span
+                                        class="rebuy-bundle-builder__total-savings-amount rebuy-money sale"
+                                        v-html="formatMoney(getBundleTotalSavingAmount(products))">
+                                    </span>{%- comment %}<locksmith-lean:b8d3>{% endcomment -%}{% endunless %}{%- comment %}</locksmith-lean:b8d3>{% endcomment -%}
+                            </div>
+
+                            <div v-if="hasSelectedEnabledBundleSubscription()" class="rebuy-bundle-builder__subscription-options">
+                                <!-- Subscription Radio Box -->
+                                <div
+                                    class="rebuy-bundle-builder__action-box-cta rebuy-bundle-builder__action-box-subscription"
+                                    v-bind:class="[!hasSellingPlansIntervalList() ? 'rebuy-bundle-builder__action-box-cta--disabled' : '' ]">
+                                    <div class="rebuy-bundle-builder__action-box-top">
+                                        <label class="rebuy-radio-label">
+                                            <input
+                                                class="radio-input rebuy-radio rebuy-bundle-builder__action-box-radio"
+                                                v-model="selected_purchase_type"
+                                                value="subscription"
+                                                type="radio"
+                                                v-bind:disabled="!hasSellingPlansIntervalList()"
+                                            />
+                                            <span
+                                                class="rebuy-bundle-builder__action-box-label"
+                                                v-html="getBundleConfigLabel('switch_to_subscription_title')"
+                                            >
+                                            </span>
+                                        </label>
+
+                                        <div class="rebuy-bundle-builder__action-box-price">
+                                            <span v-if="bundleHasEligibleDiscount(products) || getSubBundleSubtotalSavingPercent(products)">
+                                                <span class="rebuy-money compare-at">
+                                                    <span class="sr-only">Original subtotal price</span>
+                                                    <span v-html="formatMoney(getBundleSubtotal(products))"></span>
+                                                </span>
+
+                                                <span class="rebuy-money sale">
+                                                    <span class="sr-only">Sale subtotal price</span>
+                                                    <span tabindex="0" v-html="formatMoney(getSubBundleDiscountedSubtotal(products))"></span>
+                                                </span>
+                                            </span>
+
+                                            <span v-if="!getSubBundleSubtotalSavingPercent(products) && (!bundleHasEligibleDiscount(products) && getBundleSubtotal(products))" class="rebuy-money sale">
+                                                <span class="sr-only">Subtotal price</span>
+                                                <span tabindex="0" v-html="formatMoney(getBundleSubtotal(products))"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div class="rebuy-bundle-builder__action-box-bottom">
+                                        <p
+                                            v-if="getBundleConfigLabel('switch_to_subscription_description')"
+                                            class="rebuy-bundle-builder__action-box-description"
+                                            v-html="getBundleConfigLabel('switch_to_subscription_description')">
+                                        </p>
+
+                                        <div v-if="hasSellingPlansIntervalList()" class="rebuy-bundle-builder__action-box-details">
+                                            <select
+                                                id="rebuy-bundle-builder-subscription-interval"
+                                                class="rebuy-select rebuy-bundle-builder__action-box-select"
+                                                v-model="selected_interval"
+                                                v-on:change="handleSubscriptionIntervalChange($event)"
+                                                >
+                                                <option
+                                                    v-for="(interval, interval_index) in selling_plan_interval_list"
+                                                    v-bind:key="'rebuy-bundle-builder-subscription-interval--' + interval_index"
+                                                    v-bind:value="interval">
+                                                    {{ interval }}
+                                                </option>
+                                            </select>
+
+                                            <span v-if="getBundleConfigLabel('save_label') && getSubBundleSubtotalSavingPercent(products)" class="rebuy-bundle-builder__action-box-saving">
+                                                <span v-html="getBundleConfigLabel('save_label')"></span>
+                                                <span v-html="getSubBundleSubtotalSavingPercent(products)"></span>
+                                            </span>
+                                        </div>
+
+                                        <p
+                                            v-if="hasExcludedBundleDiscountEnabled() && getBundleConfigLabel('excluded_bundle_discount_text')"
+                                            class="rebuy-bundle-builder__action-box-note"
+                                            v-html="getBundleConfigLabel('excluded_bundle_discount_text')">
+                                        </p>
+                                    </div>
+                                </div>
+                                <!-- End Subscription Radio Box -->
+
+                                <!-- One-time Radio Box -->
+                                <div class="rebuy-bundle-builder__action-box-cta rebuy-bundle-builder__action-box-subscription">
+                                    <div class="rebuy-bundle-builder__action-box-top">
+                                        <label class="rebuy-radio-label">
+                                            <input
+                                                class="radio-input rebuy-radio rebuy-bundle-builder__action-box-radio"
+                                                v-model="selected_purchase_type"
+                                                value="one-time"
+                                                type="radio"
+                                            />
+                                            <span
+                                                v-if="getBundleConfigLabel('one_time_title')"
+                                                class="rebuy-bundle-builder__action-box-label"
+                                                v-html="getBundleConfigLabel('one_time_title')"
+                                            >
+                                            </span>
+                                        </label>
+
+                                        <div class="rebuy-bundle-builder__action-box-price">
+                                            <span v-if="bundleHasEligibleDiscount()">
+                                                <span class="rebuy-money compare-at">
+                                                    <span class="sr-only">Original subtotal price</span>
+                                                    <span v-html="formatMoney(getBundleSubtotal(products))"></span>
+                                                </span>
+
+                                                <span class="rebuy-money sale">
+                                                    <span class="sr-only">Sale subtotal price</span>
+                                                    <span tabindex="0" v-html="formatMoney(getBundleDiscountedSubtotal(products))"></span>
+                                                </span>
+                                            </span>
+
+                                            <span v-if="!bundleHasEligibleDiscount() && getBundleSubtotal(products)" class="rebuy-money sale">
+                                                <span class="sr-only">Subtotal price</span>
+                                                <span tabindex="0" v-html="formatMoney(getBundleSubtotal(products))"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div class="rebuy-bundle-builder__action-box-bottom">
+                                        <p
+                                            v-if="getBundleConfigLabel('one_time_description')"
+                                            class="rebuy-bundle-builder__action-box-description"
+                                            v-html="getBundleConfigLabel('one_time_description')">
+                                        </p>
+                                    </div>
+                                </div>
+                                <!-- End One-time Order Radio Box -->
+                            </div>
+                        </div>
+
+                        <div class="rebuy-bundle-builder__group-container-action">
+                            <div class="rebuy-bundle-builder__cta-container">
+                                <button
+                                    class="rebuy-button"
+                                    v-on:click="addSelectedProductsToCart()"
+                                    v-bind:disabled="shouldDisableAddBundleToCart(products)"
+                                    aria-label="Add all selected products to cart"
+                                    >
+                                    <span v-html="buttonWidgetLabel()"></span>
+
+                                    <span v-if="!hasSelectedEnabledBundleSubscription()">
+                                        <span v-if="bundleHasEligibleDiscount()">
+                                            <span class="rebuy-money sale">
+                                                <span class="sr-only">Sale subtotal price</span>
+                                                <span tabindex="0" v-html="formatMoney(getBundleDiscountedSubtotal(products))"></span>
+                                            </span>
+
+                                            <span class="rebuy-money compare-at">
+                                                <span class="sr-only">Original subtotal price</span>
+                                                <span v-html="formatMoney(getBundleSubtotal(products))"></span>
+                                            </span>
+                                        </span>
+
+                                        <span v-if="!bundleHasEligibleDiscount() && getBundleSubtotal(products)" class="rebuy-money sale">
+                                            <span class="sr-only">Subtotal price</span>
+                                            <span tabindex="0" v-html="formatMoney(getBundleSubtotal(products))"></span>
+                                        </span>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Product Group Section -->
+            </div>
+            <!-- End Body Section -->
+        </div>
+
+
+        <div
+            v-if="has_container_expanded"
+            class="rebuy-bundle-builder__full-screen-background rebuy-full-screen__background"
+            v-on:click="handleExpandingBundleContainer()">
+        </div>
+    </div>
+</script> 
+
+
+
+<!-- Install STARTER KIT Bundle Builder Template -->
+<script id="rebuy-bundle-builder-244993" type="text/template">
+    <div
+        class="rebuy-widget rebuy-bundle-builder"
+        v-bind:id="'rebuy-widget-' + id"
+    >
+        <div
+            class="rebuy-bundle-builder__main rebuy-bundle-builder-layout"
+            v-bind:class="['rebuy-bundle-builder__layout--' + config.layout.type]"
+            ref="stepTabsWrapper"
+            >
+
+            <!-- Page Header Section -->
+            <div v-if="hasBundleHeaderSection()" class="rebuy-bundle-builder__main-header">
+                <h1
+                    v-if="getBundleConfigLabel('super_title')"
+                    class="rebuy-bundle-builder__main-header-super-title"
+                    v-html="getBundleConfigLabel('super_title')"
+                >
+                </h1>
+
+                <h2
+                    v-if="getBundleConfigLabel('title')"
+                    class="rebuy-bundle-builder__main-header-title"
+                    v-html="getBundleConfigLabel('title')"
+                >
+                </h2>
+
+                <p
+                    v-if="getBundleConfigLabel('description')"
+                    class="rebuy-bundle-builder__main-header-description"
+                    v-html="getBundleConfigLabel('description')"
+                >
+                </p>
+            </div>
+            <!-- End Page Header Section -->
+
+            <!-- Sorting Section -->
+            <div v-if="hasBundleBuilderSorting()" class="rebuy-bundle-builder__header-utility-container">
+                <select
+                    aria-label="Sort By"
+                    name="selected_sorting_option"
+                    v-model="selected_sorting_option"
+                    v-on:change="handleBundleBuilderSortingOptionChange"
+                    class="rebuy-bundle-builder__header-utility-sorting rebuy-select"
+                >
+                    <option disabled value="">Sort By</option>
+                    <option v-for="option in sorting_options" :value="option.value" :key="option.value">{{ option.label }}</option>
+                </select>
+            </div>
+            <!-- End Sorting Section -->
+
+            <!-- Page Body Section -->
+            <div class="rebuy-bundle-builder__main-body">
+                <!-- Steps Section -->
+                <div class="rebuy-bundle-builder__steps-container">
+                    <!-- Step Tabs Section -->
+                    <div v-if="isBundleBuilderTabLayout()" class="rebuy-bundle-builder__step-tabs rebuy-bundle-builder__step-tabs--sticky">
+                        <div class="rebuy-bundle-builder__step-tabs-wrapper">
+                            <div
+                                v-for="(step, step_index) in config.steps"
+                                class="rebuy-bundle-builder__step-tab"
+                                v-bind:key="'rebuy-bundle-builder__step-tab-' + step_index"
+                                v-bind:class="['rebuy-bundle-builder__step-tab-' + step_index, active_step_index === step_index ? 'active' : '']"
+                                v-bind:aria-label="'Select step tab: ' + step.title"
+                                role="button"
+                                tabindex="0"
+                                v-on:click="handleSelectingBundleStep(step_index)"
+                                v-on:keydown.enter.space="handleSelectingBundleStep(step_index)"
+                            >
+                                <h3
+                                    v-if="step.title"
+                                    v-html="step.title"
+                                    class="rebuy-bundle-builder__step-tab-title">
+                                </h3>
+
+                                <p
+                                    v-if="step.description"
+                                    v-html="step.description"
+                                    class="rebuy-bundle-builder__step-tab-description">
+                                </p>
+                            </div>
+                        </div>
+
+                        <button
+                            v-on:click="scrollToTargetBundleElement('main', id)"
+                            class="rebuy-bundle-builder__scroll-to-button"
+                            aria-label="scroll to top"
+                            >
+                            <i class="far fa-chevron-up"></i>
+                            <span>Top</span>
+                        </button>
+                    </div>
+                    <!-- End Step Tabs Section -->
+
+                    <!-- Step Section -->
+                    <div
+                        v-for="(step, step_index) in config.steps"
+                        class="rebuy-bundle-builder__step-container"
+                        v-bind:key="'rebuy-bundle-builder__step-container-' + step_index"
+                        v-bind:class="[
+                            'rebuy-bundle-builder__step-container-' + step_index,
+                            step.unlocked ? '' : 'locked',
+                            isBundleBuilderCollapsibleLayout() ? 'rebuy-bundle-builder__step-container--collapsible' : '',
+                            !shouldRenderBundleStep(step_index) ? 'rebuy-bundle-builder__step-container--not-active' : 'rebuy-bundle-builder__step-container--active'
+                        ]"
+                        aria-label="step"
+                        role="listitem"
+                        >
+
+                        <!-- Step Header Section -->
+                        <div v-if="!isBundleBuilderTabLayout()" class="rebuy-bundle-builder__step-header">
+                            <div class="rebuy-bundle-builder__step-header-copy-container">
+                                <h3
+                                    v-if="step.title"
+                                    v-html="step.title"
+                                    class="rebuy-bundle-builder__step-header-title">
+                                </h3>
+
+                                <p
+                                    v-if="step.description"
+                                    v-html="step.description"
+                                    class="rebuy-bundle-builder__step-header-description">
+                                </p>
+                            </div>
+
+                            <div class="rebuy-bundle-builder__step-header-actions">
+                                <div v-if="isBundleBuilderCollapsibleLayout()">
+                                    <button
+                                        class="rebuy-bundle-builder__step-header-collapse-button"
+                                        v-on:click="handleCollapsingBundleStep(step_index)"
+                                        v-bind:aria-label="shouldRenderBundleStep(step_index) ? 'Collapse ' + step.title : 'Expand ' + step.title"
+                                    >
+                                        <i
+                                            class="rebuy-bundle-builder__step-header-collapse-button-icon"
+                                            :class="shouldRenderBundleStep(step_index) ? 'far fa-minus' : 'far fa-plus'"
+                                            aria-hidden="true">
+                                        </i>
+                                    </button>
+                                </div>
+
+                                <button
+                                    v-if="!isBundleBuilderCollapsibleLayout()"
+                                    v-on:click="scrollToTargetBundleElement('step', id, (step_index - (step_index === 0 ? 0 : 1)))"
+                                    :class="[
+                                        'rebuy-bundle-builder__scroll-to-button',
+                                        step_index === 0 ? 'rebuy-bundle-builder__top-button' : 'rebuy-bundle-builder__prev-button',
+                                        'rebuy-bundle-builder__step-button-' + step_index
+                                    ]"
+                                    aria-label="scroll to top"
+                                    >
+                                        <i class="far fa-chevron-up"></i>
+                                        <span v-html="step_index === 0 ? 'Top' : 'Prev'"></span>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- End Step Header Section -->
+
+                        <!-- Step Body Section -->
+                        <div
+                            class="rebuy-bundle-builder__step-body rebuy-product-grid start-column rebuy-product-grid-step-100"
+                            v-bind:class="[getBundleBuilderLayoutClasses(step), 'rebuy-product-grid__step-' + step_index]"
+                            >
+                            <!-- Step Product Section -->
+                            <div
+                                v-for="(product, product_index) in step.products"
+                                v-bind:class="[product.handle, 'product-id-' + product.id, productTagClasses(product), hasBundleBuilderStepSplideCarousel(step) ? 'splide__slide' : '']"
+                                class="rebuy-product-block"
+                                aria-label="product"
+                                role="listitem"
+                                >
+                                <div v-if="product.type !== 'placeholder'" class="rebuy-bundle-builder__step-product">
+                                    <!-- Product Image Section -->
+                                    <div class="rebuy-product-media">
+                                        <a
+                                            class="rebuy-product-image clickable"
+                                            v-bind:href="learnMoreURL(product)"
+                                            v-on:click="learnMore(product, $event);"
+                                            rel="nofollow"
+                                        >
+                                            <!-- Preload second img in the background hack, so on hover browser can serve the cached image -->
+                                            <img
+                                                v-if="product.hover_image"
+                                                class="rebuy-style__hidden-block"
+                                                v-bind:src="sizeImage(product.hover_image.src, '400x400')"
+                                                v-bind:alt="'View ' + product.title"
+                                            />
+
+                                            <img
+                                                class="rebuy-style__hover-transition"
+                                                v-bind:loading="product_index > 1 ? 'lazy' : 'eager'"
+                                                v-bind:src="getBundleBuilderProductImage(product)"
+                                                v-bind:alt="'View ' + product.title"
+                                                v-on:mouseover="handleProductImageHover(product, true)"
+                                                v-on:mouseleave="handleProductImageHover(product, false)"
+                                            />
+                                        </a>
+                                    </div>
+                                    <!-- End Product Image Section -->
+
+                                    <!-- Product Info Section -->
+                                    <div class="rebuy-product-info">
+                                        <a
+                                            role="heading"
+                                            aria-level="5"
+                                            class="rebuy-product-title clickable"
+                                            v-bind:href="learnMoreURL(product)"
+                                            v-on:click="learnMore(product, $event);"
+                                            v-html="product.title"
+                                            v-bind:aria-label="'View ' + product.title"
+                                            rel="nofollow">
+                                        </a>
+
+                                        <div class="rebuy-variant-title" v-if="showVariantTitle(product)" v-html="product.selected_variant.title.replaceAll('/','•')"></div>
+
+                                        <div class="rebuy-product-review" v-if="hasProductReviews(product)" aria-label="product star rating">
+                                            <span class="rebuy-star-rating">
+                                                <span
+                                                    v-if="product.reviews.star_rating"
+                                                    class="rebuy-star-rating-value sr-only"
+                                                    v-html="product.reviews.star_rating + ' stars out of 5 stars'"
+                                                >
+                                                </span>
+                                                <span class="rebuy-star-rating-background"></span>
+                                                <span class="rebuy-star-rating-foreground" v-bind:style="{ width: productReviewRatingPercentage(product) }"></span>
+                                            </span>
+                                            <span class="rebuy-review-count" v-html="productReviewCount(product)"></span>
+                                        </div>
+
+                                        <div class="rebuy-product-price">
+                                            <div v-if="bundleVariantOnSale(product, product.selected_variant)">
+                                                <span class="rebuy-money sale">
+                                                    <span class="sr-only">Sale price</span>
+                                                    <span tabindex="0" v-html="formatMoney(bundleVariantPrice(product, product.selected_variant))"></span>
+                                                </span>
+                                                <span class="rebuy-money compare-at">
+                                                    <span class="sr-only">Original price</span>
+                                                    <span v-html="formatMoney(bundleVariantCompareAtPrice(product, product.selected_variant))"></span>
+                                                </span>
+                                            </div>
+                                            <div v-if="!(bundleVariantOnSale(product, product.selected_variant))">
+                                                <span class="rebuy-money">
+                                                    <span class="sr-only">Price</span>
+                                                    <span tabindex="0" v-html="formatMoney(bundleVariantPrice(product, product.selected_variant))"></span>
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <div class="rebuy-product-description" v-if="showProductDescription(product)" v-html="text(product.body_html)"></div>
+                                    </div>
+                                    <!-- End Product Info Section -->
+
+<!-- CUSTOM -->
+          <div
+            class="rebuy-product-options"
+            v-if="showVariantSelect(product)"
+            >
+            <div
+              class="rebuy-product-option"
+              v-if="showVariantSelect(product)"
+              v-for="option in [...product.options].sort(function(a, b){
+                let x = a.name.toLowerCase();
+                let y = b.name.toLowerCase();
+                if (x < y) {return -1;}
+                if (x > y) {return 1;}
+                return 0;
+              })"
+            >
+
+            <!-- CUSTOM DISPLAY VARIANT NAMES ABOVE VARIANT SELECT -->
+                <div class="rebuy-option-title">
+                    <span class="rebuy-option-name" v-html="option.name"></span>    <span v-if="option.name.toLowerCase() == 'color'" class="rebuy-option-value" v-html="product.selected_variant[`option${option.position}`]"></span>
+                </div>
+            <!-- END CUSTOM -->              
+
+            <div
+              class="variant-option"
+              v-if="option.name.toLowerCase() == 'color'"
+            >
+            <div
+                class="option-swatch color"
+                v-bind:class="{ activeSwatch: product.selected_variant['option' + option.position] == value, unavailable: !variantOptionAvailable(product, 'option' + option.position, value) }"
+                v-for="(value, index) in option.values"
+                v-on:click="selectVariantOption(product, 'option' + option.position, value)"
+              >
+                  <div
+                    class="option-swatch color-container"
+                    :style="{ backgroundColor: window.theme.colors?.[value] 
+                            ? window.theme.colors[value] 
+                            : value
+                        }"
+                  ></div>
+              </div>
+            </div>
+
+            <div v-else>
+              <select
+                class="rebuy-select variant-select"
+                v-on:change="selectVariantOption(product, 'option' + option.position, $event.target.value)"
+              >
+                <option
+                  v-for="(value, index) in option.values"
+                  v-bind:value="value"
+                >
+                  {{ value }}
+                </option>
+              </select>
+            </div>
+          </div>
+        </div>
+<!-- CUSTOM -->
+
+                                    <!--  Product CTA Section -->
+                                    <div class="rebuy-bundle-builder__product-actions rebuy-product-actions">
+                                        <button
+                                            v-if="hasProductQuickViewEnabled()"
+                                            v-on:click="openVariantModal(product, step, step_index)"
+                                            class="rebuy-button secondary rebuy-bundle-builder__product-quick-view"
+                                            v-html="getBundleConfigLabel('quick_view_label')"
+                                        >
+                                        </button>
+
+                                        <div class="rebuy-bundle-builder__product-quantity">
+                                            <div v-if="foundStepProductInBundleHolder(product.selected_variant_id, step_index)">
+                                                <div class="rebuy-bundle-builder__item-quantity-widget">
+                                                    <button
+                                                        class="rebuy-bundle-builder__item-quantity-widget-button"
+                                                        v-on:click="removeLastAddedProductStep(product.selected_variant_id, step_index)"
+                                                        v-bind:aria-label="'Decrease quantity of ' + product.title"
+                                                        >
+                                                        <i class="fa fa-minus rebuy-grey" aria-hidden="true"></i>
+                                                    </button>
+
+                                                    <span
+                                                        class="rebuy-bundle-builder__item-quantity-widget-label"
+                                                        v-html="getBundleVariantQuantity(product.selected_variant_id, step_index)">
+                                                    </span>
+
+                                                    <button
+                                                        class="rebuy-bundle-builder__item-quantity-widget-button"
+                                                        v-on:click="addProductToBundle(product, step, step_index)"
+                                                        v-bind:aria-label="'Increase quantity of ' + product.title"
+                                                        v-bind:disabled="shouldDisableProductAddToBundle(product, step, step_index)"
+                                                        >
+                                                        <i class="fa fa-plus rebuy-grey" aria-hidden="true"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+
+
+                                            <button
+                                                v-if="!foundStepProductInBundleHolder(product.selected_variant_id, step_index)"
+                                                class="rebuy-button"
+                                                v-bind:disabled="shouldDisableProductAddToBundle(product, step, step_index)"
+                                                v-bind:aria-label="buttonAriaLabel(product)"
+                                                v-on:click="addProductToBundle(product, step, step_index)"
+                                                >
+                                                    <span v-html="getBundleConfigLabel('add_to_bundle', step)"></span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <!--  End Product CTA Section -->
+                                </div>
+
+                                <!--  Product Skeleton Section -->
+                                <div
+                                    v-if="product.type === 'placeholder'"
+                                    class="rebuy-bundle-builder__step-product-skeleton">
+                                    <span></span>
+                                </div>
+                                <!--  End Product Skeleton Section -->
+
+                            </div>
+                            <!-- End Step Product Section -->
+                        </div>
+                        <!-- End Step Body Section -->
+                    </div>
+                    <!-- End Step Section -->
+                </div>
+                <!-- End Steps Section -->
+
+                <!-- Product Group Section -->
+                <div
+                    class="rebuy-bundle-builder__group-container"
+                    v-bind:class="[has_container_expanded ? 'expanded' : 'default']">
+                    <div class="rebuy-bundle-builder__group-container-inner">
+                        <div class="rebuy-bundle-builder__group-container-header">
+                            <div class="rebuy-bundle-builder__group-container-header--left">
+                                <h3
+                                    class="rebuy-bundle-builder__group-container-header-title"
+                                    v-html="getBundleConfigLabel('bundle_container_title')"
+                                >
+                                </h3>
+
+                                <span class="rebuy-bundle-builder__group-container-header-title-count">
+                                    <span
+                                        class="rebuy-bundle-builder__group-container-header-products_count"
+                                        v-html="getBundleContainerHeaderValue('products_count')">
+                                    </span>
+
+                                    <span class="rebuy-bundle-builder__group-container-header-divider">/</span>
+
+                                    <span
+                                        class="rebuy-bundle-builder__group-container-header-container-length"
+                                        v-html="getBundleContainerHeaderValue('container_length')">
+                                    </span>
+                                </span>
+                            </div>
+
+                            <button
+                                class="rebuy-bundle-builder__group-container-header-expand"
+                                v-on:click="handleExpandingBundleContainer()"
+                                >
+                                <i v-if="hasBundleContainerExpanded()" class="far fa-chevron-down" aria-hidden="true"></i>
+
+                                <i v-if="!hasBundleContainerExpanded()" class="far fa-chevron-up" aria-hidden="true"></i>
+                            </button>
+                        </div>
+
+                        <div v-if="shouldDisplayBundleTierProgressBar()" class="rebuy-bundle-builder__group-container-progress-bar">
+                            <div
+                                class="rebuy-bundle-builder__group-progress-step-wrapper rebuy-bundle-builder__progress-step-wrapper"
+                                v-bind:class="[ 'count-' + config.discount.tiers.length  ]"
+                                >
+                                <div
+                                    v-for="(tier, tier_index) in config.discount.tiers"
+                                    class="rebuy-bundle-builder__progress-step"
+                                    v-bind:style="{ left: progressStepPosition(tier) }"
+                                    v-bind:class="[
+                                        progressTierReached(tier, products) ? 'complete' : '',
+                                        'rebuy-bundle-builder__progress-step--' + tier_index
+                                    ]"
+                                    >
+
+                                    <div
+                                        class="rebuy-bundle-builder__progress-step-icon"
+                                        v-bind:class="[ 'rebuy-bundle-builder__progress-step-icon-type-' + getBundleTierProgressStepType(tier) ]"
+                                    >
+                                        <span v-if="getBundleTierProgressStepType(tier) !== 'none'" v-html="formatBundleTierValue(tier.discount_value, tier.discount_type)"></span>
+                                    </div>
+
+                                    <span
+                                        class="rebuy-bundle-builder__progress-step-label"
+                                        v-html="formatBundleTierLabel(tier)">
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="rebuy-bundle-builder__progress-bar-wrapper">
+                                <div
+                                    class="rebuy-bundle-builder__progress-bar-meter"
+                                    v-bind:class="[hasTierProgress(products) ? 'has-progress' : 'no-progress']">
+                                    <div
+                                        class="rebuy-bundle-builder__progress-bar-meter-fill"
+                                        v-bind:style="{ width: tiersPercentageComplete(config.discount.tiers, products) }"
+                                        role="progressbar"
+                                        tabindex="0"
+                                        aria-valuemin="0"
+                                        aria-valuemax="100"
+                                        v-bind:aria-valuenow="tiersPercentageComplete(config.discount.tiers, products)"
+                                        aria-labelledby="rebuy-bundle-builder__progress-bar-meter-label"
+                                    >
+                                        <span class="sr-only"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="rebuy-bundle-builder__group-container-body"
+                            v-bind:class="[has_container_expanded ? 'expanded' : 'default']">
+                            <div class="rebuy-bundle-builder__group-container-body-items">
+                                <div
+                                    v-for="(product, product_index) in bundleProducts"
+                                    class="rebuy-bundle-builder__product-holder"
+                                    aria-label="product"
+                                    role="listitem"
+                                    >
+                                    <div
+                                        v-if="product.classification === 'placeholder'"
+                                        class="rebuy-bundle-builder__product-holder-template"
+                                        >
+                                        <div class="rebuy-bundle-builder__product-sign-holder">
+                                            <span class="rebuy-bundle-builder__product-holder-icon">
+                                                <i class="far fa-plus" aria-hidden="true"></i>
+                                            </span>
+                                        </div>
+
+                                        <div class="rebuy-bundle-builder__product-holder-detail">
+                                            <h3
+                                                class="rebuy-bundle-builder__product-holder-detail-title"
+                                                v-html="getBundleConfigLabel('select_product')">
+                                            </h3>
+
+                                            <p
+                                                v-if="product.label"
+                                                class="rebuy-bundle-builder__product-holder-detail-description"
+                                                v-html="product.label">
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div v-if="!product.classification" class="rebuy-bundle-builder__product-holder-data">
+                                        <div class="rebuy-bundle-builder__product-holder-info--left">
+                                            <!-- Product Image Section -->
+                                            <div class="rebuy-bundle-builder__product-holder-media rebuy-product-media">
+                                                <img
+                                                    v-bind:src="itemImage(product, product.selected_variant, '80x80')"
+                                                    v-bind:alt="'View ' + product.title"
+                                                />
+                                            </div>
+                                            <!-- End Product Image Section -->
+
+                                            <!-- Product Info Section -->
+                                            <div class="rebuy-bundle-builder__product-holder-info rebuy-product-info">
+                                                <h3 class="rebuy-bundle-builder__product-holder-info-title rebuy-product-title" v-html="product.title"></h3>
+
+                                                <p
+                                                    v-if="!shouldHideDefaultVariantTitle(product)"
+                                                    class="rebuy-bundle-builder__product-holder-info-variant rebuy-variant-title"
+                                                    v-html="product.selected_variant.title.replaceAll('/','•')"
+                                                    >
+                                                </p>
+
+                                                <div class="rebuy-bundle-builder__product-holder-info-price rebuy-product-price">
+                                                    <div v-if="bundleVariantOnSale(product, product.selected_variant, true)">
+                                                        <span class="rebuy-money sale">
+                                                            <span class="sr-only">Sale price</span>
+                                                            <span tabindex="0" v-html="formatMoney(bundleVariantPrice(product, product.selected_variant))"></span>
+                                                        </span>
+                                                        <span class="rebuy-money compare-at">
+                                                            <span class="sr-only">Original price</span>
+                                                            <span v-html="formatMoney(bundleVariantCompareAtPrice(product, product.selected_variant))"></span>
+                                                        </span>
+                                                        {%- comment %}<locksmith-lean:6562>{% endcomment -%}{% capture var %}{% render 'locksmith-variables', variable: 'hide_price', scope: 'subject', subject: product %}{% endcapture %}{% unless var == 'true' %}{%- comment %}</locksmith-lean:6562>{% endcomment -%}<div
+                                                            v-if="isFixedDiscountBundle()"
+                                                            class="rebuy-bundle-builder__fixed-discount-line-item-message"
+                                                            v-html="getBundleConfigLabel('fixed_tier_discount')">
+                                                        </div>{%- comment %}<locksmith-lean:1682>{% endcomment -%}{% endunless %}{%- comment %}</locksmith-lean:1682>{% endcomment -%}
+                                                    </div>
+                                                    <div v-if="!(bundleVariantOnSale(product, product.selected_variant, true))">
+                                                        <span class="rebuy-money">
+                                                            <span class="sr-only">Price</span>
+                                                            <span tabindex="0" v-html="formatMoney(bundleVariantPrice(product, product.selected_variant))"></span>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="rebuy-bundle-builder__product-holder-info--right">
+                                            <button
+                                                class="rebuy-bundle-builder__product-holder-info-delete"
+                                                v-on:click="handleRemovingProductFromBundle(product_index)"
+                                            >
+                                                <span>
+                                                    <i class="fal fa-times" aria-hidden="true"></i>
+                                                </span>
+                                            </button>
+                                        </div>
+                                        <!-- End Product Info Section -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Total Savings Amount -->
+                            <div
+                                v-if="hasBundleBuilderTotalSavingsEnabled() && getBundleTotalSavingAmount(products) > 0"
+                                class="rebuy-bundle-builder__total-savings-container">
+                                    {%- comment %}<locksmith-lean:bd1b>{% endcomment -%}{% capture var %}{% render 'locksmith-variables', variable: 'hide_price', scope: 'subject', subject: product %}{% endcapture %}{% unless var == 'true' %}{%- comment %}</locksmith-lean:bd1b>{% endcomment -%}<span class="rebuy-bundle-builder__total-savings-label">
+                                        Total Savings:
+                                    </span>{%- comment %}<locksmith-lean:f7f6>{% endcomment -%}{% endunless %}{%- comment %}</locksmith-lean:f7f6>{% endcomment -%}
+                                    {%- comment %}<locksmith-lean:141c>{% endcomment -%}{% capture var %}{% render 'locksmith-variables', variable: 'hide_price', scope: 'subject', subject: product %}{% endcapture %}{% unless var == 'true' %}{%- comment %}</locksmith-lean:141c>{% endcomment -%}<span
+                                        class="rebuy-bundle-builder__total-savings-amount rebuy-money sale"
+                                        v-html="formatMoney(getBundleTotalSavingAmount(products))">
+                                    </span>{%- comment %}<locksmith-lean:4de2>{% endcomment -%}{% endunless %}{%- comment %}</locksmith-lean:4de2>{% endcomment -%}
+                            </div>
+
+                            <div v-if="hasSelectedEnabledBundleSubscription()" class="rebuy-bundle-builder__subscription-options">
+                                <!-- Subscription Radio Box -->
+                                <div
+                                    class="rebuy-bundle-builder__action-box-cta rebuy-bundle-builder__action-box-subscription"
+                                    v-bind:class="[!hasSellingPlansIntervalList() ? 'rebuy-bundle-builder__action-box-cta--disabled' : '' ]">
+                                    <div class="rebuy-bundle-builder__action-box-top">
+                                        <label class="rebuy-radio-label">
+                                            <input
+                                                class="radio-input rebuy-radio rebuy-bundle-builder__action-box-radio"
+                                                v-model="selected_purchase_type"
+                                                value="subscription"
+                                                type="radio"
+                                                v-bind:disabled="!hasSellingPlansIntervalList()"
+                                            />
+                                            <span
+                                                class="rebuy-bundle-builder__action-box-label"
+                                                v-html="getBundleConfigLabel('switch_to_subscription_title')"
+                                            >
+                                            </span>
+                                        </label>
+
+                                        <div class="rebuy-bundle-builder__action-box-price">
+                                            <span v-if="bundleHasEligibleDiscount(products) || getSubBundleSubtotalSavingPercent(products)">
+                                                <span class="rebuy-money compare-at">
+                                                    <span class="sr-only">Original subtotal price</span>
+                                                    <span v-html="formatMoney(getBundleSubtotal(products))"></span>
+                                                </span>
+
+                                                <span class="rebuy-money sale">
+                                                    <span class="sr-only">Sale subtotal price</span>
+                                                    <span tabindex="0" v-html="formatMoney(getSubBundleDiscountedSubtotal(products))"></span>
+                                                </span>
+                                            </span>
+
+                                            <span v-if="!getSubBundleSubtotalSavingPercent(products) && (!bundleHasEligibleDiscount(products) && getBundleSubtotal(products))" class="rebuy-money sale">
+                                                <span class="sr-only">Subtotal price</span>
+                                                <span tabindex="0" v-html="formatMoney(getBundleSubtotal(products))"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div class="rebuy-bundle-builder__action-box-bottom">
+                                        <p
+                                            v-if="getBundleConfigLabel('switch_to_subscription_description')"
+                                            class="rebuy-bundle-builder__action-box-description"
+                                            v-html="getBundleConfigLabel('switch_to_subscription_description')">
+                                        </p>
+
+                                        <div v-if="hasSellingPlansIntervalList()" class="rebuy-bundle-builder__action-box-details">
+                                            <select
+                                                id="rebuy-bundle-builder-subscription-interval"
+                                                class="rebuy-select rebuy-bundle-builder__action-box-select"
+                                                v-model="selected_interval"
+                                                v-on:change="handleSubscriptionIntervalChange($event)"
+                                                >
+                                                <option
+                                                    v-for="(interval, interval_index) in selling_plan_interval_list"
+                                                    v-bind:key="'rebuy-bundle-builder-subscription-interval--' + interval_index"
+                                                    v-bind:value="interval">
+                                                    {{ interval }}
+                                                </option>
+                                            </select>
+
+                                            <span v-if="getBundleConfigLabel('save_label') && getSubBundleSubtotalSavingPercent(products)" class="rebuy-bundle-builder__action-box-saving">
+                                                <span v-html="getBundleConfigLabel('save_label')"></span>
+                                                <span v-html="getSubBundleSubtotalSavingPercent(products)"></span>
+                                            </span>
+                                        </div>
+
+                                        <p
+                                            v-if="hasExcludedBundleDiscountEnabled() && getBundleConfigLabel('excluded_bundle_discount_text')"
+                                            class="rebuy-bundle-builder__action-box-note"
+                                            v-html="getBundleConfigLabel('excluded_bundle_discount_text')">
+                                        </p>
+                                    </div>
+                                </div>
+                                <!-- End Subscription Radio Box -->
+
+                                <!-- One-time Radio Box -->
+                                <div class="rebuy-bundle-builder__action-box-cta rebuy-bundle-builder__action-box-subscription">
+                                    <div class="rebuy-bundle-builder__action-box-top">
+                                        <label class="rebuy-radio-label">
+                                            <input
+                                                class="radio-input rebuy-radio rebuy-bundle-builder__action-box-radio"
+                                                v-model="selected_purchase_type"
+                                                value="one-time"
+                                                type="radio"
+                                            />
+                                            <span
+                                                v-if="getBundleConfigLabel('one_time_title')"
+                                                class="rebuy-bundle-builder__action-box-label"
+                                                v-html="getBundleConfigLabel('one_time_title')"
+                                            >
+                                            </span>
+                                        </label>
+
+                                        <div class="rebuy-bundle-builder__action-box-price">
+                                            <span v-if="bundleHasEligibleDiscount()">
+                                                <span class="rebuy-money compare-at">
+                                                    <span class="sr-only">Original subtotal price</span>
+                                                    <span v-html="formatMoney(getBundleSubtotal(products))"></span>
+                                                </span>
+
+                                                <span class="rebuy-money sale">
+                                                    <span class="sr-only">Sale subtotal price</span>
+                                                    <span tabindex="0" v-html="formatMoney(getBundleDiscountedSubtotal(products))"></span>
+                                                </span>
+                                            </span>
+
+                                            <span v-if="!bundleHasEligibleDiscount() && getBundleSubtotal(products)" class="rebuy-money sale">
+                                                <span class="sr-only">Subtotal price</span>
+                                                <span tabindex="0" v-html="formatMoney(getBundleSubtotal(products))"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div class="rebuy-bundle-builder__action-box-bottom">
+                                        <p
+                                            v-if="getBundleConfigLabel('one_time_description')"
+                                            class="rebuy-bundle-builder__action-box-description"
+                                            v-html="getBundleConfigLabel('one_time_description')">
+                                        </p>
+                                    </div>
+                                </div>
+                                <!-- End One-time Order Radio Box -->
+                            </div>
+                        </div>
+
+                        <div class="rebuy-bundle-builder__group-container-action">
+                            <div class="rebuy-bundle-builder__cta-container">
+                                <button
+                                    class="rebuy-button"
+                                    v-on:click="addSelectedProductsToCart()"
+                                    v-bind:disabled="shouldDisableAddBundleToCart(products)"
+                                    aria-label="Add all selected products to cart"
+                                    >
+                                    <span v-html="buttonWidgetLabel()"></span>
+
+                                    <span v-if="!hasSelectedEnabledBundleSubscription()">
+                                        <span v-if="bundleHasEligibleDiscount()">
+                                            <span class="rebuy-money sale">
+                                                <span class="sr-only">Sale subtotal price</span>
+                                                <span tabindex="0" v-html="formatMoney(getBundleDiscountedSubtotal(products))"></span>
+                                            </span>
+
+                                            <span class="rebuy-money compare-at">
+                                                <span class="sr-only">Original subtotal price</span>
+                                                <span v-html="formatMoney(getBundleSubtotal(products))"></span>
+                                            </span>
+                                        </span>
+
+                                        <span v-if="!bundleHasEligibleDiscount() && getBundleSubtotal(products)" class="rebuy-money sale">
+                                            <span class="sr-only">Subtotal price</span>
+                                            <span tabindex="0" v-html="formatMoney(getBundleSubtotal(products))"></span>
+                                        </span>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Product Group Section -->
+            </div>
+            <!-- End Body Section -->
+        </div>
+
+
+        <div
+            v-if="has_container_expanded"
+            class="rebuy-bundle-builder__full-screen-background rebuy-full-screen__background"
+            v-on:click="handleExpandingBundleContainer()">
+        </div>
+    </div>
+</script>
+
+
+
+<!-- Install Bundle Takeover Widget Template -->
+<script id="rebuy-widget-248191" type="text/template">
+<div class="rebuy-widget"
+    v-cloak
+    v-on:click="stopPropagation($event)"
+    v-bind:id="'rebuy-widget-' + id"
+    v-bind:class="['widget-type-' + config.type.replace('_','-'), products.length > 0 ? 'is-visible' : 'is-hidden', 'widget-layout-' + currentLayout()]">
+
+    <div
+        class="rebuy-widget-container"
+        v-bind:class="['widget-display-' + config.display_type, visible ? 'is-visible' : 'is-hidden' ]">
+        <div class="rebuy-widget-content">
+            <div class="rebuy-timer" v-if="hasTimer()">
+                <h5 class="rebuy-timer-title" v-if="config.language.timer_title">
+                    <span v-html="config.language.timer_title"></span> <span class="rebuy-timer-minutes" v-html="config.timer.duration_minutes"></span>:<span class="rebuy-timer-seconds" v-html="config.timer.duration_seconds"></span>
+                </h5>
+            </div>
+
+            <h4 class="super-title" v-if="config.language.super_title != ''" v-html="config.language.super_title"></h4>
+
+            <h3 class="primary-title" v-if="config.language.title != ''" v-html="config.language.title"></h3>
+
+            <div class="description" v-if="config.language.description != ''" v-html="config.language.description"></div>
+
+            <div class="rebuy-bundle">
+
+                <div class="rebuy-bundle__images">
+
+                    <div class="rebuy-bundle__image" v-for="(product, index) in products" v-if="product.selected" v-bind:class="[product.handle, 'product-id-' + product.id, cartHasProduct(product) ? 'cart-has-item' : '', productTagClasses(product), variantAvailable(product.selected_variant) ? '' : 'rebuy-bundle__image--out-of-stock']">
+                        <a
+                            class="rebuy-bundle__image-item"
+                            v-bind:class="[hasLearnMore() && !isInputProduct(product) ? 'clickable' : '' ]"
+                            v-bind:href="learnMoreURL(product)"
+                            v-bind:style="imageStyles"
+                            v-on:click="learnMore(product, $event);"
+                            rel="nofollow"
+                        >
+                            <!-- CUSTOM - Pair image for stud products with a quantity of 2 -->
+                            <!-- Live-in Hoop and Classy Girl Flat Back Stud have unique alt text for pair images -->
+                            <img v-if="(product.id == 7939119055089 || product.id == 7933796385009) && product?.metafields?.custom?.show_quantity_single_pair && product.quantity == 2 && product.images.some(img=> img?.alt && img.alt.includes(`${product.option1.toLowerCase()}-${product.option2.toLowerCase()}-pair`))" 
+                            v-bind:src="product.images.find(img=>img?.alt && img.alt.includes(`${product.option1.toLowerCase()}-${product.option2.toLowerCase()}-pair`)).src" v-bind:alt="product.selected_variant.title">
+
+                            <img v-else-if="product?.metafields?.custom?.show_quantity_single_pair && product.quantity == 2 && product.images.some(img=> img?.alt && img.alt.includes(`${product.option1.toLowerCase()}-pair`))" v-bind:src="product.images.find(img=>img?.alt && img.alt.includes(`${product.option1.toLowerCase()}-pair`)).src" v-bind:alt="product.selected_variant.title">
+                            <img v-else v-bind:src="itemImage(product, product.selected_variant, '400x400')" v-bind:alt="product.title">
+                            <!-- END CUSTOM -->
+                        </a>
+                        <div v-if="index < products.length - 1" class="rebuy-bundle__image-divider">
+                            <rebuy-icon name="plus"></rebuy-icon>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="rebuy-bundle__actions" v-if="subtotal() > 0">
+                    <div class="rebuy-bundle__actions-price">
+                        <strong class="rebuy-bundle__actions-price-label" v-html="config.language.total_price_label"></strong>
+                        <p class="rebuy-bundle__actions-price-value" v-if="bundleOnSale()">
+                            <span class="rebuy-money sale">
+                                <span class="sr-only">Sale price</span>
+                                <span v-html="formatMoney(subtotal())"></span>
+                            </span>
+                            <span class="rebuy-money compare-at">
+                                <span class="sr-only">Original price</span>
+                                <span v-html="formatMoney(compareAtSubtotal())"></span>
+                            </span>
+                        </p>
+                        <p class="rebuy-bundle__actions-price-value" v-if="!(bundleOnSale())">
+                            <span class="rebuy-money">
+                                <span class="sr-only">Price</span>
+                                <span v-html="formatMoney(subtotal())"></span>
+                            </span>
+                        </p>
+                    </div>
+
+                    <div class="rebuy-bundle__actions-buttons">
+                        <button
+                            class="rebuy-button"
+                            v-on:click="addSelectedProductsToCart()"
+                            v-bind:disabled="isBundleIncomplete()"
+                            type="button">
+                                <span v-html="buttonWidgetLabel()"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="rebuy-bundle__items">
+
+                    <div
+                        v-for="(product, product_index) in products"
+                        class="rebuy-product-block"
+                        v-bind:class="[product.handle, 'product-id-' + product.id, cartHasProduct(product) ? 'cart-has-item' : '', productTagClasses(product), isInputProduct(product) ? 'is-input-product' : '' ,product.selected ? 'is-selected': '', variantAvailable(product.selected_variant) ? '' : 'rebuy-product-block--out-of-stock']"
+                    >
+                        <div class="rebuy-product-info">
+                            <div class="rebuy-product-checkbox" v-if="!bundleRequiresAllItems()">
+                                <label class="rebuy-checkbox-label">
+                                    <input
+                                        class="checkbox-input rebuy-checkbox"
+                                        v-model="product.selected"
+                                        type="checkbox" />
+                                </label>
+                            </div>
+                            <strong class="rebuy-product-label" v-if="isInputProduct(product)" v-html="'This item:'"></strong>
+                            <h5
+                                class="rebuy-product-title"
+                                v-bind:class="[hasLearnMore() && !isInputProduct(product) ? 'clickable' : '']"
+                                >
+                                <a
+                                    v-bind:href="learnMoreURL(product)"
+                                    class="rebuy-product-title-link"
+                                    v-on:click="learnMore(product, $event);"
+                                    v-html="product.title"
+                                    v-bind:class="[hasLearnMore() && !isInputProduct(product) ? 'clickable' : '']"
+                                    v-bind:aria-label="'View ' + product.title"
+                                    rel="nofollow"
+                                ></a>
+                            </h5>
+                            <div
+                                class="rebuy-product-vendor-container"
+                                v-if="showProductVendor(product.vendor)"
+                            >
+                                <a
+                                    class="rebuy-product-vendor"
+                                    v-bind:class="[hasEnabledProductVendorLink() ? 'clickable' : '']"
+                                    v-html="product.vendor"
+                                    v-bind:href="vendorURL(product.vendor)"
+                                    v-bind:aria-label="'View ' + product.vendor + ' products'"
+                                    rel="nofollow"
+                                ></a>
+                            </div>
+                            
+                            <!-- CUSTOM ADD QUANTITY TO VARIANT TITLE-->
+                            <!-- CUSTOM DISPLAY FOR PRODUCTS WITH METAFIELD -->
+                            <div class="rebuy-variant-title" v-if="showVariantTitle(product) && product?.metafields?.custom?.show_quantity_single_pair" >
+                                <span v-html="product.selected_variant.title.replaceAll('/','•')"></span>
+                                <span v-if="product.quantity == 2"> • Pair</span>
+                                <span v-else-if="product.quantity == 1"> • Single</span>
+                            </div>
+                            <!-- CUSTOM DISPLAY FOR PRODUCTS WITHOUT METAFIELD -->
+                            <div class="rebuy-variant-title" v-if="showVariantTitle(product) && !product?.metafields?.custom?.show_quantity_single_pair" >
+                                <span v-html="product.selected_variant.title.replaceAll('/','•')"></span>
+                                <span v-if="product.quantity == 1"> • Pair</span>
+                                <span v-else v-html="` • ${product.quantity} Pairs `"></span>
+                            </div>
+
+                        
+                            <!-- END CUSTOM -->
+                            <div class="rebuy-product-review" v-if="hasProductReviews(product)" aria-label="product star rating">
+                                <span class="rebuy-star-rating">
+                                    <span
+                                        v-if="product.reviews.star_rating"
+                                        class="rebuy-star-rating-value sr-only"
+                                        v-html="product.reviews.star_rating + ' stars out of 5 stars'"
+                                    >
+                                    </span>
+                                    <span class="rebuy-star-rating-background"></span>
+                                    <span class="rebuy-star-rating-foreground" v-bind:style="{ width: productReviewRatingPercentage(product) }"></span>
+                                </span>
+                                <span class="rebuy-review-count" v-html="productReviewCount(product)"></span>
+                            </div>
+
+                            <div class="rebuy-product-price">
+                                <div v-if="variantOnSale(product, product.selected_variant)">
+                                    <span class="rebuy-money sale">
+                                        <span class="sr-only">Sale price</span>
+                                        <span v-html="formatMoney(variantPrice(product, product.selected_variant))"></span>
+                                    </span>
+                                    <span class="rebuy-money compare-at">
+                                        <span class="sr-only">Original price</span>
+                                        <span v-html="formatMoney(variantCompareAtPrice(product, product.selected_variant))"></span>
+                                    </span>
+                                </div>
+                                <div v-if="!(variantOnSale(product, product.selected_variant))">
+                                    <span class="rebuy-money">
+                                        <span class="sr-only">Price</span>
+                                        <span v-html="formatMoney(variantPrice(product, product.selected_variant))"></span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="rebuy-product-description" v-if="showProductDescription(product)" v-html="text(product.body_html)"></div>
+                        </div>
+                <!-- CUSTOM ALWAYS DISPLAY COLOR SWATCH -->
+                        <div
+                            class="rebuy-product-options"
+                            >
+                            <div
+                            class="rebuy-product-option"
+                            v-bind:class="['product-option-' + option.name.toLowerCase() ]"
+                            v-for="option in [...product.options].sort(function(a, b){
+                                let x = a.name.toLowerCase();
+                                let y = b.name.toLowerCase();
+                                if (x < y) {return -1;}
+                                if (x > y) {return 1;}
+                                return 0;
+                            })"
+                            >
+
+                            <!-- CUSTOM DISPLAY VARIANT NAMES ABOVE VARIANT SELECT -->
+                                <div v-if="showVariantSelect(product) || option.name.toLowerCase() == 'color' || option.name.toLowerCase() == 'jewelry material'" class="rebuy-option-title">
+                                    <span class="rebuy-option-name" v-html="option.name"></span>    <span v-if="option.name.toLowerCase() == 'color' || option.name.toLowerCase() == 'jewelry material'" class="rebuy-option-value" v-html="product.selected_variant[`option${option.position}`]"></span>
+                                </div>
+                            <!-- END CUSTOM -->              
+
+                            <div
+                            class="variant-option"
+                            v-if="option.name.toLowerCase() == 'color' || option.name.toLowerCase() == 'jewelry material'"
+                            >
+                            <div
+                                class="option-swatch color"
+                                v-bind:class="{ activeSwatch: product.selected_variant['option' + option.position] == value, unavailable: isDisabledOptionValue(product, option.name, value) }"
+                                v-for="(value, index) in option.values"
+                                v-on:click="selectVariantByOption(product, option.name, value)"
+                            >
+                                <div
+                                    class="option-swatch color-container"
+                                    :style="{ backgroundColor: window.theme.colors?.[value] 
+                                        ? window.theme.colors[value] 
+                                        : value
+                                    }"
+                                ></div>
+                            </div>
+                            </div>
+
+                            <div v-else-if="showVariantSelect(product)">
+                            <select
+                                class="rebuy-select variant-select"
+                                v-on:change="selectVariantByOption(product, option.name, $event.target.value)"
+                            >
+                                <option
+                                v-for="(value, index) in option.values"
+                                v-bind:value="value"
+                                >
+                                {{ value }}
+                                </option>
+                            </select>
+                            </div>
+                        </div>
+                        </div>
+                <!-- CUSTOM -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</script>
+
+
+
+<!-- Install Clicker Hoop Bundle Takeover Widget Template -->
+<script id="rebuy-widget-265710" type="text/template">
+<div class="rebuy-widget"
+    v-cloak
+    v-on:click="stopPropagation($event)"
+    v-bind:id="'rebuy-widget-' + id"
+    v-bind:class="['widget-type-' + config.type.replace('_','-'), products.length > 0 ? 'is-visible' : 'is-hidden', 'widget-layout-' + currentLayout()]">
+
+    <div
+        class="rebuy-widget-container"
+        v-bind:class="['widget-display-' + config.display_type, visible ? 'is-visible' : 'is-hidden' ]">
+        <div class="rebuy-widget-content">
+            <div class="rebuy-timer" v-if="hasTimer()">
+                <h5 class="rebuy-timer-title" v-if="config.language.timer_title">
+                    <span v-html="config.language.timer_title"></span> <span class="rebuy-timer-minutes" v-html="config.timer.duration_minutes"></span>:<span class="rebuy-timer-seconds" v-html="config.timer.duration_seconds"></span>
+                </h5>
+            </div>
+
+            <h4 class="super-title" v-if="config.language.super_title != ''" v-html="config.language.super_title"></h4>
+
+            <h3 class="primary-title" v-if="config.language.title != ''" v-html="config.language.title"></h3>
+
+            <div class="description" v-if="config.language.description != ''" v-html="config.language.description"></div>
+
+            <div class="rebuy-bundle">
+
+                <div class="rebuy-bundle__images">
+
+                    <div class="rebuy-bundle__image" v-for="(product, index) in products" v-if="product.selected" v-bind:class="[product.handle, 'product-id-' + product.id, cartHasProduct(product) ? 'cart-has-item' : '', productTagClasses(product), variantAvailable(product.selected_variant) ? '' : 'rebuy-bundle__image--out-of-stock']">
+                        <a
+                            class="rebuy-bundle__image-item"
+                            v-bind:class="[hasLearnMore() && !isInputProduct(product) ? 'clickable' : '' ]"
+                            v-bind:href="learnMoreURL(product)"
+                            v-bind:style="imageStyles"
+                            v-on:click="learnMore(product, $event);"
+                            rel="nofollow"
+                        >
+                            <!-- CUSTOM - Pair image for stud products with a quantity of 2 -->
+                            <img v-if="product?.metafields?.custom?.show_quantity_single_pair && product.quantity == 2" v-bind:src="product.images.find(img=>img.alt == `${product.option1.toLowerCase()}-pair`).src" v-bind:alt="product.selected_variant.title">
+                            <img v-else v-bind:src="itemImage(product, product.selected_variant, '400x400')" v-bind:alt="product.title">
+                            <!-- END CUSTOM -->
+                        </a>
+                        <div v-if="index < products.length - 1" class="rebuy-bundle__image-divider">
+                            <rebuy-icon name="plus"></rebuy-icon>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="rebuy-bundle__actions" v-if="subtotal() > 0">
+                    <div class="rebuy-bundle__actions-price">
+                        <strong class="rebuy-bundle__actions-price-label" v-html="config.language.total_price_label"></strong>
+                        <p class="rebuy-bundle__actions-price-value" v-if="bundleOnSale()">
+                            <span class="rebuy-money sale">
+                                <span class="sr-only">Sale price</span>
+                                <span v-html="formatMoney(subtotal())"></span>
+                            </span>
+                            <span class="rebuy-money compare-at">
+                                <span class="sr-only">Original price</span>
+                                <span v-html="formatMoney(compareAtSubtotal())"></span>
+                            </span>
+                        </p>
+                        <p class="rebuy-bundle__actions-price-value" v-if="!(bundleOnSale())">
+                            <span class="rebuy-money">
+                                <span class="sr-only">Price</span>
+                                <span v-html="formatMoney(subtotal())"></span>
+                            </span>
+                        </p>
+                    </div>
+
+                    <div class="rebuy-bundle__actions-buttons">
+                        <button
+                            class="rebuy-button"
+                            v-on:click="addSelectedProductsToCart()"
+                            v-bind:disabled="isBundleIncomplete()"
+                            type="button">
+                                <span v-html="buttonWidgetLabel()"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="rebuy-bundle__items">
+
+                    <div
+                        v-for="(product, product_index) in products"
+                        class="rebuy-product-block"
+                        v-bind:class="[product.handle, 'product-id-' + product.id, cartHasProduct(product) ? 'cart-has-item' : '', productTagClasses(product), isInputProduct(product) ? 'is-input-product' : '' ,product.selected ? 'is-selected': '', variantAvailable(product.selected_variant) ? '' : 'rebuy-product-block--out-of-stock']"
+                    >
+                        <div class="rebuy-product-info">
+                            <div class="rebuy-product-checkbox" v-if="!bundleRequiresAllItems()">
+                                <label class="rebuy-checkbox-label">
+                                    <input
+                                        class="checkbox-input rebuy-checkbox"
+                                        v-model="product.selected"
+                                        type="checkbox" />
+                                </label>
+                            </div>
+                            <strong class="rebuy-product-label" v-if="isInputProduct(product)" v-html="'This item:'"></strong>
+                            <h5
+                                class="rebuy-product-title"
+                                v-bind:class="[hasLearnMore() && !isInputProduct(product) ? 'clickable' : '']"
+                                >
+                                <a
+                                    v-bind:href="learnMoreURL(product)"
+                                    class="rebuy-product-title-link"
+                                    v-on:click="learnMore(product, $event);"
+                                    v-html="product.title"
+                                    v-bind:class="[hasLearnMore() && !isInputProduct(product) ? 'clickable' : '']"
+                                    v-bind:aria-label="'View ' + product.title"
+                                    rel="nofollow"
+                                ></a>
+                            </h5>
+                            <div
+                                class="rebuy-product-vendor-container"
+                                v-if="showProductVendor(product.vendor)"
+                            >
+                                <a
+                                    class="rebuy-product-vendor"
+                                    v-bind:class="[hasEnabledProductVendorLink() ? 'clickable' : '']"
+                                    v-html="product.vendor"
+                                    v-bind:href="vendorURL(product.vendor)"
+                                    v-bind:aria-label="'View ' + product.vendor + ' products'"
+                                    rel="nofollow"
+                                ></a>
+                            </div>
+                            
+                            <!-- CUSTOM ADD QUANTITY TO VARIANT TITLE-->
+                            <!-- CUSTOM DISPLAY FOR PRODUCTS WITH METAFIELD -->
+                            <div class="rebuy-variant-title" v-if="showVariantTitle(product) && product?.metafields?.custom?.show_quantity_single_pair" >
+                                <span v-html="product.selected_variant.title.replaceAll('/','•')"></span>
+                                <span v-if="product.quantity == 2"> • Pair</span>
+                                <span v-else-if="product.quantity == 1"> • Single</span>
+                            </div>
+                            <!-- CUSTOM DISPLAY FOR PRODUCTS WITHOUT METAFIELD -->
+                            <div class="rebuy-variant-title" v-if="showVariantTitle(product) && !product?.metafields?.custom?.show_quantity_single_pair" >
+                                <span v-html="product.selected_variant.title.replaceAll('/','•')"></span>
+                                <span v-if="product.quantity == 1"> • Pair</span>
+                                <span v-else v-html="` • ${product.quantity} Pairs `"></span>
+                            </div>
+
+                        
+                            <!-- END CUSTOM -->
+                            <div class="rebuy-product-review" v-if="hasProductReviews(product)" aria-label="product star rating">
+                                <span class="rebuy-star-rating">
+                                    <span
+                                        v-if="product.reviews.star_rating"
+                                        class="rebuy-star-rating-value sr-only"
+                                        v-html="product.reviews.star_rating + ' stars out of 5 stars'"
+                                    >
+                                    </span>
+                                    <span class="rebuy-star-rating-background"></span>
+                                    <span class="rebuy-star-rating-foreground" v-bind:style="{ width: productReviewRatingPercentage(product) }"></span>
+                                </span>
+                                <span class="rebuy-review-count" v-html="productReviewCount(product)"></span>
+                            </div>
+
+                            <div class="rebuy-product-price">
+                                <div v-if="variantOnSale(product, product.selected_variant)">
+                                    <span class="rebuy-money sale">
+                                        <span class="sr-only">Sale price</span>
+                                        <span v-html="formatMoney(variantPrice(product, product.selected_variant))"></span>
+                                    </span>
+                                    <span class="rebuy-money compare-at">
+                                        <span class="sr-only">Original price</span>
+                                        <span v-html="formatMoney(variantCompareAtPrice(product, product.selected_variant))"></span>
+                                    </span>
+                                </div>
+                                <div v-if="!(variantOnSale(product, product.selected_variant))">
+                                    <span class="rebuy-money">
+                                        <span class="sr-only">Price</span>
+                                        <span v-html="formatMoney(variantPrice(product, product.selected_variant))"></span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="rebuy-product-description" v-if="showProductDescription(product)" v-html="text(product.body_html)"></div>
+                        </div>
+                <!-- CUSTOM ALWAYS DISPLAY COLOR SWATCH -->
+                        <div
+                            class="rebuy-product-options"
+                            >
+                            <div
+                            class="rebuy-product-option"
+                            v-bind:class="['product-option-' + option.name.toLowerCase() ]"
+                            v-for="option in [...product.options].sort(function(a, b){
+                                let x = a.name.toLowerCase();
+                                let y = b.name.toLowerCase();
+                                if (x < y) {return -1;}
+                                if (x > y) {return 1;}
+                                return 0;
+                            })"
+                            >
+
+                            <!-- CUSTOM DISPLAY VARIANT NAMES ABOVE VARIANT SELECT -->
+                                <div v-if="showVariantSelect(product) || option.name.toLowerCase() == 'color'" class="rebuy-option-title">
+                                    <span class="rebuy-option-name" v-html="option.name"></span>    <span v-if="option.name.toLowerCase() == 'color'" class="rebuy-option-value" v-html="product.selected_variant[`option${option.position}`]"></span>
+                                </div>
+                            <!-- END CUSTOM -->              
+
+                            <div
+                            class="variant-option"
+                            v-if="option.name.toLowerCase() == 'color'"
+                            >
+                            <div
+                                class="option-swatch color"
+                                v-bind:class="{ activeSwatch: product.selected_variant['option' + option.position] == value, unavailable: !variantAvailable(product.variants.find(variant => variant.option2 == value) || null) }"
+                                v-for="(value, index) in option.values"
+                                v-on:click="e=>{
+                                    const newSelectedVariant = product.variants.find(variant => variant.option2 == value);
+                                    product.selected_variant = newSelectedVariant;
+                                    product.selected_variant.id = newSelectedVariant.id;
+                                }"
+                            >
+                                <div
+                                    class="option-swatch color-container"
+                                    :style="{ backgroundColor: window.theme.colors?.[value] 
+                                        ? window.theme.colors[value] 
+                                        : value
+                                    }"
+                                ></div>
+                            </div>
+                            </div>
+
+                            <div v-else-if="showVariantSelect(product)">
+                            <select
+                                class="rebuy-select variant-select"
+                                v-on:change="selectVariantByOption(product, option.name, $event.target.value)"
+                            >
+                                <option
+                                v-for="(value, index) in option.values"
+                                v-bind:value="value"
+                                >
+                                {{ value }}
+                                </option>
+                            </select>
+                            </div>
+                        </div>
+                        </div>
+                <!-- CUSTOM -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</script>
+{% endraw %}
+
+<style>
+.rebuy-option-title {
+  font-size: 14px;
+  text-align: left;
+}
+.rebuy-option-value {
+  font-weight: 700;
+}
+.rebuy-widget .variant-option .option-swatch.color {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  border: none;
+  height: 24px;
+  width: 24px;
+  margin: 3px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.rebuy-widget .variant-option .option-swatch.color.activeSwatch {
+  border: 1px solid #000;
+}
+.rebuy-widget .variant-option .option-swatch.color.unavailable {
+  opacity: .5;
+}
+.rebuy-widget .variant-option .color-container {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+.rebuy-widget .variant-option {
+  display: flex;
+  flex-wrap: wrap;
+}
+.rebuy-widget .variant-option p {
+  margin-bottom: 0;
+}
+
+
+
+.rebuy-widget .variant-option .option-swatch.jewelry-material {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  border: 1px solid #FFD4EB;
+  height: 33px;
+  width: fit-content;
+  margin: 3px;
+  padding: 4px 10px;
+  border-radius: 0;
+  color: #1c1c1c;
+  cursor: pointer;
+}
+.rebuy-widget .variant-option .option-swatch.jewelry-material:hover {
+  border-color: #1c1c1c;
+}
+.rebuy-widget .variant-option .option-swatch.jewelry-material.activeSwatch {
+  border: 1px solid #1c1c1c;
+  background: #1c1c1c;
+  color: #ffffff;
+}
+.rebuy-widget .variant-option .option-swatch.jewelry-material.unavailable {
+  opacity: .5;
+}
+.rebuy-widget .variant-option .color-container {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+.rebuy-widget .variant-option {
+  display: flex;
+  flex-wrap: wrap;
+}
+.rebuy-widget .variant-option p {
+  margin-bottom: 0;
+}
+</style>

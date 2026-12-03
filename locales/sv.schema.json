@@ -1,0 +1,2904 @@
+{
+  "settings_schema": {
+    "Colors": {
+      "name": "Färger",
+      "settings": {
+        "header-0": {
+          "content": "Standard"
+        },
+        "color_primary": {
+          "label": "Länkar"
+        },
+        "color_body_bg_secondary": {
+          "label": "Sekundär bakgrund",
+          "info": "Används för bakgrunder på hem- och produktsidor."
+        },
+        "sale_price_color": {
+          "label": "Reapris"
+        },
+        "star_rating_color": {
+          "label": "Stjärnbetyg"
+        },
+        "header-6": {
+          "content": "Märken"
+        },
+        "sale_badge_color": {
+          "label": "Reamärke"
+        },
+        "sold_out_badge_color": {
+          "label": "Slutsålt-märke"
+        },
+        "preorder_badge_color": {
+          "label": "Bakgrund för märket \"Förbeställning\"."
+        },
+        "countdown_badge_color": {
+          "label": "Nedräkningsmärke bakgrund"
+        },
+        "custom_badge_color": {
+          "label": "Anpassad bakgrundsfärg för emblem"
+        },
+        "header-border-color": {
+          "label": "Nedre kant"
+        },
+        "header-transparent-text": {
+          "label": "Överlagstext"
+        },
+        "header-transparent-background": {
+          "label": "Överlagsbakgrund",
+          "info": "Används för antalet överläggsvagnar och när \"Overlay bakgrundsopacitet\" är mer än 0 %."
+        },
+        "header-35": {
+          "content": "Lådor"
+        },
+        "header-38": {
+          "content": "Sidfot"
+        },
+        "first_color_scheme": {
+          "label": "Första färgschemat"
+        },
+        "second_color_scheme": {
+          "label": "Andra färgschemat"
+        },
+        "third_color_scheme": {
+          "label": "Tredje färgschemat"
+        }
+      }
+    },
+    "Typography": {
+      "name": "Typografi",
+      "settings": {
+        "header-0": {
+          "content": "Rubriker"
+        },
+        "nav_font_case": {
+          "label": "Bokstavsläge för navigering"
+        },
+        "button_style": {
+          "label": "Knappkanter",
+          "options": {
+            "circle": "Böjd",
+            "rounded": "Runda",
+            "square": "Fyrkant",
+            "subtle": "Subtil"
+          }
+        },
+        "header-18": {
+          "content": "Etiketter"
+        },
+        "header-22": {
+          "content": "Logotext"
+        },
+        "header-24": {
+          "content": "Annonseringsfält"
+        }
+      }
+    },
+    "Cart": {
+      "name": "Varukorg",
+      "settings": {
+        "cart_type": {
+          "label": "Kundvagnstyp",
+          "options": {
+            "drawer": "Låda",
+            "page": "Sida"
+          }
+        },
+        "add_to_cart_action": {
+          "label": "När du lägger till en artikel i kundvagnen…",
+          "options": {
+            "show_added_message": "Visa 'Tillagd' meddelande",
+            "go_to_or_open_cart": "Gå till\/öppna kundvagnen"
+          }
+        },
+        "cart_notes_enable": {
+          "label": "Visa orderanteckning"
+        },
+        "giftwrap_gift_note": {
+          "label": "Aktivera gåvomeddelande"
+        },
+        "enable-additional-checkout-buttons": {
+          "label": "Visa dynamiska kassaknappar",
+          "info": "[Läs mer](https:\/\/help.shopify.com\/sv\/manual\/sell-online\/online-store\/dynamic-checkout)"
+        },
+        "product_recommendations": {
+          "header": "Produktrekommendationer",
+          "show_cart_recommendations": {
+            "label": "Visa produktrekommendationer",
+            "info": "Rekommendationer baseras på produkterna i varukorgen. De använder order- och produktinformation för att förändra och förbättra över tid. [Läs mer](https:\/\/help.shopify.com\/themes\/development\/recommended-products)"
+          }
+        },
+        "empty_cart": {
+          "header": "Tom vagn",
+          "empty_cart_message": "Meddelande",
+          "empty_cart_products": "Rekommendationer för tomma vagnar"
+        }
+      }
+    },
+    "Products": {
+      "name": "Produkter",
+      "settings": {
+        "header-0": {
+          "content": "Presentinslagning"
+        },
+        "giftwrap_product_selector": {
+          "label": "Produkt för presentinslagning"
+        },
+        "giftwrap_label_text": {
+          "label": "Text för presentinslagning"
+        }
+      }
+    },
+    "Product_card": {
+      "name": "Produktkort",
+      "settings": {
+        "hover-effect": {
+          "label": "Visa andra bilden när du håller muspekaren"
+        },
+        "badges": {
+          "info": "Lägg till anpassade märken med hjälp av produktetiketter. [Lär dig mer](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/23331443929489)",
+          "label": "Märken",
+          "show_badges": "Visa märken"
+        },
+        "discount_badge_type": {
+          "label": "Visning av reamärke",
+          "options": {
+            "percentage": "Procent",
+            "value": "Värde",
+            "hide": "Text 'Rea'"
+          }
+        },
+        "price": {
+          "sale_price_color": "Färg på försäljningspris",
+          "when_price_varies": {
+            "label": "När priset varierar...",
+            "options": {
+              "show_from_price": "Visa 'från' pris",
+              "show_max_price": "Visa högsta pris"
+            }
+          }
+        },
+        "show_rating": {
+          "label": "Visa stjärnbetyg",
+          "no_rating": "Inget betyg",
+          "show_if_no_reviews": "Visa om det inte finns något betyg",
+          "info": "För att visa ett betyg, lägg till en produktbetygsapp. [Läs mer](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/18953803693457-How-to-set-up-Star-ratings-reviews)"
+        },
+        "show_product_rating_as": {
+          "label": "Visa stjärnbetyg som...",
+          "options": {
+            "count": "Antal (t.ex. \"3\" recensioner)",
+            "average": "Genomsnittligt betyg (t.ex. \"4.5\")",
+            "stars_only": "Endast stjärnor"
+          }
+        },
+        "product_card_swatches": {
+          "label": "Swatches",
+          "color_swatch_info": {
+            "content": "För att skapa färgrutor, gå till \"Temainställningar > Färgrutor\"."
+          },
+          "show_color_swatches": {
+            "label": "Visa swatches"
+          },
+          "show_color_label": {
+            "label": "Visa etiketter"
+          }
+        },
+        "quick_shop_button": {
+          "label": "Snabbvy\/Lägg till i kundvagn-knapp",
+          "display_style": {
+            "label": "Visningsstil",
+            "info": "Om inställt på 'över bild', kommer knappen att visas som en ikon på mindre skärmar och vid hover på större skärmar.",
+            "options": {
+              "over_image": "Över bilden",
+              "below_image": "Under bilden"
+            }
+          }
+        },
+        "below_image_style": {
+          "label": "\"Under bilden\"-stil"
+        },
+        "show_app_blocks_in_quick_view": {
+          "label": "Visa appblock i snabbvy",
+          "info": "Appen måste fungera utanför produktmallen."
+        },
+        "hover_navigation_desktop": {
+          "label": "Reglage navigeringsstil (skrivbord)",
+          "info": "Används i avsnitten \"Rekommenderade produkter\", \"Senast visade\" och \"Utvalda samlingar\".",
+          "options": {
+            "left_and_right": "Vänster och höger vid hover",
+            "right": "Höger vid hover",
+            "above": "Ovan",
+            "none": "Ingen"
+          }
+        }
+      }
+    },
+    "swatches": {
+      "name": "Swatches",
+      "info": "Swatches kan skapas med hjälp av kategorimetafält eller variantbilder. [Läs mer](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/27864028041745-How-to-set-up-swatches)",
+      "settings": {
+        "swatch_style": {
+          "name": "Swatch-kanter",
+          "options": {
+            "circle": "Runda",
+            "square": "Fyrkant"
+          }
+        },
+        "show_variant_image_for_options": {
+          "label": "Använd variantbilder",
+          "info": "För att använda variantbilder för färgrutor använd en kommaseparerad lista med de alternativnamn du vill skapa färgrutor för (t.ex. \"Material, Färg, Smak, Kedjelängd\"). [Läs mer](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/27864028041745-How-to-set-up-swatches#h_01J6YT6WM2K14R01JJCHJ0QKSJ)"
+        }
+      }
+    },
+    "Back_to_top_button": {
+      "name": "Tillbaka till toppen-knappen",
+      "settings": {
+        "paragraph-0": {
+          "content": "På mobilen visas tillbaka till toppen-knappen endast vid upprullning"
+        },
+        "back_to_top_homepage": {
+          "label": "Visa på startsidan"
+        },
+        "back_to_top_collection": {
+          "label": "Visa på samlingsmallar"
+        },
+        "back_to_top_product": {
+          "label": "Visa på produktsmallar"
+        },
+        "back_to_top_all": {
+          "label": "Visa på alla mallar"
+        }
+      }
+    },
+    "Search": {
+      "name": "Sök",
+      "settings": {
+        "search_input_label": {
+          "label": "Sökfältsetikett"
+        },
+        "predictive_search_enabled": {
+          "label": "Aktivera förutsägande sökning"
+        },
+        "predictive_search_show_price": {
+          "label": "Visa pris"
+        },
+        "predictive_search_collections_image_type": {
+          "label": "Bildtyp",
+          "options": {
+            "first_product": "Första produkten",
+            "collection": "Samlingsbild"
+          }
+        },
+        "predictive_search_empty_state": {
+          "paragraph": "Visa menylänkar och produkter innan en sökfråga skrivs in."
+        },
+        "predictive_search_menu_heading": {
+          "label": "Menyrubriken"
+        },
+        "predictive_search_products_heading": {
+          "label": "Produkter rubrik"
+        }
+      }
+    },
+    "Social_media": {
+      "name": "Sociala medier",
+      "settings": {
+        "header-0": {
+          "content": "Konton"
+        },
+        "sm_tiktok_link": {
+          "label": "TikTok",
+          "info": "https:\/\/www.tiktok.com\/@shopify"
+        },
+        "sm_instagram_link": {
+          "label": "Instagram",
+          "info": "https:\/\/instagram.com\/shopify"
+        },
+        "sm_snapchat_link": {
+          "label": "Snapchat",
+          "info": "https:\/\/www.snapchat.com\/add\/shopify"
+        },
+        "sm_x_link": {
+          "label": "X",
+          "info": "https:\/\/x.com\/shopify"
+        },
+        "sm_facebook_link": {
+          "label": "Facebook",
+          "info": "https:\/\/www.facebook.com\/shopify"
+        },
+        "sm_youtube_link": {
+          "label": "YouTube",
+          "info": "https:\/\/www.youtube.com\/user\/shopify"
+        },
+        "sm_vimeo_link": {
+          "label": "Vimeo",
+          "info": "https:\/\/www.vimeo.com\/shopify"
+        },
+        "sm_pinterest_link": {
+          "label": "Pinterest",
+          "info": "https:\/\/www.pinterest.com\/shopify"
+        },
+        "sm_linkedin_link": {
+          "label": "LinkedIn",
+          "info": "https:\/\/linkedin.com\/company\/shopify"
+        },
+        "sm_tumblr_link": {
+          "label": "Tumblr",
+          "info": "https:\/\/shopify.tumblr.com\/"
+        },
+        "sm_flickr_link": {
+          "label": "Flickr",
+          "info": "https:\/\/www.flickr.com\/photos\/shopify"
+        },
+        "sm_houzz_link": {
+          "label": "Houzz",
+          "info": "https:\/\/www.houzz.com\/shopify"
+        },
+        "header-13": {
+          "content": "Dela"
+        },
+        "social_sharing_blog": {
+          "label": "Aktivera delning av blogginlägg"
+        },
+        "share_facebook": {
+          "label": "Dela på Facebook"
+        },
+        "share_x": {
+          "label": "Dela på X"
+        },
+        "share_pinterest": {
+          "label": "Nåla på Pinterest"
+        }
+      }
+    },
+    "Styling": {
+      "name": "Styling",
+      "settings": {
+        "grid_spacing": {
+          "label": "Rutnätsavstånd",
+          "options": {
+            "extra_small": "Extra liten",
+            "small": "Små",
+            "medium": "Medium",
+            "large": "Stor",
+            "extra_large": "Extra large"
+          }
+        },
+        "border_radius": {
+          "label": "Gränser",
+          "options": {
+            "square": "Fyrkant",
+            "subtle": "Subtil",
+            "curved": "Böjd",
+            "round": "Runda"
+          }
+        }
+      }
+    },
+    "price": {
+      "name": "Pris",
+      "settings": {
+        "show_currency_codes": {
+          "label": "Visa valutakoder"
+        }
+      }
+    },
+    "Breadcrumbs": {
+      "name": "Brödsmulor",
+      "settings": {
+        "enable_breadcrumbs": {
+          "label": "Aktivera brödsmulor",
+          "info": "Visa brödsmulnavigering under rubriken på produkter, bloggar och sidor."
+        }
+      }
+    },
+    "Popup": {
+      "name": "E-post popup",
+      "settings": {
+        "triggers": {
+          "label": "Utlösare"
+        },
+        "popup--enable": {
+          "label": "Aktivera popup"
+        },
+        "pop-up-time": {
+          "label": "Frekvens",
+          "info": "Antal dagar innan en avslagen popup visas igen.",
+          "options": {
+            "7": "En vecka",
+            "14": "Två veckor",
+            "21": "Tre veckor",
+            "28": "Fyra veckor"
+          }
+        },
+        "popup--show-social-icons": {
+          "label": "Visa ikoner för sociala medier",
+          "info": "För att välja vilka ikoner som ska visas gå till \"Temainställningar > Sociala medier\"."
+        },
+        "popup--show-newsletter": {
+          "label": "Visa nyhetsbrevsregistrering"
+        },
+        "pop-up-delay": {
+          "label": "Visa efter",
+          "info": "Fördröjning är inaktiverat i temaredigeraren för synlighet."
+        },
+        "popup--test-mode": {
+          "label": "Aktivera testläge",
+          "info": "Tvingar popup-fönstret att visas vid varje uppdatering och bör endast användas för att redigera popup-fönstret. Se till att den här inställningen är inaktiverad när du startar din butik."
+        },
+        "desktop-popup-style": {
+          "center_screen": "Centerskärm",
+          "bottom_right": "Nederst till höger"
+        }
+      }
+    },
+    "Verification_pop_up": {
+      "name": "Verifieringspopup",
+      "settings": {
+        "enable_verification_popup": {
+          "label": "Aktivera verifieringspopup"
+        },
+        "verification-pop-up__test-mode": {
+          "label": "Aktivera testläge",
+          "info": "Tvingar verifieringen att visas vid varje uppdatering och bör endast användas för att redigera popup-fönstret. Se till att den här inställningen är inaktiverad när du startar din butik."
+        },
+        "verification_background_opacity": {
+          "label": "Bakgrundens opacitet"
+        },
+        "verification-popup__logo": {
+          "info": "250 x 133 px rekommenderas."
+        },
+        "exit-button__text": {
+          "label": "Avvisa knappetikett"
+        },
+        "confirm-button__text": {
+          "label": "Godkänn knappetikett"
+        },
+        "header-15": {
+          "content": "Avslaget",
+          "info": "Detta innehåll kommer att visas om användaren inte uppfyller verifieringskraven."
+        },
+        "deny-button__text": {
+          "label": "Returknappetikett"
+        },
+        "background-info": {
+          "content": "Visas när ingen bild används."
+        }
+      }
+    },
+    "Favicon": {
+      "name": "Favicon",
+      "settings": {
+        "favicon": {
+          "label": "Favicon",
+          "info": "Kommer att skalas ner till 32 x 32px."
+        }
+      }
+    },
+    "Animations": {
+      "name": "Animationer",
+      "info": "Att aktivera animationer kan påverka sidhastigheten.",
+      "settings": {
+        "animations_enabled": {
+          "label": "Aktivera animationer vid laddning",
+          "info": "Valt innehåll tonar in och valda bilder zoomar ut när avsnittet laddas."
+        },
+        "page_fade_enabled": {
+          "label": "Aktivera sidövergång med inbrottseffekt",
+          "info": "Tillåt sidor att tona in och ut när de laddas."
+        },
+        "ken_burns_enabled": {
+          "label": "Aktivera länkade bildanimationer",
+          "info": "Om en bild är länkad till en sida kommer bilden att zooma in."
+        }
+      }
+    }
+  },
+  "sections": {
+    "accordion": {
+      "label": "Text",
+      "name": "Dragspel\/FAQ",
+      "blocks": {
+        "tab_content": {
+          "name": "Flik"
+        }
+      },
+      "presets": {
+        "name": "Dragspel\/FAQ"
+      }
+    },
+    "advanced-layout--custom-html": {
+      "label": "Behållarens bredd",
+      "name": "Anpassad HTML",
+      "settings": {},
+      "blocks": {
+        "html": {
+          "settings": {
+            "width": {
+              "label": "Behållarens bredd",
+              "options": {
+                "25_percentage": "25%",
+                "33_percentage": "33%",
+                "50_percentage": "50%",
+                "66_percentage": "66%",
+                "75_percentage": "75%",
+                "100_percentage": "100%"
+              }
+            }
+          }
+        }
+      }
+    },
+    "advanced-layout--custom-liquid": {
+      "name": "Anpassad Liquid",
+      "blocks": {}
+    },
+    "advanced-layout--hero": {
+      "label": "Hoverbild",
+      "name": "Hjälte",
+      "settings": {
+        "header-0": {
+          "content": "Utvalt innehåll"
+        },
+        "header-2": {
+          "content": "Bildinställningar"
+        },
+        "header-10": {
+          "content": "Videoinställningar"
+        }
+      },
+      "blocks": {
+        "text": {
+          "settings": {
+            "featured_image": {
+              "info": "1000 x 750 px rekommenderas."
+            },
+            "featured_image_size": {
+              "label": "Bildhöjd"
+            },
+            "hero-menu-image": {
+              "label": "Hoverbild",
+              "info": "1000 x 750 px rekommenderas."
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Hjälte"
+      }
+    },
+    "animated-text": {
+      "label": "Bakgrund för knapp-hover",
+      "name": "Animerad text",
+      "settings": {
+        "colors": {
+          "info": "Visas när ingen bild används."
+        }
+      },
+      "blocks": {
+        "text_static": {
+          "name": "Statisk text",
+          "settings": {
+            "max_width_desktop": {
+              "label": "Max bredd (skrivbord)"
+            },
+            "max_width_mobile": {
+              "label": "Max bredd (mobil)"
+            }
+          }
+        },
+        "text_dynamic": {
+          "name": "Dynamisk text",
+          "settings": {
+            "text_dynamic": {
+              "info": "Använd en kommaseparerad lista för att lägga till flera ord."
+            },
+            "animation_timing": {
+              "label": "Animationshastighet"
+            },
+            "rotation_interval": {
+              "label": "Rotationsintervall"
+            }
+          }
+        },
+        "button": {
+          "settings": {
+            "header-2": {
+              "content": "Knappfärger"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Animerad text"
+      }
+    },
+    "announcement-bar": {
+      "label": "Text",
+      "name": "Anmälningsrad",
+      "settings": {
+        "desktop_social_icons": {
+          "label": "Visa ikoner för sociala medier"
+        }
+      },
+      "blocks": {
+        "announcement": {
+          "name": "Anmälan"
+        }
+      },
+      "presets": {
+        "name": "Anmälningsrad"
+      }
+    },
+    "apps": {
+      "name": "Tillämpningar",
+      "settings": {
+        "include_margins": {
+          "label": "Gör avsnittsmarginaler lika som i temat"
+        }
+      },
+      "blocks": {},
+      "presets": {
+        "name": "Tillämpningar"
+      }
+    },
+    "blog--blog-posts": {
+      "label": "Blogg",
+      "name": "Blogginlägg",
+      "settings": {
+        "post_limit": {
+          "label": "Antal inlägg att visa"
+        }
+      },
+      "blocks": {
+        "article": {
+          "settings": {
+            "header-0": {
+              "info": "Välj de blogginlägg du vill visa."
+            },
+            "blog_post_1": {
+              "label": "Första blogginlägg"
+            },
+            "blog_post_2": {
+              "label": "Andra blogginlägg"
+            },
+            "blog_post_3": {
+              "label": "Tredje blogginlägg"
+            },
+            "blog_post_4": {
+              "label": "Fjärde blogginlägg"
+            }
+          }
+        },
+        "blog": {
+          "settings": {
+            "header-0": {
+              "info": "Välj den blogg du vill visa."
+            },
+            "blog": {
+              "label": "Blogg"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Blogginlägg"
+      }
+    },
+    "blog--navigation-banner": {
+      "name": "Navigeringsbanner",
+      "settings": {
+        "navigation": {
+          "paragraph": "Visa en meny (redigerad i Onlinebutik > Navigation > Menyer) eller en samlingslista. Använd metafält för att visa specifika samlingslistor baserat på platsen. [Läs mer](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/26904250141201-How-to-use-metafields-in-the-Navigation-banner-section)"
+        },
+        "navigation_position": {
+          "label": "Navigeringsjustering",
+          "info": "När Style är inställt på 'Grid'."
+        }
+      },
+      "blocks": {},
+      "presets": {
+        "name": "Navigeringsbanner"
+      }
+    },
+    "collage-builder": {
+      "label": "Text",
+      "name": "Collage-byggare",
+      "settings": {
+        "width_1": {
+          "label": "Bredd för första blocket"
+        },
+        "height_1": {
+          "label": "Höjd för första blocket"
+        },
+        "width_2": {
+          "label": "Bredd för andra blocket"
+        },
+        "height_2": {
+          "label": "Höjd för andra blocket"
+        },
+        "width_3": {
+          "label": "Bredd för tredje blocket"
+        },
+        "height_3": {
+          "label": "Höjd för tredje blocket"
+        },
+        "width_4": {
+          "label": "Bredd för fjärde blocket"
+        },
+        "height_4": {
+          "label": "Höjd för fjärde blocket"
+        },
+        "width_5": {
+          "label": "Bredd för femte blocket"
+        },
+        "height_5": {
+          "label": "Höjd för femte blocket"
+        },
+        "width_6": {
+          "label": "Bredd för sjätte blocket"
+        },
+        "height_6": {
+          "label": "Höjd för sjätte blocket"
+        },
+        "block_alignment": {
+          "label": "Blockjustering",
+          "info": "Syns bara när block i rad har olika höjd."
+        }
+      },
+      "blocks": {
+        "background_video": {
+          "name": "Bakgrundsvideo"
+        },
+        "video": {
+          "settings": {
+            "mobile_video_url": {
+              "label": "Bädda in video från URL (valfritt)"
+            },
+            "button_icon_color": {
+              "label": "Knappikon"
+            },
+            "button_icon_hover_color": {
+              "label": "Knappikon vid hover"
+            }
+          }
+        },
+        "countdown_timer": {
+          "settings": {
+            "timer_complete_message": {
+              "info": "Detta meddelande kommer att ersätta din text när timern når noll."
+            }
+          }
+        },
+        "html": {
+          "code": {
+            "label": "Koda"
+          }
+        }
+      },
+      "presets": {
+        "name": "Collage-byggare"
+      }
+    },
+    "collection-header": {
+      "name": "Samlingens rubrik",
+      "settings": {
+        "show_breadcrumbs": "Visa ströbröd",
+        "show_title": "Visa samlingens titel",
+        "show_description": "Visa samlingsbeskrivning",
+        "description_info": "Tips: För längre beskrivningar lägg till avsnittet \"Samlingsbeskrivning\" längst ned i mallen för att få SEO-fördelar utan att få dina kunder att rulla förbi den.",
+        "content_position": "Innehållsposition",
+        "min_height": "Minsta höjd",
+        "show_image": "Visa samlingsbild",
+        "desktop_image_info": "Frivillig. Detta kommer att åsidosätta samlingsbilden. 2000 x 900px rekommenderas.",
+        "mobile_image_info": "Frivillig. Detta kommer att åsidosätta samlingsbilden. 3000 x 1000px rekommenderas.",
+        "parallax_info": "Parallax utlöses inte när sektionshöjden är inställd på 'Original'.",
+        "enable_fade": "Aktivera tona innehåll vid rullning",
+        "image_only_settings": "Följande inställningar gäller endast när en bild läggs till."
+      }
+    },
+    "collection--collection-list": {
+      "label": "Överlagsfärg",
+      "name": "Kollektionlista",
+      "settings": {
+        "items-per-row": {
+          "label": "Samlingar per rad (dator)"
+        },
+        "fill-the-area": {
+          "label": "Expandera kollektioner för att fylla utrymmet"
+        }
+      },
+      "blocks": {
+        "featured_collection": {
+          "settings": {
+            "collection_img": {
+              "info": "1600 x 1600 px rekommenderas. Frivillig. Åsidosätter samlingsbild."
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Kollektionlista"
+      }
+    },
+    "collection--featured-collection": {
+      "label": "Typsnitt",
+      "name": "Utvald kollektion",
+      "settings": {
+        "view_all_button": "Visa alla-knappen",
+        "view_all_button_info": "För att ändra \"Snabbbutik\" eller skjutreglage navigeringsknappar gå till \"Temainställningar > Produktkort\".",
+        "show_view_all": {
+          "label": "Visa 'Visa allt' knapp"
+        },
+        "buttons_style": {
+          "info": "För att ändra knappen \"Snabb butik\" gå till \"Temainställningar\" > \"Produktkort\" > \"Knapp för snabb butik\"."
+        }
+      },
+      "presets": {
+        "name": "Utvald kollektion"
+      }
+    },
+    "countdown": {
+      "label": "Meddelande",
+      "name": "Nedräkningstimer",
+      "settings": {
+        "image": {
+          "info": "Minsta 1000 x 750 pixlar rekommenderas. Frivillig."
+        },
+        "overlay_color": {
+          "label": "Överlägg (skrivbord)"
+        },
+        "text_color": {
+          "info": "Ej synlig vid användning av en bild på mobilen."
+        },
+        "background_color": {
+          "info": "Synlig när ingen 'Bild' är vald."
+        },
+        "override_button_colors": {
+          "info": "Åsidosättande aktiverar färginställningarna nedan (förutom när du använder en bild på mobilen)."
+        },
+        "image_only_settings": {
+          "info": "Följande inställningar gäller endast när en bild läggs till."
+        }
+      },
+      "blocks": {
+        "countdown_timer": {
+          "settings": {
+            "when_timer_reaches_zero": {
+              "label": "När timern når noll"
+            },
+            "hide_when_complete": {
+              "label": "Dölj när timern når noll"
+            },
+            "countdown": {
+              "label": "Nedräkning"
+            }
+          }
+        },
+        "timer_complete_message": {
+          "settings": {
+            "paragraph-0": {
+              "content": "Lägg till detta block för att visa ett meddelande när timern når noll."
+            },
+            "text": {
+              "label": "Meddelande"
+            }
+          }
+        }
+      }
+    },
+    "customer-account": {
+      "name": "Konto",
+      "settings": {},
+      "blocks": {}
+    },
+    "customer-activate-account": {
+      "name": "Aktivera konto",
+      "settings": {},
+      "blocks": {}
+    },
+    "customer-addresses": {
+      "name": "Adresser",
+      "settings": {},
+      "blocks": {}
+    },
+    "customer-login": {
+      "name": "Logga in",
+      "settings": {
+        "enable_shop_login_button": "Aktivera Logga in med Shop"
+      },
+      "blocks": {}
+    },
+    "customer-order": {
+      "name": "Order",
+      "settings": {},
+      "blocks": {}
+    },
+    "customer-register": {
+      "name": "Registrera",
+      "settings": {},
+      "blocks": {}
+    },
+    "customer-reset-password": {
+      "name": "Återställ lösenord",
+      "settings": {},
+      "blocks": {}
+    },
+    "events-calendar": {
+      "label": "Text",
+      "name": "Evenemangskalender",
+      "settings": {
+        "layout": {
+          "label": "Layout",
+          "options": {
+            "list": "Lista"
+          }
+        },
+        "cards_per_row": {
+          "label": "Evenemang per rad"
+        },
+        "expand_card": {
+          "label": "Utöka evenemangskort för att fylla den sista raden"
+        }
+      },
+      "blocks": {
+        "event": {
+          "name": "Evenemang",
+          "settings": {
+            "details": {
+              "label": "Detaljer"
+            },
+            "day": {
+              "label": "Datum"
+            },
+            "month": {
+              "label": "Månad",
+              "options": {
+                "Jan": "Jan",
+                "Feb": "Feb",
+                "Mar": "Mar",
+                "Apr": "Apr",
+                "May": "Maj",
+                "Jun": "Jun",
+                "Jul": "Jul",
+                "Aug": "Aug",
+                "Sep": "Sep",
+                "Oct": "Okt",
+                "Nov": "Nov",
+                "Dec": "Dec"
+              }
+            },
+            "tbc": {
+              "label": "Överskriv datum med 'TBC'",
+              "info": "Användning av detta kommer att dölja alla datum- och tidsinställningar och visa ett 'TBC'-meddelande istället."
+            },
+            "day_time": {
+              "label": "Dag och tid",
+              "info": "Till exempel. Lördag, 19.30."
+            },
+            "price": {
+              "info": "Använd ett numeriskt värde för att visa priset i din butiks valuta (t.ex. \"10\"). Om du använder flera valutor, använd en kommaseparerad lista med valutakoder. (t.ex. 'USD:10, EUR:9, GBP:8')"
+            },
+            "event_location": {
+              "label": "Plats"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Evenemangskalender"
+      }
+    },
+    "interactive-menu": {
+      "name": "Utvald meny",
+      "settings": {
+        "menu_position": {
+          "label": "Menyposition"
+        },
+        "menu_items_color": {
+          "label": "Menyalternativ"
+        },
+        "color": {
+          "info": "Visas när ingen bild används."
+        }
+      },
+      "blocks": {
+        "menu_item": {
+          "settings": {
+            "menu_item": {
+              "label": "Menyalternativ"
+            },
+            "hover_effects": {
+              "label": "Hover-effekter",
+              "info": "Dessa inställningar visas när användare håller muspekaren över detta menyalternativ."
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Utvald meny"
+      }
+    },
+    "footer-bottom": {
+      "name": "Sidfot nederdel",
+      "settings": {
+        "show_methods_of_payment": {
+          "label": "Visa betalikoner"
+        },
+        "center_content_on_desktop": {
+          "label": "Centrera innehållet på skrivbordet"
+        }
+      },
+      "blocks": {}
+    },
+    "footer-main": {
+      "label": "Rubrik",
+      "name": "Sidfot huvud",
+      "settings": {
+        "alignment": {
+          "label": "Justering"
+        }
+      },
+      "blocks": {
+        "menu": {
+          "settings": {
+            "footer_linklist": {
+              "label": "Sidfotsmeny",
+              "info": "Den här menyn kan endast visa menyalternativ på primär och sekundär nivå."
+            }
+          }
+        },
+        "newsletter": {
+          "settings": {
+            "footer_newsletter_description": {
+              "label": "Nyhetsbrevsbeskrivning"
+            }
+          }
+        },
+        "social": {
+          "name": "Sociala ikoner",
+          "settings": {
+            "paragraph-1": {
+              "content": "Redigera dina sociala inställningar och konton i Temainställningar."
+            }
+          }
+        },
+        "follow_on_shop": {
+          "name": "Följ på Shop",
+          "settings": {
+            "paragraph-0": {
+              "content": "Visa en följ-knapp för din butik i Shop-appen. [Läs mer](https:\/\/help.shopify.com\/en\/manual\/online-store\/themes\/customizing-themes\/follow-on-shop)"
+            }
+          }
+        }
+      }
+    },
+    "gift-card": {
+      "name": "Presentkort",
+      "settings": {
+        "gift_card_preview": "Förhandsvisning av presentkort",
+        "show_gift_card_preview": {
+          "label": "Visa förhandsgranskning av presentkort"
+        },
+        "show_qr_code": {
+          "label": "Visa QR-kod",
+          "info": "För personligt bruk. Detta kan skannas med den främre kameran på enheten som du använder Shopify POS-appen på eller använder en 2D streckkodsläsare som stöds."
+        },
+        "images": {
+          "header_image": {
+            "label": "Rubrikbild"
+          },
+          "paragraph": "Du kan också visa den här bilden på e-postmeddelanden \"Kvitto på presentkort\" och \"Nytt presentkort\". [Läs mer](https:\/\/www.notion.so\/Docs-FAQ-5b752b504bc946bf9ea38a3649fab0e2?pvs=4)",
+          "gift_card_image": {
+            "label": "Presentkort bild",
+            "info": "900 x 600 px rekommenderas."
+          },
+          "background_image_desktop": {
+            "label": "Bakgrundsbild (skrivbord)"
+          },
+          "background_image_mobile": {
+            "label": "Bakgrundsbild (mobil)"
+          }
+        },
+        "color": {
+          "info": "Visas när ingen bild används."
+        }
+      }
+    },
+    "header": {
+      "label": "Visa i mobilåtgärd",
+      "name": "Huvud",
+      "settings": {
+        "sticky_header": {
+          "name": "Sticky header",
+          "label": "Aktivera 'sticky' huvud"
+        },
+        "logo-placement": {
+          "label": "Logotypposition (skrivbord)",
+          "options": {
+            "above": "Ovanför"
+          }
+        },
+        "cart-style": {
+          "label": "Kundvagnssymbol",
+          "options": {
+            "shopping_bag": "Kasse",
+            "shopping_cart": "Kundvagn"
+          }
+        },
+        "enable_search": {
+          "label": "Visa sökning"
+        },
+        "overlay_header_homepage": {
+          "label": "Aktivera på startsidan"
+        },
+        "overlay_header_collection": {
+          "label": "Aktivera på samlingssidan"
+        },
+        "overlay_header_list_collection": {
+          "label": "Aktivera på listan över samlingar"
+        },
+        "overlay_header_contact": {
+          "label": "Aktivera på kontaktsidan",
+          "info": "Stäng av brödsmulor när du aktiverar på kontaktsidan."
+        },
+        "logo": {
+          "label": "Logotyp"
+        },
+        "overlay_logo": {
+          "label": "Överlagringslogotyp",
+          "info": "Lägg till ett kompatibelt avsnitt som det första avsnittet för att visa överläggshuvudet. [Läs mer](https:\/\/support.maestrooo.com\/article\/312-header-how-to-enable-transparent-header)"
+        },
+        "overlay_opacity": {
+          "label": "Overlay bakgrundsopacitet",
+          "info": "Justera för att säkerställa att din meny är läsbar."
+        },
+        "main_linklist": {
+          "label": "Meny"
+        },
+        "dropdown_alignment": {
+          "label": "Dropdown-justering (dator)"
+        },
+        "show_social_media_icons": {
+          "label": "Visa ikoner för sociala medier (mobil)"
+        },
+        "logo_max_width_mobile": {
+          "info": "Storleken kan justeras baserat på tillgängligt utrymme."
+        },
+        "header-14": {
+          "content": "Överlagring av huvud",
+          "info": "När det första avsnittet är kompatibelt, lägg över rubriken. [Lära sig mer](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/25730695541649\/preview\/eyJhbGciOiJIUzI1NiJ 9.eyJpZCI6MjU3MzA2OTU1NDE2NDksImV4cCI6MTcxNzc2NjQxNn0.MmKVeR8OEFbCgvCcjDNeHIf6poddcQR7JYu0t-TUVLo)"
+        },
+        "show_icons": {
+          "label": "Visa ikoner på skrivbordet",
+          "info": "Växlar länkarna Konto, Sök och Varukorg till ikoner."
+        },
+        "header-10": {
+          "content": "Ikoner"
+        },
+        "cart_count": {
+          "label": "Visa vagnens antal"
+        },
+        "header-11": {
+          "content": "Erbjuder lådikon",
+          "info": "För att redigera lådan och lägga till erbjudanden, gå till \"Överlägg > Erbjudandelåda\"."
+        },
+        "show_offers_drawer": {
+          "label": "Visa lådikon för erbjudanden"
+        },
+        "offers_drawer_show_tooltip": {
+          "paragraph": "Verktygstipset visas i 5 sekunder vid första laddningen av webbplatsen och sedan en gång om dagen.",
+          "label": "Visa verktygstips"
+        },
+        "offers_drawer_tooltip_test_mode": {
+          "label": "Aktivera testläge",
+          "info": "Tvingar verktygstipset att visas vid varje uppdatering och bör endast användas för att redigera verktygstipset. Se till att den här inställningen är inaktiverad när du startar din butik."
+        },
+        "logo_padding": {
+          "label": "Logoavstånd på skrivbordet"
+        }
+      },
+      "blocks": {
+        "content": {
+          "name": "Mega-meny",
+          "settings": {
+            "mega-menu": {
+              "info": "Ange ett befintligt menyalternativ för att tillämpa en megameny-rullgardinsmeny. [Läs mer](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/25140032079633-How-to-set-up-a-mega-menu)"
+            },
+            "header-1": {
+              "content": "Kampanj ett"
+            },
+            "header-10": {
+              "content": "Kampanj två"
+            },
+            "overlay_info": {
+              "content": "Följande inställningar gäller endast när text överlagrar bilden."
+            }
+          }
+        }
+      }
+    },
+    "image--gallery": {
+      "label": "Överlagring av färg",
+      "name": "Galleri",
+      "settings": {
+        "full-width": {
+          "label": "En bild per rad på mobilen"
+        },
+        "content-position": {
+          "label": "Innehållsposition"
+        }
+      },
+      "presets": {
+        "name": "Galleri"
+      }
+    },
+    "gallery-slideshow": {
+      "name": "Galleri bildspel",
+      "settings": {
+        "images_per_row": {
+          "label": "Bilder per rad"
+        },
+        "peek_desktop": {
+          "label": "Titta på nästa bild",
+          "info": "Gäller endast när 'Stil' är inställt på 'Slider'."
+        },
+        "slider_navigation_style": {
+          "label": "Reglage navigeringsstil"
+        },
+        "show_on_hover": {
+          "label": "Visa på svävaren",
+          "info": "Gäller inte 'Nedan bild'."
+        },
+        "navigation_mobile": {
+          "options": {
+            "peek": "Titt",
+            "dots": "Prickar"
+          }
+        }
+      },
+      "blocks": {
+        "paragraph": "Följande inställningar gäller när text överlagrar bilden"
+      }
+    },
+    "image--image-with-text-overlay": {
+      "name": "Bild med textöverlag",
+      "settings": {
+        "parallax": {
+          "info": "Parallax kommer inte att vara synlig när 'Sektionshöjd' är inställd på 'Original'."
+        }
+      },
+      "blocks": {},
+      "presets": {
+        "name": "Bild med textöverlag"
+      }
+    },
+    "image--image-with-text": {
+      "name": "Bild med text",
+      "settings": {
+        "image": {
+          "info": "1000 x 750 px rekommenderas."
+        },
+        "text_overlapping_image": {
+          "label": "Överlägg innehåll på bild (skrivbord)"
+        }
+      },
+      "blocks": {},
+      "presets": {
+        "name": "Bild med text"
+      }
+    },
+    "image--logo-list": {
+      "label": "Länk",
+      "name": "Utvalda logotyper",
+      "settings": {
+        "colors": {
+          "info": "Färgerna i varje \"schema\" kan ändras i \"Allmänna inställningar\" > \"Färger\" i din administratör.",
+          "options": {
+            "white": "Vit"
+          }
+        }
+      },
+      "blocks": {
+        "settings": {
+          "logo": {
+            "info": "250 x 133 px rekommenderas."
+          }
+        }
+      },
+      "presets": {
+        "name": "Utvalda logotyper"
+      }
+    },
+    "image--slideshow": {
+      "label": "Bakgrundsfärg för knapp vid hovring",
+      "name": "Bildspel",
+      "settings": {
+        "slide_navigation_style": {
+          "label": "Stil för bildspelsnavigering",
+          "options": {
+            "arrows": "Pilar",
+            "bars": "Fält",
+            "dots": "Punkter"
+          }
+        },
+        "slide_transition_delay": {
+          "label": "Byt bilder varje"
+        },
+        "slides": {
+          "label": "Rutschbanor"
+        }
+      },
+      "blocks": {
+        "image": {
+          "name": "Bildspel",
+          "settings": {
+            "first_button_label": {
+              "label": "Etikett för första knappen",
+              "info": "Hela bildspelsbilden fungerar som en länk om etiketten lämnas tom."
+            },
+            "first_button_link": {
+              "label": "Länk för första knappen"
+            },
+            "second_button_label": {
+              "label": "Etikett för andra knappen"
+            },
+            "second_button_link": {
+              "label": "Länk för andra knappen"
+            },
+            "image_overlay": {
+              "label": "Täcka över"
+            },
+            "image_overlay_opacity": {
+              "label": "Overlay opacitet"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Bildspel"
+      }
+    },
+    "featured-blog-posts": {
+      "name": "Utvalda blogginlägg",
+      "settings": {
+        "image": {
+          "info": "Frivillig. Detta skriver över standardbilden för blogginlägg som kan väljas under 'Innehåll > Blogginlägg > [Välj ditt inlägg] > Bild."
+        }
+      }
+    },
+    "newsletter--newsletter": {
+      "name": "Nyhetsbrev",
+      "blocks": {}
+    },
+    "product--accordion-with-image": {
+      "label": "Accordioninnehåll",
+      "name": "Accordion med bild",
+      "settings": {
+        "image--background-color": {
+          "label": "Bildbakgrund"
+        },
+        "image--text-color": {
+          "label": "Bildtext"
+        }
+      },
+      "blocks": {
+        "accordion": {
+          "name": "Accordionelement"
+        }
+      },
+      "presets": {
+        "name": "Accordion med bild"
+      }
+    },
+    "products--featured-product": {
+      "label": "Meddelande om slut i lager",
+      "name": "Utvald produkt",
+      "settings": {
+        "title_font": {
+          "label": "Rubrikstorlek"
+        },
+        "price_font": {
+          "label": "Prisstorlek"
+        },
+        "show-giftwrap": {
+          "label": "Visa presentinslagning",
+          "info": "[Läs mer](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/360020396138-How-to-Enable-Product-Gift-Wrapping) om presentinslagning."
+        },
+        "paragraph-8": {
+          "content": "Välj en produkt för presentinslagning i Temainställningar > Produkt"
+        },
+        "show_product_description": {
+          "label": "Visa produktbeskrivning"
+        },
+        "show_quantity_selector": {
+          "label": "Visa antalsväljaren"
+        },
+        "show_add_to_cart": {
+          "label": "Visa Lägg till i kundvagn-knapp"
+        },
+        "image-placement": {
+          "label": "Position"
+        }
+      },
+      "presets": {
+        "name": "Utvald produkt"
+      }
+    },
+    "scrolling-banner": {
+      "name": "Rullande banner"
+    },
+    "section--contact-form": {
+      "label": "Ingångsbredd",
+      "name": "Kontaktformulär",
+      "settings": {
+        "paragraph-0": {
+          "content": "Kontaktformuläret skickar alla bidrag till avsändarens e-postadress för din butik. Du kan redigera detta e-postmeddelande i dina Shopify-administratörsinställningar > Butiksinformation > Kontaktinformation."
+        }
+      },
+      "blocks": {
+        "name_input": {
+          "name": "Namnfält"
+        },
+        "email_input": {
+          "name": "E-postfält"
+        },
+        "tel_input": {
+          "name": "Telefonfält"
+        },
+        "message_input": {
+          "name": "Textfält"
+        },
+        "custom_input": {
+          "name": "Anpassat fält",
+          "settings": {
+            "placeholder": {
+              "label": "Inmatningsnamn"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Kontaktformulär"
+      }
+    },
+    "shop-the-look": {
+      "name": "Köp utseendet",
+      "blocks": {
+        "look": {
+          "name": "Utseende",
+          "settings": {
+            "image": {
+              "info": "1000 x 750 px rekommenderas."
+            },
+            "header": {
+              "product_one": "Produkt ett",
+              "product_two": "Produkt två",
+              "product_three": "Produkt tre",
+              "product_four": "Produkt fyra"
+            },
+            "hotspot_color": {
+              "label": "Hotspot färg"
+            },
+            "hotspot_horizontal_position": {
+              "label": "Hotspot horisontell position"
+            },
+            "hotspot_vertical_position": {
+              "label": "Hotspot vertikal position"
+            }
+          }
+        }
+      }
+    },
+    "image-with-text-slideshow": {
+      "name": "Bild med text bildspel",
+      "settings": {
+        "navigation_button_color": {
+          "label": "Färg på navigeringsknappen",
+          "info": "Du kan också uppdatera bildknapparnas färger på den individuella bildens inställningar.",
+          "settings": {
+            "override_navigation_button_colors": {
+              "label": "Åsidosätt färgerna på navigeringsknapparna",
+              "info": "Åsidosättande aktiverar färginställningarna nedan."
+            },
+            "primary_color": {
+              "label": "Grundfärg"
+            },
+            "secondary_color": {
+              "label": "Sekundär färg",
+              "info": "Gäller endast text när knappstilen är \"Fyld\"."
+            }
+          }
+        },
+        "minimum_image_height": "Minsta bildhöjd",
+        "image_info": "1000 x 750 px rekommenderas"
+      }
+    },
+    "offers-drawer": {
+      "name": "Erbjuder låda",
+      "settings": {
+        "title": {
+          "default": "Dagens erbjudanden"
+        },
+        "paragraph": {
+          "content": "För att lägga till erbjudandelådan i din rubrik, gå till \"Rubrik > Erbjudandelådans ikon\"."
+        },
+        "show_icon": {
+          "label": "Visa ikon"
+        },
+        "show_countdown": {
+          "label": "Visa nedräkning"
+        },
+        "timer_expiry_action": {
+          "label": "När timern når noll",
+          "options": {
+            "hide_offer": "Dölj erbjudande",
+            "leave_at_zero": "Lämna timern på noll"
+          }
+        }
+      }
+    },
+    "store-information--map": {
+      "name": "Karta",
+      "settings": {
+        "address": {
+          "label": "Adress och öppettider"
+        },
+        "map_address": {
+          "label": "Kartadress",
+          "info": "Google Maps hittar den exakta platsen."
+        },
+        "api_key": {
+          "label": "Google Maps API-nyckel",
+          "info": "Du måste [registrera en Google Maps API-nyckel](https:\/\/help.shopify.com\/manual\/using-themes\/troubleshooting\/map-section-api-key) för att visa kartan."
+        },
+        "button_text": {
+          "label": "Kartlänketikett"
+        },
+        "layout": {
+          "options": {
+            "left": "Vänster",
+            "right": "Rätt"
+          }
+        },
+        "background_image": {
+          "label": "Reservbild"
+        }
+      },
+      "blocks": {},
+      "presets": {
+        "name": "Karta"
+      }
+    },
+    "template--article": {
+      "name": "Blogginlägg",
+      "settings": {
+        "show_recent_posts": {
+          "label": "Visa \"Senaste artiklar\""
+        },
+        "blog_show_date": {
+          "label": "Visa datum"
+        },
+        "comments": {
+          "label": "Kommentarer",
+          "info": "För att aktivera\/inaktivera kommentarer gå till \"Innehåll > Blogginlägg > Hantera bloggar > Välj blogg > Kommentarer\"."
+        }
+      },
+      "blocks": {}
+    },
+    "template--blog": {
+      "name": "Bloggsidor",
+      "settings": {
+        "blog_post_card": {
+          "header": "Bloggvykort"
+        },
+        "show_image": {
+          "label": "Visa bild"
+        },
+        "show_tags": {
+          "label": "Visa taggar"
+        },
+        "show_author_name": {
+          "label": "Visa författarens namn"
+        },
+        "show_excerpt": {
+          "label": "Visa utdrag\/utdrag"
+        },
+        "show_read_more": {
+          "label": "Visa läs mer-knappen"
+        },
+        "heading_font": {
+          "label": "Rubrik teckensnitt",
+          "options": {
+            "heading": {
+              "label": "Rubrik"
+            },
+            "body": {
+              "label": "Kropp"
+            }
+          }
+        },
+        "show_sidebar": {
+          "label": "Visa sidofältet"
+        },
+        "show_sidebar_newsletter": {
+          "label": "Visa nyhetsbrev"
+        },
+        "sidebar_newsletter": {
+          "header": "Sidebar - nyhetsbrev"
+        },
+        "newsletter_heading": {
+          "label": "Nyhetsbrevets rubrik"
+        },
+        "newsletter_description": {
+          "label": "Nyhetsbrevets beskrivning"
+        },
+        "sidebar_popular_articles": {
+          "header": "Sidebar - populära artiklar"
+        },
+        "show_recent_posts": {
+          "label": "Visa populära artiklar"
+        },
+        "popular_article_1": {
+          "label": "Första populära artikeln"
+        },
+        "popular_article_2": {
+          "label": "Andra populära artikeln"
+        },
+        "sidebar_image": {
+          "header": "Sidebar - bild"
+        },
+        "sidebar_extras": {
+          "header": "Sidebar - extrafunktioner"
+        },
+        "blog-sidebar-description": {
+          "info": "Stylad som märken"
+        },
+        "show_social_icons": {
+          "label": "Visa ikoner för sociala medier",
+          "info": "För att välja vilka ikoner som ska visas gå till \"Temainställningar > Sociala medier\"."
+        },
+        "posts_to_show": {
+          "label": "Artiklar att visa"
+        },
+        "posts_per_row": {
+          "label": "Artiklar per rad (skrivbord)"
+        }
+      },
+      "blocks": {
+        "tag_navigation": {
+          "name": "Taggavigering",
+          "settings": {
+            "button_text_color": {
+              "info": "Gäller endast text när knappstilen är \"Fyld\" eller \"Badges\"."
+            }
+          }
+        }
+      }
+    },
+    "blog-header": {
+      "name": "Bloggtitel"
+    },
+    "template--collection": {
+      "label": "Font",
+      "name": "Samling rutnät",
+      "settings": {
+        "pagination_options": {
+          "label": "Pagineringstyp",
+          "options": {
+            "pagination_default": "Sidad navigering",
+            "pagination_infinite_scrolling": "Oändlig rullning",
+            "pagination_load_more": "Ladda mer knapp"
+          }
+        },
+        "header-5": {
+          "content": "Filtrera\/sortera"
+        },
+        "enable_collection_title": {
+          "label": "Aktivera samlingstitel"
+        },
+        "enable_collection_description": {
+          "label": "Aktivera samlingsbeskrivning"
+        },
+        "show_swatch_filter_labels": {
+          "label": "Visa etiketter för urvalsfilter"
+        }
+      }
+    },
+    "template--collections-list": {
+      "label": "Font",
+      "name": "Samlingslista",
+      "settings": {
+        "banner_image": {
+          "info": "Rekommenderad 2000px x 300px."
+        },
+        "parallax": {
+          "info": "Parallax kommer inte att vara synlig när 'Bildstorlek' är inställd på 'Original'."
+        },
+        "show_title": {
+          "label": "Visa sidans titel"
+        },
+        "layout": {
+          "label": "Layoutstil",
+          "options": {
+            "preview": "Förhandsvisning"
+          }
+        },
+        "items_per_row": {
+          "label": "Objekt per rad (skrivbord)"
+        },
+        "header-8": {
+          "content": "Välj samlingar"
+        },
+        "paragraph-9": {
+          "content": "Alla dina samlingar listas som standard. För att anpassa din lista, välj \"Vald\" och lägg till samlingar nedan."
+        },
+        "show_options": {
+          "label": "Samlingar att visa",
+          "options": {
+            "all": "Alla",
+            "selected": "Vald"
+          }
+        },
+        "selected_collections": {
+          "label": "Välj samlingar"
+        }
+      }
+    },
+    "template--page": {
+      "name": "Sida",
+      "settings": {
+        "show_page_title": {
+          "label": "Visa sidans titel"
+        }
+      },
+      "blocks": {
+        "text": {
+          "name": "Sidofältsrubrik"
+        },
+        "richtext": {
+          "name": "Text i sidofältet"
+        },
+        "menu": {
+          "name": "Sidomenyn"
+        },
+        "image_picker": {
+          "name": "Sidofältsbild",
+          "settings": {
+            "image_title": {
+              "label": "Bildens titel"
+            }
+          }
+        }
+      }
+    },
+    "template--password": {
+      "name": "Lösenordssida",
+      "settings": {
+        "logo": {
+          "info": "250 x 133 px rekommenderas."
+        },
+        "paragraph-13": {
+          "content": "[Redigera ditt lösenordsmeddelande i dina Shopify-inställningar](http:\/\/www.shopify.com\/admin\/online_store\/preferences)."
+        },
+        "social_media_icons": {
+          "info": "För att välja vilka ikoner som ska visas gå till \"Temainställningar > Sociala medier\"."
+        },
+        "newsletter_enable": {
+          "label": "Visa nyhetsbrevsregistrering"
+        },
+        "background_info": {
+          "content": "Visas när ingen bild används."
+        }
+      }
+    },
+    "template--product--description": {
+      "name": "Produktdetaljer",
+      "settings": {
+        "enable_readmore": {
+          "label": "Aktivera \"läs mer\" för beskrivning (utfasad)"
+        }
+      },
+      "blocks": {}
+    },
+    "template--product--info-columns": {
+      "label": "Knapplänk",
+      "name": "Infokolumner",
+      "settings": {
+        "columns_per_row": {
+          "label": "Kolumner per rad"
+        },
+        "slider_navigation_style": {
+          "label": "Reglage navigering stil"
+        },
+        "image_or_video": {
+          "label": "Bild\/video",
+          "maximum_width": "Maximal bredd"
+        }
+      },
+      "blocks": {
+        "image_and_text": {
+          "name": "Bild och text"
+        },
+        "video_and_text": {
+          "name": "Video och text",
+          "settings": {
+            "grid_video_size": {
+              "options": {
+                "tall": "Lång (9:16)",
+                "wide": "Bred (16:9)"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Infokolumner"
+      }
+    },
+    "template--product--recently-viewed": {
+      "label": "Font",
+      "name": "Ses nyligen",
+      "presets": {
+        "name": "Ses nyligen"
+      }
+    },
+    "template--product--recommendations": {
+      "label": "Font",
+      "name": "Produktrekommendationer",
+      "settings": {
+        "paragraph-0": {
+          "content": "Dynamiska rekommendationer använder order- och produktinformation för att ändra och förbättra över tiden. [Läs mer](https:\/\/help.shopify.com\/themes\/development\/recommended-products)"
+        }
+      },
+      "presets": {
+        "name": "Produktrekommendationer"
+      }
+    },
+    "template--product": {
+      "label": "Nedre marginal",
+      "name": "Produkt",
+      "settings": {
+        "enable_sticky": {
+          "label": "Aktivera klibbigt innehåll (skrivbord)"
+        },
+        "image_size": {
+          "info": "Rekommenderad minsta bredd på 950px. [Läs mer](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/25142554011793-Images)"
+        },
+        "image-display": {
+          "label": "Sekundär mediadisplay",
+          "options": {
+            "grid": "Rutnät",
+            "thumbnails": "Miniatyrer",
+            "paginated": "Paginerad"
+          }
+        },
+        "image_display_mobile": {
+          "label": "Sekundär mediadisplay",
+          "options": {
+            "slider": "Skjutreglage",
+            "thumbnails_below": "Miniatyrer nedan",
+            "paginated": "Paginerad"
+          }
+        },
+        "thumbnail_position": {
+          "label": "Miniatyrbildsposition",
+          "options": {
+            "below": "Nedan huvudmedia",
+            "left": "Till vänster om huvudmedia",
+            "right": "Rätten till huvudmedia"
+          }
+        },
+        "header-8": {
+          "content": "App-blockavstånd"
+        },
+        "preorder": {
+          "preorder": "Förbeställ",
+          "info_text": "Lägg till en tagg \"Förbeställ\" till valfri produkt för att ställa in köpknappens ordalydelse till \"Förbeställ\". [Läs mer](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/25232847289745-How-to-set-up-a-Preorder-product)"
+        },
+        "app_margin_bottom": {
+          "info": "Kontrollera avståndet under alla appblock som visas i produktformuläret."
+        }
+      },
+      "blocks": {
+        "out_of_stock_email_form": {
+          "name": "E-postformulär slut i lager"
+        },
+        "price": {
+          "settings": {
+            "shipping_policy": {
+              "label": "Visa länk för fraktpolicy"
+            },
+            "tax_included": {
+              "label": "Visa meddelandet \"inklusive moms\"."
+            }
+          }
+        },
+        "vendor": {
+          "name": "Försäljare"
+        },
+        "options": {
+          "name": "Variantväljare",
+          "settings": {
+            "variant_style": {
+              "info": "För att skapa färgrutor gå till \"Temainställningar > Färgrutor\".",
+              "swatch_info": "Visuella färgrutor kan skapas med hjälp av kategorimetafält eller variantbilder. [Läs mer](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/27864028041745-How-to-set-up-swatches)"
+            },
+            "thumbnail_changes_variant": {
+              "label": "Ändra variant baserat på miniatyrbilden"
+            },
+            "size_guide_page": {
+              "label": "Storleksguidesida"
+            },
+            "size_option_name": {
+              "label": "Visa på ett specifikt alternativ",
+              "info": "Till exempel. Storlek."
+            },
+            "size_guide": {
+              "content": "Storleksguide",
+              "info": "Till exempel. Storlek."
+            }
+          }
+        },
+        "linked-products": {
+          "name": "Länkade produkter",
+          "settings": {
+            "info": {
+              "content": "Om du är en Plus-handlare rekommenderar vi att du använder appen Combined Listings för den här funktionen. [Läs mer](https:\/\/www.shopify.com\/enterprise\/blog\/combined-listings)"
+            },
+            "swatches_size": {
+              "label": "Swatches storlek"
+            },
+            "paragraph-4": {
+              "content": "Vi rekommenderar att du använder metafält. [Läs mer](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/16547811310609-How-to-set-up-linked-products)"
+            },
+            "sold_out_products_info": {
+              "content": "Produkter som är slutsålda visas inte."
+            }
+          }
+        },
+        "product-description": {
+          "name": "Produktbeskrivning",
+          "settings": {
+            "paragraph-2": {
+              "content": "Dessa inställningar gäller endast när \"Aktivera hopfällbar flik\" är markerad."
+            }
+          }
+        },
+        "sku": {
+          "name": "SKU"
+        },
+        "separator": {
+          "name": "Separator"
+        },
+        "collapsible-tab": {
+          "settings": {
+            "open_by_default": {
+              "label": "Öppna fliken som standard"
+            },
+            "tab_heading": {
+              "label": "Flikrubrik"
+            },
+            "info": {
+              "content": "Fliken är dold om \"Text\" eller \"Sida\" är tom. Använd \"Sida\" för mer dynamiskt innehåll som tabeller och listor."
+            }
+          }
+        },
+        "giftwrap": {
+          "name": "Presentpapper",
+          "settings": {
+            "paragraph-0": {
+              "content": "Välj en presentpappersprodukt under Temainställningar > Produkter. [Läs mer](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/360020396138-How-to-Enable-Product-Gift-Wrapping)."
+            }
+          }
+        },
+        "buy_buttons": {
+          "name": "Köp knappar",
+          "settings": {
+            "enable_gift_card_recipient_form": {
+              "label": "Visa mottagarens informationsformulär för presentkortsprodukter",
+              "info": "Presentkortsprodukter kan valfritt skickas direkt till en mottagare tillsammans med ett personligt meddelande. [Läs mer](https:\/\/help.shopify.com\/manual\/online-store\/themes\/customizing-themes\/add-gift-card-recipient-fields)"
+            }
+          }
+        },
+        "local_pickup": {
+          "name": "Lokal hämtning",
+          "settings": {
+            "paragraph-0": {
+              "content": "Platser måste ställas in för att aktivera visning. [Läs mer](https:\/\/help.shopify.com\/en\/manual\/locations)"
+            }
+          }
+        },
+        "trust_badges": {
+          "name": "Förtroendebrickor",
+          "settings": {
+            "trust-badge": {
+              "label": "Förtroendemärke",
+              "info": "100 x 300 px rekommenderas. [Läs mer](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/360020242537-Trust-Badges)"
+            }
+          }
+        },
+        "product_meta": {
+          "name": "Produkt meta",
+          "settings": {
+            "paragraph-0": {
+              "content": "Visa produktetiketter, samling\/er och typ"
+            }
+          }
+        },
+        "complementary-products": {
+          "name": "Kompletterande produkter",
+          "settings": {
+            "paragraph-0": {
+              "content": "För att välja kompletterande produkter, lägg till appen Sök och upptäckt. Om produkter är slutsålda visas de inte. [Läs mer](https:\/\/help.shopify.com\/en\/manual\/online-store\/search-and-discovery\/product-recommendations)"
+            },
+            "products_limit": {
+              "label": "Produkter att visa"
+            }
+          }
+        },
+        "cross-sells": {
+          "name": "Korsförsäljningsprodukter",
+          "settings": {
+            "cross_sell_product_1": {
+              "label": "Första produkten"
+            },
+            "cross_sell_product_2": {
+              "label": "Andra produkten"
+            },
+            "cross_sell_product_3": {
+              "label": "Tredje produkten"
+            }
+          }
+        },
+        "social_sharing": {
+          "name": "Dela på sociala medier",
+          "info": "Redigera dina inställningar för sociala medier i \"Temainställningar > Sociala medier\"."
+        },
+        "star_rating": {
+          "name": "Stjärnbetyg",
+          "settings": {
+            "star_size": {
+              "label": "Stjärnstorlek"
+            },
+            "no_reviews_label": {
+              "label": "Ingen betygsetikett"
+            }
+          }
+        },
+        "product_rating": {
+          "settings": {
+            "label": "Inställningar",
+            "paragraph": {
+              "content": "Använd detta block för att betygsätta dina produktegenskaper, t.ex. 'Kryddnivå' eller 'Materialtjocklek'."
+            }
+          }
+        },
+        "custom_checkbox": {
+          "label": "Anpassa - Kryssruta",
+          "settings": {
+            "label": "Kryssruta",
+            "paragraph": {
+              "content": "Samla anpassningsinformation för en vara som lagts till i kundvagnen. [Läs mer](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/25697916845841-How-to-Add-Custom-Fields-to-Product-Pages-Text-Fields-Radio-Buttons-Uploads -Checkbox-och-rullgardinsmeny)"
+            },
+            "required": {
+              "label": "Nödvändig",
+              "info": "Om markerat måste kunden fylla i detta fält innan de kan lägga till i kundvagnen."
+            }
+          }
+        },
+        "custom_dropdown": {
+          "label": "Anpassa - Dropdown",
+          "settings": {
+            "label": "Dropdown",
+            "paragraph": {
+              "content": "Samla anpassningsinformation för en vara som lagts till i kundvagnen. [Läs mer](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/25697916845841-How-to-Add-Custom-Fields-to-Product-Pages-Text-Fields-Radio-Buttons-Uploads -Checkbox-och-rullgardinsmeny)"
+            },
+            "required": {
+              "label": "Nödvändig",
+              "info": "Om markerat måste kunden fylla i detta fält innan de kan lägga till i kundvagnen."
+            },
+            "options": {
+              "label": "Alternativ",
+              "info": "Separera dina alternativ med ett kommatecken (t.ex. Alternativ 1, Alternativ 2, Alternativ 3).",
+              "default": "Ja, nej"
+            }
+          }
+        },
+        "custom_file_upload": {
+          "label": "Anpassa - Filuppladdning",
+          "settings": {
+            "label": "Filuppladdning",
+            "paragraph": {
+              "content": "Samla anpassningsinformation för en vara som lagts till i kundvagnen. [Läs mer](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/25697916845841-How-to-Add-Custom-Fields-to-Product-Pages-Text-Fields-Radio-Buttons-Uploads -Checkbox-och-rullgardinsmeny)"
+            },
+            "required": {
+              "label": "Nödvändig",
+              "info": "Om markerat måste kunden fylla i detta fält innan de kan lägga till i kundvagnen."
+            }
+          }
+        },
+        "custom_radio_button": {
+          "label": "Anpassa - Radio",
+          "settings": {
+            "label": "Radioknappar",
+            "paragraph": {
+              "content": "Samla anpassningsinformation för en vara som lagts till i kundvagnen. [Läs mer](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/25697916845841-How-to-Add-Custom-Fields-to-Product-Pages-Text-Fields-Radio-Buttons-Uploads -Checkbox-och-rullgardinsmeny)"
+            },
+            "required": {
+              "label": "Nödvändig",
+              "info": "Om markerat måste kunden fylla i detta fält innan de kan lägga till i kundvagnen."
+            },
+            "options": {
+              "label": "Alternativ",
+              "info": "Separera dina alternativ med ett kommatecken (t.ex. Alternativ 1, Alternativ 2, Alternativ 3).",
+              "default": "Ja, nej"
+            }
+          }
+        },
+        "custom_text_field": {
+          "label": "Anpassa - Textfält",
+          "settings": {
+            "label": "Textfält",
+            "paragraph": {
+              "content": "Samla anpassningsinformation för en vara som lagts till i kundvagnen. [Läs mer](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/25697916845841-How-to-Add-Custom-Fields-to-Product-Pages-Text-Fields-Radio-Buttons-Uploads -Checkbox-och-rullgardinsmeny)"
+            },
+            "required": {
+              "label": "Nödvändig",
+              "info": "Om markerat måste kunden fylla i detta fält innan de kan lägga till i kundvagnen."
+            },
+            "field_size": {
+              "label": "Fältstorlek",
+              "options": {
+                "single_line": "En rad",
+                "multi_line": "Flerlinje"
+              }
+            },
+            "character_limit": {
+              "label": "Karaktärsgräns",
+              "info": "Frivillig. Till exempel. \"200\" ger en teckenbegränsning på 200."
+            }
+          }
+        },
+        "text": {
+          "name": "Text",
+          "label_default": "Dela innehåll eller länka till en resurs."
+        }
+      }
+    },
+    "template--search": {
+      "name": "Söksida",
+      "settings": {
+        "header-0": {
+          "content": "Produktfilter\/sortera"
+        },
+        "show_swatch_filter_labels": {
+          "label": "Visa etiketter för swatchfilter"
+        }
+      },
+      "blocks": {}
+    },
+    "text--product-testimonials": {
+      "label": "Författare",
+      "name": "Produktrekommendationer",
+      "blocks": {
+        "textarea": {
+          "settings": {
+            "image": {
+              "info": "200 x 200 px rekommenderas."
+            },
+            "author": {
+              "label": "Författare"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Produktrekommendationer"
+      }
+    },
+    "text--rich-text": {
+      "name": "Rik text",
+      "blocks": {
+        "page": {
+          "name": "Sida"
+        }
+      },
+      "presets": {
+        "name": "Rik text"
+      }
+    },
+    "text--testimonials": {
+      "label": "Recensera stjärnor",
+      "name": "Rekommendationer",
+      "settings": {
+        "circle_images": {
+          "label": "Cirkulära bilder"
+        }
+      },
+      "blocks": {
+        "text": {
+          "settings": {
+            "customer_name": {
+              "label": "Kundens namn"
+            },
+            "review": {
+              "label": "Recension"
+            },
+            "stars": {
+              "label": "Recensera stjärnor"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Rekommendationer"
+      }
+    },
+    "social_proof": {
+      "name": "Socialt bevis",
+      "settings": {
+        "rating_image": {
+          "label": "Betygsbild",
+          "info": "Vi rekommenderar att du använder den officiella stjärnklassificeringslogotypen från Trustpilot eller Google Reviews.",
+          "settings": {
+            "image_max_width": {
+              "label": "Bildens maximala bredd (px)"
+            }
+          }
+        },
+        "scroller_position": {
+          "label": "Scrollerposition"
+        }
+      },
+      "blocks": {
+        "text_review": {
+          "name": "Recension",
+          "settings": {
+            "review_text": {
+              "label": "Granska text"
+            },
+            "author": {
+              "label": "Författare"
+            },
+            "verified": {
+              "label": "Verifierad",
+              "verified_color": {
+                "label": "Verifierad färg"
+              }
+            },
+            "date": {
+              "label": "Datum"
+            }
+          }
+        },
+        "video_block": {
+          "name": "Videoblock",
+          "settings": {
+            "social_media_handle": {
+              "label": "Handtag för sociala medier"
+            },
+            "social_media_link": {
+              "label": "Länk till sociala medier"
+            }
+          }
+        }
+      }
+    },
+    "text--text-adverts": {
+      "label": "Länk",
+      "name": "Textannonser",
+      "blocks": {
+        "text": {
+          "name": "Annons"
+        }
+      },
+      "presets": {
+        "name": "Textannonser"
+      }
+    },
+    "text--text-slideshow": {
+      "label": "Knappetikett",
+      "name": "Text bildspel",
+      "presets": {
+        "name": "Text bildspel"
+      }
+    },
+    "video--video-hero": {
+      "name": "Video med textöverlägg",
+      "settings": {
+        "mobileHeight": {
+          "options": {
+            "fit": "Passar till skärmens bredd"
+          }
+        },
+        "textShadow": {
+          "label": "Text skugga"
+        },
+        "subheading--text-size": {
+          "label": "Underrubrik storlek"
+        }
+      },
+      "blocks": {},
+      "presets": {
+        "name": "Video med textöverlägg"
+      }
+    },
+    "video--video": {
+      "name": "Video",
+      "settings": {
+        "image": {
+          "info": "Visas inte om autoplay är aktiverat."
+        }
+      },
+      "blocks": {}
+    },
+    "visual-navigation-banner": {
+      "label": "Text",
+      "name": "Visuell navigeringsbanner",
+      "blocks": {
+        "navigation_link": {
+          "name": "Navigeringsobjekt",
+          "settings": {
+            "link_image": {
+              "info": "100 x 100 px rekommenderas."
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Visuell navigeringsbanner"
+      }
+    },
+    "template--cart": {
+      "name": "Vagn",
+      "info": "Öppna \"Temainställningar\" nedan för alla kundvagnsinställningar."
+    },
+    "parallax": {
+      "name": "Parallax",
+      "blocks": {
+        "overlay_image": {
+          "label": "Överlagringsbild",
+          "info": "Vi rekommenderar att du använder en transparent png för bästa resultat. 1600 x 1600px rekommenderas.",
+          "settings": {
+            "image_horizontal_position_mobile": {
+              "label": "Horisontell position (mobil)"
+            },
+            "image_horizontal_position_desktop": {
+              "label": "Horisontell position (skrivbord)"
+            }
+          }
+        }
+      }
+    },
+    "video_popup": {
+      "name": "Video popup",
+      "settings": {
+        "widget": {
+          "label": "Widget",
+          "settings": {
+            "image": {
+              "info": "Frivillig. Visa bild istället för att spela upp video automatiskt i widgeten."
+            }
+          }
+        },
+        "expanded_video": {
+          "label": "Utökad video"
+        },
+        "controls": {
+          "label": "Kontroller"
+        },
+        "triggers": {
+          "label": "Utlösare",
+          "settings": {
+            "show_on": {
+              "label": "Visa på...",
+              "options": {
+                "all_pages": "Alla sidor",
+                "homepage_only": "Endast hemsida"
+              }
+            },
+            "show_on_exit_intent": {
+              "label": "Visa vid avslutande avsikt (dator)",
+              "info": "Popup-fönstret visas bara när användaren flyttar markören bort från butiken."
+            },
+            "show_after": {
+              "label": "Visa efter",
+              "info": "Fördröjning är inaktiverat i temaredigeraren för synlighet. Gäller inte \"Avsluta avsikt\"."
+            },
+            "frequency": {
+              "label": "Frekvens",
+              "info": "Antal dagar innan en avslagen popup visas igen."
+            },
+            "disable_for_account_holders": {
+              "label": "Inaktivera för kontoinnehavare",
+              "info": "Kommer inte att visas för kunder som har skapat ett konto."
+            }
+          }
+        },
+        "end_of_video": {
+          "label": "Slutet på videon",
+          "settings": {
+            "description": "Lägg till en knapp för att dirigera dina kunder till nyckelsidor.",
+            "enable_test_mode": {
+              "label": "Aktivera testläge",
+              "info": "Tvingar slutskärmen att visas vid varje uppdatering och bör endast användas för redigering. Se till att den här inställningen är inaktiverad när du startar din butik."
+            }
+          }
+        },
+        "layout": {
+          "position_desktop": {
+            "label": "Position (skrivbord)",
+            "options": {
+              "bottom_left": "Längst ner till vänster",
+              "bottom_right": "Nederst till höger"
+            }
+          }
+        },
+        "color": {
+          "end_screen_color_scheme": {
+            "label": "Slutskärmens färgschema"
+          }
+        }
+      }
+    }
+  },
+  "all": {
+    "1": "1",
+    "2": "2",
+    "Color_scheme": "Färgsättning",
+    "color_scheme_width_info": "Syns bara när \"bredden\" är mindre än 100 %.",
+    "Caption_color": "Bildtextfärg",
+    "Caption_color_scheme": "Färgsättning för bildtext",
+    "General": "Allmän",
+    "Default": "Standard",
+    "First": "Första",
+    "Second": "Andra",
+    "Third": "Tredje",
+    "Heading": "Rubrik",
+    "Images": "Bilder",
+    "Plus_minus": "Plus\/minus",
+    "Caret": "Caret",
+    "Text": "Text",
+    "Custom_HTML": "Anpassad HTML",
+    "HTML": "HTML",
+    "Liquid": "Flytande",
+    "Custom_Liquid": "Anpassad vätska",
+    "Content": "Innehåll",
+    "Video": "Video",
+    "Image": "Bild",
+    "Shape": "Form",
+    "Image_shape": "Image shape",
+    "Shape_options": {
+      "original": "Original",
+      "square": "Fyrkant",
+      "curved_square": "Böjd kvadrat",
+      "tall": "Lång",
+      "wide": "Bred",
+      "circle": "Cirkel",
+      "organic": "Organisk",
+      "adapt_to_first_image": "Anpassa till första bilden"
+    },
+    "Overlay_opacity": "Overlay opacitet",
+    "Overlay_opacity_deprecated": "Overlay opacitet (utfasad).",
+    "percentage": "%",
+    "Description": "Beskrivning",
+    "Overlay_text_color": "Överläggningstextfärg",
+    "Button_label": "Knappetikett",
+    "Link": "Länk",
+    "Links": "Länkar",
+    "Video_URL": "URL",
+    "Autoplay": "Autouppspelning",
+    "Autoplay_info": "Videor är avstängda för att tillåta automatisk uppspelning.",
+    "Videos_are_muted": "Videor stängs av automatiskt när de är inställda på \"Autoplay\".",
+    "Videos_are_muted_in_the_editor": "Ljud spelas inte upp i redigeraren. Gå till '••• > Förhandsgranska' för att förhandsgranska videon med ljud när det har sparats.",
+    "Video_will_be_muted_and_some_devices_may_prevent_autoplay_": "Videon kommer att vara tyst och vissa enheter kan förhindra autouppspelning.",
+    "Loop": "Aktivera videolooping",
+    "Mute": "Tysta",
+    "Show_video_controls": "Visa videokontroller",
+    "Menu_item": "Menyobjekt",
+    "Subheading": "Underrubrik",
+    "Featured_image": "Utvald bild",
+    "Small": "Liten",
+    "Medium": "Medium",
+    "Large": "Stor",
+    "Extra_Large": "Extra stor",
+    "Desktop": "Skrivbord",
+    "Image_optional": "Bild (valfri)",
+    "2000_x_900px_recommended": "2000 x 900px rekommenderas.",
+    "Optional_2000_x_900px_recommended": "Frivillig. 2000 x 900px rekommenderas.",
+    "Section_height": "Sektionshöjd",
+    "Section_height_desktop": "Sektionshöjd (skrivbord)",
+    "Section_height_mobile": "Sektionshöjd (mobil)",
+    "Fullscreen": "Helskärm",
+    "Original": "Original",
+    "Text_size": "Textstorlek",
+    "px": "px",
+    "Text_position": "Textposition",
+    "Top_left": "Övre vänster",
+    "Top_center": "Övre mitt",
+    "Top_right": "Övre höger",
+    "Center_left": "Mitten vänster",
+    "Center": "Mitten",
+    "Center_right": "Mitten höger",
+    "Bottom_left": "Nedre vänster",
+    "Bottom_center": "Nedre mitt",
+    "Bottom_right": "Nedre höger",
+    "Mobile": "Mobil",
+    "Text_color": "Textfärg",
+    "If_a_color_is_selected_it_will_override_the_color_scheme": "Frivillig. Om en färg väljs kommer den att åsidosätta färgschemat.",
+    "If_a_color_is_selected_it_will_override_the_section_colors": "Frivillig. Om en färg väljs kommer den att åsidosätta sektionsfärgerna.",
+    "ms": "ms",
+    "Button": "Knapp",
+    "Primary": "Primär",
+    "Secondary": "Sekundär",
+    "Primary_color": "Grundfärg",
+    "Secondary_color": "Sekundär färg",
+    "Secondary_button_color_info": "Gäller endast text när knappstilen är \"Fyld\".",
+    "open_link_in_new_tab": "Öppna länken på en ny flik",
+    "Button_color": "Knappens färg",
+    "Button_color_info": "Frivillig. Om knappfärger väljs kommer det att åsidosätta färgerna som ställts in i \"Temainställningar > Färger > Knappar\".",
+    "Button_color_override": "Åsidosätt knappfärger",
+    "Button_color_override_info": "Åsidosättande aktiverar färginställningarna nedan.",
+    "Button_link": "Knapp länk",
+    "Button_text": "Knapp text",
+    "Button_background": "Knapp bakgrund",
+    "Button_text_hover": "Knapp text vid hover",
+    "Button_background_hover": "Knapp bakgrund vid hover",
+    "To_choose_which_icons_to_display_go_to_Theme_settings__Social_media_": "För att välja vilka ikoner som ska visas gå till \"Temainställningar > Sociala medier\".",
+    "Color": "Färg",
+    "Background": "Bakgrund",
+    "Caption_background": "Bildtextbakgrund",
+    "Optional": "Frivillig",
+    "Options": "Alternativ",
+    "Show_dates": "Visa datum",
+    "Selected_blog_posts": "Utvalda blogginlägg",
+    "Selected_blog": "Utvald blogg",
+    "Navigation": "Navigering",
+    "Background_color": "Bakgrundsfärg",
+    "Left": "Vänster",
+    "Above": "Ovan",
+    "Remove_spacing": "Ta bort mellanrum",
+    "Full_width": "Full bredd",
+    "Content_width": "Innehållsbredd",
+    "1_2_width": "1\/2 bredd",
+    "1_3_width": "1\/3 bredd",
+    "2_3_width": "2\/3 bredd",
+    "1_4_width": "1\/4 bredd",
+    "3_4_width": "3\/4 bredd",
+    "Extra_small": "Extra liten",
+    "Extra_large": "Extra stor",
+    "Top": "Topp",
+    "Bottom": "Botten",
+    "Heading_size": "Rubrikstorlek",
+    "Heading_font_size": "Rubrik teckenstorlek",
+    "Content_position": "Innehållsposition",
+    "Desktop_content_position": "Innehållsposition (skrivbord)",
+    "Right": "Höger",
+    "Mobile_content_position": "Innehållsposition (mobil)",
+    "Colors": "Färger",
+    "Overlay": "Täcka över",
+    "A_Shopify_hosted_video": "En Shopify-videovärd",
+    "Embed_video_from_URL": "Bädda in video från URL",
+    "Accepts_YouTube_and_Vimeo__Video_will_be_muted_and_some_devices_may_prevent_autoplay__Learn_morehttps___support_eightthemes_com_hc_en_us_articles_360020109497_Product_Mediaheading_2": "Accepterar YouTube och Vimeo. Videon kommer att vara tyst och vissa enheter kan förhindra autouppspelning. [Läs mer](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/360020109497-Product-Media#heading-2)",
+    "Mobile_video": "Mobilvideo",
+    "A_Shopify_hosted_video_optional": "En Shopify-videovärd (valfritt)",
+    "Accepts_YouTube_and_Vimeo__Learn_morehttps___support_eightthemes_com_hc_en_us_articles_360020109497_Product_Mediaheading_2": "Accepterar YouTube och Vimeo. [Läs mer](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/6087015458705-How-to-add-videos)",
+    "Text_alignment": "Textjustering",
+    "Alignment": "Inriktning",
+    "Alignment_desktop": "Justering (skrivbord)",
+    "Alignment_mobile": "Justering (mobil)",
+    "Countdown_timer": "Nedräkning",
+    "Countdown_end_date": "Slutdatum för nedräkning",
+    "Use_the_format_mm_dd_yyyy_eg__01_31_2024": "Använd formatet mm-dd-åååå, t.ex. 2024-01-31.",
+    "Countdown_end_time": "Sluttid för nedräkning",
+    "Use_the_format_hh_mm_ss_eg__23_59_59__Use_the_timezone_specified_in_your_Shopify_admin": "Använd formatet hh:mm:ss, t.ex. 23:59:59. Använd den tidszon som anges i din Shopify-administratör.",
+    "Show_timer_labels": "Visa nedräkningsetiketter",
+    "Out_of_time_message": "Meddelande om tiden är slut",
+    "Width": "Bredd",
+    "Width_desktop": "Bredd (skrivbord)",
+    "On_hover": "Vid hover",
+    "Below_image": "Under bild",
+    "Collection": "Kollektion",
+    "Collection_list": "Samlingslista",
+    "Image_Optional": "Bild (Valfritt)",
+    "Enable_overlay_gradient": "Aktivera överlagring i gradient",
+    "Overlay_color": "Färg på överlagring",
+    "Rows_per_load_desktop": "Rader per laddning (skrivbord) ",
+    "Products_per_row_on_desktop": "Produkter per rad (dator)",
+    "Products_per_row_on_mobile": "Produkter per rad (mobil)",
+    "Results_per_row_on_desktop": "Resultat per rad (dator)",
+    "Results_per_row_on_mobile": "Resultat per rad (mobil)",
+    "Enable": "Aktivera",
+    "Product_image": "Produktbild",
+    "Title": "Titel",
+    "Font": "Typsnitt",
+    "Body": "Brödtext",
+    "Price": "Pris",
+    "text_position_on_desktop": "Textposition på skrivbord",
+    "Centered": "Centrerad",
+    "Grid": "Rutnät",
+    "This_applies_if_section_layout_is_set_to_Grid_": "Gäller inte stilen \"List\".",
+    "Image_size": "Bildstorlek",
+    "Natural": "Naturlig",
+    "Square_1_1": "Kvadratisk (1:1)",
+    "Tall_2_3": "Lång (2:3)",
+    "Wide_4_3": "Bred (4:3)",
+    "Minimum_section_height": "Minsta avsnittshöjd",
+    "1400_x_1400px_recommended": "1400 x 1400 px rekommenderas.",
+    "Menu": "Meny",
+    "Footer_text": "Text i sidfoten",
+    "Country_region_selector": "Lands-\/regionväljare",
+    "To_add_a_country_region_go_to_your_market_settings__admin_settings_markets": "För att lägga till ett land\/region, gå till dina [marknadsinställningar.](\/admin\/settings\/markets)",
+    "Enable_country_region_selector": "Visa land\/regionväljare",
+    "Language_selector": "Språkväljare",
+    "To_add_a_language_go_to_your_language_settings__admin_settings_languages": "För att lägga till ett språk, gå till dina [språkinställningar.](\/admin\/settings\/languages)",
+    "Enable_language_selector": "Visa språkväljare",
+    "Newsletter": "Nyhetsbrev",
+    "Header": "Rubrik",
+    "Preferred_width": "Föredragen bredd",
+    "Logo": "Logotyp",
+    "Logo_width": "Logobredd",
+    "Logo_width_on_desktop": "Bredd (skrivbord)",
+    "Logo_width_on_mobile": "Bredd (mobil)",
+    "Mobile_navigation": "Mobilnavigering",
+    "Show_social_media_icons": "Visa ikoner för sociala medier",
+    "Quantity": "Antal",
+    "None": "Ingen",
+    "Aspect_ratio": "Bildförhållande",
+    "Image_aspect_ratio": "Bildaspektratio",
+    "Overlay_text_on_image": "Överlagringstext på bild",
+    "Show_in_mobile_drawer": "Visa i mobil låda",
+    "Hide": "Dölj",
+    "Media_position": "Media position",
+    "Background_image": "Bakgrundsbild",
+    "Enable_parallax_effect": "Aktivera parallaxeffekt",
+    "Full_screen": "Helskärm",
+    "sec": "sek",
+    "Body_text": "Brödtext",
+    "Body_text_size": "Brödtextstorlek",
+    "Font_size": "Fontstorlek",
+    "Image_link": "Bildlänk",
+    "Product": "Produkt",
+    "Variant_style": "Variantstil",
+    "Dropdowns": "Rullgardinsmenyer",
+    "Pills": "Biljard",
+    "Hide_out_of_stock_variants": "Dölj varianter som är slut i lager",
+    "Show_vendor": "Visa leverantör",
+    "Show_dynamic_checkout_button": "Visa dynamisk kassaknapp",
+    "Lets_customers_check_out_directly_using_a_familiar_payment_method__Learn_morehttps___help_shopify_com_manual_using_themes_change_the_layout_dynamic_checkout": "Låter kunder checka ut direkt med en bekant betalningsmetod. [Läs mer](https:\/\/help.shopify.com\/manual\/using-themes\/change-the-layout\/dynamic-checkout)",
+    "Media": "Media",
+    "Learn_more_about_media_typeshttps___help_shopify_com_en_manual_products_product_media": "Läs mer om [medietyper](https:\/\/help.shopify.com\/en\/manual\/products\/product-media).",
+    "Enable_video_looping": "Aktivera videolooping",
+    "Product_rating": "Produktbetyg",
+    "Label": "Etikett",
+    "Rating": "Betyg",
+    "To_display_a_rating_add_a_product_rating_metafield_admin_metafields_product": "För att visa ett betyg, lägg till ett [product rating metafield](\/admin\/metafields\/product). Till exempel. '10'",
+    "Full_icon": "Full ikon",
+    "Empty_icon": "Tom ikon",
+    "Maximum": "Maximalt",
+    "Select_a_maximum_equal_to_the_rating_metafields_scale_maximum_admin_metafields_product": "Välj ett maximum som är lika med betygsmetafältets [scale maximum](\/admin\/metafields\/product).",
+    "Link_hover_border_color": "Färg för länkhovrande vid pekning",
+    "Text_with_icon": "Text med ikon",
+    "Icon": "Ikon",
+    "Icon_color": "Ikon färg",
+    "Home_with_smile": "Hem med leende",
+    "Store": "Butik",
+    "Flag": "Flagga",
+    "Customer_service": "Kundtjänst",
+    "Chat_bubble": "Chattbubbla",
+    "Chat_bubble_with_smile": "Chattbubbla med leende",
+    "Question_and_answer": "Fråga och svar",
+    "Wallet": "Plånbok",
+    "Price_tag": "Prislapp",
+    "Crown": "Krona",
+    "Exchange": "Utbyte",
+    "Arrow_circle": "Pilcirkel",
+    "Book": "Boka",
+    "Chat": "Chatta",
+    "Check_circle": "Kontrollera cirkeln",
+    "Cross": "Korsa",
+    "Delivery": "Leverans",
+    "Eco": "Eco",
+    "Email": "E-post",
+    "Fire": "Brand",
+    "Gift": "Present",
+    "Globe": "Klot",
+    "Clock": "Klocka",
+    "Truck": "Lastbil",
+    "Measuring_tape": "Måttband",
+    "Info": "Info",
+    "Heart": "Hjärta",
+    "Help_circle": "Hjälpcirkel",
+    "Map_pin": "Kartnål",
+    "Car": "Bil",
+    "Phone": "Telefon",
+    "Plus_circle": "Plus cirkel",
+    "Quote": "Citationstecken",
+    "Smiley": "Smiley",
+    "Sparks": "Gnistor",
+    "Takeaway": "Avhämtning",
+    "Restaurant": "Restaurang",
+    "Cup": "Kopp",
+    "Trophy": "Trofé",
+    "Warning_circle": "Varningscirkel",
+    "Star": "Stjärna",
+    "Sun": "Solen",
+    "Moon": "Månen",
+    "Cake": "Tårta",
+    "Handbag": "Handväska",
+    "Umbrella": "Paraply",
+    "Recycle": "Återvinning",
+    "Stock_level_indicator": "Lagerindikator",
+    "Product_inventory_must_be_tracked_to_use_this_functionality_": "Produktlager måste spåras för att använda denna funktionalitet.",
+    "Style": "Stil",
+    "Out_of_stock_products_show_Classic_count": "Slut i lager visar \"Classic count\".",
+    "Classic_count": "Klassisk räkning",
+    "Bar_count": "Stapellängd",
+    "Bar_indicator_color": "Färg på stapelindikator",
+    "Standard": "Standard",
+    "Enable_animation": "Aktivera animation",
+    "Low_stock_threshold": "Låg lagertröskel",
+    "Show_stock_level_count": "Visa lagerantal",
+    "Stock_level_count_info": "Till exempel. 20 kvar.",
+    "Show_stock_level_indicator": "Visa lagernivåindikator",
+    "Always": "Alltid",
+    "When_stock_level_is_lower_than_low_stock_threshold": "När lagret är under låg lagertröskel",
+    "In_stock_message": "Meddelande om i lager",
+    "Low_stock_message": "Meddelande om lågt lager",
+    "Out_of_stock_message": "Meddelande om slut i lager",
+    "preorder_message": "Förbeställningsmeddelande",
+    "Narrow": "Smal",
+    "Required": "Obligatorisk",
+    "Input_width": "Inmatningsbredd",
+    "Partial": "Delvis",
+    "Full": "Full",
+    "Show_tags": "Visa taggar",
+    "Sidebar": "Sidofält",
+    "The_title_of_the_collection_": "Kollektionstiteln",
+    "Desktop_position": "Position på skrivbord",
+    "Top_bar": "Översta fältet",
+    "Enable_filtering": "Aktivera filtrering",
+    "Customize_filters_admin_menus": "[Anpassa filter](\/admin\/menus)",
+    "Enable_sorting": "Aktivera sortering",
+    "Required_to_show_the_button": "Krävs för att visa knappen.",
+    "Shopify_hosted_video": "Shopify-värd video",
+    "Or_embed_video_from_URL": "Eller bädda in video från URL",
+    "Embedded_video_info": "Visas när ingen Shopify-värd video har valts.",
+    "Size": "Storlek",
+    "Base_size": "Bastypsnittsstorlek",
+    "Size_desktop": "Storlek (skrivbord)",
+    "Bottom_margin": "Nedre marginal",
+    "Grid_image_size": "Rutbilsstorlek",
+    "Products": "Produkter",
+    "Collections": "Samlingar",
+    "Enable_collapsible_tab": "Aktivera hopfällbar flik",
+    "Collapsible_tab": "Hopfällbar flik",
+    "Collapsible_tabs": "Hopfällbara flikar",
+    "Collapsible_tab_info": "Visas endast när innehåll är tillgängligt.",
+    "Custom_icon": "Anpassad ikon",
+    "Aspect_ratio_of_1_1_recommended": "Bildförhållande på 1:1 rekommenderas.",
+    "Open_Close_icon_style": "Stil på öppna\/stänga-ikonen",
+    "Page": "Sida",
+    "Image_style": "Bildstil",
+    "Circle": "Cirkel",
+    "Square": "Fyrkant",
+    "Tall": "Lång",
+    "Wide": "Bred",
+    "Testimonial": "Vittnesmål",
+    "Text_hover": "Text vid hover",
+    "Borders": "Ramar",
+    "Buttons": "Knappar",
+    "Letter_spacing": "Bokstavsmellanrum",
+    "Normal_case": "Normal stil",
+    "Lowercase": "Gemener",
+    "Uppercase": "Versaler",
+    "Case": "Fall",
+    "Verification_question": "Verifikationsfråga",
+    "Spacing_top": "Övre marginal",
+    "Spacing_bottom": "Undre marginal",
+    "Settings": "Inställningar",
+    "Video_settings": "Videoinställningar",
+    "Vendor": "Leverantör",
+    "Show_title": "Visa titel",
+    "Maximum_lines": "Maximalt antal rader",
+    "Maximum_lines_info": "Ställ in på 0 för att aldrig trunkera.",
+    "Show_price": "Visa pris",
+    "Enable_desktop": "Aktivera (skrivbord)",
+    "Enable_mobile": "Aktivera (mobil)",
+    "Products_to_show": "Produkter att visa",
+    "Product_per_row_desktop": "Produkt per rad (skrivbord)",
+    "Product_per_row_mobile": "Produkt per rad (mobil)",
+    "Layout": "Layout",
+    "Slider": "Skjutreglage",
+    "Filled": "Fylld",
+    "Outlined": "Utkantad",
+    "Position": "Position",
+    "animation": "Animation",
+    "show_fade": "Visa toning",
+    "Animation_direction": "Animation riktning",
+    "speed": "Hastighet",
+    "space_between_blocks_desktop": "Utrymme mellan block (skrivbord)",
+    "space_between_blocks_mobile": "Utrymme mellan block (mobil)",
+    "rotate": "Rotera",
+    "enable_borders": "Aktivera gränser",
+    "fill": "Fyll",
+    "outline": "Kontur",
+    "font_size_desktop": "Teckenstorlek (skrivbord)",
+    "font_size_mobile": "Teckenstorlek (mobil)",
+    "height_desktop": "Höjd (skrivbord)",
+    "height_mobile": "Höjd (mobil)",
+    "section_link": "Sektionslänk",
+    "optional_link_removed_when_block_link_is_added": "Valfritt. Länken tas bort om ett block med en länk läggs till.",
+    "optional_link_removed_when_button_is_added": "Frivillig. Länken tas bort om en knapp läggs till.",
+    "parallax": "Parallax",
+    "sticky_content": "Klibbigt innehåll",
+    "image_overlay": "Bildöverlägg",
+    "image_overlay_opacity": "Opacitet för bildöverlägg",
+    "bottom_spacing": "Nedre avstånd",
+    "page": "Sida",
+    "capitalize_text": "Versalisera text",
+    "first_button_link": "Länk till första knappen",
+    "first_button_label": "Etikett för första knappen",
+    "second_button_link": "Länk till andra knappen",
+    "second_button_label": "Etikett för andra knappen",
+    "underlined": "Understruket",
+    "button_style": "Knappstil",
+    "view_all_button_style": "\"Visa alla\" knappstil",
+    "parallax_info": "Parallax aktiveras inte när 'Sektionshöjd' är inställd på 'Original'.",
+    "Caption_max_width": "Maxbredd för bildtext",
+    "heading_font_size": "Rubrikens teckenstorlek",
+    "text_font_size": "Teckenstorlek för text",
+    "slides": "Rutschbanor",
+    "slide_link": "Skjut länk",
+    "image_position": "Bildposition",
+    "image_position_desktop": "Bildposition (skrivbord)",
+    "image_position_mobile": "Bildposition (mobil)",
+    "video_position": "Videoposition",
+    "modal": "Modal",
+    "hint_text": "Tipstext",
+    "Cover_image": "Omslagsbild",
+    "Video_alt_text": "Video alt-text",
+    "Video_alt_text_info": "Beskriv videon för kunder som använder skärmläsare.",
+    "Position_on_desktop": "Position (skrivbord)",
+    "Image_on_desktop": "Bild (skrivbord)",
+    "Maximum_width": "Maximal bredd",
+    "Animation_style": "Animation stil",
+    "1600_x_1600px_recommended": "1600 x 1600 px rekommenderas.",
+    "Overlay_info_label": "Följande inställningar gäller endast när text överlagrar bilden.",
+    "offer": "Erbjuda",
+    "discount_code": "Rabattkod",
+    "code": "Koda",
+    "code_info": "Koden kopieras inte när du är inne i temaredigeraren.",
+    "section_heading": "Avsnittsrubrik",
+    "drawer": "Låda",
+    "empty_state": "Tomt tillstånd",
+    "message": "Meddelande",
+    "suggested_collections": "Föreslagna samlingar",
+    "blog_post": "Blogginlägg",
+    "Countdown": "Nedräkning",
+    "badges": "Märken",
+    "override_border_radius": "Åsidosätt global gränsstil",
+    "override_border_radius_info": "Återgå till fyrkantiga gränser för det här avsnittet, ignorera inställningen \"Temainställningar > Styling > gränser\". Användbart när du visar logotyper."
+  }
+}

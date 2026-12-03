@@ -1,0 +1,29 @@
+{% if product.metafields.custom.our_certification != blank %}
+    {% assign img_size = 24 %}
+    <div class="product-form-block">
+        <div class="product-certifications text-with-icon  product_icon_list"> 
+            {% for certification in product.metafields.custom.our_certification.value %}
+            {% if certification.link %} <a href="{{ certification.link }}" target="_blank">{% endif %}
+                <div class="text-with-icon--content">
+                    {% if certification.image.value != blank %}
+                        <span class="text-with-icon--icon">   
+                            <img
+                                src="{{ certification.image.value | image_url: width: img_size }}"
+                                alt="{{ certification.text | escape }}"
+                                width="{{ img_size }}"
+                                height="{{ img_size }}"
+                                loading="lazy"
+                            >
+                        </span>
+                    {% endif %}
+                    {% if certification.text != blank %}
+                        <span class="text-with-icon--text">
+                            {{ certification.text }}
+                        </span>
+                    {% endif %}
+                </div>
+            {% if certification.link %}</a>{% endif %}
+            {% endfor %}
+        </div>
+    </div>
+{% endif %}

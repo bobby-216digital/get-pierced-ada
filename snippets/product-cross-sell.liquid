@@ -1,0 +1,60 @@
+{%- if product_id -%}
+  {% liquid 
+    assign product = all_products[product_id]
+    assign show_max_price = false
+
+    if settings.when_card_price_varies == 'show_max_price'
+      assign show_max_price = true
+    endif
+
+    assign placeholder_index = index | modulo: 6 | plus: 1
+    assign product_image_placeholder = 'product-' | append: placeholder_index | placeholder_svg_tag: 'icon icon--placeholder'
+  %}
+  {%- if product.available -%}
+    {% capture srcset %}
+      {{ product.featured_image | image_url: width: 300 }} 300w,
+      {{ product.featured_image | image_url: width: 200 }} 200w,
+      {{ product.featured_image | image_url: width: 100 }} 100w,
+    {% endcapture %}
+    <product-cross-sell
+      v-pre
+      product="{{ product | json | escape }}"
+      product-image-placeholder='{{ product_image_placeholder }}'
+      image-aspect-ratio="{{ settings.product-grid }}"
+      image-srcset="{{ srcset }}"
+      money-format="{{ shop.money_format }}"
+      border-radius="{{ settings.border_radius }}"
+      data-add-to-cart="{% if preorder_product %}{{ 'products.product.preorder' | t }}{% else %}{{ 'products.product.add_to_cart' | t }}{% endif %}"
+      data-sold-out="{{ 'products.product.sold_out' | t }}"
+      data-choose-option="{{ 'products.product.choose_option' | t }}"
+      data-from="{{ 'products.general.from_text' | t }}"
+      data-not-available="{{ 'products.product.is_not_available' | t }}" 
+      data-loading="{{ 'products.product.loading' | t }}" 
+      data-added="{{ 'products.product.added' | t }}"
+      data-products-regular-price="{{ 'products.general.regular_price' | t }}"
+      data-product-price-display="{{ settings.when_card_price_varies }}"
+      data-product-url="{{ product.url }}"
+      data-show-max-price="{{ show_max_price }}"
+      data-shopping-bag-icon='{% render 'theme-icon' with icon, icon: 'shopping-bag', iconSize: 16 %}' 
+      data-dropdown-chevron='{% render 'theme-icon' with icon, icon: 'chevron_down', iconClasses: 'chevron' %}'
+      data-animate
+      data-animate-nested
+      data-animate-order="{{ index | plus: 1 }}"
+    >
+    </product-cross-sell>
+  {%- endif -%}
+{%- endif -%}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'theme-icon' with icon: 'shopping-bag', iconSize: 16 %}"
+  to: "{% render 'theme-icon' with icon, icon: 'shopping-bag', iconSize: 16 %}"
+  position: 1813..1884
+- from: "{% render 'theme-icon' with icon: 'chevron_down', iconClasses: 'chevron'
+    %}"
+  to: "{% render 'theme-icon' with icon, icon: 'chevron_down', iconClasses: 'chevron'
+    %}"
+  position: 1916..1997
+{%- endcomment -%}

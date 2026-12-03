@@ -1,0 +1,303 @@
+{% doc %}
+  @prompt
+    Create a simple image-and-video carousel.
+    
+    Show three slides at a time on desktop and one slide at a time on mobile. Allow mobile users to swipe.
+    
+    Add two circular navigation buttons below the carousel: pink (#D65E93) backgrounds with white left and right arrows.
+    
+    Add six editable slide slots. Each slot should have an image picker and a Shopify-hosted video picker. If a video is selected, show it; otherwise, show the image. Videos should use native playback controls and should not autoplay.
+    
+    Use consistent portrait media frames. Keep the section compact with 16px side padding on mobile.
+    
+    Keep the implementation simple, with no external libraries. Do not add headings, captions, animations, or extra settings yet., Show the entire image or video in every carousel slide on both mobile and desktop.
+    
+    Use object-fit: contain and center the media. Remove any object-fit: cover, zoom, or minimum sizing that crops the media.
+    
+    Keep a consistent media frame, with adjustable heights defaulting to 360px on mobile and 450px on desktop. Fill any unused space with the section’s background color. Preserve the media’s proportions without stretching.
+    
+    Ensure each slide fits within the carousel’s visible width without causing page overflow. Keep the existing pink arrow buttons and swipe navigation., Add header to section
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-media-carousel-{{ ai_gen_id }} {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 16px;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .ai-media-carousel-{{ ai_gen_id }} .ai-media-carousel__heading-{{ ai_gen_id }} {
+    margin: 0 0 16px;
+    color: {{ block.settings.heading_color }};
+    font-size: {{ block.settings.heading_size }}px;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .ai-media-carousel-{{ ai_gen_id }} .ai-media-carousel__viewport-{{ ai_gen_id }} {
+    overflow: hidden;
+    width: 100%;
+    max-width: 100%;
+    touch-action: pan-y;
+    background: {{ block.settings.background_color }};
+  }
+
+  .ai-media-carousel-{{ ai_gen_id }} .ai-media-carousel__track-{{ ai_gen_id }} {
+    display: flex;
+    gap: 12px;
+    transform: translateX(0);
+    will-change: transform;
+  }
+
+  .ai-media-carousel-{{ ai_gen_id }} .ai-media-carousel__slide-{{ ai_gen_id }} {
+    flex: 0 0 calc((100% - 24px) / 3);
+    min-width: 0;
+    height: {{ block.settings.desktop_height }}px;
+    overflow: hidden;
+    background: {{ block.settings.background_color }};
+  }
+
+  .ai-media-carousel-{{ ai_gen_id }} .ai-media-carousel__slide-{{ ai_gen_id }} img,
+  .ai-media-carousel-{{ ai_gen_id }} .ai-media-carousel__slide-{{ ai_gen_id }} video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
+    margin: 0 auto;
+  }
+
+  .ai-media-carousel-{{ ai_gen_id }} .ai-media-carousel__placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: {{ block.settings.background_color }};
+  }
+
+  .ai-media-carousel-{{ ai_gen_id }} .ai-media-carousel__placeholder-{{ ai_gen_id }} svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    color: #777;
+  }
+
+  .ai-media-carousel-{{ ai_gen_id }} .ai-media-carousel__controls-{{ ai_gen_id }} {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .ai-media-carousel-{{ ai_gen_id }} .ai-media-carousel__button-{{ ai_gen_id }} {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #D65E93;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .ai-media-carousel-{{ ai_gen_id }} .ai-media-carousel__button-{{ ai_gen_id }}:focus-visible {
+    outline: 2px solid #242424;
+    outline-offset: 3px;
+  }
+
+  .ai-media-carousel-{{ ai_gen_id }} .ai-media-carousel__button-{{ ai_gen_id }} svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-media-carousel-{{ ai_gen_id }} .ai-media-carousel__heading-{{ ai_gen_id }} {
+      font-size: {{ block.settings.heading_size | at_most: 36 }}px;
+    }
+
+    .ai-media-carousel-{{ ai_gen_id }} .ai-media-carousel__slide-{{ ai_gen_id }} {
+      flex-basis: 100%;
+      height: {{ block.settings.mobile_height }}px;
+    }
+  }
+    /* Space around the carousel */
+  .ai-media-carousel-{{ ai_gen_id }} {
+    padding: 56px 24px;
+  }
+
+  /* Space between the heading and media */
+  .ai-media-carousel-{{ ai_gen_id }}
+  .ai-media-carousel__heading-{{ ai_gen_id }} {
+    margin-bottom: 32px;
+  }
+
+  /* Space between the media and arrows */
+  .ai-media-carousel-{{ ai_gen_id }}
+  .ai-media-carousel__controls-{{ ai_gen_id }} {
+    margin-top: 24px;
+  }
+
+  /* Mobile spacing */
+  @media screen and (max-width: 749px) {
+    .ai-media-carousel-{{ ai_gen_id }} {
+      padding: 36px 16px;
+    }
+
+    .ai-media-carousel-{{ ai_gen_id }}
+    .ai-media-carousel__heading-{{ ai_gen_id }} {
+      margin-bottom: 24px;
+    }
+
+    .ai-media-carousel-{{ ai_gen_id }}
+    .ai-media-carousel__controls-{{ ai_gen_id }} {
+      margin-top: 20px;
+    }
+  }
+    .ai-media-carousel-{{ ai_gen_id }}
+  .ai-media-carousel__heading-{{ ai_gen_id }} {
+    text-align: left;
+    font-size: 52px;
+    line-height: 1.1;
+    margin-bottom: 32px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-media-carousel-{{ ai_gen_id }}
+    .ai-media-carousel__heading-{{ ai_gen_id }} {
+      font-size: 36px;
+      margin-bottom: 24px;
+    }
+  }
+{% endstyle %}
+
+<ai-media-carousel-{{ ai_gen_id }} class="ai-media-carousel-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  {% if block.settings.heading != blank %}
+    <h2 class="ai-media-carousel__heading-{{ ai_gen_id }}">{{ block.settings.heading | escape | replace: '.', '<span style="color: #D65E93;">.</span>' }}</h2>
+  {% endif %}
+  <div class="ai-media-carousel__viewport-{{ ai_gen_id }}">
+    <div class="ai-media-carousel__track-{{ ai_gen_id }}">
+      {% for i in (1..6) %}
+        {% liquid
+          assign image_key = 'slide_' | append: i | append: '_image'
+          assign video_key = 'slide_' | append: i | append: '_video'
+          assign slide_image = block.settings[image_key]
+          assign slide_video = block.settings[video_key]
+        %}
+        <div class="ai-media-carousel__slide-{{ ai_gen_id }}">
+          {% if slide_video != blank %}
+{{ slide_video | video_tag: image_size: '1200x', controls: true, autoplay: false, loop: false, muted: false, playsinline: true }}          {% elsif slide_image != blank %}
+            <img src="{{ slide_image | image_url: width: 1200 }}" alt="{{ slide_image.alt | escape }}" loading="lazy" width="{{ slide_image.width }}" height="{{ slide_image.height }}">
+          {% else %}
+            <div class="ai-media-carousel__placeholder-{{ ai_gen_id }}">{{ 'image' | placeholder_svg_tag }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="ai-media-carousel__controls-{{ ai_gen_id }}">
+    <button class="ai-media-carousel__button-{{ ai_gen_id }}" type="button" data-direction="previous" aria-label="Previous slide">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18 9 12l6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="ai-media-carousel__button-{{ ai_gen_id }}" type="button" data-direction="next" aria-label="Next slide">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</ai-media-carousel-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    const elementName = 'ai-media-carousel-{{ ai_gen_id }}';
+    if (customElements.get(elementName)) return;
+
+    class AiMediaCarousel extends HTMLElement {
+      connectedCallback() {
+        this.viewport = this.querySelector('.ai-media-carousel__viewport-{{ ai_gen_id }}');
+        this.track = this.querySelector('.ai-media-carousel__track-{{ ai_gen_id }}');
+        this.slides = Array.from(this.querySelectorAll('.ai-media-carousel__slide-{{ ai_gen_id }}'));
+        this.index = 0;
+        this.querySelectorAll('[data-direction]').forEach((button) => {
+          button.addEventListener('click', () => this.move(button.dataset.direction === 'next' ? 1 : -1));
+        });
+        this.onResize = () => this.render();
+        window.addEventListener('resize', this.onResize);
+        this.startX = 0;
+        this.viewport.addEventListener('touchstart', (event) => { this.startX = event.changedTouches[0].clientX; }, { passive: true });
+        this.viewport.addEventListener('touchend', (event) => {
+          const delta = event.changedTouches[0].clientX - this.startX;
+          if (Math.abs(delta) > 40) this.move(delta < 0 ? 1 : -1);
+        }, { passive: true });
+        this.render();
+      }
+
+      move(direction) {
+        const visible = window.matchMedia('(max-width: 749px)').matches ? 1 : 3;
+        const maxIndex = this.slides.length - visible;
+        this.index += direction;
+        if (this.index > maxIndex) this.index = 0;
+        if (this.index < 0) this.index = maxIndex;
+        this.render();
+      }
+
+      render() {
+        const slide = this.slides[0];
+        if (!slide) return;
+        const gap = parseFloat(getComputedStyle(this.track).gap) || 0;
+        const distance = slide.getBoundingClientRect().width + gap;
+        const visible = window.matchMedia('(max-width: 749px)').matches ? 1 : 3;
+        this.index = Math.min(this.index, this.slides.length - visible);
+        this.track.style.transform = `translateX(-${this.index * distance}px)`;
+      }
+
+      disconnectedCallback() {
+        window.removeEventListener('resize', this.onResize);
+      }
+    }
+
+    customElements.define(elementName, AiMediaCarousel);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Image video carousel",
+  "settings": [
+    { "type": "range", "id": "desktop_width_percent", "label": "Desktop width", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 100 },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Our gallery" },
+    { "type": "range", "id": "heading_size", "label": "Heading size", "min": 16, "max": 56, "step": 2, "unit": "px", "default": 30 },
+    { "type": "color", "id": "heading_color", "label": "Heading color", "default": "#1C1C1C" },
+    { "type": "range", "id": "desktop_height", "label": "Desktop media height", "min": 250, "max": 650, "step": 10, "unit": "px", "default": 450 },
+    { "type": "range", "id": "mobile_height", "label": "Mobile media height", "min": 200, "max": 600, "step": 10, "unit": "px", "default": 360 },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#FCF9F6" },
+    { "type": "header", "content": "Slide 1" },
+    { "type": "image_picker", "id": "slide_1_image", "label": "Image" },
+    { "type": "video", "id": "slide_1_video", "label": "Shopify-hosted video" },
+    { "type": "header", "content": "Slide 2" },
+    { "type": "image_picker", "id": "slide_2_image", "label": "Image" },
+    { "type": "video", "id": "slide_2_video", "label": "Shopify-hosted video" },
+    { "type": "header", "content": "Slide 3" },
+    { "type": "image_picker", "id": "slide_3_image", "label": "Image" },
+    { "type": "video", "id": "slide_3_video", "label": "Shopify-hosted video" },
+    { "type": "header", "content": "Slide 4" },
+    { "type": "image_picker", "id": "slide_4_image", "label": "Image" },
+    { "type": "video", "id": "slide_4_video", "label": "Shopify-hosted video" },
+    { "type": "header", "content": "Slide 5" },
+    { "type": "image_picker", "id": "slide_5_image", "label": "Image" },
+    { "type": "video", "id": "slide_5_video", "label": "Shopify-hosted video" },
+    { "type": "header", "content": "Slide 6" },
+    { "type": "image_picker", "id": "slide_6_image", "label": "Image" },
+    { "type": "video", "id": "slide_6_video", "label": "Shopify-hosted video" }
+  ],
+  "presets": [{ "name": "Image video carousel" }],
+  "tag": null,
+  "class": "image-video-carousel-block"
+}
+{% endschema %}

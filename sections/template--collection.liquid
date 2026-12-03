@@ -1,0 +1,229 @@
+{{ 'template-collection.min.css' | asset_url | stylesheet_tag: preload: true }}
+
+{%-liquid 
+  assign filtering_enabled = false
+  if section.settings.enable_filtering or section.settings.enable_sorting
+    if collection.all_products_count > 1
+      assign filtering_enabled = true
+    endif
+  endif 
+
+  assign header_enabled = false
+  if section.settings.enable_collection_description and collection.description != blank
+    assign show_description = true
+  endif
+  if section.settings.enable_collection_title or show_description
+    assign header_enabled = true
+  endif
+-%}
+
+<section class="shopify-section wrapper-spacing--v--template wrapper-spacing--h">
+  
+  {% if section.settings.enable_sub_collection == true  and collection.metafields.custom.sub_collections != blank%}
+    {% render 'main-collection-sub-collection' with classes, classes: "width--content sub-collection large--hide", blocks: section.blocks, collection: collection %}    
+  {% endif %}
+
+  <div class="width--content collection_grid{% if filtering_enabled or header_enabled %} filtering_enabled--{{ section.settings.desktop_position }}{% endif %}">
+
+    {% unless filtering_enabled == false and header_enabled == false %}
+      {% render 'main-collection-filtering-sorting' with collection, collection: collection, classes: "grid-area--filtering", desktop_position: section.settings.desktop_position, enable_collection_title: section.settings.enable_collection_title, enable_collection_description: section.settings.enable_collection_description, enable_filtering: section.settings.enable_filtering, enable_sorting: section.settings.enable_sorting %}
+       
+    {% endunless %}
+
+    {% render 'main-collection-grid' with classes, classes: "grid-area--collection", blocks: section.blocks, desktop_products_per_row: section.settings.desktop-products-per-row, mobile_products_per_row: section.settings.mobile-products-per-row, products_per_page: section.settings.products-per-page, pagination_options: section.settings.pagination_options, enable_list_view: section.settings.enable_list_view %}
+
+  </div>
+</section>
+<script>
+ 
+$(function () {
+  $('.filter-desktop .facets__summary').addClass('active');
+  $('.filter-desktop .facets__display').show(); // make sure all are open
+
+  $(document).on('click', '.filter-desktop .facets__summary', function (e) {
+    e.preventDefault();
+
+    let $summary = $(this);
+    let $display = $summary.next('.facets__display');
+
+    $summary.toggleClass('active');
+    $display.stop(true, true).slideToggle();
+  });
+
+  $(document).on('click','.mobile-facets__open', function(){    
+      setTimeout(() => { 
+        $('.facets__form').find('.facets__form-inner.mobile details').first().prop('open', true);
+        {% comment %} $('.facets__form').find('.facets__form-inner.mobile details').each(function() {
+            $(this).attr('open', 'true');
+        });  {% endcomment %}
+      }, 300);
+  })
+});
+
+
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.template--collection.name",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:all.Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sub_collection",
+      "default": false,
+      "label": "Show Sub Collection"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_list_view",
+      "default": false,
+      "label": "Mobile cards List View"
+    },
+    {
+      "type": "range",
+      "id": "products-per-page",
+      "min": 3,
+      "max": 20,
+      "step": 1,
+      "label": "t:all.Rows_per_load_desktop",
+      "default": 7
+    },
+    {
+      "type": "range",
+      "id": "desktop-products-per-row",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "label": "t:all.Products_per_row_on_desktop",
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "mobile-products-per-row",
+      "label": "t:all.Products_per_row_on_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:all.1"
+        },
+        {
+          "value": "2",
+          "label": "t:all.2"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "pagination_options",
+      "label": "t:sections.template--collection.settings.pagination_options.label",
+      "options": [
+        {
+          "value": "pagination_default",
+          "label": "t:sections.template--collection.settings.pagination_options.options.pagination_default"
+        },
+        {
+          "value": "pagination_infinite_scrolling",
+          "label": "t:sections.template--collection.settings.pagination_options.options.pagination_infinite_scrolling"
+        },
+        {
+          "value": "pagination_load_more",
+          "label": "t:sections.template--collection.settings.pagination_options.options.pagination_load_more"
+        }
+      ],
+      "default": "pagination_default"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.template--collection.settings.header-5.content"
+    },
+    {
+      "type": "select",
+      "id": "desktop_position",
+      "options": [
+        {
+          "value": "topbar",
+          "label": "t:all.Top_bar"
+        },
+        {
+          "value": "sidebar",
+          "label": "t:all.Sidebar"
+        }
+      ],
+      "default": "topbar",
+      "label": "t:all.Desktop_position"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "default": true,
+      "label": "t:all.Enable_sorting"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "default": true,
+      "label": "t:all.Enable_filtering",
+      "info": "t:all.Customize_filters_admin_menus"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_collection_title",
+      "default": true,
+      "label": "t:sections.template--collection.settings.enable_collection_title.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_collection_description",
+      "default": true,
+      "label": "t:sections.template--collection.settings.enable_collection_description.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_swatch_filter_labels",
+      "default": true,
+      "label": "t:sections.template--collection.settings.show_swatch_filter_labels.label"
+    }
+  ]
+}
+{% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'main-collection-sub-collection' with \n      classes: \"width--content
+    sub-collection large--hide\",\n      blocks: section.blocks,\n      collection:
+    collection\n    %}"
+  to: '{% render ''main-collection-sub-collection'' with classes, classes: "width--content
+    sub-collection large--hide", blocks: section.blocks, collection: collection %}'
+  position: 780..940
+- from: "{% render 'main-collection-filtering-sorting' with \n        collection:
+    collection, \n        classes: \"grid-area--filtering\",\n        desktop_position:
+    section.settings.desktop_position,\n        enable_collection_title: section.settings.enable_collection_title,\n
+    \       enable_collection_description: section.settings.enable_collection_description,\n
+    \       enable_filtering: section.settings.enable_filtering,\n        enable_sorting:
+    section.settings.enable_sorting\n      %}"
+  to: '{% render ''main-collection-filtering-sorting'' with collection, collection:
+    collection, classes: "grid-area--filtering", desktop_position: section.settings.desktop_position,
+    enable_collection_title: section.settings.enable_collection_title, enable_collection_description:
+    section.settings.enable_collection_description, enable_filtering: section.settings.enable_filtering,
+    enable_sorting: section.settings.enable_sorting %}'
+  position: 1200..1622
+- from: "{% render 'main-collection-grid' with \n      classes: \"grid-area--collection\",\n
+    \     blocks: section.blocks,\n      desktop_products_per_row: section.settings.desktop-products-per-row,\n
+    \     mobile_products_per_row: section.settings.mobile-products-per-row,\n      products_per_page:
+    section.settings.products-per-page,\n      pagination_options: section.settings.pagination_options,\n
+    \     enable_list_view: section.settings.enable_list_view\n    %}"
+  to: '{% render ''main-collection-grid'' with classes, classes: "grid-area--collection",
+    blocks: section.blocks, desktop_products_per_row: section.settings.desktop-products-per-row,
+    mobile_products_per_row: section.settings.mobile-products-per-row, products_per_page:
+    section.settings.products-per-page, pagination_options: section.settings.pagination_options,
+    enable_list_view: section.settings.enable_list_view %}'
+  position: 1656..2063
+{% endcomment %}

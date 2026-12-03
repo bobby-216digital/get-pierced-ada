@@ -1,0 +1,560 @@
+{{ 'section-contact-form.min.css' | asset_url | stylesheet_tag }}
+
+<section class="{% if section.settings.show_heading_desc_left %}left-side-contact-content {% endif %}section-contact-form wrapper-spacing--v wrapper-spacing--h color-scheme--{{ section.settings.section_color_scheme }}{% if request.visual_preview_mode %} section-preview{% else %} show-on-scroll{% endif %}" 
+  data-wetheme-section-type="section--contact-form" 
+  data-wetheme-section-id="{{ section.id }}"
+  style="--padding-section-top: {{ section.settings.section_padding_top }}px; --padding-section-bottom: {{ section.settings.section_padding_bottom }}px;"
+  >
+
+  {% comment %} Section title and description {% endcomment %}
+  {% render 'dynamic-section-header' with section_title, section_title: section.settings.title, section_description: section.settings.description %}
+
+    <div
+      data-animate
+      data-animate-order="{% render 'block-animation-offset', 
+        title: section.settings.title, 
+        description: section.settings.description, 
+        base: 1
+      %}"
+    >
+
+      <div{% if section.settings.form_width == 'narrow' %} class="width--narrow"{% endif %}>
+
+      {% unless section.blocks.size == 0 %}
+        <div>
+          {% form 'contact', id: 'ContactForm', class: 'section-contact-form--form' %}
+
+            {% if form.errors %}
+              <div class="w-full">
+                {{ form.errors | default_errors }}
+              </div>
+            {% endif %}
+            {% if form.posted_successfully? %}
+              <div class="w-full">
+                <p class="note form-success">
+                  {{ 'contact.form.post_success' | t }}
+                </p>
+              </div>
+            {% endif %}
+
+            {% for block in section.blocks %}
+              {% liquid
+                assign input_wrapper = 'input-wrapper '
+                case block.settings.input_width
+                  when 'partial'
+                    assign input_width = 'w-partial' | prepend: input_wrapper
+                  when 'full'
+                    assign input_width = 'w-full' | prepend: input_wrapper
+                endcase
+
+                assign nameInputString = 'contact.form.name' | t
+                assign formName = 'contact[' | append: nameInputString | append: ']'
+                assign emailInputString = 'contact.form.email' | t
+                assign emailInputName = 'email'
+                assign formEmailName = 'contact[' | append: emailInputName | downcase | append: ']'
+                assign telInputString = 'contact.form.phone' | t
+                assign formTelName = 'contact[' | append: telInputString | append: ']'
+                assign msgInputString = 'contact.form.message' | t
+                assign formMsgName = 'contact[' | append: msgInputString | append: ']'
+
+                if block.type == 'custom_input'
+                  assign formId = 'form_' | append: block.settings.placeholder | downcase | handleize
+                  assign inputName = 'contact[' | append: block.settings.placeholder | append: ']'
+                  assign input_attr = 'aria-labelledby="' | append: formId | append: '" data-aid="' | append: formId | append: '"'
+                endif
+
+                case block.type
+                  when 'name_input'
+                    assign placeholder = nameInputString
+                  when 'email_input'
+                    assign placeholder = emailInputString
+                  when 'tel_input'
+                    assign placeholder = telInputString
+                  when 'message_input'
+                    assign placeholder = msgInputString
+                  when 'custom_input'
+                    assign placeholder = block.settings.placeholder
+                endcase
+
+                assign labelPlaceholder = placeholder
+                if block.settings.required
+                  assign labelPlaceholder = placeholder | append: ' *'
+                endif
+
+                if form.name
+                  assign nameInputVal = form.name
+                elsif customer
+                  assign nameInputVal = customer.name
+                endif
+
+                if form.email
+                  assign emailInputVal = form.email
+                elsif customer
+                  assign emailInputVal = customer.email
+                endif
+
+                if form.phone
+                  assign phoneInputVal = form.phone
+                elsif customer
+                  assign phoneInputVal = customer.phone
+                endif
+              %}
+              
+              {% case block.type %}
+
+                {% when 'name_input' %}
+                  <div class="{{ input_width }}">
+                    {% liquid
+                      assign formId = 'form_' | append: nameInputString | downcase | handleize
+                      assign input_attr = 'aria-labelledby="' | append: formId | append: '" data-aid="name-input"'
+                    %}
+                    {% render 'form-input' with type, type: 'text', has_label: false, animate_label: false, label_text: nameInputString, id: formId, placeholder: labelPlaceholder, value: nameInputVal, name: formName, required: block.settings.required, attributes: input_attr %}
+                  </div>
+
+                {% when 'email_input' %}
+                  <div class="{{ input_width }}">
+                    {% liquid
+                      assign formId = 'form_' | append: emailInputString | downcase | handleize
+                      assign input_attr = 'aria-labelledby="' | append: formId | append: '" data-aid="email-input"'
+                    %}
+                    {% render 'form-input' with type, type: 'email', has_label: false, animate_label: false, label_text: emailInputString, id: formId, placeholder: labelPlaceholder, value: emailInputVal, name: formEmailName, required: block.settings.required, attributes: input_attr %}
+                  </div>
+
+                {% when 'tel_input' %}
+                  <div class="{{ input_width }}">
+                    {% liquid
+                      assign formId = 'form_' | append: telInputString | downcase | handleize
+                      assign input_attr = 'aria-labelledby="' | append: formId | append: '" data-aid="tel-input"'
+                    %}
+                    {% render 'form-input' with type, type: 'tel', has_label: false, animate_label: false, label_text: telInputString, id: formId, placeholder: labelPlaceholder, value: phoneInputVal, name: formTelName, required: block.settings.required, attributes: input_attr %}
+                  </div>
+
+                {% when 'message_input' %}
+                  <div class="{{ input_width }}">
+                    {% liquid
+                      assign formId = 'form_' | append: msgInputString | downcase | handleize
+                      assign input_attr = 'aria-labelledby="' | append: formId | append: '" data-aid="message-input"'
+                    %}
+                    {% render 'form-input--textarea' with id, id: formId, placeholder: labelPlaceholder, name: formMsgName, has_label: false, animate_label: false, label_text: msgInputString, attributes: input_attr, required: block.settings.required, content: form.body, classes: 'block-radius' %}
+                  </div>
+
+                {% when 'custom_input' %}
+                  <div class="{{ input_width }}">
+                    {% render 'form-input' with type, type: 'text', has_label: false, animate_label: false, label_text: inputString, id: formId, placeholder: labelPlaceholder, value: form.body, name: inputName, required: block.settings.required, attributes: input_attr %}
+                  </div>
+
+              {% endcase %}
+
+            {% endfor %}
+            
+            {% if section.blocks.size > 0 %}
+              {% if section.settings.override_button_colors %}
+                {% render 'button-color-overrides' with id, id: section.id, style: 'filled', text_color: section.settings.button_text_color, background_color: section.settings.button_background_color %}
+              {% endif %}
+              <div class="section-contact-form--submit-wrapper w-full text-link-animated">
+                {{ 'shopify.online_store.spam_detection.disclaimer_html' | t }}
+              <button type="submit" class="btn dynamic-section-button--{{ section.id }}">{{ 'contact.form.send' | t }}</button>
+              </div>
+            {% endif %}
+
+          {% endform %}
+        </div>
+      {% else %}
+        <div class="placeholder-noblocks">
+          {{ 'general.onboarding.no_content' | t }}
+        </div>
+      {% endunless %}
+
+      </div>
+
+    </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.section--contact-form.name",
+  "class": "shopify-section contact-form",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.section--contact-form.settings.paragraph-0.content"
+    },
+    {
+      "type": "header",
+      "content": "t:all.section_heading"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heading_desc_left",
+      "label": "Show Heading & Description On left",
+      "default": false
+    },
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "t:all.Heading",
+      "default": "Contact us"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:all.Description",
+      "default": "<p>Have a question, or want a product recommendation? Get in touch.</p>"
+    },
+    {
+      "type": "header",
+      "content": "t:all.Layout"
+    },
+    {
+      "type": "select",
+      "id": "form_width",
+      "label": "t:all.Width_desktop",
+      "options": [
+        {
+          "value": "narrow",
+          "label": "t:all.Narrow"
+        },
+        {
+          "value": "full-width",
+          "label": "t:all.Full_width"
+        }
+      ],
+      "default": "narrow"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "t:all.Spacing_top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "t:all.px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "t:all.Spacing_bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "t:all.px",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "t:all.Color"
+    },
+    {
+      "type": "select",
+      "id": "section_color_scheme",
+      "label": "t:all.Color_scheme",
+      "default": "white",
+      "options": [
+        {
+          "value": "white",
+          "label": "t:all.Default"
+        },
+        {
+          "value": "light",
+          "label": "t:all.First"
+        },
+        {
+          "value": "accent",
+          "label": "t:all.Second"
+        },
+        {
+          "value": "dark",
+          "label": "t:all.Third"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:all.Button_color"
+    },
+    {
+      "type": "checkbox",
+      "id": "override_button_colors",
+      "label": "t:all.Button_color_override",
+      "default": false,
+      "info": "t:all.Button_color_override_info"
+    },
+    {
+      "type": "color",
+      "id": "button_background_color",
+      "label": "t:all.Primary_color",
+      "default": "#E68819"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "t:all.Secondary_color",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "t:sections.section--contact-form.blocks.name_input.name",
+      "type": "name_input",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "t:all.Required",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "input_width",
+          "label": "t:all.Input_width",
+          "options": [
+            {
+              "value": "partial",
+              "label": "t:all.Partial"
+            },
+            {
+              "value": "full",
+              "label": "t:all.Full"
+            }
+          ],
+          "default": "full"
+        }
+      ]
+    },
+    {
+      "name": "t:sections.section--contact-form.blocks.email_input.name",
+      "type": "email_input",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "t:all.Required",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "input_width",
+          "label": "t:all.Input_width",
+          "options": [
+            {
+              "value": "partial",
+              "label": "t:all.Partial"
+            },
+            {
+              "value": "full",
+              "label": "t:all.Full"
+            }
+          ],
+          "default": "full"
+        }
+      ]
+    },
+    {
+      "name": "t:sections.section--contact-form.blocks.tel_input.name",
+      "type": "tel_input",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "t:all.Required",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "input_width",
+          "label": "t:all.Input_width",
+          "options": [
+            {
+              "value": "partial",
+              "label": "t:all.Partial"
+            },
+            {
+              "value": "full",
+              "label": "t:all.Full"
+            }
+          ],
+          "default": "full"
+        }
+      ]
+    },
+    {
+      "name": "t:sections.section--contact-form.blocks.message_input.name",
+      "type": "message_input",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "t:all.Required",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "input_width",
+          "label": "t:all.Input_width",
+          "options": [
+            {
+              "value": "partial",
+              "label": "t:all.Partial"
+            },
+            {
+              "value": "full",
+              "label": "t:all.Full"
+            }
+          ],
+          "default": "full"
+        }
+      ]
+    },
+    {
+      "name": "t:sections.section--contact-form.blocks.custom_input.name",
+      "type": "custom_input",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "t:sections.section--contact-form.blocks.custom_input.settings.placeholder.label",
+          "default": "Order number"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "t:all.Required",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "input_width",
+          "label": "t:all.Input_width",
+          "options": [
+            {
+              "value": "partial",
+              "label": "t:all.Partial"
+            },
+            {
+              "value": "full",
+              "label": "t:all.Full"
+            }
+          ],
+          "default": "full"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.section--contact-form.presets.name",
+      "settings": {
+      },
+      "blocks": [
+        {
+          "type": "name_input",
+          "settings": {
+            "required": true,
+            "input_width": "partial"
+          }
+        },
+        {
+          "type": "email_input",
+          "settings": {
+            "required": true,
+            "input_width": "partial"
+          }
+        },
+        {
+          "type": "tel_input",
+          "settings": {
+            "required": true,
+            "input_width": "full"
+          }
+        },
+        {
+          "type": "message_input",
+          "settings": {
+            "required": true,
+            "input_width": "full"
+          }
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "custom.overlay"
+    ]
+  }
+}
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'dynamic-section-header' with section_title: section.settings.title,
+    section_description: section.settings.description %}"
+  to: "{% render 'dynamic-section-header' with section_title, section_title: section.settings.title,
+    section_description: section.settings.description %}"
+  position: 697..843
+- from: "{% render 'form-input' with type: 'text', has_label: false, animate_label:
+    false, label_text: nameInputString, id: formId, placeholder: labelPlaceholder,
+    value: nameInputVal, name: formName, required: block.settings.required, attributes:
+    input_attr %}"
+  to: "{% render 'form-input' with type, type: 'text', has_label: false, animate_label:
+    false, label_text: nameInputString, id: formId, placeholder: labelPlaceholder,
+    value: nameInputVal, name: formName, required: block.settings.required, attributes:
+    input_attr %}"
+  position: 4946..5203
+- from: "{% render 'form-input' with type: 'email', has_label: false, animate_label:
+    false, label_text: emailInputString, id: formId, placeholder: labelPlaceholder,
+    value: emailInputVal, name: formEmailName, required: block.settings.required,
+    attributes: input_attr %}"
+  to: "{% render 'form-input' with type, type: 'email', has_label: false, animate_label:
+    false, label_text: emailInputString, id: formId, placeholder: labelPlaceholder,
+    value: emailInputVal, name: formEmailName, required: block.settings.required,
+    attributes: input_attr %}"
+  position: 5606..5871
+- from: "{% render 'form-input' with type: 'tel', has_label: false, animate_label:
+    false, label_text: telInputString, id: formId, placeholder: labelPlaceholder,
+    value: phoneInputVal, name: formTelName, required: block.settings.required, attributes:
+    input_attr %}"
+  to: "{% render 'form-input' with type, type: 'tel', has_label: false, animate_label:
+    false, label_text: telInputString, id: formId, placeholder: labelPlaceholder,
+    value: phoneInputVal, name: formTelName, required: block.settings.required, attributes:
+    input_attr %}"
+  position: 6268..6527
+- from: "{% render 'form-input--textarea' with id: formId, placeholder: labelPlaceholder,
+    name: formMsgName, has_label: false, animate_label: false, label_text: msgInputString,
+    attributes: input_attr, required: block.settings.required, content: form.body,
+    classes: 'block-radius' %}"
+  to: "{% render 'form-input--textarea' with id, id: formId, placeholder: labelPlaceholder,
+    name: formMsgName, has_label: false, animate_label: false, label_text: msgInputString,
+    attributes: input_attr, required: block.settings.required, content: form.body,
+    classes: 'block-radius' %}"
+  position: 6932..7209
+- from: "{% render 'form-input' with type: 'text', has_label: false, animate_label:
+    false, label_text: inputString, id: formId, placeholder: labelPlaceholder, value:
+    form.body, name: inputName, required: block.settings.required, attributes: input_attr
+    %}"
+  to: "{% render 'form-input' with type, type: 'text', has_label: false, animate_label:
+    false, label_text: inputString, id: formId, placeholder: labelPlaceholder, value:
+    form.body, name: inputName, required: block.settings.required, attributes: input_attr
+    %}"
+  position: 7348..7599
+- from: |-
+    {% render 'button-color-overrides' with
+                      id: section.id,
+                      style: 'filled',
+                      text_color: section.settings.button_text_color,
+                      background_color: section.settings.button_background_color
+                    %}
+  to: "{% render 'button-color-overrides' with id, id: section.id, style: 'filled',
+    text_color: section.settings.button_text_color, background_color: section.settings.button_background_color
+    %}"
+  position: 7817..8003
+{%- endcomment -%}

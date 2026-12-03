@@ -1,0 +1,860 @@
+{% doc %}
+  @prompt
+    Create a full-width UGC video carousel section for my Shopify homepage.
+    
+    The section should include:
+    
+    A centered headline at the top
+    An optional centered subheading/description underneath
+    A horizontal carousel of vertical 9:16 video cards, similar to Instagram Reels or TikTok
+    Show approximately 6 full video cards on desktop, with part of the next card visible to indicate the carousel continues
+    On mobile, show approximately 1.2–1.5 cards at a time so customers naturally know they can swipe
+    Include left and right carousel navigation arrows on desktop
+    Allow users to swipe horizontally on mobile
+    Each video should have a centered play button
+    Selected video should be able to autoplay muted when appropriate, but clicking should allow the customer to play/pause and hear audio
+    , make videos larger and show less videos on desktop, Carousel behavior
+    
+    The carousel must use all video blocks that have been added in the Shopify theme editor, not a fixed or hard-coded number of videos.
+    
+    Create the carousel as a continuous infinite/circular loop:
+    
+    Automatically loop through every available video added to this section.
+    After the final video, the next navigation action should seamlessly return to the first video.
+    When navigating backward from the first video, it should seamlessly show the final video.
+    Do not stop the carousel at either end.
+    Do not hide or exclude video blocks simply because they are outside the initial visible area.
+    Navigation arrows and swipe gestures should cycle through the complete list of videos.
+    Mobile layout
+    
+    On mobile, use a centered carousel layout rather than aligning the active video against the left edge.
+    
+    The active video should be centered on the screen, with a partial preview of the previous video visible on the LEFT and a partial preview of the next video visible on the RIGHT.
+    
+    For example:
+    
+    [ partial previous video ] [ ACTIVE VIDEO ] [ partial next video ]
+    
+    The adjacent cards should remain visibly cropped on both sides so customers immediately understand that they can swipe in either direction.
+    
+    Important:
+    
+    Do NOT make the first mobile card flush with the left side of the screen.
+    The carousel should initially position itself so there is a video visible to both the left and right of the active video.
+    Because the carousel is infinite, when the first video is active, show the last video partially on its left.
+    When the last video is active, show the first video partially on its right.
+    Allow touch/swipe navigation in both directions.
+    After swiping, snap the selected video into the center.
+    Use CSS scroll snapping or equivalent smooth carousel behavior.
+    Aim for the active mobile video to occupy approximately 75–82% of the viewport width, leaving enough room to reveal the neighboring videos on BOTH sides.
+    Keep approximately 8–12px spacing between video cards.
+    The carousel itself may extend visually to the edges of the mobile viewport while the section heading and text retain normal page padding.
+    
+    The desired mobile appearance is a centered, infinite TikTok/Reels-style carousel with a peek of the previous and next videos at all times, rather than a traditional left-aligned horizontal slider.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-ugc-video-carousel-{{ ai_gen_id }} {
+    display: block;
+    width: 100%;
+    padding: {{ block.settings.section_padding_top }}px 0 {{ block.settings.section_padding_bottom }}px;
+    background-color: {{ block.settings.background_color }};
+  }
+
+  .ai-ugc-video-carousel__container-{{ ai_gen_id }} {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .ai-ugc-video-carousel__header-{{ ai_gen_id }} {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 0 20px;
+  }
+
+  .ai-ugc-video-carousel__heading-{{ ai_gen_id }} {
+    font-size: {{ block.settings.heading_size }}px;
+    color: {{ block.settings.text_color }};
+    margin: 0 0 16px;
+    font-family: var(--font-heading-family);
+    text-transform: {{ block.settings.heading_font_case }};
+  }
+
+  .ai-ugc-video-carousel__subheading-{{ ai_gen_id }} {
+    font-size: {{ block.settings.subheading_size }}px;
+    color: {{ block.settings.text_color }};
+    margin: 0;
+    opacity: 0.8;
+  }
+
+  .ai-ugc-video-carousel__wrapper-{{ ai_gen_id }} {
+    position: relative;
+    padding: 0 60px;
+  }
+
+  .ai-ugc-video-carousel__track-container-{{ ai_gen_id }} {
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .ai-ugc-video-carousel__track-{{ ai_gen_id }} {
+    display: flex;
+    gap: {{ block.settings.card_gap }}px;
+    transition: transform 0.4s ease;
+    touch-action: pan-y;
+  }
+
+  .ai-ugc-video-carousel__card-{{ ai_gen_id }} {
+    flex: 0 0 calc((100% - (3 * {{ block.settings.card_gap }}px)) / 4);
+    aspect-ratio: 9 / 16;
+    position: relative;
+    border-radius: {{ block.settings.card_border_radius }}px;
+    overflow: hidden;
+    background-color: #f0f0f0;
+    cursor: pointer;
+  }
+
+  .ai-ugc-video-carousel__video-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .ai-ugc-video-carousel__play-button-{{ ai_gen_id }} {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: {{ block.settings.play_button_size }}px;
+    height: {{ block.settings.play_button_size }}px;
+    background-color: {{ block.settings.play_button_bg }};
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    opacity: 0.9;
+    z-index: 2;
+  }
+
+  .ai-ugc-video-carousel__play-button-{{ ai_gen_id }}:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 1;
+  }
+
+  .ai-ugc-video-carousel__play-button-{{ ai_gen_id }}.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .ai-ugc-video-carousel__play-icon-{{ ai_gen_id }} {
+    width: calc({{ block.settings.play_button_size }}px * 0.4);
+    height: calc({{ block.settings.play_button_size }}px * 0.4);
+    margin-left: 4px;
+  }
+
+  .ai-ugc-video-carousel__nav-button-{{ ai_gen_id }} {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    background-color: {{ block.settings.nav_button_bg }};
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 3;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .ai-ugc-video-carousel__nav-button-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.nav_button_hover_bg }};
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  .ai-ugc-video-carousel__nav-button--prev-{{ ai_gen_id }} {
+    left: 0;
+  }
+
+  .ai-ugc-video-carousel__nav-button--next-{{ ai_gen_id }} {
+    right: 0;
+  }
+
+  .ai-ugc-video-carousel__nav-icon-{{ ai_gen_id }} {
+    width: 24px;
+    height: 24px;
+  }
+
+  .ai-ugc-video-carousel__placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f4f4f4;
+  }
+
+  .ai-ugc-video-carousel__placeholder-{{ ai_gen_id }} svg {
+    width: 60%;
+    height: 60%;
+    opacity: 0.3;
+  }
+
+  @media screen and (max-width: 989px) {
+    .ai-ugc-video-carousel__card-{{ ai_gen_id }} {
+      flex: 0 0 calc((100% - (2 * {{ block.settings.card_gap }}px)) / 3);
+    }
+
+    .ai-ugc-video-carousel__wrapper-{{ ai_gen_id }} {
+      padding: 0 40px;
+    }
+
+    .ai-ugc-video-carousel__nav-button-{{ ai_gen_id }} {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-ugc-video-carousel__card-{{ ai_gen_id }} {
+      flex: 0 0 78%;
+    }
+
+    .ai-ugc-video-carousel__wrapper-{{ ai_gen_id }} {
+      padding: 0;
+    }
+
+    .ai-ugc-video-carousel__track-container-{{ ai_gen_id }} {
+      overflow: visible;
+    }
+
+    .ai-ugc-video-carousel__track-{{ ai_gen_id }} {
+      gap: 10px;
+      padding: 0 11%;
+    }
+
+    .ai-ugc-video-carousel__nav-button-{{ ai_gen_id }} {
+      display: none;
+    }
+
+    .ai-ugc-video-carousel__heading-{{ ai_gen_id }} {
+      font-size: calc({{ block.settings.heading_size }}px * 0.7);
+    }
+
+    .ai-ugc-video-carousel__subheading-{{ ai_gen_id }} {
+      font-size: calc({{ block.settings.subheading_size }}px * 0.85);
+    }
+  }
+{% endstyle %}
+
+<ugc-video-carousel-{{ ai_gen_id }} class="ai-ugc-video-carousel-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-ugc-video-carousel__container-{{ ai_gen_id }}">
+    {% if block.settings.heading != blank or block.settings.subheading != blank %}
+      <div class="ai-ugc-video-carousel__header-{{ ai_gen_id }}">
+        {% if block.settings.heading != blank %}
+          <h2 class="ai-ugc-video-carousel__heading-{{ ai_gen_id }}">{{ block.settings.heading }}</h2>
+        {% endif %}
+        {% if block.settings.subheading != blank %}
+          <p class="ai-ugc-video-carousel__subheading-{{ ai_gen_id }}">{{ block.settings.subheading }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="ai-ugc-video-carousel__wrapper-{{ ai_gen_id }}">
+      <button
+        class="ai-ugc-video-carousel__nav-button-{{ ai_gen_id }} ai-ugc-video-carousel__nav-button--prev-{{ ai_gen_id }}"
+        aria-label="Previous videos"
+        data-nav="prev"
+      >
+        <svg class="ai-ugc-video-carousel__nav-icon-{{ ai_gen_id }}" fill="none" stroke="{{ block.settings.nav_button_icon_color }}" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+      </button>
+
+      <div class="ai-ugc-video-carousel__track-container-{{ ai_gen_id }}">
+        <div class="ai-ugc-video-carousel__track-{{ ai_gen_id }}">
+          {% for i in (1..12) %}
+            {% liquid
+              assign video_key = 'video_' | append: i
+              assign video = block.settings[video_key]
+            %}
+            {% if video %}
+              <div class="ai-ugc-video-carousel__card-{{ ai_gen_id }}" data-card-index="{{ forloop.index0 }}" data-has-video="true">
+                <video
+                  class="ai-ugc-video-carousel__video-{{ ai_gen_id }}"
+                  src="{{ video.sources[1].url }}"
+                  playsinline
+                  loop
+                  {% if block.settings.autoplay_on_hover %}
+                    muted
+                  {% endif %}
+                  preload="metadata"
+                  data-video-index="{{ forloop.index0 }}"
+                ></video>
+                <button
+                  class="ai-ugc-video-carousel__play-button-{{ ai_gen_id }}"
+                  aria-label="Play video"
+                  data-play-button="{{ forloop.index0 }}"
+                >
+                  <svg class="ai-ugc-video-carousel__play-icon-{{ ai_gen_id }}" fill="{{ block.settings.play_button_icon_color }}" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 5v14l11-7z"></path>
+                  </svg>
+                </button>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <button
+        class="ai-ugc-video-carousel__nav-button-{{ ai_gen_id }} ai-ugc-video-carousel__nav-button--next-{{ ai_gen_id }}"
+        aria-label="Next videos"
+        data-nav="next"
+      >
+        <svg class="ai-ugc-video-carousel__nav-icon-{{ ai_gen_id }}" fill="none" stroke="{{ block.settings.nav_button_icon_color }}" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</ugc-video-carousel-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class UgcVideoCarousel{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.currentIndex = 0;
+        this.isDragging = false;
+        this.startX = 0;
+        this.currentTranslate = 0;
+        this.prevTranslate = 0;
+        this.animationID = 0;
+        this.currentlyPlayingVideo = null;
+        this.cloneCount = 0;
+      }
+
+      connectedCallback() {
+        this.track = this.querySelector('.ai-ugc-video-carousel__track-{{ ai_gen_id }}');
+        this.cards = Array.from(this.querySelectorAll('.ai-ugc-video-carousel__card-{{ ai_gen_id }}[data-has-video="true"]'));
+        this.prevButton = this.querySelector('[data-nav="prev"]');
+        this.nextButton = this.querySelector('[data-nav="next"]');
+        
+        if (this.cards.length === 0) return;
+
+        this.setupInfiniteLoop();
+        this.videos = this.querySelectorAll('.ai-ugc-video-carousel__video-{{ ai_gen_id }}');
+        this.playButtons = this.querySelectorAll('.ai-ugc-video-carousel__play-button-{{ ai_gen_id }}');
+
+        this.setupNavigation();
+        this.setupTouch();
+        this.setupVideoControls();
+        this.setInitialPosition();
+
+        {% if block.settings.autoplay_on_hover %}
+          this.setupAutoplayOnHover();
+        {% endif %}
+
+        window.addEventListener('resize', this.handleResize.bind(this));
+      }
+
+      setupInfiniteLoop() {
+        const isMobile = window.innerWidth <= 749;
+        this.cloneCount = isMobile ? 2 : Math.ceil(this.getVisibleCards());
+
+        for (let i = 0; i < this.cloneCount; i++) {
+          const cloneBefore = this.cards[this.cards.length - 1 - i].cloneNode(true);
+          const cloneAfter = this.cards[i].cloneNode(true);
+          
+          cloneBefore.setAttribute('data-clone', 'before');
+          cloneAfter.setAttribute('data-clone', 'after');
+          
+          this.track.insertBefore(cloneBefore, this.track.firstChild);
+          this.track.appendChild(cloneAfter);
+        }
+
+        this.allCards = Array.from(this.track.querySelectorAll('.ai-ugc-video-carousel__card-{{ ai_gen_id }}'));
+        this.currentIndex = this.cloneCount;
+      }
+
+      setInitialPosition() {
+        const cardWidth = this.cards[0].offsetWidth;
+        const gap = this.getGap();
+        const slideWidth = cardWidth + gap;
+        
+        this.currentTranslate = -this.currentIndex * slideWidth;
+        this.prevTranslate = this.currentTranslate;
+        this.track.style.transition = 'none';
+        this.setSliderPosition();
+        
+        setTimeout(() => {
+          this.track.style.transition = 'transform 0.4s ease';
+        }, 50);
+      }
+
+      getGap() {
+        const isMobile = window.innerWidth <= 749;
+        return isMobile ? 10 : {{ block.settings.card_gap }};
+      }
+
+      setupNavigation() {
+        if (this.prevButton) {
+          this.prevButton.addEventListener('click', () => this.navigate('prev'));
+        }
+        if (this.nextButton) {
+          this.nextButton.addEventListener('click', () => this.navigate('next'));
+        }
+      }
+
+      navigate(direction) {
+        const cardWidth = this.cards[0].offsetWidth;
+        const gap = this.getGap();
+        const slideWidth = cardWidth + gap;
+
+        if (direction === 'next') {
+          this.currentIndex++;
+        } else {
+          this.currentIndex--;
+        }
+
+        this.currentTranslate = -this.currentIndex * slideWidth;
+        this.prevTranslate = this.currentTranslate;
+        this.track.style.transition = 'transform 0.4s ease';
+        this.setSliderPosition();
+
+        setTimeout(() => {
+          this.checkInfiniteLoop();
+        }, 400);
+      }
+
+      checkInfiniteLoop() {
+        const cardWidth = this.cards[0].offsetWidth;
+        const gap = this.getGap();
+        const slideWidth = cardWidth + gap;
+
+        if (this.currentIndex <= 0) {
+          this.track.style.transition = 'none';
+          this.currentIndex = this.cards.length;
+          this.currentTranslate = -this.currentIndex * slideWidth;
+          this.prevTranslate = this.currentTranslate;
+          this.setSliderPosition();
+        } else if (this.currentIndex >= this.cards.length + this.cloneCount) {
+          this.track.style.transition = 'none';
+          this.currentIndex = this.cloneCount;
+          this.currentTranslate = -this.currentIndex * slideWidth;
+          this.prevTranslate = this.currentTranslate;
+          this.setSliderPosition();
+        }
+
+        setTimeout(() => {
+          this.track.style.transition = 'transform 0.4s ease';
+        }, 50);
+      }
+
+      getVisibleCards() {
+        const width = window.innerWidth;
+        if (width <= 749) return 1;
+        if (width <= 989) return 3;
+        return 4;
+      }
+
+      setupTouch() {
+        this.track.addEventListener('touchstart', this.touchStart.bind(this), { passive: true });
+        this.track.addEventListener('touchmove', this.touchMove.bind(this), { passive: false });
+        this.track.addEventListener('touchend', this.touchEnd.bind(this));
+        this.track.addEventListener('mousedown', this.touchStart.bind(this));
+        this.track.addEventListener('mousemove', this.touchMove.bind(this));
+        this.track.addEventListener('mouseup', this.touchEnd.bind(this));
+        this.track.addEventListener('mouseleave', this.touchEnd.bind(this));
+      }
+
+      touchStart(event) {
+        this.isDragging = true;
+        this.startX = this.getPositionX(event);
+        this.track.style.cursor = 'grabbing';
+        this.track.style.transition = 'none';
+      }
+
+      touchMove(event) {
+        if (this.isDragging) {
+          const currentPosition = this.getPositionX(event);
+          const diff = currentPosition - this.startX;
+          this.currentTranslate = this.prevTranslate + diff;
+          this.setSliderPosition();
+          
+          if (Math.abs(diff) > 10) {
+            event.preventDefault();
+          }
+        }
+      }
+
+      touchEnd() {
+        if (!this.isDragging) return;
+        
+        this.isDragging = false;
+        const movedBy = this.currentTranslate - this.prevTranslate;
+        const cardWidth = this.cards[0].offsetWidth;
+        const gap = this.getGap();
+        const slideWidth = cardWidth + gap;
+
+        if (movedBy < -50) {
+          this.currentIndex++;
+        } else if (movedBy > 50) {
+          this.currentIndex--;
+        }
+
+        this.currentTranslate = -this.currentIndex * slideWidth;
+        this.prevTranslate = this.currentTranslate;
+        this.track.style.transition = 'transform 0.4s ease';
+        this.setSliderPosition();
+        this.track.style.cursor = 'grab';
+
+        setTimeout(() => {
+          this.checkInfiniteLoop();
+        }, 400);
+      }
+
+      getPositionX(event) {
+        return event.type.includes('mouse') ? event.pageX : event.touches[0].clientX;
+      }
+
+      setSliderPosition() {
+        this.track.style.transform = `translateX(${this.currentTranslate}px)`;
+      }
+
+      setupVideoControls() {
+        this.playButtons.forEach((button, index) => {
+          button.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const video = this.videos[index];
+            if (video) {
+              this.toggleVideo(video, button);
+            }
+          });
+        });
+      }
+
+      toggleVideo(video, button) {
+        if (this.currentlyPlayingVideo && this.currentlyPlayingVideo !== video) {
+          this.currentlyPlayingVideo.pause();
+          this.currentlyPlayingVideo.currentTime = 0;
+          this.currentlyPlayingVideo.muted = {{ block.settings.autoplay_on_hover }};
+          const otherButton = this.querySelector(`[data-play-button="${Array.from(this.videos).indexOf(this.currentlyPlayingVideo)}"]`);
+          if (otherButton) {
+            otherButton.classList.remove('hidden');
+          }
+        }
+
+        if (video.paused) {
+          video.muted = false;
+          video.play();
+          button.classList.add('hidden');
+          this.currentlyPlayingVideo = video;
+        } else {
+          video.pause();
+          video.currentTime = 0;
+          video.muted = {{ block.settings.autoplay_on_hover }};
+          button.classList.remove('hidden');
+          this.currentlyPlayingVideo = null;
+        }
+      }
+
+      {% if block.settings.autoplay_on_hover %}
+      setupAutoplayOnHover() {
+        this.allCards.forEach((card) => {
+          const video = card.querySelector('.ai-ugc-video-carousel__video-{{ ai_gen_id }}');
+          
+          if (video) {
+            card.addEventListener('mouseenter', () => {
+              if (this.currentlyPlayingVideo !== video) {
+                video.muted = true;
+                video.play();
+              }
+            });
+
+            card.addEventListener('mouseleave', () => {
+              if (this.currentlyPlayingVideo !== video) {
+                video.pause();
+                video.currentTime = 0;
+              }
+            });
+          }
+        });
+      }
+      {% endif %}
+
+      handleResize() {
+        this.setInitialPosition();
+      }
+
+      disconnectedCallback() {
+        window.removeEventListener('resize', this.handleResize.bind(this));
+      }
+    }
+
+    customElements.define('ugc-video-carousel-{{ ai_gen_id }}', UgcVideoCarousel{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "UGC video carousel",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "See What Our Customers Are Saying"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Real reviews from real customers"
+    },
+    {
+      "type": "header",
+      "content": "Videos"
+    },
+    {
+      "type": "video",
+      "id": "video_1",
+      "label": "Video 1"
+    },
+    {
+      "type": "video",
+      "id": "video_2",
+      "label": "Video 2"
+    },
+    {
+      "type": "video",
+      "id": "video_3",
+      "label": "Video 3"
+    },
+    {
+      "type": "video",
+      "id": "video_4",
+      "label": "Video 4"
+    },
+    {
+      "type": "video",
+      "id": "video_5",
+      "label": "Video 5"
+    },
+    {
+      "type": "video",
+      "id": "video_6",
+      "label": "Video 6"
+    },
+    {
+      "type": "video",
+      "id": "video_7",
+      "label": "Video 7"
+    },
+    {
+      "type": "video",
+      "id": "video_8",
+      "label": "Video 8"
+    },
+    {
+      "type": "video",
+      "id": "video_9",
+      "label": "Video 9"
+    },
+    {
+      "type": "video",
+      "id": "video_10",
+      "label": "Video 10"
+    },
+    {
+      "type": "video",
+      "id": "video_11",
+      "label": "Video 11"
+    },
+    {
+      "type": "video",
+      "id": "video_12",
+      "label": "Video 12"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "Gap between cards",
+      "min": 5,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "label": "Card border radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "select",
+      "id": "heading_font_case",
+      "label": "Heading case",
+      "options": [
+        {
+          "value": "none",
+          "label": "Normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "range",
+      "id": "subheading_size",
+      "label": "Subheading size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "header",
+      "content": "Play button"
+    },
+    {
+      "type": "range",
+      "id": "play_button_size",
+      "label": "Size",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "color",
+      "id": "play_button_bg",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "play_button_icon_color",
+      "label": "Icon color",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "header",
+      "content": "Navigation buttons"
+    },
+    {
+      "type": "color",
+      "id": "nav_button_bg",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "nav_button_hover_bg",
+      "label": "Hover background",
+      "default": "#f0f0f0"
+    },
+    {
+      "type": "color",
+      "id": "nav_button_icon_color",
+      "label": "Icon color",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "header",
+      "content": "Video behavior"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay_on_hover",
+      "label": "Autoplay muted on hover",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "UGC video carousel"
+    }
+  ]
+}
+{% endschema %}

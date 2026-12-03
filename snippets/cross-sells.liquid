@@ -1,0 +1,73 @@
+{% comment %}
+  Renders a "cross-sells" component that displays a list of products
+
+  Accepts:
+  - title: {String} heading of the block eg. block.settings.title
+  - cross_sells_products: {Array} an array of product handles to display
+
+  Usage:
+    {% render 'cross-sells' with title: block.settings.title, cross_sells_products: cross_sells_products %}
+{% endcomment %}
+
+{%- unless cross_sells_products == blank -%}
+  <div class="cross-sells-wrapper" id="cross-sells-{{ id }}">
+    {% if title != blank %}
+      <div class="header label-font">{{ title }}</div>
+    {% endif %}
+
+    {%- if cross_sells_products != blank -%}
+      <div class="cross-sells-products{% if cross_sells_products.size > 3 %} scrollable{% endif %}">
+        {% if cross_sells_products.size > 3 %}<scrollable-container class="top">{% endif %}
+          {%- comment %}<locksmith:ebe7>{% endcomment -%}
+            {%- assign locksmith_2ec6_forloop__size = 0 %}{%- for cross_sells_product in cross_sells_products -%}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: cross_sells_product, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_2ec6_forloop__size = locksmith_2ec6_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_2ec6_forloop__index = nil -%}
+          {%- comment %}</locksmith:ebe7>{% endcomment -%}
+          {%- for cross_sells_product in cross_sells_products -%}
+            {%- comment %}<locksmith:589d>{% endcomment -%}
+              {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: cross_sells_product, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_2ec6_forloop__index == nil %}{% assign locksmith_2ec6_forloop__index = 1 %}{% assign locksmith_2ec6_forloop__index0 = 0 %}{% else %}{% assign locksmith_2ec6_forloop__index = locksmith_2ec6_forloop__index | plus: 1 %}{% assign locksmith_2ec6_forloop__index0 = locksmith_2ec6_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_2ec6_forloop__index == 1 %}{% assign locksmith_2ec6_forloop__first = true %}{% else %}{% assign locksmith_2ec6_forloop__first = false %}{% endif %}{% if locksmith_2ec6_forloop__index == locksmith_2ec6_forloop__size %}{% assign locksmith_2ec6_forloop__last = true %}{% else %}{% assign locksmith_2ec6_forloop__last = false %}{% endif %}{% assign locksmith_2ec6_forloop__rindex = locksmith_2ec6_forloop__size | minus: locksmith_2ec6_forloop__index | minus: 1 %}{% assign locksmith_2ec6_forloop__rindex0 = locksmith_2ec6_forloop__size | minus: locksmith_2ec6_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
+            {%- comment %}</locksmith:589d>{% endcomment -%}
+            {%- unless cross_sells_product == blank -%}
+              {%- assign preorder_product = false -%}
+              {%- if all_products[cross_sells_product].tags contains 'preorder' -%}
+                {%- assign preorder_product = true -%}
+              {%- endif -%}
+              {% liquid
+                assign preorder_string = 'products.product.preorder' | t | downcase
+                assign preorder_product = false
+                for tag in all_products[cross_sells_product].tags
+                  comment
+                    <locksmith:d3af> Code added automatically by the Locksmith app. Do not modify or remove.
+                  endcomment
+                  capture var
+                    render 'locksmith-variables', scope: 'subject', subject: tag, subject_parent: all_products[cross_sells_product], variable: 'transparent'
+                  endcapture
+                  if var == "true"
+                  else
+                    continue
+                  endif
+                  comment
+                    </locksmith:d3af> End Locksmith code block.
+                  endcomment
+                  assign lowecase_tag = tag | downcase
+                  if lowecase_tag contains preorder_string
+                    assign preorder_product = true
+                  endif
+                endfor
+              %}
+              {% render 'product-cross-sell', product_id: cross_sells_product, index: locksmith_2ec6_forloop__index0, preorder_product: preorder_product %}
+            {%- endunless -%}
+          {%- endfor -%}
+        {% if cross_sells_products.size > 3 %}</scrollable-container>{% endif %}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <safe-load-scripts class="hidden">
+    <script src="{{ 'component-product-cross-sell.js' | asset_url }}" type="module" defer="defer" data-flow-load-key="component-product-cross-sell"></script>
+  </safe-load-scripts>
+
+  {% if cross_sells_products.size > 3 %}
+    <safe-load-scripts class="hidden">
+      <script src="{{ 'component-scrollable-container.js' | asset_url }}" type="module" defer="defer" data-flow-load-key="component-scrollable-container"></script>
+    </safe-load-scripts>
+  {% endif %}
+{%- endunless -%}

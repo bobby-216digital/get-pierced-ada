@@ -1,0 +1,56 @@
+{% assign heading_normalized = heading | strip | downcase %}
+{% assign should_show = false %}
+
+{% if heading_normalized contains 'flat backs 101' %}
+  {% assign title_lc = product.title | downcase %}
+  {% if title_lc contains 'flat back' and content != blank %}
+    {% assign should_show = true %}
+  {% endif %}
+{% elsif content != blank %}
+  {% assign should_show = true %}
+{% endif %}
+
+
+{% if should_show %}
+  <div class="collapsible-tab js{% if open_by_default %} open{% endif %}" data-open-by-default="{{ open_by_default }}">
+    <collapsible-button data-block-id="{{ block_id }}" tabindex="0">
+      <div class="summary">
+        {% render 'text-with-icon', icon: icon, custom_icon: custom_icon, text: heading, text_classes: heading_classes %}
+        <span class="inline-icon-wrapper icon--right">
+          {% if open_close_icon == "plus_minus" %}
+            {% render 'theme-icon' with icon, icon: 'plus', iconClasses: 'plus-icon' %}
+            {% render 'theme-icon' with icon, icon: 'minus', iconClasses: 'minus-icon' %}
+          {% elsif open_close_icon == "caret" %}
+            {% render 'theme-icon', icon: 'chevron_down', iconClasses: 'chevron-down' %}
+          {% endif %}
+        </span>
+      </div>
+    </collapsible-button>
+
+    <div class="collapsible-content">
+      <div class="content rte">
+        <div class="text-link-animated richtext-block">
+          {{ content }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <safe-load-scripts class="hidden">
+    <script src="{{ 'component-collapsible-button.js' | asset_url }}" type="module" defer="defer" data-flow-load-key="component-collapsible-button"></script>
+  </safe-load-scripts>
+{% endif %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'theme-icon' with icon: 'plus', iconClasses: 'plus-icon' %}"
+  to: "{% render 'theme-icon' with icon, icon: 'plus', iconClasses: 'plus-icon' %}"
+  position: 867..942
+- from: "{% render 'theme-icon' with icon: 'minus', iconClasses: 'minus-icon' %}"
+  to: "{% render 'theme-icon' with icon, icon: 'minus', iconClasses: 'minus-icon'
+    %}"
+  position: 955..1032
+{% endcomment %}

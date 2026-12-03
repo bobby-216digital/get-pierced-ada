@@ -1,0 +1,265 @@
+{% doc %}
+  @prompt
+    Create a responsive partnership program section for Get Pierced Co. with three programs: Affiliates, UGC Team, and Ambassadors.
+    
+    Section heading: FIND YOUR KIND OF COLLAB.
+    Intro: From creating content to sharing your favorites, there’s a way to get involved. Find your fit below.
+    
+    Match the original page’s heading and body fonts exactly. Use black text and #D65E93 accents, including a pink period on the section heading.
+    
+    Desktop:
+    Recreate a classic three-column program overview. Each column has an image above its program name, overview, requirements, and application button. Show all details without expanding anything. Use consistent image frames with editable crop positions. Keep images approximately 320px tall so they don’t dominate the page.
+    
+    Mobile:
+    Replace the three columns with three full-width accordion rows. Hide the program images on mobile.
+    
+    Each collapsed row must show a bold program name, the short summary below it, and a pink plus icon on the right:
+    - Affiliates: Share your link. Earn commission.
+    - UGC Team: Create content for our channels.
+    - Ambassadors: Share Get Pierced with your community.
+    Tapping anywhere on a row expands its overview, requirements, and application button directly underneath. Change the plus to a minus when open. Keep all rows collapsed initially and allow only one open at a time.
+    
+    Use subtle divider lines, 20px vertical padding per collapsed row, 22px program headings, and 16px body text. Expanded content must use the full available width. Do not use a carousel or horizontal scrolling.
+    
+    Editor controls:
+    Provide separate editable fields for each program’s image, heading, short summary, rich-text overview, rich-text requirements, button label, and application URL. Preserve paragraph breaks and bold formatting.
+    
+    Use 40px top and bottom padding on mobile, 56px on desktop, and 16px mobile side margins. Make spacing adjustable. Use accessible accordion buttons with keyboard support and expanded-state labels.
+    
+    Build only this section and scope its styling to itself. Do not include Creator Partnerships., Update this existing section:
+    
+    Mobile
+    - Show each program’s image on the left of its collapsed accordion row.
+    - Use a thumbnail approximately 88px wide × 110px tall, with editable focal points.
+    - Place the program name and short summary beside it, with the pink plus/minus on the far right.
+    - Keep the image visible when expanded. Display the expanded overview, requirements, and application button underneath, using the full row width.
+    - Keep all three rows collapsed initially.
+    Desktop
+    - Replace the fixed 320px image height with consistent 3:4 portrait frames.
+    - Use object-fit: contain so the complete photo is visible without cropping or stretching. Match any unused frame space to the section background.
+    - Cap the image frames at 420px tall and center them above each column’s text so they don’t become enormous on wide screens.
+    - Keep all program details expanded.
+    Section heading
+    - Left-align the heading and intro on both desktop and mobile.
+    - Use 52px heading text on desktop and 36px on mobile, retaining the current font and pink period.
+    Preserve all existing editable content, application links, and accordion functionality.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-partnership-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: {{ block.settings.padding_desktop }}px {{ block.settings.side_padding }}px;
+    color: #000;
+    background: {{ block.settings.section_background }};
+    font-family: {{ settings.type_base_font.family }}, {{ settings.type_base_font.fallback_families }};
+    box-sizing: border-box;
+  }
+  .ai-partnership-{{ ai_gen_id }} *, .ai-partnership-{{ ai_gen_id }} *::before, .ai-partnership-{{ ai_gen_id }} *::after { box-sizing: border-box; }
+  .ai-partnership-{{ ai_gen_id }}__heading {
+    margin: 0 0 14px;
+    color: #000;
+    text-align: left;
+    font-family: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1.12;
+    letter-spacing: .02em;
+  }
+  .ai-partnership-{{ ai_gen_id }}__heading-period { color: #D65E93; }
+  .ai-partnership-{{ ai_gen_id }}__intro { margin: 0 0 38px; text-align: left; font-size: 16px; line-height: 1.55; }
+  .ai-partnership-{{ ai_gen_id }}__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: {{ block.settings.column_gap }}px; }
+  .ai-partnership-{{ ai_gen_id }}__card { min-width: 0; }
+  .ai-partnership-{{ ai_gen_id }}__image {
+    width: min(100%, 315px);
+    aspect-ratio: 3 / 4;
+    max-height: 420px;
+    margin: 0 auto 22px;
+    overflow: hidden;
+    background: {{ block.settings.section_background }};
+  }
+  .ai-partnership-{{ ai_gen_id }}__image img, .ai-partnership-{{ ai_gen_id }}__image-placeholder { display: block; width: 100%; height: 100%; }
+  .ai-partnership-{{ ai_gen_id }}__image img { object-fit: contain; object-position: var(--image-x) var(--image-y); }
+  .ai-partnership-{{ ai_gen_id }}__image-placeholder svg { display: block; width: 100%; height: 100%; object-fit: contain; color: #b9b1b4; }
+  .ai-partnership-{{ ai_gen_id }}__card-title { margin: 0 0 12px; color: #000; font-family: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }}; font-size: 22px; line-height: 1.25; font-weight: 800; }
+  .ai-partnership-{{ ai_gen_id }}__summary { margin: 0 0 16px; font-size: 16px; line-height: 1.5; }
+  .ai-partnership-{{ ai_gen_id }}__details { font-size: 16px; line-height: 1.55; }
+  .ai-partnership-{{ ai_gen_id }}__details p { margin: 0 0 12px; }
+  .ai-partnership-{{ ai_gen_id }}__button { display: inline-flex; align-items: center; justify-content: center; margin-top: 10px; min-height: 48px; padding: 12px 24px; background: #D65E93; color: #000; border: 1px solid #D65E93; text-decoration: none; font-size: 14px; font-weight: 700; letter-spacing: .04em; }
+  .ai-partnership-{{ ai_gen_id }}__button:hover { background: #c94f85; border-color: #c94f85; }
+  .ai-partnership-{{ ai_gen_id }}__button:focus-visible, .ai-partnership-{{ ai_gen_id }}__toggle:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+  .ai-partnership-{{ ai_gen_id }}__mobile-list { display: none; }
+  @media screen and (max-width: 749px) {
+    .ai-partnership-{{ ai_gen_id }} { width: 100%; padding: 40px 16px; }
+    .ai-partnership-{{ ai_gen_id }}__heading { font-size: 36px; margin-bottom: 12px; }
+    .ai-partnership-{{ ai_gen_id }}__intro { margin-bottom: 26px; }
+    .ai-partnership-{{ ai_gen_id }}__grid { display: none; }
+    .ai-partnership-{{ ai_gen_id }}__mobile-list { display: block; border-top: 1px solid #d9d4d6; }
+    .ai-partnership-{{ ai_gen_id }}__mobile-item { border-bottom: 1px solid #d9d4d6; }
+    .ai-partnership-{{ ai_gen_id }}__toggle { display: flex; width: 100%; align-items: center; gap: 14px; padding: 20px 0; border: 0; background: transparent; color: #000; text-align: left; cursor: pointer; font: inherit; }
+    .ai-partnership-{{ ai_gen_id }}__thumb { display: block; flex: 0 0 88px; width: 88px; height: 110px; overflow: hidden; background: {{ block.settings.section_background }}; }
+    .ai-partnership-{{ ai_gen_id }}__thumb img, .ai-partnership-{{ ai_gen_id }}__thumb-placeholder { display: block; width: 100%; height: 100%; }
+    .ai-partnership-{{ ai_gen_id }}__thumb img { object-fit: contain; object-position: var(--image-x) var(--image-y); }
+    .ai-partnership-{{ ai_gen_id }}__thumb-placeholder svg { display: block; width: 100%; height: 100%; object-fit: contain; color: #b9b1b4; }
+    .ai-partnership-{{ ai_gen_id }}__toggle-text { flex: 1; min-width: 0; }
+    .ai-partnership-{{ ai_gen_id }}__toggle-title { display: block; margin-bottom: 4px; font-family: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }}; font-size: 22px; line-height: 1.25; font-weight: 800; }
+    .ai-partnership-{{ ai_gen_id }}__toggle-summary { display: block; font-size: 16px; line-height: 1.45; }
+    .ai-partnership-{{ ai_gen_id }}__icon { flex: 0 0 24px; color: #D65E93; font-size: 28px; line-height: 1; font-weight: 500; text-align: center; }
+    .ai-partnership-{{ ai_gen_id }}__panel { padding: 0 0 22px; width: 100%; font-size: 16px; line-height: 1.55; }
+  }
+{% endstyle %}
+
+<partnership-programs-{{ ai_gen_id }} class="ai-partnership-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <h2 class="ai-partnership-{{ ai_gen_id }}__heading">{{ block.settings.section_heading | escape }}<span class="ai-partnership-{{ ai_gen_id }}__heading-period">.</span></h2>
+  <div class="ai-partnership-{{ ai_gen_id }}__intro">{{ block.settings.intro | escape }}</div>
+  <div class="ai-partnership-{{ ai_gen_id }}__grid">
+    {% for i in (1..3) %}
+      {% liquid
+        assign image_key = 'program_' | append: i | append: '_image'
+        assign title_key = 'program_' | append: i | append: '_title'
+        assign summary_key = 'program_' | append: i | append: '_summary'
+        assign overview_key = 'program_' | append: i | append: '_overview'
+        assign requirements_key = 'program_' | append: i | append: '_requirements'
+        assign button_key = 'program_' | append: i | append: '_button'
+        assign url_key = 'program_' | append: i | append: '_url'
+        assign x_key = 'program_' | append: i | append: '_crop_x'
+        assign y_key = 'program_' | append: i | append: '_crop_y'
+        assign image = block.settings[image_key]
+        assign title = block.settings[title_key]
+        assign summary = block.settings[summary_key]
+        assign overview = block.settings[overview_key]
+        assign requirements = block.settings[requirements_key]
+        assign button = block.settings[button_key]
+        assign url = block.settings[url_key]
+      %}
+      <article class="ai-partnership-{{ ai_gen_id }}__card">
+        <div class="ai-partnership-{{ ai_gen_id }}__image" style="--image-x: {{ block.settings[x_key] }}%; --image-y: {{ block.settings[y_key] }}%;">
+          {% if image != blank %}<img src="{{ image | image_url: width: 1000 }}" alt="{{ image.alt | default: title | escape }}" loading="lazy" width="{{ image.width }}" height="{{ image.height }}">{% else %}<div class="ai-partnership-{{ ai_gen_id }}__image-placeholder">{{ 'image' | placeholder_svg_tag }}</div>{% endif %}
+        </div>
+        <h3 class="ai-partnership-{{ ai_gen_id }}__card-title">{{ title | escape }}</h3>
+        <p class="ai-partnership-{{ ai_gen_id }}__summary">{{ summary | escape }}</p>
+        <div class="ai-partnership-{{ ai_gen_id }}__details">{{ overview }}{{ requirements }}</div>
+        {% if url != blank and button != blank %}<a class="ai-partnership-{{ ai_gen_id }}__button" href="{{ url }}">{{ button | escape }}</a>{% endif %}
+      </article>
+    {% endfor %}
+  </div>
+  <div class="ai-partnership-{{ ai_gen_id }}__mobile-list">
+    {% for i in (1..3) %}
+      {% liquid
+        assign image_key = 'program_' | append: i | append: '_image'
+        assign title_key = 'program_' | append: i | append: '_title'
+        assign summary_key = 'program_' | append: i | append: '_summary'
+        assign overview_key = 'program_' | append: i | append: '_overview'
+        assign requirements_key = 'program_' | append: i | append: '_requirements'
+        assign button_key = 'program_' | append: i | append: '_button'
+        assign url_key = 'program_' | append: i | append: '_url'
+        assign x_key = 'program_' | append: i | append: '_crop_x'
+        assign y_key = 'program_' | append: i | append: '_crop_y'
+        assign image = block.settings[image_key]
+        assign title = block.settings[title_key]
+        assign summary = block.settings[summary_key]
+        assign overview = block.settings[overview_key]
+        assign requirements = block.settings[requirements_key]
+        assign button = block.settings[button_key]
+        assign url = block.settings[url_key]
+        assign panel_id = 'ai-partnership-panel-' | append: ai_gen_id | append: '-' | append: i
+      %}
+      <div class="ai-partnership-{{ ai_gen_id }}__mobile-item">
+        <button class="ai-partnership-{{ ai_gen_id }}__toggle" type="button" aria-expanded="false" aria-controls="{{ panel_id }}">
+          <span class="ai-partnership-{{ ai_gen_id }}__thumb" style="--image-x: {{ block.settings[x_key] }}%; --image-y: {{ block.settings[y_key] }}%;">{% if image != blank %}<img src="{{ image | image_url: width: 300 }}" alt="" loading="lazy" width="{{ image.width }}" height="{{ image.height }}">{% else %}<span class="ai-partnership-{{ ai_gen_id }}__thumb-placeholder">{{ 'image' | placeholder_svg_tag }}</span>{% endif %}</span>
+          <span class="ai-partnership-{{ ai_gen_id }}__toggle-text"><span class="ai-partnership-{{ ai_gen_id }}__toggle-title">{{ title | escape }}</span><span class="ai-partnership-{{ ai_gen_id }}__toggle-summary">{{ summary | escape }}</span></span>
+          <span class="ai-partnership-{{ ai_gen_id }}__icon" aria-hidden="true">+</span>
+        </button>
+        <div class="ai-partnership-{{ ai_gen_id }}__panel" id="{{ panel_id }}" hidden>
+          <div class="ai-partnership-{{ ai_gen_id }}__details">{{ overview }}{{ requirements }}</div>
+          {% if url != blank and button != blank %}<a class="ai-partnership-{{ ai_gen_id }}__button" href="{{ url }}">{{ button | escape }}</a>{% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</partnership-programs-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    const tagName = 'partnership-programs-{{ ai_gen_id }}';
+    if (customElements.get(tagName)) return;
+    class PartnershipPrograms extends HTMLElement {
+      connectedCallback() {
+        this.buttons = this.querySelectorAll('.ai-partnership-{{ ai_gen_id }}__toggle');
+        this.buttons.forEach((button) => button.addEventListener('click', () => {
+          const item = button.closest('.ai-partnership-{{ ai_gen_id }}__mobile-item');
+          const panel = this.querySelector('#' + button.getAttribute('aria-controls'));
+          const shouldOpen = button.getAttribute('aria-expanded') !== 'true';
+          this.buttons.forEach((other) => {
+            const otherItem = other.closest('.ai-partnership-{{ ai_gen_id }}__mobile-item');
+            const otherPanel = this.querySelector('#' + other.getAttribute('aria-controls'));
+            other.setAttribute('aria-expanded', 'false');
+            other.querySelector('.ai-partnership-{{ ai_gen_id }}__icon').textContent = '+';
+            otherPanel.hidden = true;
+            otherItem.classList.remove('is-open');
+          });
+          if (shouldOpen) {
+            button.setAttribute('aria-expanded', 'true');
+            button.querySelector('.ai-partnership-{{ ai_gen_id }}__icon').textContent = '−';
+            panel.hidden = false;
+            item.classList.add('is-open');
+          }
+         }));
+
+        this.buttons[0]?.click();
+      }
+    }
+    customElements.define(tagName, PartnershipPrograms);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Partnership programs",
+  "tag": null,
+  "class": "partnership-programs-block",
+  "settings": [
+    { "type": "text", "id": "section_heading", "label": "Section heading", "default": "FIND YOUR KIND OF COLLAB" },
+    { "type": "textarea", "id": "intro", "label": "Intro", "default": "From creating content to sharing your favorites, there’s a way to get involved. Find your fit below." },
+    { "type": "range", "id": "desktop_width_percent", "label": "Desktop width", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 100 },
+    { "type": "range", "id": "padding_desktop", "label": "Desktop vertical padding", "min": 20, "max": 100, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "side_padding", "label": "Side padding", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "column_gap", "label": "Column gap", "min": 12, "max": 48, "step": 4, "unit": "px", "default": 28 },
+    { "type": "color", "id": "section_background", "label": "Section background", "default": "#ffffff" },
+    { "type": "header", "content": "Affiliates" },
+    { "type": "image_picker", "id": "program_1_image", "label": "Image" },
+    { "type": "range", "id": "program_1_crop_x", "label": "Image horizontal focal point", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+    { "type": "range", "id": "program_1_crop_y", "label": "Image vertical focal point", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+    { "type": "text", "id": "program_1_title", "label": "Heading", "default": "Affiliates" },
+    { "type": "text", "id": "program_1_summary", "label": "Short summary", "default": "Share your link. Earn commission." },
+    { "type": "richtext", "id": "program_1_overview", "label": "Overview", "default": "<p>Share your favorite Get Pierced Co. pieces and earn commission on qualifying sales.</p>" },
+    { "type": "richtext", "id": "program_1_requirements", "label": "Requirements", "default": "<p><strong>Requirements</strong><br>Apply to join our affiliate community.</p>" },
+    { "type": "text", "id": "program_1_button", "label": "Button label", "default": "Apply now" },
+    { "type": "url", "id": "program_1_url", "label": "Application URL" },
+    { "type": "header", "content": "UGC team" },
+    { "type": "image_picker", "id": "program_2_image", "label": "Image" },
+    { "type": "range", "id": "program_2_crop_x", "label": "Image horizontal focal point", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+    { "type": "range", "id": "program_2_crop_y", "label": "Image vertical focal point", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+    { "type": "text", "id": "program_2_title", "label": "Heading", "default": "UGC Team" },
+    { "type": "text", "id": "program_2_summary", "label": "Short summary", "default": "Create content for our channels." },
+    { "type": "richtext", "id": "program_2_overview", "label": "Overview", "default": "<p>Create authentic content featuring Get Pierced Co. for our brand channels.</p>" },
+    { "type": "richtext", "id": "program_2_requirements", "label": "Requirements", "default": "<p><strong>Requirements</strong><br>Bring a creative eye and a love for jewelry.</p>" },
+    { "type": "text", "id": "program_2_button", "label": "Button label", "default": "Apply now" },
+    { "type": "url", "id": "program_2_url", "label": "Application URL" },
+    { "type": "header", "content": "Ambassadors" },
+    { "type": "image_picker", "id": "program_3_image", "label": "Image" },
+    { "type": "range", "id": "program_3_crop_x", "label": "Image horizontal focal point", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+    { "type": "range", "id": "program_3_crop_y", "label": "Image vertical focal point", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+    { "type": "text", "id": "program_3_title", "label": "Heading", "default": "Ambassadors" },
+    { "type": "text", "id": "program_3_summary", "label": "Short summary", "default": "Share Get Pierced with your community." },
+    { "type": "richtext", "id": "program_3_overview", "label": "Overview", "default": "<p>Represent Get Pierced Co. and share the styles you love with your community.</p>" },
+    { "type": "richtext", "id": "program_3_requirements", "label": "Requirements", "default": "<p><strong>Requirements</strong><br>Be genuine, engaged, and excited to share.</p>" },
+    { "type": "text", "id": "program_3_button", "label": "Button label", "default": "Apply now" },
+    { "type": "url", "id": "program_3_url", "label": "Application URL" }
+  ],
+  "presets": [{ "name": "Partnership programs" }]
+}
+{% endschema %}

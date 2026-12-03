@@ -1,0 +1,124 @@
+{%- comment %}<locksmith:2356>{% endcomment -%}
+  {%- capture var %}{% render 'locksmith-variables', variable: 'hide_price', scope: 'subject', subject: price_product %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_access_granted = false %}{% else %}{% assign locksmith_access_granted = true %}{% endif %}{% if locksmith_access_granted -%}
+{%- comment %}</locksmith:2356>{% endcomment -%}
+
+{% comment %}
+  Check if the product is on sale and set a variable to be used below.
+
+  Accepts:
+  - price_product: The product object to check for a sale price.
+  - collection: The collection object to use for the product URL.
+
+  {%- render 'product-grid-item-price', price_product: product, collection: collection -%}
+{% endcomment %}
+
+{% liquid 
+  assign on_sale = false
+  assign target = price_product
+
+  if price_product.price_varies
+    for option in price_product.options_with_values
+      for option_value in option.values
+        if settings.when_card_price_varies == 'show_from_price'
+          if option_value.variant.price == price_product.price_min and option_value.variant.compare_at_price == price_product.compare_at_price_min
+            comment
+              The current variant in the loop is the cheapest and it's on sale - use it as the 'from' price target
+            endcomment
+            if option_value.variant.compare_at_price > option_value.variant.price
+              assign on_sale = true
+              assign target = option_value.variant
+            endif
+            break
+          elsif option_value.variant.price == price_product.price_min
+            comment 
+              The current variant in the loop is the cheapest but not on sale - use it as the 'from' price target
+            endcomment
+            assign target = option_value.variant
+            break
+          endif
+        elsif settings.when_card_price_varies == 'show_max_price'
+          if option_value.variant.price == price_product.price_max and option_value.variant.compare_at_price == price_product.compare_at_price_max
+            if option_value.variant.compare_at_price > option_value.variant.price
+              comment
+                The current variant in the loop is the most expensive and it's on sale - use it as the 'max' price target
+              endcomment
+              assign on_sale = true
+              assign target = option_value.variant
+            endif
+            break
+          elsif option_value.variant.price == price_product.price_max
+            comment 
+              The current variant in the loop is the most expensive but not on sale - use it as the target 'max' price target
+            endcomment
+            assign target = option_value.variant
+            break
+          endif
+        endif
+      endfor
+    endfor
+  else
+    if price_product.compare_at_price > price_product.price
+      comment 
+        The product is on sale and there's only one variant - use the product as the target
+      endcomment
+      assign on_sale = true
+      assign target = price_product
+    endif
+  endif
+
+  if settings.show_currency_code
+    assign target_price = target.price | money_with_currency
+    assign target_compare_at_price = target.compare_at_price | money_with_currency
+  else
+    assign target_price = target.price | money | replace: ' ', '&nbsp;'
+    assign target_compare_at_price = target.compare_at_price | money | replace: ' ', '&nbsp;'
+  endif
+%}
+
+{% comment %}
+  You can show a leading 'from' or 'up to' by checking 'product.price_varies'
+  if your variants have different prices.
+{% endcomment %}
+{% capture from_text %}
+  <span class="price--from-text">{{ 'products.general.from_text' | t }}</span>
+{% endcapture %}
+
+{% capture product_price %}
+  <span class="money price--regular-price">{{ target_price }}</span>
+{% endcapture %}
+
+{% capture product_compare_at_price %}
+  <span class="money price-line-through sale-price price--compare-at-price">
+    <span class="visually-hidden">{{ 'products.general.regular_price' | t }}</span>
+    {{- target_compare_at_price -}}
+  </span>
+{% endcapture %}
+
+{% capture product_sale_price %}
+  <span class="money price--sale-price">{{ target_price }}</span>
+{% endcapture %}
+
+<a href="{{ price_product.url | within: collection }}" data-product-id="{{ price_product.id }}" tabindex="-1">
+  {% comment %} On sale {% endcomment %}
+  <div class="product-price--sale{% unless on_sale %} hidden{% endunless %}">
+    {% if price_product.price_varies and settings.when_card_price_varies == 'show_from_price' %}
+        {{ from_text }}
+    {% endif %}
+    {{ product_compare_at_price }}
+    {{ product_sale_price }}
+  </div>
+
+  {% comment %} Regular {% endcomment %}
+  <div class="product-price--regular{% if on_sale %} hidden{% endif %}">
+      {% if price_product.price_varies and settings.when_card_price_varies == 'show_from_price' %}
+        {{ from_text }}
+      {% endif %}
+      {{ product_price }}
+  </div>
+
+  {% render 'unit-price-measurement-variant', variant: target %}
+</a>
+
+{%- comment %}<locksmith:0908>{% endcomment -%}
+  {%- endif -%}
+{%- comment %}</locksmith:0908>{% endcomment -%}

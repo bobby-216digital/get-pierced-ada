@@ -1,0 +1,267 @@
+{% doc %}
+  @prompt
+    Create a brand-new reusable Shopify section called Bundle Guidance.
+    
+    Use this content:
+    
+    BUILD IT YOUR WAY
+    
+    Shopping for a single piercing? Grab one.
+    
+    Want a matching pair? Add 2 of the same flat back.
+    
+    Building a full ear stack? Mix and match your favorites and save as you go.
+    
+    Design requirements:
+    
+    Background color: #F4F2EC
+    Text color: black
+    Accent color: #D65E93
+    Center all content
+    Maximum content width around 700px
+    Generous top and bottom padding
+    
+    Heading typography must use:
+    
+    font-family: inherit
+    font-size: 36px
+    font-weight: 800
+    line-height: 1.1
+    letter-spacing: 0
+    text-transform: uppercase
+    text-align: center
+    
+    On mobile under 768px:
+    
+    heading font-size: 32px
+    
+    Add a pink underline directly beneath the heading using:
+    
+    color: #D65E93
+    thickness: 2px
+    approximately 10px spacing below the heading
+    underline width should match the heading text width
+    
+    Body copy should:
+    
+    inherit the store’s normal body font
+    use normal font weight
+    be approximately 18px on desktop
+    be approximately 16–17px on mobile
+    have comfortable line-height
+    
+    Do not import any fonts.
+    Do not define any custom font family.
+    Do not create font controls in the theme editor.
+    
+    Make the following editable in the Shopify theme editor:
+    
+    heading
+    each line of body copy
+    background color
+    text color
+    accent color
+    top padding
+    bottom padding
+    maximum content width
+    
+    Keep the section simple, polished, and responsive.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-bundle-guidance-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    box-sizing: border-box;
+    background-color: {{ block.settings.background_color }};
+    color: {{ block.settings.text_color }};
+    padding-top: {{ block.settings.top_padding }}px;
+    padding-bottom: {{ block.settings.bottom_padding }}px;
+  }
+
+  .ai-bundle-guidance-{{ ai_gen_id }}__content {
+    width: 100%;
+    max-width: {{ block.settings.max_content_width }}px;
+    margin: 0 auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  .ai-bundle-guidance-{{ ai_gen_id }}__heading {
+    display: table;
+    margin: 0 auto 10px;
+    color: {{ block.settings.text_color }};
+    font-family: inherit;
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    text-align: center;
+    border-bottom: 2px solid {{ block.settings.accent_color }};
+    padding-bottom: 10px;
+  }
+
+  .ai-bundle-guidance-{{ ai_gen_id }}__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.55;
+  }
+
+  .ai-bundle-guidance-{{ ai_gen_id }}__line {
+    margin: 0;
+  }
+
+  @media screen and (max-width: 767px) {
+    .ai-bundle-guidance-{{ ai_gen_id }}__content {
+      padding-right: 20px;
+      padding-left: 20px;
+    }
+
+    .ai-bundle-guidance-{{ ai_gen_id }}__heading {
+      font-size: 32px;
+    }
+
+    .ai-bundle-guidance-{{ ai_gen_id }}__copy {
+      gap: 12px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+  }
+{% endstyle %}
+
+<section class="ai-bundle-guidance-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-bundle-guidance-{{ ai_gen_id }}__content">
+    {% if block.settings.heading != blank %}
+      <h2 class="ai-bundle-guidance-{{ ai_gen_id }}__heading">{{ block.settings.heading | escape }}</h2>
+    {% endif %}
+
+    <div class="ai-bundle-guidance-{{ ai_gen_id }}__copy">
+      {% if block.settings.line_one != blank %}
+        <p class="ai-bundle-guidance-{{ ai_gen_id }}__line">{{ block.settings.line_one | escape }}</p>
+      {% endif %}
+      {% if block.settings.line_two != blank %}
+        <p class="ai-bundle-guidance-{{ ai_gen_id }}__line">{{ block.settings.line_two | escape }}</p>
+      {% endif %}
+      {% if block.settings.line_three != blank %}
+        <p class="ai-bundle-guidance-{{ ai_gen_id }}__line">{{ block.settings.line_three | escape }}</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bundle guidance",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Build it your way"
+    },
+    {
+      "type": "textarea",
+      "id": "line_one",
+      "label": "First line",
+      "default": "Shopping for a single piercing? Grab one."
+    },
+    {
+      "type": "textarea",
+      "id": "line_two",
+      "label": "Second line",
+      "default": "Want a matching pair? Add 2 of the same flat back."
+    },
+    {
+      "type": "textarea",
+      "id": "line_three",
+      "label": "Third line",
+      "default": "Building a full ear stack? Mix and match your favorites and save as you go."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#F4F2EC"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#D65E93"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "top_padding",
+      "label": "Top padding",
+      "min": 20,
+      "max": 160,
+      "step": 5,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "bottom_padding",
+      "label": "Bottom padding",
+      "min": 20,
+      "max": 160,
+      "step": 5,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "max_content_width",
+      "label": "Maximum content width",
+      "min": 400,
+      "max": 1000,
+      "step": 25,
+      "unit": "px",
+      "default": 700
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bundle guidance"
+    }
+  ],
+  "tag": null,
+  "class": "bundle-guidance-block"
+}
+{% endschema %}

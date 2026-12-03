@@ -1,0 +1,162 @@
+{% doc %}
+  @prompt
+    Create a custom Shopify section for our Policies / FAQ page.
+    
+    Use this page as visual inspiration for the clean, easy-to-scan layout and large policy headings:
+    https://littlewedgies.com/pages/info
+    
+    Do NOT copy the page exactly. I want a similar clean ecommerce feel, but with more flexibility because we have significantly more policy information.
+    
+    Create a responsive grid of individual policy blocks/cards.
+    
+    Each policy block should include:
+    
+    * An editable heading
+    * An editable short summary that is always visible
+    * An optional expandable section underneath for additional information
+    * A clickable “+ READ MORE” button/link that expands the additional content
+    * When expanded, change the + to a − and allow the customer to collapse it again
+    * The “READ MORE” text should also be editable
+    
+    IMPORTANT: All text fields should be editable directly in the Shopify Theme Editor.
+    
+    The heading, visible summary, and expanded content should use Shopify rich text fields so I can:
+    
+    * Add line breaks and separate paragraphs
+    * Bold text
+    * Italicize text
+    * Add links
+    * Create lists when needed
+    
+    Do not hard-code the policy text into the section.
+    
+    Make each policy a repeatable Shopify block so I can add, remove, reorder, and edit as many policies as needed.
+    
+    DESIGN:
+    
+    * Clean, modern ecommerce look
+    * Lots of white space
+    * Large bold headings
+    * Easy to scan
+    * Minimal design rather than traditional FAQ accordion styling
+    * Desktop: display policy blocks in a clean grid
+    * Mobile: stack the blocks vertically
+    * Keep paragraph spacing natural so separate paragraphs do not run together or have awkward spacing
+    
+    THEME EDITOR SETTINGS:
+    Please add editable color pickers for:
+    
+    * Section background
+    * Policy block background
+    * Heading color
+    * Body text color
+    * “+ READ MORE” color
+    * Border color
+    
+    Also add adjustable settings for:
+    
+    * Section top/bottom padding
+    * Space between blocks
+    * Block padding
+    * Border thickness
+    * Border radius
+    * Heading size
+    * Body text size
+    * Maximum section width
+    
+    The expandable content should open smoothly underneath the short summary without reloading the page.
+    
+    Please keep the code lightweight, responsive, and compatible with Shopify Online Store 2.0.
+    , add up to 10 product cards, separated by boxes. alternate 3 colors (for example: Box 1- Color A, Box 2 - Color B, Box 3 - Color C, Box 4 - Color A, Box 5 - Color B, Box 6, Color C, Add 10 total policy cards
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+{% style %}
+  .ai-policy-grid-{{ ai_gen_id }} { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: {{ block.settings.card_gap }}px; width: {{ block.settings.desktop_width_percent }}%; max-width: {{ block.settings.max_width }}px; margin: 0 auto; padding: {{ block.settings.padding_top }}px 0 {{ block.settings.padding_bottom }}px; }
+  .ai-policy-card-{{ ai_gen_id }} { background: {{ block.settings.color_a }}; border: {{ block.settings.border_width }}px solid {{ block.settings.border_color }}; border-radius: {{ block.settings.border_radius }}px; padding: {{ block.settings.card_padding }}px; color: {{ block.settings.body_color }}; }
+  .ai-policy-card-{{ ai_gen_id }}:nth-child(3n + 2) { background: {{ block.settings.color_b }}; }
+  .ai-policy-card-{{ ai_gen_id }}:nth-child(3n) { background: {{ block.settings.color_c }}; }
+  .ai-policy-heading-{{ ai_gen_id }} { color: {{ block.settings.heading_color }}; font-size: {{ block.settings.heading_size }}px; line-height: 1.1; margin: 0 0 16px; }
+  .ai-policy-summary-{{ ai_gen_id }}, .ai-policy-details-{{ ai_gen_id }} { font-size: {{ block.settings.body_size }}px; line-height: 1.55; }
+  .ai-policy-summary-{{ ai_gen_id }} p, .ai-policy-details-{{ ai_gen_id }} p { margin: 0 0 1em; }
+  .ai-policy-summary-{{ ai_gen_id }} p:last-child, .ai-policy-details-{{ ai_gen_id }} p:last-child { margin-bottom: 0; }
+  .ai-policy-toggle-{{ ai_gen_id }} { display: inline-flex; gap: 7px; align-items: center; margin-top: 22px; padding: 0; border: 0; background: transparent; color: {{ block.settings.link_color }}; font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .08em; cursor: pointer; text-transform: uppercase; }
+  .ai-policy-toggle-{{ ai_gen_id }}:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .ai-policy-details-{{ ai_gen_id }} { display: none; margin-top: 18px; }
+  .ai-policy-card-{{ ai_gen_id }}.is-open .ai-policy-details-{{ ai_gen_id }} { display: block; }
+  .ai-policy-symbol-{{ ai_gen_id }} { font-size: 18px; line-height: 1; }
+  @media screen and (max-width: 749px) { .ai-policy-grid-{{ ai_gen_id }} { grid-template-columns: 1fr; width: 100%; } }
+{% endstyle %}
+
+<policy-grid-{{ ai_gen_id }} class="ai-policy-grid-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  {% for i in (1..10) %}
+    {% liquid
+      assign heading_key = 'heading_' | append: i
+      assign summary_key = 'summary_' | append: i
+      assign details_key = 'details_' | append: i
+      assign read_more_key = 'read_more_' | append: i
+      assign heading = block.settings[heading_key]
+      assign summary = block.settings[summary_key]
+      assign details = block.settings[details_key]
+      assign read_more = block.settings[read_more_key]
+    %}
+    {% if heading != blank or summary != blank %}
+      <article class="ai-policy-card-{{ ai_gen_id }}">
+        {% if heading != blank %}<h2 class="ai-policy-heading-{{ ai_gen_id }}">{{ heading }}</h2>{% endif %}
+        {% if summary != blank %}<div class="ai-policy-summary-{{ ai_gen_id }}">{{ summary }}</div>{% endif %}
+        {% if details != blank %}<button class="ai-policy-toggle-{{ ai_gen_id }}" type="button" aria-expanded="false"><span class="ai-policy-symbol-{{ ai_gen_id }}">+</span><span class="ai-policy-label-{{ ai_gen_id }}">{{ read_more | default: 'Read more' }}</span></button><div class="ai-policy-details-{{ ai_gen_id }}">{{ details }}</div>{% endif %}
+      </article>
+    {% endif %}
+  {% endfor %}
+</policy-grid-{{ ai_gen_id }}>
+
+<script>
+(function(){
+  class PolicyGrid{{ ai_gen_id }} extends HTMLElement {
+    connectedCallback(){
+this.querySelectorAll('.ai-policy-toggle-{{ ai_gen_id }}').forEach((button)=>{ button.addEventListener('click',()=>{ const card=button.closest('.ai-policy-card-{{ ai_gen_id }}'); const open=card.classList.toggle('is-open'); button.setAttribute('aria-expanded',open); button.querySelector('.ai-policy-symbol-{{ ai_gen_id }}').textContent=open?'−':'+'; button.lastElementChild.textContent=open?'Read less':'Read more'; if(open){ card.appendChild(button); } else { const summary=card.querySelector('.ai-policy-summary-{{ ai_gen_id }}'); if(summary){ summary.insertAdjacentElement('afterend',button); } } }); });    }
+  }
+  if(!customElements.get('policy-grid-{{ ai_gen_id }}')) customElements.define('policy-grid-{{ ai_gen_id }}',PolicyGrid{{ ai_gen_id }});
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Policy card grid",
+  "tag": null,
+  "class": "policy-card-grid-block",
+  "settings": [
+    {"type":"header","content":"Layout"},
+    {"type":"range","id":"desktop_width_percent","label":"Desktop width","min":50,"max":100,"step":5,"unit":"%","default":100},
+    {"type":"range","id":"max_width","label":"Maximum width","min":600,"max":1800,"step":100,"unit":"px","default":1200},
+    {"type":"range","id":"padding_top","label":"Top padding","min":0,"max":160,"step":10,"unit":"px","default":60},
+    {"type":"range","id":"padding_bottom","label":"Bottom padding","min":0,"max":160,"step":10,"unit":"px","default":60},
+    {"type":"range","id":"card_gap","label":"Space between cards","min":8,"max":60,"step":4,"unit":"px","default":24},
+    {"type":"range","id":"card_padding","label":"Card padding","min":16,"max":80,"step":4,"unit":"px","default":36},
+    {"type":"range","id":"border_width","label":"Border thickness","min":0,"max":4,"step":1,"unit":"px","default":1},
+    {"type":"range","id":"border_radius","label":"Border radius","min":0,"max":32,"step":2,"unit":"px","default":0},
+    {"type":"header","content":"Colors"},
+    {"type":"color","id":"color_a","label":"Color A","default":"#f9f8f4"},
+    {"type":"color","id":"color_b","label":"Color B","default":"#ebe8dd"},
+    {"type":"color","id":"color_c","label":"Color C","default":"#ffd4eb"},
+    {"type":"color","id":"heading_color","label":"Heading","default":"#1c1c1c"},
+    {"type":"color","id":"body_color","label":"Body text","default":"#1c1c1c"},
+    {"type":"color","id":"link_color","label":"Read more","default":"#1c1c1c"},
+    {"type":"color","id":"border_color","label":"Border","default":"#1c1c1c"},
+    {"type":"header","content":"Type"},
+    {"type":"range","id":"heading_size","label":"Heading size","min":20,"max":56,"step":2,"unit":"px","default":32},
+    {"type":"range","id":"body_size","label":"Body size","min":12,"max":24,"step":1,"unit":"px","default":16},
+    {"type":"header","content":"Policy cards"},
+    {"type":"richtext","id":"heading_1","label":"Heading 1","default":"<h2>Policy one</h2>"}, {"type":"richtext","id":"summary_1","label":"Summary 1","default":"<p>Add a short summary.</p>"}, {"type":"richtext","id":"details_1","label":"Details 1","default":"<p>Add additional information.</p>"}, {"type":"text","id":"read_more_1","label":"Read more 1","default":"Read more"},
+    {"type":"richtext","id":"heading_2","label":"Heading 2"}, {"type":"richtext","id":"summary_2","label":"Summary 2"}, {"type":"richtext","id":"details_2","label":"Details 2"}, {"type":"text","id":"read_more_2","label":"Read more 2","default":"Read more"},
+    {"type":"richtext","id":"heading_3","label":"Heading 3"}, {"type":"richtext","id":"summary_3","label":"Summary 3"}, {"type":"richtext","id":"details_3","label":"Details 3"}, {"type":"text","id":"read_more_3","label":"Read more 3","default":"Read more"},
+    {"type":"richtext","id":"heading_4","label":"Heading 4"}, {"type":"richtext","id":"summary_4","label":"Summary 4"}, {"type":"richtext","id":"details_4","label":"Details 4"}, {"type":"text","id":"read_more_4","label":"Read more 4","default":"Read more"},
+    {"type":"richtext","id":"heading_5","label":"Heading 5"}, {"type":"richtext","id":"summary_5","label":"Summary 5"}, {"type":"richtext","id":"details_5","label":"Details 5"}, {"type":"text","id":"read_more_5","label":"Read more 5","default":"Read more"},
+    {"type":"richtext","id":"heading_6","label":"Heading 6"}, {"type":"richtext","id":"summary_6","label":"Summary 6"}, {"type":"richtext","id":"details_6","label":"Details 6"}, {"type":"text","id":"read_more_6","label":"Read more 6","default":"Read more"},
+    {"type":"richtext","id":"heading_7","label":"Heading 7"}, {"type":"richtext","id":"summary_7","label":"Summary 7"}, {"type":"richtext","id":"details_7","label":"Details 7"}, {"type":"text","id":"read_more_7","label":"Read more 7","default":"Read more"},
+    {"type":"richtext","id":"heading_8","label":"Heading 8"}, {"type":"richtext","id":"summary_8","label":"Summary 8"}, {"type":"richtext","id":"details_8","label":"Details 8"}, {"type":"text","id":"read_more_8","label":"Read more 8","default":"Read more"},
+    {"type":"richtext","id":"heading_9","label":"Heading 9"}, {"type":"richtext","id":"summary_9","label":"Summary 9"}, {"type":"richtext","id":"details_9","label":"Details 9"}, {"type":"text","id":"read_more_9","label":"Read more 9","default":"Read more"},
+    {"type":"richtext","id":"heading_10","label":"Heading 10"}, {"type":"richtext","id":"summary_10","label":"Summary 10"}, {"type":"richtext","id":"details_10","label":"Details 10"}, {"type":"text","id":"read_more_10","label":"Read more 10","default":"Read more"}
+  ],
+  "presets": [{"name":"Policy card grid"}]
+}
+{% endschema %}

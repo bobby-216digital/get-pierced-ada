@@ -1,0 +1,338 @@
+{% comment %}
+  Renders a quantity input field for a product.
+
+  Accepts:
+    - product: The product object to render the quantity input for.
+    - section_id: The section id. (required)
+
+  Usage:
+    {% render 'quantity-input', product: product, section_id: section.id %}
+{% endcomment %}
+
+<safe-load-scripts class="hidden">
+  <script
+    src="{{ 'component-quantity-input.js' | asset_url }}"
+    defer="defer"
+    type="module"
+    data-flow-load-key="quantity-input"
+  ></script>
+</safe-load-scripts>
+{% assign collection_handle = product.collections | map: 'handle' | join: ',' %}
+
+<div class="nr_quantity_variant">
+  <div class="nr">
+    <div class="prdtqty">
+      <div>
+        <p class="qty_form_label label-font">
+          {{ 'products.product.quantity' | t }}:
+          <span id="selected-quantity">2</span>
+        </p>
+
+        <div class="qty-btns">
+          <button id="single-button" class="btn-single qty-btn" type="button" data-btn-box="single">Single</button>
+          <button id="pair-button" class="btn-pair active qty-btn" type="button" data-btn-box="pair">Pair</button>
+        </div>
+      </div>
+
+      <quantity-input
+        data-section-id="{{ section_id }}"
+        data-product_price="{{ product.price }}"
+        data-url="{{ product.url }}"
+        data-section="{{ section.id }}"
+        style="display: none;"
+      >
+        <label for="Quantity" class="js quantity-selector product-sub-label label-font">
+          {{ 'products.product.quantity' | t }}
+        </label>
+
+        <div class="js-qty input-radius">
+          {% comment %} ===== Decrease qty button ===== {% endcomment %}
+          <button
+            name="minus"
+            type="button"
+            aria-label="{{ 'general.accessibility.quantity.decrease_quantity' | t }}"
+            class="js-qty__adjust js-qty__adjust--minus icon-fallback-text standalone-icon--wrapper"
+          >
+            {% render 'theme-icon' with icon, icon: 'minus', iconClasses: 'flex-full', iconAttributes: 'aria-hidden="true"' %}
+            <span class="fallback-text">−</span>
+          </button>
+
+          {% comment %} ===== Quantity Input ===== {% endcomment %}
+          <input
+            type="text"
+            class="js-qty__num alt-input"
+            value="1"
+            min="1"
+            aria-label="quantity"
+            pattern="[0-9]*"
+            name="quantity-js"
+            id="Quantity"
+          >
+
+          {% comment %} ===== Increase qty button ===== {% endcomment %}
+          <button
+            name="plus"
+            type="button"
+            aria-label="{{ 'general.accessibility.quantity.increase_quantity' | t }}"
+            class="js-qty__adjust js-qty__adjust--plus icon-fallback-text standalone-icon--wrapper"
+          >
+            {% render 'theme-icon' with icon, icon: 'plus', iconClasses: 'flex-full', iconAttributes: 'aria-hidden="true"' %}
+            <span class="fallback-text">+</span>
+          </button>
+        </div>
+      </quantity-input>
+
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          var buttonText = $('[data-add-to-cart-text]').text().trim();
+          var show_pair_text = $('#pair-button').attr('data-col-handle');
+
+          if ($('#single-button').length > 0 && $('#pair-button').length > 0) {
+            // Get the main price here
+            $(document).on('change click', '.variant-swatch input[type="radio"]', function () {
+              var getBtn = document.querySelector('.qty-btn.active');
+              if (getBtn) {
+                var activeText = getBtn.textContent.trim();
+                if (activeText === 'Pair') {
+                  updatePrice(true);
+                }
+                if (activeText === 'Single') {
+                  updatePrice(false);
+                }
+              }
+            });
+
+            function updatePrice(condition) {
+              const initialPriceText = document.getElementById('ProductPrice').getAttribute('content').trim();
+              const initialPrice = parseFloat(initialPriceText);
+              let currentPrice = initialPrice;
+
+              let newPrice;
+
+              if (condition) {
+                newPrice = currentPrice * 2;
+              } else {
+                newPrice = currentPrice;
+              }
+
+              document.querySelector('[data-price-text]').textContent = '$' + newPrice.toFixed(2);
+            }
+
+            updatePrice(true);
+
+            if (show_pair_text && show_pair_text.trim() !== '') {
+              $('[data-add-to-cart-text]').text('Add pair to cart');
+            }
+          }
+
+          if ($('#single-button').length > 0) {
+            console.log('length', $('#single-button').length);
+            $(document).on('click', '#single-button', function () {
+              console.log('single button clicked');
+              $('[data-add-to-cart-text]').text(buttonText);
+              $('.nr_quantity_variant [name="minus"]').click();
+              $('.qty-btn').removeClass('active');
+              $(this).addClass('active');
+              $('#selected-quantity').text('1');
+              updatePrice(false);
+            });
+          }
+          if ($('#pair-button').length > 0) {
+            console.log('length', $('#pair-button').length);
+
+            //$('.nr_quantity_variant [name="plus"]').click();
+
+            $(document).on('click', '#pair-button', function () {
+              console.log('pair button clicked');
+              if (show_pair_text && show_pair_text.trim() !== '') {
+                $('[data-add-to-cart-text]').text('Add pair to cart');
+              }
+              if ($('input[name="quantity-js"]').val() < 2) {
+                $('.nr_quantity_variant [name="plus"]').click();
+              }
+              $('.qty-btn').removeClass('active');
+              $(this).addClass('active');
+              $('#selected-quantity').text('2');
+              updatePrice(true);
+            });
+          }
+
+          function enforceMaxQuantityOne(variantId) {
+            fetch('/cart.js')
+              .then((r) => r.json())
+              .then((cart) => {
+                const item = cart.items.find((i) => i.variant_id === variantId);
+
+                if (!item) {
+                  console.log('Product not in cart');
+                  return;
+                }
+
+                if (item.quantity === 1) {
+                  console.log('Quantity is already 1');
+                  return;
+                }
+
+                if (item.quantity > 1) {
+                  const lineIndex = cart.items.findIndex((i) => i.variant_id === variantId) + 1;
+
+                  return fetch('/cart/change.js', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                      line: lineIndex,
+                      quantity: 1,
+                    }),
+                  })
+                    .then((r) => r.json())
+                    .then((updatedCart) => {});
+                }
+              })
+              .catch((err) => console.error('Error enforcing qty 1:', err));
+          }
+          document.addEventListener('rebuy:cart.change', () => {
+            enforceMaxQuantityOne(46677774401777);
+          });
+          document.addEventListener('DOMContentLoaded', () => {
+            enforceMaxQuantityOne(46677774401777);
+          });
+        });
+      </script>
+
+      <style>
+        .per_stud{
+            display:none;
+        }
+
+        .nr_quantity_variant {
+            display: flex;
+            flex-direction: column-reverse;
+        }
+        .nr .prdtqty{
+            display: ;
+            max-width: 100%;
+            align-items: center;
+        }
+
+        .nr .qty{
+            margin-bottom: 10px;
+            position: relative;
+            margin-top: 0;
+        }
+
+        .nr .qty-btns{
+            display: flex;
+            justify-content:space-between;
+            font-size: 9px;
+            font-weight: bold;
+            column-gap: 10px;
+
+        }
+        .nr .btn-single {
+            background-color: white;
+            border: 1px solid #b07f92;
+            border-radius: 40px;
+            height: 36px;
+            width:calc(50% - 5px);
+            padding: 0 14px;
+            border-color: #6b0f37;
+            border-style: solid;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .nr .btn-pair{
+            background-color: white;
+            border: 1px;
+            border-radius: 40px;
+            padding: 0 14px;
+            height: 36px;
+            width:calc(50% - 5px);
+            border-color: #6b0f37;
+            border-style: solid;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .nr .btn-single.active {
+        background-color: #6b0f37;
+        cursor: pointer;
+        height: 36px;
+        text-transform: uppercase;
+        color: white;
+        }
+
+        .nr .btn-pair.active {
+        background-color: #6b0f37;
+        cursor: pointer;
+        height: 36px;
+        text-transform: uppercase;
+        color: white;
+        }
+      </style>
+    </div>
+  </div>
+</div>
+
+{% comment %}
+  <safe-load-scripts class="hidden">
+    <script src="{{ 'component-quantity-input.js' | asset_url }}" defer="defer" type="module" data-flow-load-key="quantity-input"></script>
+  </safe-load-scripts>
+
+  <quantity-input data-section-id="{{ section_id }}">
+    <label for="Quantity" class="js quantity-selector product-sub-label label-font">{{ 'products.product.quantity' | t }}</label>
+
+    <div class="js-qty input-radius">
+      {% comment %} ===== Decrease qty button ===== {% endcomment %}
+      <button
+        name="minus"
+        type="button"
+        aria-label="{{ 'general.accessibility.quantity.decrease_quantity' | t }}"
+        class="js-qty__adjust js-qty__adjust--minus icon-fallback-text standalone-icon--wrapper"
+      >
+        {% render 'theme-icon' with icon: 'minus', iconClasses: 'flex-full', iconAttributes: 'aria-hidden="true"' %}
+        <span class="fallback-text">−</span>
+      </button>
+
+      {% comment %} ===== Quantity Input ===== {% endcomment %}
+      <input
+        type="text"
+        class="js-qty__num alt-input"
+        value="1"
+        min="1"
+        aria-label="quantity"
+        pattern="[0-9]*"
+        name="quantity-js"
+        id="Quantity"
+      >
+
+      {% comment %} ===== Increase qty button ===== {% endcomment %}
+      <button
+        name="plus"
+        type="button"
+        aria-label="{{ 'general.accessibility.quantity.increase_quantity' | t }}"
+        class="js-qty__adjust js-qty__adjust--plus icon-fallback-text standalone-icon--wrapper"
+      >
+        {% render 'theme-icon' with icon: 'plus', iconClasses: 'flex-full', iconAttributes: 'aria-hidden="true"' %}
+        <span class="fallback-text">+</span>
+      </button>
+    </div>
+  </quantity-input>
+{% endcomment %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: '{% render ''theme-icon'' with icon: ''minus'', iconClasses: ''flex-full'',
+    iconAttributes: ''aria-hidden="true"'' %}'
+  to: '{% render ''theme-icon'' with icon, icon: ''minus'', iconClasses: ''flex-full'',
+    iconAttributes: ''aria-hidden="true"'' %}'
+  position: 1905..2019
+- from: '{% render ''theme-icon'' with icon: ''plus'', iconClasses: ''flex-full'',
+    iconAttributes: ''aria-hidden="true"'' %}'
+  to: '{% render ''theme-icon'' with icon, icon: ''plus'', iconClasses: ''flex-full'',
+    iconAttributes: ''aria-hidden="true"'' %}'
+  position: 2767..2880
+{% endcomment %}

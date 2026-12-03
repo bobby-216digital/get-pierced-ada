@@ -1,0 +1,24 @@
+{% liquid 
+  if settings.show_currency_code
+    assign current_variant_price = current_variant.price | money_with_currency
+  else 
+    assign current_variant_price = current_variant.price | money
+  endif
+%}
+
+<span class="visually-hidden">{{ 'products.general.regular_price' | t }}</span>
+<span 
+  data-product-price id="ProductPrice" itemprop="price"
+  content="{{ current_variant.price | divided_by: 100 }}"
+>
+  {% unless current_variant %}
+    {{ 'products.product.unavailable' | t }}
+  {% else %}
+    <span 
+      data-price-text data-unavailable-text="{{ 'products.product.unavailable' | t }}" 
+      class="money"
+    >
+      {%- comment %}<locksmith-lean:eda5>{% endcomment -%}{% capture var %}{% render 'locksmith-variables', variable: 'hide_price', scope: 'subject', subject: product %}{% endcapture %}{% unless var == 'true' %}{%- comment %}</locksmith-lean:eda5>{% endcomment -%}{{ current_variant_price }}{%- comment %}<locksmith-lean:419b>{% endcomment -%}{% endunless %}{%- comment %}</locksmith-lean:419b>{% endcomment -%}
+    </span>
+  {% endunless %}
+</span>

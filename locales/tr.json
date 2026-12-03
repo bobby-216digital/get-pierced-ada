@@ -1,0 +1,651 @@
+{
+  "general": {
+    "404": {
+      "title": "404 Sayfa bulunamadı",
+      "subtext_html": "İstediğiniz sayfa mevcut değil."
+    },
+    "meta": {
+      "tags": "Etiketlenen \"{{ tags }}\"",
+      "page": "Sayfa {{ page }}"
+    },
+    "forms": {
+      "required_input_error": "Lütfen bu alanı doldurunuz.",
+      "required_input_error_with_label": "Lütfen \"{{ label }}\" alanını doldurun.",
+      "required_upload_error": "Lütfen bir dosya yükleyin.",
+      "required_upload_error_with_label": "Lütfen \"{{ label }}\" alanı için bir dosya yükleyin.",
+      "required_checkbox_error": "Devam etmek istiyorsanız lütfen bu kutuyu işaretleyin.",
+      "required_checkbox_error_with_label": "Devam etmek istiyorsanız lütfen \"{{ label }}\" kutusunu işaretleyin.",
+      "required_dropdown_error": "Lütfen açılır menüden bir seçenek seçin.",
+      "required_dropdown_error_with_label": "Lütfen \"{{ label }}\" açılır menüsünden bir seçenek belirleyin.",
+      "max_filesize_20mb": "Maksimum dosya boyutu: 20MB.",
+      "max_filesize_error": "Bu dosya çok büyük. Maksimum dosya boyutu 20 MB'tır.",
+      "quantity_max_error": "{{ variant }} için mevcut tüm envanter sepete eklendi.",
+      "choose_an_option": "Bir seçenek seçin",
+      "form_input": "Form girişi",
+      "email_must_be_formatted_as_an_email": "E-posta, e-posta biçiminde biçimlendirilmelidir."
+    },
+    "continue_shopping": "Alışverişe devam et",
+    "breadcrumbs": {
+      "home": "Ana Sayfa",
+      "home_link_title": "Ön sayfaya geri dön",
+      "shop": "Dükkan"
+    },
+    "newsletter_form": {
+      "newsletter_email": "email@example.com",
+      "submit": "Abone ol",
+      "confirmation": "Abone olduğunuz için teşekkürler"
+    },
+    "newsletter_form_section": {
+      "header": "E-posta listemize katılın",
+      "header_text": "E-posta adresi:",
+      "newsletter_text": "E-posta adresinizi girin",
+      "submit": "Katıl",
+      "thanks": "Abone olduğunuz için teşekkürler",
+      "newsletter_email": "Müşteri e-posta",
+      "already_subscribed": "E-posta zaten abone olundu"
+    },
+    "search": {
+      "no_results_html": "\"{{ terms }}\" için aramanız sonuç vermedi.",
+      "results_for_html": "\"{{ terms }}\" için aramanız şunları gösterdi:",
+      "title": "Ara",
+      "submit": "Ara",
+      "products": "Ürünler",
+      "articles": "Makaleler",
+      "suggestions": "Öneriler",
+      "pages": "Sayfalar",
+      "collections": "Koleksiyonlar",
+      "results": "Sonuçlar",
+      "view_all": "Tüm sonuçları görüntüle",
+      "clear": "Temizle",
+      "no_results": "Sonuç bulunamadı. Lütfen farklı bir sorgu ile tekrar deneyin.",
+      "other": "Diğer",
+      "read_more": "Devamını oku"
+    },
+    "social": {
+      "share_the_love": "Sevgiyi paylaş"
+    },
+    "onboarding": {
+      "modal_title": "Neredeyse tamam...",
+      "no_products_html": "Ana sayfanızdaki ürün yok. Bu yer tutucu, <a href=\"/admin/collections?tutorial=Frontpage\">bu koleksiyona ürün ekleyene kadar</a> görünecektir.",
+      "add_product": "Ürün ekle",
+      "product_title": "Ürün başlığı",
+      "product_description": "Bu alan, ürününüzün ayrıntılarını açıklamak için kullanılır. Müşterilere ürünün görünümü, hissi ve tarzı hakkında bilgi verin. Renk, kullanılan malzeme, boyut ve ürünün nerede yapıldığı gibi detayları ekleyin.",
+      "no_collections_html": "Burada gösterilecek hiç koleksiyonunuz yok. Varsayılan ana sayfa ile uyumlu gitmek için <a href=\"/admin/custom_collections\">bazı koleksiyonlar ekleyin</a>.",
+      "add_collection": "Koleksiyon ekle",
+      "collection_title": "Koleksiyon başlığı",
+      "blog_title": "Gönderinizin başlığı",
+      "blog_post": "Blog yazısı",
+      "featured_blog_posts": "Öne çıkan blog yazıları",
+      "blog_excerpt": "Bir blog, müşterilerinizle paylaşmak istediğiniz yeni ürün lansmanları, ipuçları veya diğer haberler hakkında konuşmak için kullanılabilir. Kendi mağazanız ve blogunuz için ilham ve tavsiye almak amacıyla Shopify'ın e-ticaret bloguna göz atabilirsiniz.",
+      "blog_excerpt_alt": "Müşterilerinizle yeni ürün lansmanlarını, ipuçlarını veya diğer haberleri paylaşmak için öne çıkan blog içeriklerini sergileyin.",
+      "blog_tag_1": "İpuçları",
+      "blog_tag_2": "Haberler",
+      "blog_author": "Yazar",
+      "no_content": "Bu bölüm şu anda herhangi bir içerik içermiyor. Kenar çubuğunu kullanarak içerik ekleyin."
+    },
+    "verification_popup": {
+      "return_text": "Geri dön"
+    },
+    "video_popup": {
+      "replay": "Tekrar oynatma"
+    },
+    "localization": {
+      "country_label": "Ülke/Bölge",
+      "language_label": "Dil",
+      "update_language": "Dili Güncelle",
+      "update_country": "Ülke/Bölgeyi Güncelle"
+    },
+    "accessibility": {
+      "skip_to_content": "İçeriğe geç",
+      "back_to_top": {
+        "scroll_to_top": "Sayfanın üstüne kaydır"
+      },
+      "3d_model": {
+        "load_3d_model": "3D modeli yükle"
+      },
+      "play_icon": {
+        "play_media": "Medya oynat"
+      },
+      "quantity": {
+        "increase_quantity": "Miktarı artır",
+        "decrease_quantity": "Miktarı azalt"
+      },
+      "social_media": {
+        "facebook": "Facebook",
+        "x": "X",
+        "instagram": "Instagram",
+        "tumblr": "Tumblr",
+        "pinterest": "Pinterest",
+        "youtube": "YouTube",
+        "vimeo": "Vimeo",
+        "flickr": "Flickr",
+        "snapchat": "Snapchat",
+        "houzz": "Houzz",
+        "linkedin": "LinkedIn",
+        "tiktok": "TikTok"
+      },
+      "dismiss": {
+        "close": "Kapat"
+      },
+      "contact_form": {
+        "submit": "Gönder"
+      },
+      "pagination": {
+        "page": "{{ page }} sayfasına git",
+        "previous": "Önceki sayfaya git",
+        "next": "Sonraki sayfaya git"
+      },
+      "navigation": {
+        "go_to_item": "Öğeye git {{ number }}"
+      },
+      "video_popup": {
+        "name": "Video açılır penceresi",
+        "play_video": "Videoyu oynat: {{ video }}",
+        "replay": "Tekrar video"
+      },
+      "remove_filter": "Filtreyi kaldır {{ filtre }}",
+      "clear_all_filters": "Tüm filtreleri temizle",
+      "copy": "Kopyala"
+    },
+    "time": {
+      "days": "Günler",
+      "hours": "Saatler",
+      "minutes": "Dakikalar",
+      "seconds": "Saniyeler"
+    },
+    "numbers": {
+      "number_1": "Bir",
+      "number_2": "İki",
+      "number_3": "Üç",
+      "number_4": "Dört",
+      "number_5": "Beş",
+      "number_6": "Altı",
+      "number_7": "Yedi",
+      "number_8": "Sekiz",
+      "number_9": "Dokuz",
+      "number_10": "On",
+      "number_11": "On Bir",
+      "number_12": "On İki"
+    }
+  },
+  "blogs": {
+    "article": {
+      "author_on_date_html": "{{ date }} tarihinde {{ author }} tarafından gönderildi",
+      "older_post": "Daha eski gönderi",
+      "newer_post": "Daha yeni gönderi",
+      "tags": "Etiketler",
+      "all": "Tüm",
+      "comment_meta_html": "{{ date }} tarihinde {{ author }} tarafından",
+      "read_more": "Daha fazlasını oku"
+    },
+    "comments": {
+      "title": "Yorum bırak",
+      "name": "Ad",
+      "email": "E-posta",
+      "message": "Mesaj",
+      "post": "Yorum gönder",
+      "moderated": "Lütfen unutmayın, yorumlar yayınlanmadan önce onaylanmalıdır",
+      "success_moderated": "Yorumunuz başarıyla gönderildi. Blogumuz moderasyon sürecinden geçtiği için birazdan yayınlayacağız.",
+      "success": "Yorumunuz başarıyla gönderildi! Teşekkür ederiz!",
+      "with_count": {
+        "one": "{{ count }} yorum",
+        "other": "{{ count }} yorum"
+      }
+    },
+    "sidebar": {
+      "recent_articles": "Son makaleler",
+      "popular_articles": "Popüler makaleler",
+      "categories": "Kategoriler"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Alışveriş sepeti",
+      "remove": "Kaldır",
+      "note": "Sipariş notu",
+      "add_note": "Sipariş notu ekle",
+      "edit_note": "Sipariş notunu düzenle",
+      "save_note": "Sipariş notunu kaydet",
+      "add_gift_note": "Hediye mesajı ekle",
+      "edit_gift_note": "Hediye mesajını düzenle",
+      "save_gift_note": "Hediye mesajını kaydet",
+      "save": "Kaydetmek",
+      "see_more": "Daha fazla gör",
+      "subtotal": "Ara toplam",
+      "regular_subtotal": "Düzenli ara toplam",
+      "sale_subtotal": "Satış ara toplamı",
+      "taxes_and_shipping_at_checkout": "Vergiler ve nakliye ödemesi ödeme sırasında hesaplanır",
+      "taxes_and_shipping_policy_at_checkout_html": "Vergiler ve <a href=\"{{ link }}\">nakliye</a> ödemesi ödeme sırasında hesaplanır",
+      "taxes_included_but_shipping_at_checkout": "Vergi dahil ve nakliye ödemesi ödeme sırasında hesaplanır",
+      "taxes_included_and_shipping_policy_html": "Vergi dahil. <a href=\"{{ link }}\">Nakliye</a> ödemesi ödeme sırasında hesaplanır.",
+      "update": "Sepeti güncelle",
+      "checkout": "Ödeme yap",
+      "empty": "Sepetiniz şu anda boş.",
+      "close_cart": "Sepeti kapat",
+      "view_cart": "Sepeti görüntüle",
+      "savings_html": "{{ price }} tasarruf ediyorsunuz",
+      "return_to_shop": "Mağazaya geri dön"
+    },
+    "label": {
+      "product": "Ürün",
+      "price": "Fiyat",
+      "quantity": "Adet",
+      "total": "Toplam"
+    }
+  },
+  "collections": {
+    "general": {
+      "all_of_collection": "{{ collection }} Koleksiyonu",
+      "product_collections": "Ürün koleksiyonları",
+      "no_matches": "Üzgünüz, bu koleksiyonda ürün bulunmuyor",
+      "link_title": "{{ title }} koleksiyonumuzu göz atın",
+      "see_more": "Daha fazla görüntüle",
+      "grid_view": "Izgara görünümü",
+      "list_view": "Liste görünümü",
+      "view_all": "Tümünü görüntüle",
+      "view_all_label": "{{ collection_name }} koleksiyonundaki tüm ürünleri görüntüle",
+      "items_with_count": {
+        "one": "{{ count }} ürün",
+        "other": "{{ count }} ürün"
+      }
+    },
+    "sidebar": {
+      "tags": "Etiketler"
+    },
+    "sorting": {
+      "title": "Sırala",
+      "featured": "Öne çıkanlar",
+      "best_selling": "En çok satanlar",
+      "az": "Alfabetik Sırala, A-Z",
+      "za": "Alfabetik Sırala, Z-A",
+      "price_ascending": "Fiyata Göre, Düşükten Yükseğe",
+      "price_descending": "Fiyata Göre, Yüksekten Düşüğe",
+      "date_descending": "Tarihe Göre, Yeniden Eskiye",
+      "date_ascending": "Tarihe Göre, Eskiden Yeniye"
+    },
+    "filters": {
+      "title_tags": "Filtrele",
+      "all_tags": "Tüm ürünler",
+      "clear_all": "Tümünü Temizle"
+    },
+    "onboarding": {
+      "modal_title": "Bu sayfa mağazanızın tüm ürünlerini gösterecektir",
+      "no_products_html": "Henüz ürün yok, ancak eklemeye başladığınızda, koleksiyonda olup olmadıklarına bakılmaksızın burada görüneceklerdir.",
+      "add_product": "Ürün ekle"
+    },
+    "paginate": {
+      "youve_viewed": "İlgilendiğiniz ürün sayısı: {{ x }} / {{ y }}",
+      "loading": "yükleniyor...",
+      "load_more": "Daha fazla yükle"
+    }
+  },
+  "sections": {
+    "collection_template": {
+      "new_color_selected": "Yeni renk seçildi",
+      "color_label": "Renk adı",
+      "apply": "Uygula",
+      "clear": "Temizle",
+      "clear_all": "Tümünü Temizle",
+      "empty": "Ürün bulunamadı",
+      "from": "Başlangıç",
+      "filter_and_sort": "Filtrele/Sırala",
+      "filter_by_label": "Filtreleme",
+      "filter_button": "Filtrele",
+      "filters_selected": {
+        "one": "{{ count }} seçili",
+        "other": "{{ count }} seçili"
+      },
+      "max_price": "En yüksek fiyat {{ price }}",
+      "product_count": {
+        "one": "{{ count }} ürünün {{ product_count }}'ini gösteriliyor",
+        "other": "{{ count }} ürünün {{ product_count }}'ini gösteriliyor"
+      },
+      "reset": "Sıfırla",
+      "sort_button": "Sırala",
+      "sort_by_label": "Sırala",
+      "title": "Koleksiyon",
+      "to": "Bitiş",
+      "use_fewer_filters_html": "Daha az filtre kullanın veya <a class=\"{{ class }}\" href=\"{{ link }}\">tümünü temizleyin</a>"
+    },
+    "events_calendar": {
+      "tbc_text": "Belirtilmedi"
+    },
+    "map": {
+      "address_error": "Bu adres aranırken hata oluştu",
+      "address_no_results": "Bu adres için sonuç yok",
+      "address_query_limit_html": "Google API kullanım sınırını aştınız. <a href=\"https://developers.google.com/maps/premium/usage-limits\">Premium Plan</a>'a yükseltmeyi düşünün.",
+      "auth_error_html": "Google Haritalar API Anahtarınızın kimliği doğrulanırken sorun oluştu."
+    },
+    "shop_the_look": {
+      "view_products": "Ürünleri Görüntüle",
+      "product_one": "Ürün bir",
+      "product_two": "Ürün iki",
+      "product_three": "Ürün üç",
+      "product_four": "Ürün dört"
+    }
+  },
+  "contact": {
+    "form": {
+      "name": "İsim",
+      "email": "E-posta",
+      "phone": "Telefon numarası",
+      "message": "Mesaj",
+      "send": "Göndermek",
+      "post_success": "Bizimle iletişime geçtiğiniz için teşekkür ederiz. En kısa sürede size geri dönüş yapacağız."
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Hesabım",
+      "details": "Hesap detayları",
+      "view_addresses": "Adresleri görüntüle",
+      "return": "Hesap detaylarına dön"
+    },
+    "activate_account": {
+      "title": "Hesabı Aktive Et",
+      "subtext": "Hesabınızı aktive etmek için şifrenizi oluşturun.",
+      "password": "Şifre",
+      "password_confirm": "Şifreyi Onayla",
+      "submit": "Hesabı Aktive Et",
+      "cancel": "Davetiye reddet"
+    },
+    "addresses": {
+      "title": "Adresleriniz",
+      "default": "Varsayılan",
+      "add_new": "Yeni bir adres ekleyin",
+      "edit_address": "Adresi düzenle",
+      "first_name": "Ad",
+      "last_name": "Soyad",
+      "company": "Şirket",
+      "address1": "Adres1",
+      "address2": "Adres2",
+      "city": "Şehir",
+      "country": "Ülke",
+      "province": "Bölge",
+      "zip": "Posta/Kod",
+      "phone": "Telefon",
+      "set_default": "Varsayılan adres olarak ayarla",
+      "add": "Adres ekle",
+      "update": "Adresi güncelle",
+      "cancel": "İptal",
+      "edit": "Düzenle",
+      "delete": "Sil"
+    },
+    "login": {
+      "title": "Giriş",
+      "email": "E-posta",
+      "password": "Şifre",
+      "forgot_password": "Şifrenizi mi unuttunuz?",
+      "sign_in": "Giriş Yap",
+      "cancel": "Mağazaya geri dön",
+      "guest_title": "Misafir olarak devam et",
+      "guest_continue": "Devam et",
+      "alternate_provider_separator": "veya"
+    },
+    "orders": {
+      "title": "Sipariş Geçmişi",
+      "order_number": "Sipariş",
+      "date": "Tarih",
+      "payment_status": "Ödeme Durumu",
+      "fulfillment_status": "Teslimat Durumu",
+      "total": "Toplam",
+      "none": "Henüz hiç sipariş vermediniz."
+    },
+    "order": {
+      "title": "{{ name }} Siparişi",
+      "date": "{{ date }} tarihinde verildi",
+      "cancelled": "{{ date }} tarihinde iptal edildi",
+      "cancelled_reason": "Neden: {{ reason }}",
+      "billing_address": "Fatura Adresi",
+      "payment_status": "Ödeme Durumu",
+      "shipping_address": "Teslimat Adresi",
+      "fulfillment_status": "Teslimat Durumu",
+      "discount": "İndirim",
+      "shipping": "Nakliye",
+      "tax": "Vergi",
+      "product": "Ürün",
+      "sku": "Ürün Kodu",
+      "price": "Fiyat",
+      "quantity": "Adet",
+      "total": "Toplam",
+      "fulfilled_at_html": "{{ date }} tarihinde teslim edildi",
+      "subtotal": "Ara Toplam"
+    },
+    "recover_password": {
+      "title": "Şifrenizi Sıfırlayın",
+      "email": "E-posta",
+      "submit": "Gönder",
+      "cancel": "İptal",
+      "subtext": "Şifrenizi sıfırlamak için size bir e-posta göndereceğiz.",
+      "success": "Şifrenizi güncellemek için bir bağlantı içeren bir e-posta gönderdik."
+    },
+    "reset_password": {
+      "title": "Hesap Şifresini Sıfırla",
+      "subtext": "{{ email }} için yeni bir şifre girin",
+      "password": "Şifre",
+      "password_confirm": "Şifreyi Onayla",
+      "submit": "Şifreyi Sıfırla"
+    },
+    "register": {
+      "title": "Hesap Oluştur",
+      "first_name": "Ad",
+      "last_name": "Soyad",
+      "email": "E-posta",
+      "password": "Şifre",
+      "submit": "Oluştur",
+      "cancel": "Mağazaya geri dön"
+    }
+  },
+  "homepage": {
+    "sections": {
+      "frontpage_title": "Ana Sayfa Koleksiyonu",
+      "featured_title": "Öne Çıkan Koleksiyonlar",
+      "news_title": "Son Haberler"
+    },
+    "onboarding": {
+      "modal_title": "Neredeyse oradayız...",
+      "no_products_html": "Bu yer tutucu, bu koleksiyona ürün ekleyene kadar görünecektir.",
+      "add_product": "Ürün Ekle",
+      "product_title": "Ürün Başlığı",
+      "product_vendor": "Satıcı",
+      "no_collections_html": "Burada gösterilecek hiç koleksiyonunuz yok. Varsayılan Ana Sayfa ile birlikte gitmek için <a href=\"/admin/custom_collections\">bazı koleksiyonlar ekleyin</a>.",
+      "add_collection": "Koleksiyon Ekle",
+      "collection_title": "Koleksiyon Başlığı",
+      "no_content": "Bu bölüm şu anda içerik içermiyor. Kenar çubuğunu kullanarak bu bölüme içerik ekleyin."
+    }
+  },
+  "layout": {
+    "navigation": {
+      "menu": "Menü"
+    },
+    "drawers": {
+      "browse": "Göz at",
+      "close_menu": "Menüyü Kapat",
+      "close": "Kapat"
+    },
+    "cart": {
+      "title": "Alışveriş Sepeti",
+      "items_count": {
+        "one": "ürün",
+        "other": "ürünler"
+      }
+    },
+    "customer": {
+      "account": "Hesap",
+      "logged_in_as_html": "{{ first_name }} olarak oturum açıldı",
+      "log_out": "Çıkış yap",
+      "log_in": "Giriş yap",
+      "create_account": "Hesap Oluştur"
+    },
+    "header": {
+      "search": "Arama",
+      "account": "Hesap",
+      "your_cart": "Alışveriş Sepetiniz",
+      "offers_drawer": "Teklif çekmecesi",
+      "currency": "Para Birimi",
+      "language": "Dil",
+      "mega_menu_empty": "Bu mega menüde şu anda herhangi bir içerik yok. Shopify admin'deki mega menüye içerik ekleyin: Çevrimiçi mağaza > Menü."
+    }
+  },
+  "products": {
+    "general": {
+      "previous_product_html": "&larr; Önceki ürün",
+      "next_product_html": "Sonraki ürün &rarr;",
+      "from_text": "Ürün:",
+      "sale_price": "İndirimli Fiyat",
+      "regular_price": "Normal Fiyat",
+      "product_reviews": "Ürün Yorumları",
+      "yes": "Evet",
+      "giftwrap_label": "Hediye Paketi",
+      "giftwrap_note": "Hediye Mesajı",
+      "giftwrap_note_placeholder": "Hediye mesajınızı buraya ekleyin",
+      "from_text_html": "{{ price }}'dan itibaren",
+      "file_upload_html": "Yüklenecek dosyaları sürükleyip bırakın veya dosyalara <a aria-label=\"browse\" href=\"#\" onclick=\"event.preventDefault();\">göz atın</a>",
+      "file_upload_browse_html": "Yüklenecek dosyalara <a aria-label=\"Browse\" href=\"#\" onclick=\"event.preventDefault();\">göz atın</a>",
+      "add_product_to_cart": "{{ product }} ürününü sepete ekle",
+      "product_added_to_cart": "{{ product }} sepete eklendi",
+      "preorder_product": "Ön sipariş {{ product }}",
+      "view_options_for_product": "{{ product }} için seçenekleri görüntüle",
+      "view_details": "Ayrıntıları görüntüle"
+    },
+    "product": {
+      "sold_out": "Stokta Yok",
+      "preorder": "Ön sipariş",
+      "on_sale": "İndirimde",
+      "on_sale_from_html": "{{ price }} fiyatından İndirimli",
+      "sale": "İndirim",
+      "unavailable": "Mevcut Değil",
+      "compare_at": "Karşılaştır",
+      "quantity": "Miktar",
+      "add_to_cart": "Sepete Ekle",
+      "view_options": "Seçenekleri Görüntüle",
+      "added": "Eklendi",
+      "add": "Ekle",
+      "loading": "Yükleniyor",
+      "choose_option": "Seçenek Seç",
+      "is_not_available": "mevcut değil",
+      "quick_shop": "Hızlı Görünüm",
+      "size_guide": "Beden Tablosu",
+      "tags": "Etiketler",
+      "category": "Kategori",
+      "type": "Tür",
+      "include_taxes": "Vergi dahil.",
+      "shipping_policy_html": "<a href=\"{{ link }}\">Kargo</a> ödemesi ödeme sırasında hesaplanır.",
+      "quote": "Alıntı",
+      "preorder_today": "Bugün ön sipariş verin",
+      "in_stock": "Stokta",
+      "low_stock": "Az Stok",
+      "out_of_stock": "Stokta Yok",
+      "stock_left": "kaldı",
+      "out_of_stock_html": "{{ product }} - {{ variant }} ürünü tekrar stokta olduğunda bildirilmek için buraya <a href=\"#\"><strong>tıklayın</strong></a>.",
+      "wrong_email": "Lütfen geçerli bir e-posta adresi sağlayın.",
+      "out_of_stock_success": "Teşekkürler! Bu ürün stokta olduğunda sizi bilgilendireceğiz!",
+      "read_more_html": "Daha fazla oku",
+      "read_less_html": "Daha az oku",
+      "view_in_space": "Mekanınızda Görüntüle",
+      "view_in_space_label": "Mekanınızda Görüntüle, artırılmış gerçeklik penceresinde öğeyi yükler",
+      "video_thumbnail_alt": "Videoyu Galeri görüntüleyicide yükle ve oynat, {{ imageAlt }}",
+      "model_thumbnail_alt": "3D modeli Galeri görüntüleyicide yükle, {{ imageAlt }}",
+      "reviews_rating": "Değerlendirmeler puanı - {{ value }} / {{ max }} yıldız",
+      "reviews": "yorumlar",
+      "review": "inceleme",
+      "no_reviews": "Henüz yorum yok"
+    }
+  },
+  "store_availability": {
+    "general": {
+      "view_store_info": "Mağaza Bilgilerini Görüntüle",
+      "check_other_stores": "Diğer mağazalardaki mevcudiyeti kontrol et",
+      "pickup_availability": "Teslim alma müsaitliği",
+      "pick_up_available": "Alma Noktası Mevcut",
+      "pick_up_currently_unavailable": "Alma Noktası Şu Anda Mevcut Değil",
+      "pick_up_available_at_html": "{{ location_name }} konumunda Alma Noktası Mevcut",
+      "pick_up_unavailable_at_html": "{{ location_name }} konumunda Alma Noktası Şu Anda Mevcut Değil"
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "heading": "İşte hediye çekiniz!",
+      "heading_guest": "İşte hediye çekiniz {{ customer }}!",
+      "heading_print": "İşte {{ shop_name }} için hediye çekiniz!",
+      "disabled": "Devre dışı",
+      "expired": "Günü geçmiş",
+      "expires": "Sona eriyor",
+      "redeem": "Hediye kartınızı ödeme sırasında kullanmak için bu kodu kullanın",
+      "shop_link": "Alışverişe başla",
+      "print": "Yazdır",
+      "add_to_apple_wallet": "Apple Cüzdanına Ekle",
+      "balance": "Denge",
+      "copy": "Kopyala",
+      "placeholder_expiry_date": "12.3.28",
+      "qr_code_text": "veya mağazadaki QR kodu:",
+      "qr_image_alt": "QR kodu — hediye kartını kullanmak için tarayın"
+    },
+    "recipient": {
+      "checkbox": "Bunu hediye olarak göndermek istiyorum",
+      "email_label": "Alıcı e-posta adresi",
+      "name_label": "Alıcı adı (isteğe bağlı)",
+      "message_label": "Mesaj (isteğe bağlı)",
+      "max_characters": "Maksimum {{ max }} karakter"
+    }
+  },
+  "coming_soon": {
+    "general": {
+      "title": "Lütfen giriş yapın",
+      "opening_soon": "Yakında açılacak...",
+      "thanks_mailing": "Kaydolduğunuz için teşekkür ederiz!",
+      "find_out": "Açıldığımızda haber alın",
+      "password": "Şifre kullanarak mağazaya giriş yapın",
+      "enter_password": "Şifreyi girin",
+      "store_owner": "Mağaza sahibi misiniz?",
+      "store_owner_html": "<a href=\"/admin\">Buradan giriş yapın</a>",
+      "continue": "Devam et",
+      "powered_by_html": "Bu mağaza <a href=\"http://www.shopify.com\">Shopify</a> tarafından desteklenmektedir"
+    }
+  },
+  "pagefly": {
+    "products": {
+      "product": {
+        "regular_price": "Regular price",
+        "sold_out": "Sold out",
+        "unavailable": "Unavailable",
+        "on_sale": "Sale",
+        "quantity": "Quantity",
+        "add_to_cart": "Add to cart",
+        "back_to_collection": "Back to {{ title }}",
+        "view_details": "View details"
+      }
+    },
+    "article": {
+      "tags": "Tags:",
+      "all_topics": "All topics",
+      "by_author": "by {{ author }}",
+      "posted_in": "Posted in",
+      "read_more": "Read more",
+      "back_to_blog": "Back to {{ title }}"
+    },
+    "comments": {
+      "title": "Leave a comment",
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "post": "Post comment",
+      "moderated": "Please note, comments must be approved before they are published",
+      "success_moderated": "Your comment was posted successfully. We will publish it in a little while, as our blog is moderated.",
+      "success": "Your comment was posted successfully! Thank you!",
+      "comments_with_count": {
+        "one": "{{ count }} comment",
+        "other": "{{ count }} comments"
+      }
+    },
+    "password_page": {
+      "login_form_message": "Enter store using password:",
+      "login_form_password_label": "Password",
+      "login_form_password_placeholder": "Your password",
+      "login_form_submit": "Enter",
+      "signup_form_email_label": "Email",
+      "signup_form_success": "We will send you an email right before we open!",
+      "password_link": "Enter using password"
+    }
+  }
+}

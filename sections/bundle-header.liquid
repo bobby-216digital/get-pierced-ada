@@ -1,0 +1,190 @@
+{% comment %}
+  Minimal Header Section — Logo Only (Centered)
+  Strips out nav, cart, search, account, mobile drawer, offers drawer, etc.
+  Keeps just the logo, centered, with desktop/mobile width controls.
+{% endcomment %}
+
+<div
+  class="header-section--wrapper logo-only-header"
+  data-wetheme-section-type="header"
+  data-wetheme-section-id="{{ section.id }}"
+>
+  <header class="site-header site-header--logo-only wrapper-spacing--h bundle-site-header">
+    <div class="site-header__wrapper site-header__wrapper--logo-center">
+      <div class="site-header__logowrapper">
+        <div class="site-header__logo site-title" itemscope itemtype="http://schema.org/Organization">
+          {% if section.settings.logo %}
+            <div class="site-header__logo-image">
+              <style>
+                .logo-only-header .logo_image {
+                  max-height: unset !important;
+                  width: {{ section.settings.logo_max_width }}px;
+                }
+                @media screen and (max-width: 989px) {
+                  .logo-only-header .logo_image {
+                    width: {{ section.settings.logo_max_width_mobile }}px;
+                  }
+                }
+              </style>
+              {% assign alt = section.settings.logo.alt | default: shop.name %}
+              {% render 'responsive-image' with section.settings.logo, alt: alt, props: 'itemprop="logo"', allow_stretch: true, blur: false, class: 'logo_image', loading: 'eager' %}
+            </div>
+          {% else %}
+            <div class="site-header__logo-link">{{ shop.name }}</div>
+          {% endif %}
+        </div>
+      </div>
+      {% if section.settings.show_icons %}
+      <div class="site-header__wrapper__right top-links">
+        <ul class="site-header__links top-links--icon-links">
+          <li>
+            <a
+              href="{{ routes.cart_url }}"
+              class="site-header__cart-toggle{% if settings.cart_type == "drawer" %} js-drawer-open-right-link{% endif %}{% if section.settings.cart_count %} cart-count-enabled {{ section.settings.cart-style }}{% endif %}{% if cart.item_count > 0 %} cart-count-visible{% endif %} standalone-icon--wrapper{% if section.settings.show_icons %} header-icons-enabled{% endif %}"
+              aria-controls="CartDrawer"
+              aria-expanded="false"
+              aria-label="{{ 'layout.header.your_cart' | t }}"
+            >
+              {% if section.settings.show_icons %}
+                {% render 'theme-icon' with icon, icon: section.settings.cart-style %}
+
+                <span
+                  data-cart-count-indicator
+                  class="cart-item-count-bubble cart-item-count-header cart-item-count-header--quantity{% if cart.item_count == 0 %} hide{% endif %}"
+                >
+                  {{ cart.item_count }}
+                </span>
+
+              {% else %}
+                <span class="header--supporting-text">
+                  {{ 'layout.header.your_cart' | t }}
+                  {% if section.settings.cart_count %}
+                    <span
+                      data-cart-count-indicator
+                      class="cart-item-count-header cart-item-count-header--has-label cart-item-count-header--quantity{% if cart.item_count == 0 %} hide{% endif %}"
+                    >
+                      {{ cart.item_count }}
+                    </span>
+                  {% endif %}
+                </span>
+              {% endif %}
+            </a>
+          </li>
+        </ul>
+      </div>
+    {% endif %}
+    </div>
+  </header>
+</div>
+
+<style>
+  .logo-only-header .site-header__wrapper--logo-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+
+  .logo-only-header .site-title {
+    padding: {{ section.settings.logo_padding }}px 0;
+    text-align: center;
+  }
+
+  @media screen and (max-width: 989px) {
+    .logo-only-header .site-title {
+      padding: 15px 0;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Bundle Header",
+  "class": "header-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_icons",
+      "label": "Show cart icon",
+      "default": true
+    },
+    {
+      "type": "radio",
+      "id": "cart-style",
+      "label": "t:sections.header.settings.cart-style.label",
+      "options": [
+        {
+          "value": "shopping-bag",
+          "label": "t:sections.header.settings.cart-style.options.shopping_bag"
+        },
+        {
+          "value": "shopping-cart",
+          "label": "t:sections.header.settings.cart-style.options.shopping_cart"
+        }
+      ],
+      "default": "shopping-cart"
+    },
+    {
+      "type": "range",
+      "id": "logo_max_width",
+      "min": 50,
+      "max": 500,
+      "step": 5,
+      "unit": "px",
+      "label": "Logo width on desktop",
+      "default": 125
+    },
+    {
+      "type": "range",
+      "id": "logo_max_width_mobile",
+      "min": 50,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "label": "Logo width on mobile",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "logo_padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Logo padding",
+      "default": 10
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bundle Header"
+    }
+  ]
+}
+{% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: '{% render ''responsive-image'' with section.settings.logo, alt: alt | escape,
+    props: ''itemprop="logo"'', allow_stretch: true, blur: false, class: ''logo_image'',
+    loading: ''eager'' %}'
+  to: '{% render ''responsive-image'' with section.settings.logo, alt: alt, props:
+    ''itemprop="logo"'', allow_stretch: true, blur: false, class: ''logo_image'',
+    loading: ''eager'' %}'
+  position: 1306..1473
+- from: "{% render 'theme-icon' with icon: section.settings.cart-style %}"
+  to: "{% render 'theme-icon' with icon, icon: section.settings.cart-style %}"
+  position: 2465..2535
+{% endcomment %}

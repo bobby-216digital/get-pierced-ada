@@ -1,0 +1,2904 @@
+{
+  "settings_schema": {
+    "Colors": {
+      "name": "Kleuren",
+      "settings": {
+        "header-0": {
+          "content": "Standaard"
+        },
+        "color_primary": {
+          "label": "Links"
+        },
+        "color_body_bg_secondary": {
+          "label": "Secundaire achtergrond",
+          "info": "Wordt gebruikt voor achtergronden op home- en productpagina's."
+        },
+        "sale_price_color": {
+          "label": "Verkoopprijs"
+        },
+        "star_rating_color": {
+          "label": "Sterrenbeoordeling"
+        },
+        "header-6": {
+          "content": "Badges"
+        },
+        "sale_badge_color": {
+          "label": "Uitverkoop badge"
+        },
+        "sold_out_badge_color": {
+          "label": "Uitverkocht badge"
+        },
+        "preorder_badge_color": {
+          "label": "Badge-achtergrond 'Voorbestellen'"
+        },
+        "countdown_badge_color": {
+          "label": "Achtergrond van aftelbadge"
+        },
+        "custom_badge_color": {
+          "label": "Aangepaste badge achtergrondkleur"
+        },
+        "header-border-color": {
+          "label": "Onderste rand"
+        },
+        "header-transparent-text": {
+          "label": "Overlay tekst"
+        },
+        "header-transparent-background": {
+          "label": "Overlay achtergrond",
+          "info": "Wordt gebruikt voor het aantal overlay-karren en wanneer de 'Overlay-achtergronddekking' meer dan 0% bedraagt."
+        },
+        "header-35": {
+          "content": "Lades"
+        },
+        "header-38": {
+          "content": "Voettekst"
+        },
+        "first_color_scheme": {
+          "label": "Eerste kleurenschema"
+        },
+        "second_color_scheme": {
+          "label": "Tweede kleurenschema"
+        },
+        "third_color_scheme": {
+          "label": "Derde kleurenschema"
+        }
+      }
+    },
+    "Typography": {
+      "name": "Typografie",
+      "settings": {
+        "header-0": {
+          "content": "Koppen"
+        },
+        "nav_font_case": {
+          "label": "Navigatie geval"
+        },
+        "button_style": {
+          "label": "Knopenranden",
+          "options": {
+            "circle": "Gebogen",
+            "rounded": "Ronde",
+            "square": "Vierkant",
+            "subtle": "Subtiel"
+          }
+        },
+        "header-18": {
+          "content": "Labels"
+        },
+        "header-22": {
+          "content": "Logotekst"
+        },
+        "header-24": {
+          "content": "Aankondigingsbalk"
+        }
+      }
+    },
+    "Cart": {
+      "name": "Winkelwagen",
+      "settings": {
+        "cart_type": {
+          "label": "Type winkelwagen",
+          "options": {
+            "drawer": "Lade",
+            "page": "Pagina"
+          }
+        },
+        "add_to_cart_action": {
+          "label": "Bij het toevoegen van een artikel aan de winkelwagen…",
+          "options": {
+            "show_added_message": "'Toegevoegd' bericht tonen",
+            "go_to_or_open_cart": "Ga naar\/open winkelwagen"
+          }
+        },
+        "cart_notes_enable": {
+          "label": "Toon ordernotitie"
+        },
+        "giftwrap_gift_note": {
+          "label": "Cadeauboodschap inschakelen"
+        },
+        "enable-additional-checkout-buttons": {
+          "label": "Dynamische afrekenknoppen weergeven",
+          "info": "[Meer informatie](https:\/\/help.shopify.com\/nl\/manual\/sell-online\/online-store\/dynamic-checkout)"
+        },
+        "product_recommendations": {
+          "header": "Productaanbevelingen",
+          "show_cart_recommendations": {
+            "label": "Productaanbevelingen weergeven",
+            "info": "Aanbevelingen zijn gebaseerd op de producten in de winkelwagen. Ze gebruiken bestel- en productinformatie om in de loop van de tijd te veranderen en te verbeteren. [Meer informatie](https:\/\/help.shopify.com\/themes\/development\/recommended-products)"
+          }
+        },
+        "empty_cart": {
+          "header": "Lege winkelwagen",
+          "empty_cart_message": "Bericht",
+          "empty_cart_products": "Aanbevelingen voor lege winkelwagens"
+        }
+      }
+    },
+    "Products": {
+      "name": "Producten",
+      "settings": {
+        "header-0": {
+          "content": "Cadeauverpakking"
+        },
+        "giftwrap_product_selector": {
+          "label": "Cadeauverpakking product"
+        },
+        "giftwrap_label_text": {
+          "label": "Cadeauverpakking label"
+        }
+      }
+    },
+    "Product_card": {
+      "name": "Productkaarten",
+      "settings": {
+        "hover-effect": {
+          "label": "Toon tweede afbeelding bij hover"
+        },
+        "badges": {
+          "info": "Voeg aangepaste badges toe met behulp van producttags. [Leer meer](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/23331443929489)",
+          "label": "Badges",
+          "show_badges": "Badges tonen"
+        },
+        "discount_badge_type": {
+          "label": "Weergave van verkoopbadge",
+          "options": {
+            "percentage": "Percentage",
+            "value": "Waarde",
+            "hide": "Tekst 'Uitverkoop'"
+          }
+        },
+        "price": {
+          "sale_price_color": "Kleur van de verkoopprijs",
+          "when_price_varies": {
+            "label": "Wanneer de prijs varieert...",
+            "options": {
+              "show_from_price": "Toon 'vanaf' prijs",
+              "show_max_price": "Toon maximumprijs"
+            }
+          }
+        },
+        "show_rating": {
+          "label": "Toon sterrenbeoordeling",
+          "no_rating": "Geen beoordeling",
+          "show_if_no_reviews": "Tonen als er geen beoordeling is",
+          "info": "Om een beoordeling weer te geven, voegt u een app voor productbeoordelingen toe. [Meer informatie](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/18953803693457-How-to-set-up-Star-ratings-reviews)"
+        },
+        "show_product_rating_as": {
+          "label": "Sterbeoordeling weergeven als...",
+          "options": {
+            "count": "Aantal (bijv. \"3\" beoordelingen)",
+            "average": "Gemiddelde beoordeling (bijv. \"4.5\")",
+            "stars_only": "Alleen sterren"
+          }
+        },
+        "product_card_swatches": {
+          "label": "Stalen",
+          "color_swatch_info": {
+            "content": "Om stalen te maken, gaat u naar ‘Thema-instellingen > Stalen’."
+          },
+          "show_color_swatches": {
+            "label": "Toon stalen"
+          },
+          "show_color_label": {
+            "label": "Labels weergeven"
+          }
+        },
+        "quick_shop_button": {
+          "label": "Snel bekijken\/Toevoegen aan winkelwagenknop",
+          "display_style": {
+            "label": "Weergavestijl",
+            "info": "Indien ingesteld op 'over afbeelding', wordt de knop als een pictogram weergegeven op kleinere schermen en bij hover op grotere schermen.",
+            "options": {
+              "over_image": "Boven de afbeelding",
+              "below_image": "Onder de afbeelding"
+            }
+          }
+        },
+        "below_image_style": {
+          "label": "\"Onder afbeelding\"-stijl"
+        },
+        "show_app_blocks_in_quick_view": {
+          "label": "App-blokken weergeven in snel overzicht",
+          "info": "De app moet buiten de productsjabloon werken."
+        },
+        "hover_navigation_desktop": {
+          "label": "Schuifnavigatiestijl (desktop)",
+          "info": "Wordt gebruikt in de secties ‘Aanbevolen producten’, ‘Recent bekeken’ en ‘Uitgelichte collectie’.",
+          "options": {
+            "left_and_right": "Links en rechts bij zweven",
+            "right": "Rechts bij zweven",
+            "above": "Boven",
+            "none": "Geen"
+          }
+        }
+      }
+    },
+    "swatches": {
+      "name": "Stalen",
+      "info": "Stalen kunnen worden gemaakt met behulp van categoriemetavelden of variantafbeeldingen. [Meer informatie](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/27864028041745-How-to-set-up-swatches)",
+      "settings": {
+        "swatch_style": {
+          "name": "Swatch-randen",
+          "options": {
+            "circle": "Ronde",
+            "square": "Vierkant"
+          }
+        },
+        "show_variant_image_for_options": {
+          "label": "Gebruik variantafbeeldingen",
+          "info": "Om variantafbeeldingen voor stalen te gebruiken, gebruikt u een door komma's gescheiden lijst met de optienamen waarvoor u stalen wilt maken (bijv. 'Materiaal, Kleur, Smaak, Kettinglengte'). [Meer informatie](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/27864028041745-How-to-set-up-swatches#h_01J6YT6WM2K14R01JJCHJ0QKSJ)"
+        }
+      }
+    },
+    "Back_to_top_button": {
+      "name": "Terug-naar-boven-knop",
+      "settings": {
+        "paragraph-0": {
+          "content": "Op mobiel wordt de terug-naar-boven-knop alleen weergegeven bij scrollen omhoog"
+        },
+        "back_to_top_homepage": {
+          "label": "Weergeven op startpagina"
+        },
+        "back_to_top_collection": {
+          "label": "Weergeven op collectiepagina's"
+        },
+        "back_to_top_product": {
+          "label": "Weergeven op productpagina's"
+        },
+        "back_to_top_all": {
+          "label": "Weergeven op alle sjablonen"
+        }
+      }
+    },
+    "Search": {
+      "name": "Zoeken",
+      "settings": {
+        "search_input_label": {
+          "label": "Zoekveldlabel"
+        },
+        "predictive_search_enabled": {
+          "label": "Voorspellend zoeken inschakelen"
+        },
+        "predictive_search_show_price": {
+          "label": "Prijs tonen"
+        },
+        "predictive_search_collections_image_type": {
+          "label": "Afbeeldingstype",
+          "options": {
+            "first_product": "Eerste product",
+            "collection": "Collectie afbeelding"
+          }
+        },
+        "predictive_search_empty_state": {
+          "paragraph": "Geef menukoppelingen en producten weer voordat een zoekopdracht wordt ingevoerd."
+        },
+        "predictive_search_menu_heading": {
+          "label": "Menu-kop"
+        },
+        "predictive_search_products_heading": {
+          "label": "Producten kop"
+        }
+      }
+    },
+    "Social_media": {
+      "name": "Sociale media",
+      "settings": {
+        "header-0": {
+          "content": "Accounts"
+        },
+        "sm_tiktok_link": {
+          "label": "TikTok",
+          "info": "https:\/\/www.tiktok.com\/@shopify"
+        },
+        "sm_instagram_link": {
+          "label": "Instagram",
+          "info": "https:\/\/instagram.com\/shopify"
+        },
+        "sm_snapchat_link": {
+          "label": "Snapchat",
+          "info": "https:\/\/www.snapchat.com\/add\/shopify"
+        },
+        "sm_x_link": {
+          "label": "X",
+          "info": "https:\/\/x.com\/shopify"
+        },
+        "sm_facebook_link": {
+          "label": "Facebook",
+          "info": "https:\/\/www.facebook.com\/shopify"
+        },
+        "sm_youtube_link": {
+          "label": "YouTube",
+          "info": "https:\/\/www.youtube.com\/user\/shopify"
+        },
+        "sm_vimeo_link": {
+          "label": "Vimeo",
+          "info": "https:\/\/www.vimeo.com\/shopify"
+        },
+        "sm_pinterest_link": {
+          "label": "Pinterest",
+          "info": "https:\/\/www.pinterest.com\/shopify"
+        },
+        "sm_linkedin_link": {
+          "label": "LinkedIn",
+          "info": "https:\/\/linkedin.com\/company\/shopify"
+        },
+        "sm_tumblr_link": {
+          "label": "Tumblr",
+          "info": "https:\/\/shopify.tumblr.com\/"
+        },
+        "sm_flickr_link": {
+          "label": "Flickr",
+          "info": "https:\/\/www.flickr.com\/photos\/shopify"
+        },
+        "sm_houzz_link": {
+          "label": "Houzz",
+          "info": "https:\/\/www.houzz.com\/shopify"
+        },
+        "header-13": {
+          "content": "Delen"
+        },
+        "social_sharing_blog": {
+          "label": "Blogbericht delen inschakelen"
+        },
+        "share_facebook": {
+          "label": "Delen op Facebook"
+        },
+        "share_x": {
+          "label": "Delen op X"
+        },
+        "share_pinterest": {
+          "label": "Pinnen op Pinterest"
+        }
+      }
+    },
+    "Styling": {
+      "name": "Stijl",
+      "settings": {
+        "grid_spacing": {
+          "label": "Rasterafstand",
+          "options": {
+            "extra_small": "Extra klein",
+            "small": "Klein",
+            "medium": "Medium",
+            "large": "Groot",
+            "extra_large": "Extra groot"
+          }
+        },
+        "border_radius": {
+          "label": "Grenzen",
+          "options": {
+            "square": "Vierkant",
+            "subtle": "Subtiel",
+            "curved": "Gebogen",
+            "round": "Ronde"
+          }
+        }
+      }
+    },
+    "price": {
+      "name": "Prijs",
+      "settings": {
+        "show_currency_codes": {
+          "label": "Valutacodes weergeven"
+        }
+      }
+    },
+    "Breadcrumbs": {
+      "name": "Broodkruimels",
+      "settings": {
+        "enable_breadcrumbs": {
+          "label": "Broodkruimels inschakelen",
+          "info": "Toon broodkruimelnavigatie onder de koptekst van producten, blogs en pagina's."
+        }
+      }
+    },
+    "Popup": {
+      "name": "E-mail pop-up",
+      "settings": {
+        "triggers": {
+          "label": "Triggers"
+        },
+        "popup--enable": {
+          "label": "Pop-up inschakelen"
+        },
+        "pop-up-time": {
+          "label": "Frequentie",
+          "info": "Aantal dagen voordat een verwijderde pop-up opnieuw verschijnt.",
+          "options": {
+            "7": "Een week",
+            "14": "Twee weken",
+            "21": "Drie weken",
+            "28": "Vier weken"
+          }
+        },
+        "popup--show-social-icons": {
+          "label": "Social media-iconen weergeven",
+          "info": "Om te kiezen welke pictogrammen u wilt weergeven, gaat u naar ‘Thema-instellingen > Sociale media’."
+        },
+        "popup--show-newsletter": {
+          "label": "Toon nieuwsbriefaanmelding"
+        },
+        "pop-up-delay": {
+          "label": "Na weergeven",
+          "info": "Vertraging is uitgeschakeld in de thema-editor voor zichtbaarheid."
+        },
+        "popup--test-mode": {
+          "label": "Testmodus inschakelen",
+          "info": "Dwingt de pop-up om bij elke vernieuwing te worden weergegeven en mag alleen worden gebruikt om de pop-up te bewerken. Zorg ervoor dat deze instelling is uitgeschakeld wanneer u uw winkel start."
+        },
+        "desktop-popup-style": {
+          "center_screen": "Middenscherm",
+          "bottom_right": "Rechtsonder"
+        }
+      }
+    },
+    "Verification_pop_up": {
+      "name": "Verificatiepop-up",
+      "settings": {
+        "enable_verification_popup": {
+          "label": "Verificatiepop-up inschakelen"
+        },
+        "verification-pop-up__test-mode": {
+          "label": "Testmodus inschakelen",
+          "info": "Dwingt de verificatie om bij elke vernieuwing te worden weergegeven en mag alleen worden gebruikt voor het bewerken van de pop-up. Zorg ervoor dat deze instelling is uitgeschakeld wanneer u uw winkel start."
+        },
+        "verification_background_opacity": {
+          "label": "Achtergronddekking"
+        },
+        "verification-popup__logo": {
+          "info": "250 x 133px aanbevolen."
+        },
+        "exit-button__text": {
+          "label": "Label van de knop Afwijzen"
+        },
+        "confirm-button__text": {
+          "label": "Goedkeuren knop label"
+        },
+        "header-15": {
+          "content": "Afgewezen",
+          "info": "Deze inhoud wordt weergegeven als de gebruiker niet aan de verificatievereisten voldoet."
+        },
+        "deny-button__text": {
+          "label": "Label voor retourknop"
+        },
+        "background-info": {
+          "content": "Wordt weergegeven wanneer er geen afbeelding wordt gebruikt."
+        }
+      }
+    },
+    "Favicon": {
+      "name": "Favorieten",
+      "settings": {
+        "favicon": {
+          "label": "Favorieten",
+          "info": "Wordt verkleind naar 32 x 32px."
+        }
+      }
+    },
+    "Animations": {
+      "name": "Animaties",
+      "info": "Het inschakelen van animaties kan van invloed zijn op de paginasnelheid.",
+      "settings": {
+        "animations_enabled": {
+          "label": "Animaties inschakelen bij het laden",
+          "info": "Geselecteerde inhoud verschijnt en geselecteerde afbeeldingen zoomen uit terwijl het gedeelte wordt geladen."
+        },
+        "page_fade_enabled": {
+          "label": "Overgang met vervagen van pagina inschakelen",
+          "info": "Laat pagina's in- en uitfaden bij het laden."
+        },
+        "ken_burns_enabled": {
+          "label": "Gekoppelde afbeeldingsanimaties inschakelen",
+          "info": "Als een afbeelding aan een pagina is gekoppeld, wordt de afbeelding ingezoomd."
+        }
+      }
+    }
+  },
+  "sections": {
+    "accordion": {
+      "label": "Tekst",
+      "name": "Accordeon\/FAQ",
+      "blocks": {
+        "tab_content": {
+          "name": "Tab"
+        }
+      },
+      "presets": {
+        "name": "Accordeon\/FAQ"
+      }
+    },
+    "advanced-layout--custom-html": {
+      "label": "Containerbreedte",
+      "name": "Aangepaste HTML",
+      "settings": {},
+      "blocks": {
+        "html": {
+          "settings": {
+            "width": {
+              "label": "Containerbreedte",
+              "options": {
+                "25_percentage": "25%",
+                "33_percentage": "33%",
+                "50_percentage": "50%",
+                "66_percentage": "66%",
+                "75_percentage": "75%",
+                "100_percentage": "100%"
+              }
+            }
+          }
+        }
+      }
+    },
+    "advanced-layout--custom-liquid": {
+      "name": "Aangepaste Liquid",
+      "blocks": {}
+    },
+    "advanced-layout--hero": {
+      "label": "Hover-afbeelding",
+      "name": "Hero",
+      "settings": {
+        "header-0": {
+          "content": "Uitgelichte inhoud"
+        },
+        "header-2": {
+          "content": "Instellingen afbeelding"
+        },
+        "header-10": {
+          "content": "Video-instellingen"
+        }
+      },
+      "blocks": {
+        "text": {
+          "settings": {
+            "featured_image": {
+              "info": "1000 x 750px aanbevolen."
+            },
+            "featured_image_size": {
+              "label": "Afbeeldingshoogte"
+            },
+            "hero-menu-image": {
+              "label": "Hover-afbeelding",
+              "info": "1000 x 750px aanbevolen."
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Hero"
+      }
+    },
+    "animated-text": {
+      "label": "Achtergrond hoverknop",
+      "name": "Geanimeerde tekst",
+      "settings": {
+        "colors": {
+          "info": "Wordt weergegeven wanneer er geen afbeelding wordt gebruikt."
+        }
+      },
+      "blocks": {
+        "text_static": {
+          "name": "Statische tekst",
+          "settings": {
+            "max_width_desktop": {
+              "label": "Maximale breedte (desktop)"
+            },
+            "max_width_mobile": {
+              "label": "Maximale breedte (mobiel)"
+            }
+          }
+        },
+        "text_dynamic": {
+          "name": "Dynamische tekst",
+          "settings": {
+            "text_dynamic": {
+              "info": "Gebruik een door komma's gescheiden lijst om meerdere woorden toe te voegen."
+            },
+            "animation_timing": {
+              "label": "Animatietiming"
+            },
+            "rotation_interval": {
+              "label": "Rotatie-interval"
+            }
+          }
+        },
+        "button": {
+          "settings": {
+            "header-2": {
+              "content": "Kleuren van knoppen"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Geanimeerde tekst"
+      }
+    },
+    "announcement-bar": {
+      "label": "Tekst",
+      "name": "Aankondigingsbalk",
+      "settings": {
+        "desktop_social_icons": {
+          "label": "Social media-iconen weergeven"
+        }
+      },
+      "blocks": {
+        "announcement": {
+          "name": "Aankondiging"
+        }
+      },
+      "presets": {
+        "name": "Aankondigingsbalk"
+      }
+    },
+    "apps": {
+      "name": "Apps",
+      "settings": {
+        "include_margins": {
+          "label": "Maak sectiemarges hetzelfde als het thema"
+        }
+      },
+      "blocks": {},
+      "presets": {
+        "name": "Apps"
+      }
+    },
+    "blog--blog-posts": {
+      "label": "Blog",
+      "name": "Blogberichten",
+      "settings": {
+        "post_limit": {
+          "label": "Aantal berichten weergeven"
+        }
+      },
+      "blocks": {
+        "article": {
+          "settings": {
+            "header-0": {
+              "info": "Selecteer de blogberichten die u wilt uitlichten."
+            },
+            "blog_post_1": {
+              "label": "Eerste blogbericht"
+            },
+            "blog_post_2": {
+              "label": "Tweede blogbericht"
+            },
+            "blog_post_3": {
+              "label": "Derde blogbericht"
+            },
+            "blog_post_4": {
+              "label": "Vierde blogbericht"
+            }
+          }
+        },
+        "blog": {
+          "settings": {
+            "header-0": {
+              "info": "Kies de blog die u wilt uitlichten."
+            },
+            "blog": {
+              "label": "Blog"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Blogberichten"
+      }
+    },
+    "blog--navigation-banner": {
+      "name": "Navigatiebanner",
+      "settings": {
+        "navigation": {
+          "paragraph": "Geef een menu weer (bewerkt in Online winkel > Navigatie > Menu's) of een collectielijst. Gebruik metavelden om specifieke collectielijsten weer te geven op basis van de locatie. [Meer informatie](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/26904250141201-How-to-use-metafields-in-the-Navigation-banner-section)"
+        },
+        "navigation_position": {
+          "label": "Uitlijning navigatie",
+          "info": "Wanneer Stijl is ingesteld op 'Raster'."
+        }
+      },
+      "blocks": {},
+      "presets": {
+        "name": "Navigatiebanner"
+      }
+    },
+    "collage-builder": {
+      "label": "Tekst",
+      "name": "Collage bouwer",
+      "settings": {
+        "width_1": {
+          "label": "Breedte van het eerste blok"
+        },
+        "height_1": {
+          "label": "Hoogte van het eerste blok"
+        },
+        "width_2": {
+          "label": "Breedte van het tweede blok"
+        },
+        "height_2": {
+          "label": "Hoogte van het tweede blok"
+        },
+        "width_3": {
+          "label": "Breedte van het derde blok"
+        },
+        "height_3": {
+          "label": "Hoogte van het derde blok"
+        },
+        "width_4": {
+          "label": "Breedte van het vierde blok"
+        },
+        "height_4": {
+          "label": "Hoogte van het vierde blok"
+        },
+        "width_5": {
+          "label": "Breedte van het vijfde blok"
+        },
+        "height_5": {
+          "label": "Hoogte van het vijfde blok"
+        },
+        "width_6": {
+          "label": "Breedte van het zesde blok"
+        },
+        "height_6": {
+          "label": "Hoogte van het zesde blok"
+        },
+        "block_alignment": {
+          "label": "Blokuitlijning",
+          "info": "Alleen zichtbaar als blokken op een rij verschillende hoogtes hebben."
+        }
+      },
+      "blocks": {
+        "background_video": {
+          "name": "Achtergrondvideo"
+        },
+        "video": {
+          "settings": {
+            "mobile_video_url": {
+              "label": "Video insluiten via URL (optioneel)"
+            },
+            "button_icon_color": {
+              "label": "Kleur van knopicoon"
+            },
+            "button_icon_hover_color": {
+              "label": "Kleur van knopicoon bij hover"
+            }
+          }
+        },
+        "countdown_timer": {
+          "settings": {
+            "timer_complete_message": {
+              "info": "Dit bericht vervangt uw tekst wanneer de timer nul bereikt."
+            }
+          }
+        },
+        "html": {
+          "code": {
+            "label": "Code"
+          }
+        }
+      },
+      "presets": {
+        "name": "Collage bouwer"
+      }
+    },
+    "collection-header": {
+      "name": "Collectie header",
+      "settings": {
+        "show_breadcrumbs": "Broodkruimels tonen",
+        "show_title": "Toon collectietitel",
+        "show_description": "Toon collectiebeschrijving",
+        "description_info": "Tip: Voor langere beschrijvingen voegt u de sectie ‘Collectiebeschrijving’ toe onderaan de sjabloon om SEO-voordelen te behalen zonder dat uw klanten er langs hoeven te scrollen.",
+        "content_position": "Inhoudelijke positie",
+        "min_height": "Minimale hoogte",
+        "show_image": "Collectieafbeelding tonen",
+        "desktop_image_info": "Optioneel. Hierdoor wordt de collectieafbeelding overschreven. 2000 x 900px aanbevolen.",
+        "mobile_image_info": "Optioneel. Hierdoor wordt de collectieafbeelding overschreven. 3000 x 1000 px aanbevolen.",
+        "parallax_info": "Parallax wordt niet geactiveerd als de sectiehoogte is ingesteld op 'Origineel'.",
+        "enable_fade": "Schakel inhoud vervagen bij scrollen in",
+        "image_only_settings": "De volgende instellingen zijn alleen van toepassing wanneer er een afbeelding wordt toegevoegd."
+      }
+    },
+    "collection--collection-list": {
+      "label": "Overlaykleur",
+      "name": "Collectielijst",
+      "settings": {
+        "items-per-row": {
+          "label": "Verzamelingen per rij (desktop)"
+        },
+        "fill-the-area": {
+          "label": "Collecties uitvouwen om ruimte te vullen"
+        }
+      },
+      "blocks": {
+        "featured_collection": {
+          "settings": {
+            "collection_img": {
+              "info": "1600 x 1600px aanbevolen. Optioneel. Overschrijft collectie-afbeelding."
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Collectielijst"
+      }
+    },
+    "collection--featured-collection": {
+      "label": "Lettertype",
+      "name": "Uitgelichte collectie",
+      "settings": {
+        "view_all_button": "Bekijk alle knoppen",
+        "view_all_button_info": "Om 'Snel winkelen' of de schuifbalknavigatieknoppen te wijzigen, gaat u naar 'Thema-instellingen > Productkaarten'.",
+        "show_view_all": {
+          "label": "Toon de knop 'Alles bekijken'"
+        },
+        "buttons_style": {
+          "info": "Om de knop 'Snel winkelen' te wijzigen, gaat u naar 'Thema-instellingen' > 'Productkaarten' > 'Knop 'Snel winkelen'."
+        }
+      },
+      "presets": {
+        "name": "Uitgelichte collectie"
+      }
+    },
+    "countdown": {
+      "label": "Bericht",
+      "name": "Afteltimer",
+      "settings": {
+        "image": {
+          "info": "Minimaal 1000 x 750px aanbevolen. Optioneel."
+        },
+        "overlay_color": {
+          "label": "Overlay (bureaublad)"
+        },
+        "text_color": {
+          "info": "Niet zichtbaar bij gebruik van een afbeelding op mobiel."
+        },
+        "background_color": {
+          "info": "Zichtbaar wanneer er geen 'Afbeelding' is geselecteerd."
+        },
+        "override_button_colors": {
+          "info": "Als u deze optie overschrijft, worden de onderstaande kleurinstellingen ingeschakeld (behalve wanneer u een afbeelding op een mobiel apparaat gebruikt)."
+        },
+        "image_only_settings": {
+          "info": "De volgende instellingen zijn alleen van toepassing wanneer er een afbeelding wordt toegevoegd."
+        }
+      },
+      "blocks": {
+        "countdown_timer": {
+          "settings": {
+            "when_timer_reaches_zero": {
+              "label": "Wanneer de timer nul bereikt"
+            },
+            "hide_when_complete": {
+              "label": "Verbergen wanneer de timer nul bereikt"
+            },
+            "countdown": {
+              "label": "Aftellen"
+            }
+          }
+        },
+        "timer_complete_message": {
+          "settings": {
+            "paragraph-0": {
+              "content": "Voeg dit blok toe om een bericht weer te geven wanneer de timer nul bereikt."
+            },
+            "text": {
+              "label": "Bericht"
+            }
+          }
+        }
+      }
+    },
+    "customer-account": {
+      "name": "Account",
+      "settings": {},
+      "blocks": {}
+    },
+    "customer-activate-account": {
+      "name": "Activeer account",
+      "settings": {},
+      "blocks": {}
+    },
+    "customer-addresses": {
+      "name": "Adressen",
+      "settings": {},
+      "blocks": {}
+    },
+    "customer-login": {
+      "name": "Inloggen",
+      "settings": {
+        "enable_shop_login_button": "Aanmelden met Shop inschakelen"
+      },
+      "blocks": {}
+    },
+    "customer-order": {
+      "name": "Bestelling",
+      "settings": {},
+      "blocks": {}
+    },
+    "customer-register": {
+      "name": "Registreren",
+      "settings": {},
+      "blocks": {}
+    },
+    "customer-reset-password": {
+      "name": "Wachtwoord opnieuw instellen",
+      "settings": {},
+      "blocks": {}
+    },
+    "events-calendar": {
+      "label": "Tekst",
+      "name": "Evenementenkalender",
+      "settings": {
+        "layout": {
+          "label": "Indeling",
+          "options": {
+            "list": "Lijst"
+          }
+        },
+        "cards_per_row": {
+          "label": "Evenementen per rij"
+        },
+        "expand_card": {
+          "label": "Evenementkaarten uitvouwen om de laatste rij te vullen"
+        }
+      },
+      "blocks": {
+        "event": {
+          "name": "Evenement",
+          "settings": {
+            "details": {
+              "label": "Details"
+            },
+            "day": {
+              "label": "Datum"
+            },
+            "month": {
+              "label": "Maand",
+              "options": {
+                "Jan": "Jan",
+                "Feb": "Feb",
+                "Mar": "Mrt",
+                "Apr": "Apr",
+                "May": "Mei",
+                "Jun": "Jun",
+                "Jul": "Jul",
+                "Aug": "Aug",
+                "Sep": "Sep",
+                "Oct": "Okt",
+                "Nov": "Nov",
+                "Dec": "Dec"
+              }
+            },
+            "tbc": {
+              "label": "Datum overschrijven met 'TBC'",
+              "info": "Hiermee wordt elke datum en tijd verborgen en in plaats daarvan een 'TBC'-bericht weergegeven."
+            },
+            "day_time": {
+              "label": "Dag en tijd",
+              "info": "Bijvoorbeeld zaterdag om 19:30 uur."
+            },
+            "price": {
+              "info": "Gebruik een numerieke waarde om de prijs in de valuta van uw winkel weer te geven (bijv. '10'). Als u meerdere valuta's gebruikt, gebruik dan een door komma's gescheiden lijst met valutacodes. (bijv. 'USD:10, EUR:9, GBP:8')"
+            },
+            "event_location": {
+              "label": "Locatie"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Evenementenkalender"
+      }
+    },
+    "interactive-menu": {
+      "name": "Uitgelichte menu",
+      "settings": {
+        "menu_position": {
+          "label": "Menu positie"
+        },
+        "menu_items_color": {
+          "label": "Menu-items"
+        },
+        "color": {
+          "info": "Wordt weergegeven wanneer er geen afbeelding wordt gebruikt."
+        }
+      },
+      "blocks": {
+        "menu_item": {
+          "settings": {
+            "menu_item": {
+              "label": "Menu-item"
+            },
+            "hover_effects": {
+              "label": "Hover-effecten",
+              "info": "Deze instellingen worden weergegeven wanneer gebruikers over dit menu-item bewegen."
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Uitgelichte menu"
+      }
+    },
+    "footer-bottom": {
+      "name": "Footer onderkant",
+      "settings": {
+        "show_methods_of_payment": {
+          "label": "Toon betaaliconen"
+        },
+        "center_content_on_desktop": {
+          "label": "Centreer inhoud op desktop"
+        }
+      },
+      "blocks": {}
+    },
+    "footer-main": {
+      "label": "Kop",
+      "name": "Hoofdfooter",
+      "settings": {
+        "alignment": {
+          "label": "Uitlijning"
+        }
+      },
+      "blocks": {
+        "menu": {
+          "settings": {
+            "footer_linklist": {
+              "label": "Menu in de footer",
+              "info": "In dit menu kunnen alleen menu-items op primair en secundair niveau worden weergegeven."
+            }
+          }
+        },
+        "newsletter": {
+          "settings": {
+            "footer_newsletter_description": {
+              "label": "Beschrijving nieuwsbrief"
+            }
+          }
+        },
+        "social": {
+          "name": "Sociale pictogrammen",
+          "settings": {
+            "paragraph-1": {
+              "content": "Bewerk uw sociale instellingen en accounts in de Thema-instellingen."
+            }
+          }
+        },
+        "follow_on_shop": {
+          "name": "Volgen in de Shop-app",
+          "settings": {
+            "paragraph-0": {
+              "content": "Toon de volgknop voor jouw winkel op de Shop-app. [Meer informatie](https:\/\/help.shopify.com\/en\/manual\/online-store\/themes\/customizing-themes\/follow-on-shop)"
+            }
+          }
+        }
+      }
+    },
+    "gift-card": {
+      "name": "Cadeaubon",
+      "settings": {
+        "gift_card_preview": "Voorbeeld van een cadeaubon",
+        "show_gift_card_preview": {
+          "label": "Toon voorbeeld van cadeaubon"
+        },
+        "show_qr_code": {
+          "label": "QR-code weergeven",
+          "info": "Voor persoonlijk gebruik. Dit kan worden gescand met de camera aan de voorkant van het apparaat waarop u de Shopify POS-app gebruikt of gebruik een ondersteunde 2D-barcodescanner."
+        },
+        "images": {
+          "header_image": {
+            "label": "Koptekst afbeelding"
+          },
+          "paragraph": "U kunt deze afbeelding ook weergeven in de e-mailmeldingen 'Cadeaubonontvangstbewijs' en 'Nieuwe cadeaubon'. [Meer informatie](https:\/\/www.notion.so\/Docs-FAQ-5b752b504bc946bf9ea38a3649fab0e2?pvs=4)",
+          "gift_card_image": {
+            "label": "Afbeelding van cadeaubon",
+            "info": "900 x 600px aanbevolen."
+          },
+          "background_image_desktop": {
+            "label": "Achtergrondafbeelding (bureaublad)"
+          },
+          "background_image_mobile": {
+            "label": "Achtergrondafbeelding (mobiel)"
+          }
+        },
+        "color": {
+          "info": "Wordt weergegeven wanneer er geen afbeelding wordt gebruikt."
+        }
+      }
+    },
+    "header": {
+      "label": "Tonen in mobiele lade",
+      "name": "Header",
+      "settings": {
+        "sticky_header": {
+          "name": "Vaste koptekst",
+          "label": "Schakel 'sticky' header in"
+        },
+        "logo-placement": {
+          "label": "Positie logo (bureaublad)",
+          "options": {
+            "above": "Boven"
+          }
+        },
+        "cart-style": {
+          "label": "Winkelwagenpictogram",
+          "options": {
+            "shopping_bag": "Tas",
+            "shopping_cart": "Winkelwagen"
+          }
+        },
+        "enable_search": {
+          "label": "Zoekopdracht weergeven"
+        },
+        "overlay_header_homepage": {
+          "label": "Inschakelen op de startpagina"
+        },
+        "overlay_header_collection": {
+          "label": "Inschakelen op collectiepagina"
+        },
+        "overlay_header_list_collection": {
+          "label": "Inschakelen op lijst met collecties"
+        },
+        "overlay_header_contact": {
+          "label": "Inschakelen op contactpagina",
+          "info": "Schakel breadcrumbs uit wanneer u deze inschakelt op de contactpagina."
+        },
+        "logo": {
+          "label": "Logo"
+        },
+        "overlay_logo": {
+          "label": "Overlay-logo",
+          "info": "Om een overlay-header weer te geven, voegt u een compatibele sectie toe als de eerste sectie. [Meer informatie](https:\/\/support.maestrooo.com\/article\/312-header-how-to-enable-transparent-header)"
+        },
+        "overlay_opacity": {
+          "label": "Overlay achtergrond dekking",
+          "info": "Zorg ervoor dat uw menu leesbaar is."
+        },
+        "main_linklist": {
+          "label": "Menu"
+        },
+        "dropdown_alignment": {
+          "label": "Uitlijning van dropdown (bureaublad)"
+        },
+        "show_social_media_icons": {
+          "label": "Social media-iconen weergeven (mobiel)"
+        },
+        "logo_max_width_mobile": {
+          "info": "De grootte kan worden aangepast op basis van de beschikbare ruimte."
+        },
+        "header-14": {
+          "content": "Overlay-header",
+          "info": "Wanneer het eerste gedeelte compatibel is, overlay de header. [Meer informatie](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/25730695541649\/preview\/eyJhbGciOiJIUzI1NiJ9.eyJpZCI6MjU3MzA2OTU1NDE2NDksImV4cCI6MTcxNzc2NjQxNn0.MmKVeR8OEFbCgvCcjDNeHIf6poddcQR7JYu0t-TUVLo)"
+        },
+        "show_icons": {
+          "label": "Pictogrammen weergeven op het bureaublad",
+          "info": "Verandert de links Account, Zoeken en Winkelwagen in pictogrammen."
+        },
+        "header-10": {
+          "content": "Pictogrammen"
+        },
+        "cart_count": {
+          "label": "Toon winkelwagenhoeveelheid"
+        },
+        "header-11": {
+          "content": "Aanbiedingen lade icoon",
+          "info": "Om de lade te bewerken en aanbiedingen toe te voegen, gaat u naar 'Overlay > Aanbiedingenlade'."
+        },
+        "show_offers_drawer": {
+          "label": "Toon aanbiedingen lade icoon"
+        },
+        "offers_drawer_show_tooltip": {
+          "paragraph": "De tooltip wordt 5 seconden lang weergegeven bij de eerste keer dat u de website laadt, en daarna eenmaal per dag.",
+          "label": "Toon tooltip"
+        },
+        "offers_drawer_tooltip_test_mode": {
+          "label": "Testmodus inschakelen",
+          "info": "Dwingt de tooltip om bij elke refresh te tonen en mag alleen worden gebruikt voor het bewerken van de tooltip. Zorg ervoor dat deze instelling is uitgeschakeld wanneer u uw winkel start."
+        },
+        "logo_padding": {
+          "label": "Logo-padding op desktop"
+        }
+      },
+      "blocks": {
+        "content": {
+          "name": "Mega-menu",
+          "settings": {
+            "mega-menu": {
+              "info": "Voer een bestaand menu-item in om een megamenu-dropdown toe te passen. [Meer informatie](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/25140032079633-How-to-set-up-a-mega-menu)"
+            },
+            "header-1": {
+              "content": "Promotie één"
+            },
+            "header-10": {
+              "content": "Promotie twee"
+            },
+            "overlay_info": {
+              "content": "De volgende instellingen zijn alleen van toepassing wanneer tekst over de afbeelding heen wordt gelegd."
+            }
+          }
+        }
+      }
+    },
+    "image--gallery": {
+      "label": "Overlaykleur",
+      "name": "Galerij",
+      "settings": {
+        "full-width": {
+          "label": "Eén afbeelding per rij op mobiel"
+        },
+        "content-position": {
+          "label": "Positie van de inhoud"
+        }
+      },
+      "presets": {
+        "name": "Galerij"
+      }
+    },
+    "gallery-slideshow": {
+      "name": "Galerij diavoorstelling",
+      "settings": {
+        "images_per_row": {
+          "label": "Afbeeldingen per rij"
+        },
+        "peek_desktop": {
+          "label": "Bekijk de volgende afbeelding",
+          "info": "Alleen van toepassing als 'Stijl' is ingesteld op 'Schuifregelaar'."
+        },
+        "slider_navigation_style": {
+          "label": "Schuifnavigatiestijl"
+        },
+        "show_on_hover": {
+          "label": "Toon bij hover",
+          "info": "Geldt niet voor 'Onderstaande afbeelding'."
+        },
+        "navigation_mobile": {
+          "options": {
+            "peek": "Kijkje",
+            "dots": "Stippen"
+          }
+        }
+      },
+      "blocks": {
+        "paragraph": "De volgende instellingen zijn van toepassing wanneer tekst over de afbeelding heen ligt"
+      }
+    },
+    "image--image-with-text-overlay": {
+      "name": "Afbeelding met tekstoverlay",
+      "settings": {
+        "parallax": {
+          "info": "Parallax is niet zichtbaar wanneer de 'Sectiehoogte' is ingesteld op 'Origineel'."
+        }
+      },
+      "blocks": {},
+      "presets": {
+        "name": "Afbeelding met tekstoverlay"
+      }
+    },
+    "image--image-with-text": {
+      "name": "Afbeelding met tekst",
+      "settings": {
+        "image": {
+          "info": "1000 x 750px aanbevolen."
+        },
+        "text_overlapping_image": {
+          "label": "Overlay-inhoud op afbeelding (bureaublad)"
+        }
+      },
+      "blocks": {},
+      "presets": {
+        "name": "Afbeelding met tekst"
+      }
+    },
+    "image--logo-list": {
+      "label": "Link",
+      "name": "Uitgelichte logo's",
+      "settings": {
+        "colors": {
+          "info": "De kleuren in elk 'schema' kunnen worden gewijzigd in de sectie 'Algemene instellingen' > 'Kleuren' van uw beheerder.",
+          "options": {
+            "white": "Wit"
+          }
+        }
+      },
+      "blocks": {
+        "settings": {
+          "logo": {
+            "info": "250 x 133px aanbevolen."
+          }
+        }
+      },
+      "presets": {
+        "name": "Uitgelichte logo's"
+      }
+    },
+    "image--slideshow": {
+      "label": "Achtergrond hoverknop",
+      "name": "Diavoorstelling",
+      "settings": {
+        "slide_navigation_style": {
+          "label": "Stijl van schuifnavigatie",
+          "options": {
+            "arrows": "Pijlen",
+            "bars": "Balken",
+            "dots": "Punten"
+          }
+        },
+        "slide_transition_delay": {
+          "label": "Verander elke keer van dia"
+        },
+        "slides": {
+          "label": "Dia's"
+        }
+      },
+      "blocks": {
+        "image": {
+          "name": "Slide",
+          "settings": {
+            "first_button_label": {
+              "label": "Label van de eerste knop",
+              "info": "De hele dia fungeert als een link als het label leeg is."
+            },
+            "first_button_link": {
+              "label": "Link van de eerste knop"
+            },
+            "second_button_label": {
+              "label": "Label van de tweede knop"
+            },
+            "second_button_link": {
+              "label": "Link van de tweede knop"
+            },
+            "image_overlay": {
+              "label": "Overlappen"
+            },
+            "image_overlay_opacity": {
+              "label": "Overlay-dekking"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Diavoorstelling"
+      }
+    },
+    "featured-blog-posts": {
+      "name": "Uitgelichte blogberichten",
+      "settings": {
+        "image": {
+          "info": "Optioneel. Dit overschrijft de standaard blogpostafbeelding die kan worden geselecteerd bij 'Inhoud > Blogposts > [Selecteer uw post] > Afbeelding'."
+        }
+      }
+    },
+    "newsletter--newsletter": {
+      "name": "Nieuwsbrief",
+      "blocks": {}
+    },
+    "product--accordion-with-image": {
+      "label": "Inhoud van accordeon",
+      "name": "Accordeon met afbeelding",
+      "settings": {
+        "image--background-color": {
+          "label": "Afbeelding achtergrond"
+        },
+        "image--text-color": {
+          "label": "Afbeelding tekst"
+        }
+      },
+      "blocks": {
+        "accordion": {
+          "name": "Accordeonitem"
+        }
+      },
+      "presets": {
+        "name": "Accordeon met afbeelding"
+      }
+    },
+    "products--featured-product": {
+      "label": "Bericht bij uitverkocht",
+      "name": "Uitgelicht product",
+      "settings": {
+        "title_font": {
+          "label": "Titelgrootte"
+        },
+        "price_font": {
+          "label": "Prijs grootte"
+        },
+        "show-giftwrap": {
+          "label": "Cadeauverpakking tonen",
+          "info": "[Meer informatie](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/360020396138-How-to-Enable-Product-Gift-Wrapping) over het inpakken van cadeaus."
+        },
+        "paragraph-8": {
+          "content": "Selecteer een cadeauverpakkingsproduct in Thema-instellingen > Product"
+        },
+        "show_product_description": {
+          "label": "Productbeschrijving tonen"
+        },
+        "show_quantity_selector": {
+          "label": "Aantalkeuze tonen"
+        },
+        "show_add_to_cart": {
+          "label": "Knop 'Toevoegen aan winkelwagen' tonen"
+        },
+        "image-placement": {
+          "label": "Positie"
+        }
+      },
+      "presets": {
+        "name": "Uitgelicht product"
+      }
+    },
+    "scrolling-banner": {
+      "name": "Scrollende banner"
+    },
+    "section--contact-form": {
+      "label": "Invoerbreedte",
+      "name": "Contactformulier",
+      "settings": {
+        "paragraph-0": {
+          "content": "Het contactformulier stuurt alle inzendingen naar het Sender e-mailadres van uw winkel. U kunt deze e-mail bewerken in uw Shopify-beheerinstellingen > Winkelgegevens > Contactgegevens."
+        }
+      },
+      "blocks": {
+        "name_input": {
+          "name": "Naamveld"
+        },
+        "email_input": {
+          "name": "E-mailveld"
+        },
+        "tel_input": {
+          "name": "Telefoonveld"
+        },
+        "message_input": {
+          "name": "Tekstveld"
+        },
+        "custom_input": {
+          "name": "Aangepast veld",
+          "settings": {
+            "placeholder": {
+              "label": "Invoernaam"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Contactformulier"
+      }
+    },
+    "shop-the-look": {
+      "name": "Koop de look",
+      "blocks": {
+        "look": {
+          "name": "Look",
+          "settings": {
+            "image": {
+              "info": "1000 x 750px aanbevolen."
+            },
+            "header": {
+              "product_one": "Product een",
+              "product_two": "Product twee",
+              "product_three": "Product drie",
+              "product_four": "Product vier"
+            },
+            "hotspot_color": {
+              "label": "Hotspot kleur"
+            },
+            "hotspot_horizontal_position": {
+              "label": "Hotspot horizontale positie"
+            },
+            "hotspot_vertical_position": {
+              "label": "Hotspot verticale positie"
+            }
+          }
+        }
+      }
+    },
+    "image-with-text-slideshow": {
+      "name": "Afbeelding met tekstdiavoorstelling",
+      "settings": {
+        "navigation_button_color": {
+          "label": "Kleur van navigatieknop",
+          "info": "U kunt de kleuren van de diaknoppen ook bijwerken in de instellingen van de individuele dia.",
+          "settings": {
+            "override_navigation_button_colors": {
+              "label": "Navigatieknopkleuren overschrijven",
+              "info": "Als u deze optie overschrijft, worden de onderstaande kleurinstellingen ingeschakeld."
+            },
+            "primary_color": {
+              "label": "Primaire kleur"
+            },
+            "secondary_color": {
+              "label": "Secundaire kleur",
+              "info": "Alleen van toepassing op tekst wanneer de knopstijl ‘Gevuld’ is."
+            }
+          }
+        },
+        "minimum_image_height": "Minimale beeldhoogte",
+        "image_info": "1000 x 750px aanbevolen"
+      }
+    },
+    "offers-drawer": {
+      "name": "Aanbiedingen lade",
+      "settings": {
+        "title": {
+          "default": "Aanbiedingen van vandaag"
+        },
+        "paragraph": {
+          "content": "Om de aanbiedingenlade aan uw header toe te voegen, gaat u naar 'Header > Aanbiedingenlade-pictogram'."
+        },
+        "show_icon": {
+          "label": "Toon icoon"
+        },
+        "show_countdown": {
+          "label": "Aftellen weergeven"
+        },
+        "timer_expiry_action": {
+          "label": "Wanneer de timer nul bereikt",
+          "options": {
+            "hide_offer": "Aanbieding verbergen",
+            "leave_at_zero": "Laat de timer op nul staan"
+          }
+        }
+      }
+    },
+    "store-information--map": {
+      "name": "Kaart",
+      "settings": {
+        "address": {
+          "label": "Adres en openingstijden"
+        },
+        "map_address": {
+          "label": "Kaartadres",
+          "info": "Google Maps vindt de exacte locatie."
+        },
+        "api_key": {
+          "label": "Google Maps API-sleutel",
+          "info": "U moet een [Google Maps API-sleutel registreren](https:\/\/help.shopify.com\/manual\/using-themes\/troubleshooting\/map-section-api-key) om de kaart weer te geven."
+        },
+        "button_text": {
+          "label": "Label voor kaartkoppeling"
+        },
+        "layout": {
+          "options": {
+            "left": "Links",
+            "right": "Rechts"
+          }
+        },
+        "background_image": {
+          "label": "Terugvalafbeelding"
+        }
+      },
+      "blocks": {},
+      "presets": {
+        "name": "Kaart"
+      }
+    },
+    "template--article": {
+      "name": "Blogbericht",
+      "settings": {
+        "show_recent_posts": {
+          "label": "Toon 'Recente artikelen'"
+        },
+        "blog_show_date": {
+          "label": "Datum weergeven"
+        },
+        "comments": {
+          "label": "Reacties",
+          "info": "Om reacties in of uit te schakelen, gaat u naar 'Inhoud > Blogberichten > Blogs beheren > Selecteer de blog > Reacties'."
+        }
+      },
+      "blocks": {}
+    },
+    "template--blog": {
+      "name": "Blogpagina's",
+      "settings": {
+        "blog_post_card": {
+          "header": "Blogpostkaart"
+        },
+        "show_image": {
+          "label": "Afbeelding weergeven"
+        },
+        "show_tags": {
+          "label": "Labels weergeven"
+        },
+        "show_author_name": {
+          "label": "Toon auteursnaam"
+        },
+        "show_excerpt": {
+          "label": "Toon fragment\/snippet"
+        },
+        "show_read_more": {
+          "label": "Toon lees meer knop"
+        },
+        "heading_font": {
+          "label": "Koptekst lettertype",
+          "options": {
+            "heading": {
+              "label": "Kop"
+            },
+            "body": {
+              "label": "Lichaam"
+            }
+          }
+        },
+        "show_sidebar": {
+          "label": "Zijbalk weergeven"
+        },
+        "show_sidebar_newsletter": {
+          "label": "Nieuwsbrief tonen"
+        },
+        "sidebar_newsletter": {
+          "header": "Zijbalk - nieuwsbrief"
+        },
+        "newsletter_heading": {
+          "label": "Nieuwsbriefkop"
+        },
+        "newsletter_description": {
+          "label": "Nieuwsbrief beschrijving"
+        },
+        "sidebar_popular_articles": {
+          "header": "Zijbalk - populaire artikelen"
+        },
+        "show_recent_posts": {
+          "label": "Populaire artikelen weergeven"
+        },
+        "popular_article_1": {
+          "label": "Eerste populaire artikel"
+        },
+        "popular_article_2": {
+          "label": "Tweede populaire artikel"
+        },
+        "sidebar_image": {
+          "header": "Zijbalk - afbeelding"
+        },
+        "sidebar_extras": {
+          "header": "Zijbalk - extra's"
+        },
+        "blog-sidebar-description": {
+          "info": "Gestyled als badges"
+        },
+        "show_social_icons": {
+          "label": "Social media-iconen weergeven",
+          "info": "Om te kiezen welke pictogrammen u wilt weergeven, gaat u naar 'Thema-instellingen > Sociale media'."
+        },
+        "posts_to_show": {
+          "label": "Artikelen om te laten zien"
+        },
+        "posts_per_row": {
+          "label": "Artikelen per rij (desktop)"
+        }
+      },
+      "blocks": {
+        "tag_navigation": {
+          "name": "Tagnavigatie",
+          "settings": {
+            "button_text_color": {
+              "info": "Alleen van toepassing op tekst wanneer de knopstijl ‘Gevuld’ of ‘Badges’ is."
+            }
+          }
+        }
+      }
+    },
+    "blog-header": {
+      "name": "Blogtitel"
+    },
+    "template--collection": {
+      "label": "Lettertype",
+      "name": "Verzamelrooster",
+      "settings": {
+        "pagination_options": {
+          "label": "Pagineringstype",
+          "options": {
+            "pagination_default": "Paginanavigatie",
+            "pagination_infinite_scrolling": "Oneindig scrollen",
+            "pagination_load_more": "Knop Meer laden"
+          }
+        },
+        "header-5": {
+          "content": "Filteren\/sorteren"
+        },
+        "enable_collection_title": {
+          "label": "Titel van collectie inschakelen"
+        },
+        "enable_collection_description": {
+          "label": "Beschrijving van de collectie inschakelen"
+        },
+        "show_swatch_filter_labels": {
+          "label": "Toon filterlabels voor stalen"
+        }
+      }
+    },
+    "template--collections-list": {
+      "label": "Lettertype",
+      "name": "Collectielijst",
+      "settings": {
+        "banner_image": {
+          "info": "Aanbevolen 2000px x 300px."
+        },
+        "parallax": {
+          "info": "Parallax is niet zichtbaar wanneer de 'Afbeeldingsgrootte' is ingesteld op 'Origineel'."
+        },
+        "show_title": {
+          "label": "Toon paginatitel"
+        },
+        "layout": {
+          "label": "Lay-outstijl",
+          "options": {
+            "preview": "Voorvertoning"
+          }
+        },
+        "items_per_row": {
+          "label": "Items per rij (desktop)"
+        },
+        "header-8": {
+          "content": "Kies collecties"
+        },
+        "paragraph-9": {
+          "content": "Al uw collecties worden standaard weergegeven. Om uw lijst aan te passen, kiest u 'Geselecteerd' en voegt u hieronder collecties toe."
+        },
+        "show_options": {
+          "label": "Collecties om te tonen",
+          "options": {
+            "all": "Alle",
+            "selected": "Gekozen"
+          }
+        },
+        "selected_collections": {
+          "label": "Selecteer collecties"
+        }
+      }
+    },
+    "template--page": {
+      "name": "Pagina",
+      "settings": {
+        "show_page_title": {
+          "label": "Toon paginatitel"
+        }
+      },
+      "blocks": {
+        "text": {
+          "name": "Koptekst in zijbalk"
+        },
+        "richtext": {
+          "name": "Zijbalktekst"
+        },
+        "menu": {
+          "name": "Zijbalkmenu"
+        },
+        "image_picker": {
+          "name": "Zijbalk afbeelding",
+          "settings": {
+            "image_title": {
+              "label": "Afbeeldingtitel"
+            }
+          }
+        }
+      }
+    },
+    "template--password": {
+      "name": "Wachtwoordpagina",
+      "settings": {
+        "logo": {
+          "info": "250 x 133px aanbevolen."
+        },
+        "paragraph-13": {
+          "content": "[Bewerk het bericht op de wachtwoordpagina in uw Shopify-instellingen](http:\/\/www.shopify.com\/admin\/online_store\/preferences)."
+        },
+        "social_media_icons": {
+          "info": "Om te kiezen welke pictogrammen u wilt weergeven, gaat u naar 'Thema-instellingen > Sociale media'."
+        },
+        "newsletter_enable": {
+          "label": "Toon nieuwsbriefaanmelding"
+        },
+        "background_info": {
+          "content": "Wordt weergegeven wanneer er geen afbeelding wordt gebruikt."
+        }
+      }
+    },
+    "template--product--description": {
+      "name": "Productdetails",
+      "settings": {
+        "enable_readmore": {
+          "label": "'Lees meer' inschakelen voor beschrijving (verouderd)"
+        }
+      },
+      "blocks": {}
+    },
+    "template--product--info-columns": {
+      "label": "Knopkoppeling",
+      "name": "Info kolommen",
+      "settings": {
+        "columns_per_row": {
+          "label": "Kolommen per rij"
+        },
+        "slider_navigation_style": {
+          "label": "Schuifnavigatiestijl"
+        },
+        "image_or_video": {
+          "label": "Afbeelding\/video",
+          "maximum_width": "Maximale breedte"
+        }
+      },
+      "blocks": {
+        "image_and_text": {
+          "name": "Afbeelding en tekst"
+        },
+        "video_and_text": {
+          "name": "Video en tekst",
+          "settings": {
+            "grid_video_size": {
+              "options": {
+                "tall": "Lang (9:16)",
+                "wide": "Breed (16:9)"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Info kolommen"
+      }
+    },
+    "template--product--recently-viewed": {
+      "label": "Lettertype",
+      "name": "Recent bekeken",
+      "presets": {
+        "name": "Recent bekeken"
+      }
+    },
+    "template--product--recommendations": {
+      "label": "Lettertype",
+      "name": "Productaanbevelingen",
+      "settings": {
+        "paragraph-0": {
+          "content": "Dynamische aanbevelingen gebruiken bestel- en productinformatie om in de loop van de tijd te veranderen en te verbeteren. [Meer informatie](https:\/\/help.shopify.com\/themes\/development\/recommended-products)"
+        }
+      },
+      "presets": {
+        "name": "Productaanbevelingen"
+      }
+    },
+    "template--product": {
+      "label": "Onderste marge",
+      "name": "Product",
+      "settings": {
+        "enable_sticky": {
+          "label": "Sticky content inschakelen (desktop)"
+        },
+        "image_size": {
+          "info": "Aanbevolen minimale breedte van 950px. [Meer informatie](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/25142554011793-Images)"
+        },
+        "image-display": {
+          "label": "Secundaire mediaweergave",
+          "options": {
+            "grid": "Rooster",
+            "thumbnails": "Miniaturen",
+            "paginated": "Gepagineerd"
+          }
+        },
+        "image_display_mobile": {
+          "label": "Secundaire mediaweergave",
+          "options": {
+            "slider": "Schuifregelaar",
+            "thumbnails_below": "Miniaturen hieronder",
+            "paginated": "Gepagineerd"
+          }
+        },
+        "thumbnail_position": {
+          "label": "Miniatuurpositie",
+          "options": {
+            "below": "Hieronder de belangrijkste media",
+            "left": "Links van de belangrijkste media",
+            "right": "Recht van hoofdmedia"
+          }
+        },
+        "header-8": {
+          "content": "App-blokafstand"
+        },
+        "preorder": {
+          "preorder": "Vooraf bestellen",
+          "info_text": "Voeg de tag 'Preorder' toe aan een product om de tekst van de Koop-knop in te stellen op 'Preorder'. [Meer informatie](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/25232847289745-How-to-set-up-a-Preorder-product)"
+        },
+        "app_margin_bottom": {
+          "info": "Bepaal de ruimte onder app-blokken die in het productformulier worden weergegeven."
+        }
+      },
+      "blocks": {
+        "out_of_stock_email_form": {
+          "name": "E-mailformulier voor uitverkochte artikelen"
+        },
+        "price": {
+          "settings": {
+            "shipping_policy": {
+              "label": "Link naar verzendbeleid weergeven"
+            },
+            "tax_included": {
+              "label": "Bericht 'inclusief belasting' weergeven"
+            }
+          }
+        },
+        "vendor": {
+          "name": "Leverancier"
+        },
+        "options": {
+          "name": "Variantenkiezer",
+          "settings": {
+            "variant_style": {
+              "info": "Om stalen te maken, gaat u naar ‘Thema-instellingen > Stalen’.",
+              "swatch_info": "Visuele stalen kunnen worden gemaakt met behulp van categoriemetavelden of variantafbeeldingen. [Meer informatie](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/27864028041745-How-to-set-up-swatches)"
+            },
+            "thumbnail_changes_variant": {
+              "label": "Variant wijzigen op basis van de miniatuur"
+            },
+            "size_guide_page": {
+              "label": "Maattabelpagina"
+            },
+            "size_option_name": {
+              "label": "Weergeven op een specifieke optie",
+              "info": "Bijvoorbeeld grootte."
+            },
+            "size_guide": {
+              "content": "Maattabel",
+              "info": "Bijvoorbeeld grootte."
+            }
+          }
+        },
+        "linked-products": {
+          "name": "Gekoppelde producten",
+          "settings": {
+            "info": {
+              "content": "Als u een Plus-handelaar bent, raden wij u aan de app Gecombineerde vermeldingen te gebruiken voor deze functionaliteit. [Meer informatie](https:\/\/www.shopify.com\/enterprise\/blog\/combined-listings)"
+            },
+            "swatches_size": {
+              "label": "Stalengrootte"
+            },
+            "paragraph-4": {
+              "content": "Wij raden aan om metavelden te gebruiken. [Meer informatie](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/16547811310609-How-to-set-up-linked-products)"
+            },
+            "sold_out_products_info": {
+              "content": "Producten die uitverkocht zijn, worden niet weergegeven."
+            }
+          }
+        },
+        "product-description": {
+          "name": "Productbeschrijving",
+          "settings": {
+            "paragraph-2": {
+              "content": "Deze instellingen zijn alleen van toepassing als 'Inklapbaar tabblad inschakelen' is aangevinkt."
+            }
+          }
+        },
+        "sku": {
+          "name": "SKU"
+        },
+        "separator": {
+          "name": "Scheidingsteken"
+        },
+        "collapsible-tab": {
+          "settings": {
+            "open_by_default": {
+              "label": "Standaard tabblad openen"
+            },
+            "tab_heading": {
+              "label": "Tabblad kop"
+            },
+            "info": {
+              "content": "Tab is verborgen als 'Tekst' of 'Pagina' leeg is. Gebruik 'Pagina' voor meer dynamische content zoals tabellen en lijsten."
+            }
+          }
+        },
+        "giftwrap": {
+          "name": "Cadeaupapier",
+          "settings": {
+            "paragraph-0": {
+              "content": "Selecteer een cadeauverpakkingsproduct bij Thema-instellingen > Producten. [Meer informatie](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/360020396138-How-to-Enable-Product-Gift-Wrapping)."
+            }
+          }
+        },
+        "buy_buttons": {
+          "name": "Koop knoppen",
+          "settings": {
+            "enable_gift_card_recipient_form": {
+              "label": "Toon ontvangersinformatieformulier voor cadeaubonproducten",
+              "info": "Cadeaubonproducten kunnen optioneel rechtstreeks naar een ontvanger worden verzonden, samen met een persoonlijk bericht. [Meer informatie](https:\/\/help.shopify.com\/manual\/online-store\/themes\/customizing-themes\/add-gift-card-recipient-fields)"
+            }
+          }
+        },
+        "local_pickup": {
+          "name": "Lokale afhaling",
+          "settings": {
+            "paragraph-0": {
+              "content": "Locaties moeten worden ingesteld om weergave mogelijk te maken. [Meer informatie](https:\/\/help.shopify.com\/en\/manual\/locations)"
+            }
+          }
+        },
+        "trust_badges": {
+          "name": "Vertrouwensbadges",
+          "settings": {
+            "trust-badge": {
+              "label": "Vertrouwensbadge",
+              "info": "100 x 300px aanbevolen. [Meer informatie](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/360020242537-Trust-Badges)"
+            }
+          }
+        },
+        "product_meta": {
+          "name": "Productmeta",
+          "settings": {
+            "paragraph-0": {
+              "content": "Toon de productlabels, collectie(s) en het type"
+            }
+          }
+        },
+        "complementary-products": {
+          "name": "Aanvullende producten",
+          "settings": {
+            "paragraph-0": {
+              "content": "Om aanvullende producten te selecteren, voegt u de Search & Discovery-app toe. Als producten zijn uitverkocht, worden ze niet weergegeven. [Meer informatie](https:\/\/help.shopify.com\/en\/manual\/online-store\/search-and-discovery\/product-recommendations)"
+            },
+            "products_limit": {
+              "label": "Producten om te laten zien"
+            }
+          }
+        },
+        "cross-sells": {
+          "name": "Producten kruislings verkopen",
+          "settings": {
+            "cross_sell_product_1": {
+              "label": "Eerste product"
+            },
+            "cross_sell_product_2": {
+              "label": "Tweede product"
+            },
+            "cross_sell_product_3": {
+              "label": "Derde product"
+            }
+          }
+        },
+        "social_sharing": {
+          "name": "Delen op social media",
+          "info": "Bewerk uw sociale media-instellingen in 'Thema-instellingen > Sociale media'."
+        },
+        "star_rating": {
+          "name": "Sterrenbeoordeling",
+          "settings": {
+            "star_size": {
+              "label": "Stergrootte"
+            },
+            "no_reviews_label": {
+              "label": "Geen beoordelingslabel"
+            }
+          }
+        },
+        "product_rating": {
+          "settings": {
+            "label": "Instellingen",
+            "paragraph": {
+              "content": "Gebruik dit blok om de kenmerken van uw product te beoordelen, bijvoorbeeld 'Kruidengehalte' of 'Materiaaldikte'."
+            }
+          }
+        },
+        "custom_checkbox": {
+          "label": "Aanpassen - Selectievakje",
+          "settings": {
+            "label": "Selectievakje",
+            "paragraph": {
+              "content": "Verzamel aanpassingsinformatie voor een artikel dat aan de winkelwagen is toegevoegd. [Meer informatie](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/25697916845841-How-to-Add-Custom-Fields-to-Product-Pages-Text-Fields-Radio-Buttons-Uploads-Checkbox-and-Dropdowns)"
+            },
+            "required": {
+              "label": "Vereist",
+              "info": "Als dit is aangevinkt, moet de klant dit veld invullen voordat hij\/zij het product aan de winkelwagen kan toevoegen."
+            }
+          }
+        },
+        "custom_dropdown": {
+          "label": "Aanpassen - Dropdown",
+          "settings": {
+            "label": "Keuzelijst",
+            "paragraph": {
+              "content": "Verzamel aanpassingsinformatie voor een artikel dat aan de winkelwagen is toegevoegd. [Meer informatie](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/25697916845841-How-to-Add-Custom-Fields-to-Product-Pages-Text-Fields-Radio-Buttons-Uploads-Checkbox-and-Dropdowns)"
+            },
+            "required": {
+              "label": "Vereist",
+              "info": "Als dit is aangevinkt, moet de klant dit veld invullen voordat hij\/zij het product aan de winkelwagen kan toevoegen."
+            },
+            "options": {
+              "label": "Opties",
+              "info": "Scheid uw opties met een komma (bijv.: Optie 1, Optie 2, Optie 3).",
+              "default": "Ja, Nee"
+            }
+          }
+        },
+        "custom_file_upload": {
+          "label": "Aanpassen - Bestand uploaden",
+          "settings": {
+            "label": "Bestand uploaden",
+            "paragraph": {
+              "content": "Verzamel aanpassingsinformatie voor een artikel dat aan de winkelwagen is toegevoegd. [Meer informatie](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/25697916845841-How-to-Add-Custom-Fields-to-Product-Pages-Text-Fields-Radio-Buttons-Uploads-Checkbox-and-Dropdowns)"
+            },
+            "required": {
+              "label": "Vereist",
+              "info": "Als dit is aangevinkt, moet de klant dit veld invullen voordat hij\/zij het product aan de winkelwagen kan toevoegen."
+            }
+          }
+        },
+        "custom_radio_button": {
+          "label": "Aanpassen - Radio",
+          "settings": {
+            "label": "Keuzerondjes",
+            "paragraph": {
+              "content": "Verzamel aanpassingsinformatie voor een artikel dat aan de winkelwagen is toegevoegd. [Meer informatie](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/25697916845841-How-to-Add-Custom-Fields-to-Product-Pages-Text-Fields-Radio-Buttons-Uploads-Checkbox-and-Dropdowns)"
+            },
+            "required": {
+              "label": "Vereist",
+              "info": "Als dit is aangevinkt, moet de klant dit veld invullen voordat hij\/zij het product aan de winkelwagen kan toevoegen."
+            },
+            "options": {
+              "label": "Opties",
+              "info": "Scheid uw opties met een komma (bijv.: Optie 1, Optie 2, Optie 3).",
+              "default": "Ja, Nee"
+            }
+          }
+        },
+        "custom_text_field": {
+          "label": "Aanpassen - Tekstveld",
+          "settings": {
+            "label": "Tekstveld",
+            "paragraph": {
+              "content": "Verzamel aanpassingsinformatie voor een artikel dat aan de winkelwagen is toegevoegd. [Meer informatie](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/25697916845841-How-to-Add-Custom-Fields-to-Product-Pages-Text-Fields-Radio-Buttons-Uploads-Checkbox-and-Dropdowns)"
+            },
+            "required": {
+              "label": "Vereist",
+              "info": "Als dit is aangevinkt, moet de klant dit veld invullen voordat hij\/zij het product aan de winkelwagen kan toevoegen."
+            },
+            "field_size": {
+              "label": "Veldgrootte",
+              "options": {
+                "single_line": "Enkele lijn",
+                "multi_line": "Meerdere lijnen"
+              }
+            },
+            "character_limit": {
+              "label": "Tekenlimiet",
+              "info": "Optioneel. Bijvoorbeeld: “200” geeft een tekenlimiet van 200."
+            }
+          }
+        },
+        "text": {
+          "name": "Tekst",
+          "label_default": "Deel inhoud of link naar een bron."
+        }
+      }
+    },
+    "template--search": {
+      "name": "Zoekpagina",
+      "settings": {
+        "header-0": {
+          "content": "Productfilter\/sorteren"
+        },
+        "show_swatch_filter_labels": {
+          "label": "Toon staalfilterlabels"
+        }
+      },
+      "blocks": {}
+    },
+    "text--product-testimonials": {
+      "label": "Auteur",
+      "name": "Productgetuigenissen",
+      "blocks": {
+        "textarea": {
+          "settings": {
+            "image": {
+              "info": "200 x 200px aanbevolen."
+            },
+            "author": {
+              "label": "Auteur"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Productgetuigenissen"
+      }
+    },
+    "text--rich-text": {
+      "name": "Rijke tekst",
+      "blocks": {
+        "page": {
+          "name": "Pagina"
+        }
+      },
+      "presets": {
+        "name": "Rijke tekst"
+      }
+    },
+    "text--testimonials": {
+      "label": "Beoordeling sterren",
+      "name": "Getuigenissen",
+      "settings": {
+        "circle_images": {
+          "label": "Cirkelvormige afbeeldingen"
+        }
+      },
+      "blocks": {
+        "text": {
+          "settings": {
+            "customer_name": {
+              "label": "Klantnaam"
+            },
+            "review": {
+              "label": "Beoordeling"
+            },
+            "stars": {
+              "label": "Beoordeling sterren"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Getuigenissen"
+      }
+    },
+    "social_proof": {
+      "name": "Sociaal bewijs",
+      "settings": {
+        "rating_image": {
+          "label": "Beoordelingsafbeelding",
+          "info": "Wij adviseren u het officiële sterrenlogo van Trustpilot of Google Reviews te gebruiken.",
+          "settings": {
+            "image_max_width": {
+              "label": "Maximale breedte van de afbeelding (px)"
+            }
+          }
+        },
+        "scroller_position": {
+          "label": "Scrollerpositie"
+        }
+      },
+      "blocks": {
+        "text_review": {
+          "name": "Beoordeling",
+          "settings": {
+            "review_text": {
+              "label": "Beoordelingstekst"
+            },
+            "author": {
+              "label": "Auteur"
+            },
+            "verified": {
+              "label": "Geverifieerd",
+              "verified_color": {
+                "label": "Geverifieerde kleur"
+              }
+            },
+            "date": {
+              "label": "Datum"
+            }
+          }
+        },
+        "video_block": {
+          "name": "Videoblok",
+          "settings": {
+            "social_media_handle": {
+              "label": "Social media-account"
+            },
+            "social_media_link": {
+              "label": "Link naar sociale media"
+            }
+          }
+        }
+      }
+    },
+    "text--text-adverts": {
+      "label": "Link",
+      "name": "Tekstadvertenties",
+      "blocks": {
+        "text": {
+          "name": "Advertentie"
+        }
+      },
+      "presets": {
+        "name": "Tekstadvertenties"
+      }
+    },
+    "text--text-slideshow": {
+      "label": "Knoplabel",
+      "name": "Tekstdiavoorstelling",
+      "presets": {
+        "name": "Tekstdiavoorstelling"
+      }
+    },
+    "video--video-hero": {
+      "name": "Video met tekstoverlay",
+      "settings": {
+        "mobileHeight": {
+          "options": {
+            "fit": "Aanpassen aan schermbreedte"
+          }
+        },
+        "textShadow": {
+          "label": "Tekst schaduw"
+        },
+        "subheading--text-size": {
+          "label": "Subkop grootte"
+        }
+      },
+      "blocks": {},
+      "presets": {
+        "name": "Video met tekstoverlay"
+      }
+    },
+    "video--video": {
+      "name": "Video",
+      "settings": {
+        "image": {
+          "info": "Wordt niet weergegeven als automatisch afspelen is ingeschakeld."
+        }
+      },
+      "blocks": {}
+    },
+    "visual-navigation-banner": {
+      "label": "Tekst",
+      "name": "Visuele navigatiebanner",
+      "blocks": {
+        "navigation_link": {
+          "name": "Navigatie-item",
+          "settings": {
+            "link_image": {
+              "info": "100 x 100px aanbevolen."
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Visuele navigatiebanner"
+      }
+    },
+    "template--cart": {
+      "name": "Winkelwagen",
+      "info": "Voor alle winkelwageninstellingen opent u hieronder 'Thema-instellingen'."
+    },
+    "parallax": {
+      "name": "Parallax",
+      "blocks": {
+        "overlay_image": {
+          "label": "Overlay-afbeelding",
+          "info": "Voor het beste resultaat raden wij aan een transparante png te gebruiken. Aanbevolen resolutie: 1600 x 1600 px.",
+          "settings": {
+            "image_horizontal_position_mobile": {
+              "label": "Horizontale positie (mobiel)"
+            },
+            "image_horizontal_position_desktop": {
+              "label": "Horizontale positie (bureaublad)"
+            }
+          }
+        }
+      }
+    },
+    "video_popup": {
+      "name": "Video-pop-up",
+      "settings": {
+        "widget": {
+          "label": "Widget",
+          "settings": {
+            "image": {
+              "info": "Optioneel. Toon een afbeelding in plaats van automatisch afspelende video in de widget."
+            }
+          }
+        },
+        "expanded_video": {
+          "label": "Uitgebreide video"
+        },
+        "controls": {
+          "label": "Bedieningselementen"
+        },
+        "triggers": {
+          "label": "Triggers",
+          "settings": {
+            "show_on": {
+              "label": "Weergeven op...",
+              "options": {
+                "all_pages": "Alle pagina's",
+                "homepage_only": "Alleen homepage"
+              }
+            },
+            "show_on_exit_intent": {
+              "label": "Tonen bij exit-intentie (desktop)",
+              "info": "De pop-up wordt alleen weergegeven wanneer de gebruiker de cursor buiten de winkel beweegt."
+            },
+            "show_after": {
+              "label": "Nadien weergeven",
+              "info": "Vertraging is uitgeschakeld in thema-editor voor zichtbaarheid. Geldt niet voor ‘Exit intent’."
+            },
+            "frequency": {
+              "label": "Frequentie",
+              "info": "Aantal dagen voordat een verwijderde pop-up opnieuw verschijnt."
+            },
+            "disable_for_account_holders": {
+              "label": "Uitschakelen voor accounthouders",
+              "info": "Wordt niet getoond aan klanten die een account hebben aangemaakt."
+            }
+          }
+        },
+        "end_of_video": {
+          "label": "Einde video",
+          "settings": {
+            "description": "Voeg een knop toe om uw klanten naar belangrijke pagina's te leiden.",
+            "enable_test_mode": {
+              "label": "Testmodus inschakelen",
+              "info": "Dwingt het eindscherm te tonen bij elke vernieuwing en mag alleen worden gebruikt voor bewerking. Zorg ervoor dat deze instelling is uitgeschakeld wanneer u uw winkel start."
+            }
+          }
+        },
+        "layout": {
+          "position_desktop": {
+            "label": "Positie (bureaublad)",
+            "options": {
+              "bottom_left": "Linksonder",
+              "bottom_right": "Rechtsonder"
+            }
+          }
+        },
+        "color": {
+          "end_screen_color_scheme": {
+            "label": "Eindschermkleurenschema"
+          }
+        }
+      }
+    }
+  },
+  "all": {
+    "1": "1",
+    "2": "2",
+    "Color_scheme": "Kleurenschema",
+    "color_scheme_width_info": "Alleen zichtbaar als de ‘breedte’ kleiner is dan 100%.",
+    "Caption_color": "Bijschrift kleur",
+    "Caption_color_scheme": "Bijschriftkleurenschema",
+    "General": "Algemeen",
+    "Default": "Standaard",
+    "First": "Eerst",
+    "Second": "Seconde",
+    "Third": "Derde",
+    "Heading": "Kop",
+    "Images": "Afbeeldingen",
+    "Plus_minus": "Plus\/minus",
+    "Caret": "Pijltje",
+    "Text": "Tekst",
+    "Custom_HTML": "Aangepaste HTML",
+    "HTML": "HTML",
+    "Liquid": "Vloeistof",
+    "Custom_Liquid": "Aangepaste vloeistof",
+    "Content": "Inhoud",
+    "Video": "Video",
+    "Image": "Afbeelding",
+    "Shape": "Vorm",
+    "Image_shape": "Image shape",
+    "Shape_options": {
+      "original": "Origineel",
+      "square": "Vierkant",
+      "curved_square": "Gebogen vierkant",
+      "tall": "Lang",
+      "wide": "Breed",
+      "circle": "Cirkel",
+      "organic": "Organisch",
+      "adapt_to_first_image": "Aanpassen aan eerste afbeelding"
+    },
+    "Overlay_opacity": "Overlay-dekking",
+    "Overlay_opacity_deprecated": "Overlay-dekking (verouderd).",
+    "percentage": "%",
+    "Description": "Beschrijving",
+    "Overlay_text_color": "Tekstkleur overlay",
+    "Button_label": "Knoplabel",
+    "Link": "Link",
+    "Links": "Koppelingen",
+    "Video_URL": "URL",
+    "Autoplay": "Automatisch afspelen",
+    "Autoplay_info": "Video's worden gedempt zodat ze automatisch kunnen worden afgespeeld.",
+    "Videos_are_muted": "Video's worden automatisch gedempt wanneer ze op 'Automatisch afspelen' staan.",
+    "Videos_are_muted_in_the_editor": "Audio wordt niet afgespeeld in de editor. Ga naar ‘••• > Preview’ om een preview van de video met audio te bekijken nadat deze is opgeslagen.",
+    "Video_will_be_muted_and_some_devices_may_prevent_autoplay_": "Video wordt gedempt en sommige apparaten voorkomen mogelijk automatisch afspelen.",
+    "Loop": "Schakel videolooping in",
+    "Mute": "Dempen",
+    "Show_video_controls": "Toon videobedieningen",
+    "Menu_item": "Menu-item",
+    "Subheading": "Subtitel",
+    "Featured_image": "Uitgelichte afbeelding",
+    "Small": "Klein",
+    "Medium": "Middelgroot",
+    "Large": "Groot",
+    "Extra_Large": "Extra groot",
+    "Desktop": "Desktop",
+    "Image_optional": "Afbeelding (optioneel)",
+    "2000_x_900px_recommended": "2000 x 900px aanbevolen.",
+    "Optional_2000_x_900px_recommended": "Optioneel. 2000 x 900px aanbevolen.",
+    "Section_height": "Sectiehoogte",
+    "Section_height_desktop": "Sectiehoogte (bureaublad)",
+    "Section_height_mobile": "Sectiehoogte (mobiel)",
+    "Fullscreen": "Volledig scherm",
+    "Original": "Origineel",
+    "Text_size": "Tekstgrootte",
+    "px": "px",
+    "Text_position": "Tekstpositie",
+    "Top_left": "Boven links",
+    "Top_center": "Boven midden",
+    "Top_right": "Boven rechts",
+    "Center_left": "Midden links",
+    "Center": "Midden",
+    "Center_right": "Midden rechts",
+    "Bottom_left": "Onder links",
+    "Bottom_center": "Onder midden",
+    "Bottom_right": "Onder rechts",
+    "Mobile": "Mobiel",
+    "Text_color": "Tekstkleur",
+    "If_a_color_is_selected_it_will_override_the_color_scheme": "Optioneel. Als een kleur wordt geselecteerd, overschrijft deze het kleurenschema.",
+    "If_a_color_is_selected_it_will_override_the_section_colors": "Optioneel. Als een kleur is geselecteerd, overschrijft deze de sectiekleuren.",
+    "ms": "ms",
+    "Button": "Knop",
+    "Primary": "Primair",
+    "Secondary": "Secundair",
+    "Primary_color": "Primaire kleur",
+    "Secondary_color": "Secundaire kleur",
+    "Secondary_button_color_info": "Alleen van toepassing op tekst wanneer de knopstijl 'Gevuld' is.",
+    "open_link_in_new_tab": "Link openen in een nieuw tabblad",
+    "Button_color": "Knop kleur",
+    "Button_color_info": "Optioneel. Als knopkleuren zijn geselecteerd, overschrijven deze de kleuren die zijn ingesteld in ‘Thema-instellingen > Kleuren > Knoppen’.",
+    "Button_color_override": "Knopkleuren overschrijven",
+    "Button_color_override_info": "Als u deze optie overschrijft, worden de onderstaande kleurinstellingen ingeschakeld.",
+    "Button_link": "Knoplink",
+    "Button_text": "Knoptekst",
+    "Button_background": "Achtergrond knop",
+    "Button_text_hover": "Tekst knop hover",
+    "Button_background_hover": "Achtergrond knop hover",
+    "To_choose_which_icons_to_display_go_to_Theme_settings__Social_media_": "Om te kiezen welke pictogrammen u wilt weergeven, gaat u naar 'Thema-instellingen > Sociale media'.",
+    "Color": "Kleur",
+    "Background": "Achtergrond",
+    "Caption_background": "Bijschrift achtergrond",
+    "Optional": "Optioneel",
+    "Options": "Opties",
+    "Show_dates": "Datums weergeven",
+    "Selected_blog_posts": "Geselecteerde blogberichten",
+    "Selected_blog": "Geselecteerde blog",
+    "Navigation": "Navigatie",
+    "Background_color": "Achtergrondkleur",
+    "Left": "Links",
+    "Above": "Boven",
+    "Remove_spacing": "Spatiëring verwijderen",
+    "Full_width": "Volledige breedte",
+    "Content_width": "Inhoudsbreedte",
+    "1_2_width": "1\/2 breedte",
+    "1_3_width": "1\/3 breedte",
+    "2_3_width": "2\/3 breedte",
+    "1_4_width": "1\/4 breedte",
+    "3_4_width": "3\/4 breedte",
+    "Extra_small": "Extra klein",
+    "Extra_large": "Extra groot",
+    "Top": "Boven",
+    "Bottom": "Onder",
+    "Heading_size": "Kopgrootte",
+    "Heading_font_size": "Koptekst lettergrootte",
+    "Content_position": "Inhoudelijke positie",
+    "Desktop_content_position": "Inhoudspositie (desktop)",
+    "Right": "Rechts",
+    "Mobile_content_position": "Inhoudspositie (mobiel)",
+    "Colors": "Kleuren",
+    "Overlay": "Overlappen",
+    "A_Shopify_hosted_video": "Een door Shopify gehoste video",
+    "Embed_video_from_URL": "Video insluiten vanuit URL",
+    "Accepts_YouTube_and_Vimeo__Video_will_be_muted_and_some_devices_may_prevent_autoplay__Learn_morehttps___support_eightthemes_com_hc_en_us_articles_360020109497_Product_Mediaheading_2": "Accepteert YouTube en Vimeo. Video wordt gedempt en sommige apparaten kunnen autoplay voorkomen. [Meer informatie](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/360020109497-Product-Media#heading-2)",
+    "Mobile_video": "Mobiele video",
+    "A_Shopify_hosted_video_optional": "Een optionele door Shopify gehoste video",
+    "Accepts_YouTube_and_Vimeo__Learn_morehttps___support_eightthemes_com_hc_en_us_articles_360020109497_Product_Mediaheading_2": "Accepteert YouTube en Vimeo. [Meer informatie](https:\/\/support.eightthemes.com\/hc\/en-us\/articles\/6087015458705-How-to-add-videos)",
+    "Text_alignment": "Tekstuitlijning",
+    "Alignment": "Uitlijning",
+    "Alignment_desktop": "Uitlijning (bureaublad)",
+    "Alignment_mobile": "Uitlijning (mobiel)",
+    "Countdown_timer": "Afteltimer",
+    "Countdown_end_date": "Einddatum aftellen",
+    "Use_the_format_mm_dd_yyyy_eg__01_31_2024": "Gebruik het formaat mm-dd-jjjj, bijvoorbeeld 01-31-2024.",
+    "Countdown_end_time": "Eindtijd aftellen",
+    "Use_the_format_hh_mm_ss_eg__23_59_59__Use_the_timezone_specified_in_your_Shopify_admin": "Gebruik het formaat uu:mm:ss, bijvoorbeeld 23:59:59. Gebruik de tijdzone die u in uw Shopify-beheercentrum hebt opgegeven.",
+    "Show_timer_labels": "Timerlabels weergeven",
+    "Out_of_time_message": "Bericht bij tijdverloop",
+    "Width": "Breedte",
+    "Width_desktop": "Breedte (bureaublad)",
+    "On_hover": "Bij hover",
+    "Below_image": "Onder afbeelding",
+    "Collection": "Collectie",
+    "Collection_list": "Verzamellijst",
+    "Image_Optional": "Afbeelding (Optioneel)",
+    "Enable_overlay_gradient": "Overlay-gradiënt inschakelen",
+    "Overlay_color": "Overlay-kleur",
+    "Rows_per_load_desktop": "Rijen per lading (desktop)",
+    "Products_per_row_on_desktop": "Producten per rij (desktop)",
+    "Products_per_row_on_mobile": "Producten per rij (mobiel)",
+    "Results_per_row_on_desktop": "Resultaten per rij (desktop)",
+    "Results_per_row_on_mobile": "Resultaten per rij (mobiel)",
+    "Enable": "Inschakelen",
+    "Product_image": "Productafbeelding",
+    "Title": "Titel",
+    "Font": "Lettertype",
+    "Body": "Tekst",
+    "Price": "Prijs",
+    "text_position_on_desktop": "Tekstpositie op desktop",
+    "Centered": "Gecentreerd",
+    "Grid": "Rooster",
+    "This_applies_if_section_layout_is_set_to_Grid_": "Geldt niet voor de stijl 'Lijst'.",
+    "Image_size": "Afbeeldingsgrootte",
+    "Natural": "Natuurlijk",
+    "Square_1_1": "Vierkant (1:1)",
+    "Tall_2_3": "Lang (2:3)",
+    "Wide_4_3": "Breed (4:3)",
+    "Minimum_section_height": "Minimale sectiehoogte",
+    "1400_x_1400px_recommended": "1400 x 1400px aanbevolen.",
+    "Menu": "Menu",
+    "Footer_text": "Tekst voettekst",
+    "Country_region_selector": "Land\/regio-selector",
+    "To_add_a_country_region_go_to_your_market_settings__admin_settings_markets": "Om een land\/regio toe te voegen, gaat u naar uw [marktinstanties.](\/admin\/settings\/markets)",
+    "Enable_country_region_selector": "Toon land-\/regiokiezer",
+    "Language_selector": "Taalselector",
+    "To_add_a_language_go_to_your_language_settings__admin_settings_languages": "Om een taal toe te voegen, gaat u naar uw [taalinstanties.](\/admin\/settings\/languages)",
+    "Enable_language_selector": "Taalselector weergeven",
+    "Newsletter": "Nieuwsbrief",
+    "Header": "Koptekst",
+    "Preferred_width": "Voorkeursbreedte",
+    "Logo": "Logo",
+    "Logo_width": "Logo-breedte",
+    "Logo_width_on_desktop": "Breedte (bureaublad)",
+    "Logo_width_on_mobile": "Breedte (mobiel)",
+    "Mobile_navigation": "Mobiele navigatie",
+    "Show_social_media_icons": "Social media-iconen weergeven",
+    "Quantity": "Hoeveelheid",
+    "None": "Geen",
+    "Aspect_ratio": "Beeldverhouding",
+    "Image_aspect_ratio": "Beeldverhouding",
+    "Overlay_text_on_image": "Tekst overlay op afbeelding",
+    "Show_in_mobile_drawer": "Weergeven in mobiele lade",
+    "Hide": "Verbergen",
+    "Media_position": "Mediapositie",
+    "Background_image": "Achtergrondafbeelding",
+    "Enable_parallax_effect": "Parallax-effect inschakelen",
+    "Full_screen": "Volledig scherm",
+    "sec": "sec",
+    "Body_text": "Tekst lichaam",
+    "Body_text_size": "Tekst lichaamsgrootte",
+    "Font_size": "Lettergrootte",
+    "Image_link": "Afbeeldingskoppeling",
+    "Product": "Product",
+    "Variant_style": "Variantstijl",
+    "Dropdowns": "Keuzelijsten",
+    "Pills": "Pillen",
+    "Hide_out_of_stock_variants": "Verberg varianten die niet op voorraad zijn",
+    "Show_vendor": "Toon verkoper",
+    "Show_dynamic_checkout_button": "Toon knop Dynamisch afrekenen",
+    "Lets_customers_check_out_directly_using_a_familiar_payment_method__Learn_morehttps___help_shopify_com_manual_using_themes_change_the_layout_dynamic_checkout": "Hiermee kunnen klanten direct afrekenen met een vertrouwde betaalmethode. [Meer informatie](https:\/\/help.shopify.com\/manual\/using-themes\/change-the-layout\/dynamic-checkout)",
+    "Media": "Media",
+    "Learn_more_about_media_typeshttps___help_shopify_com_en_manual_products_product_media": "Meer informatie over [mediatypen](https:\/\/help.shopify.com\/en\/manual\/products\/product-media).",
+    "Enable_video_looping": "Video-lussen inschakelen",
+    "Product_rating": "Productbeoordeling",
+    "Label": "Label",
+    "Rating": "Beoordeling",
+    "To_display_a_rating_add_a_product_rating_metafield_admin_metafields_product": "Om een beoordeling weer te geven, voegt u een [productbeoordeling-metaveld](\/admin\/metafields\/product) toe. Bijvoorbeeld '10'",
+    "Full_icon": "Volledig pictogram",
+    "Empty_icon": "Leeg pictogram",
+    "Maximum": "Maximaal",
+    "Select_a_maximum_equal_to_the_rating_metafields_scale_maximum_admin_metafields_product": "Selecteer een maximum dat gelijk is aan het [schaalmaximum](\/admin\/metafields\/product) van het beoordelingsmetaveld.",
+    "Link_hover_border_color": "Kleur van de koppeling bij zweven",
+    "Text_with_icon": "Tekst met pictogram",
+    "Icon": "Pictogram",
+    "Icon_color": "Icoon kleur",
+    "Home_with_smile": "Startpagina met glimlach",
+    "Store": "Winkel",
+    "Flag": "Vlag",
+    "Customer_service": "Klantenservice",
+    "Chat_bubble": "Chatballon",
+    "Chat_bubble_with_smile": "Chatballon met glimlach",
+    "Question_and_answer": "Vraag en antwoord",
+    "Wallet": "Portemonnee",
+    "Price_tag": "Prijslabel",
+    "Crown": "Kroon",
+    "Exchange": "Uitwisseling",
+    "Arrow_circle": "Pijlcirkel",
+    "Book": "Boek",
+    "Chat": "Praten",
+    "Check_circle": "Controleer cirkel",
+    "Cross": "Kruis",
+    "Delivery": "Levering",
+    "Eco": "Eco",
+    "Email": "E-mail",
+    "Fire": "Vuur",
+    "Gift": "Cadeau",
+    "Globe": "Bol",
+    "Clock": "Klok",
+    "Truck": "Vrachtwagen",
+    "Measuring_tape": "Meetlint",
+    "Info": "Informatie",
+    "Heart": "Hart",
+    "Help_circle": "Helpcirkel",
+    "Map_pin": "Kaartpin",
+    "Car": "Auto",
+    "Phone": "Telefoon",
+    "Plus_circle": "Plus cirkel",
+    "Quote": "Citaat",
+    "Smiley": "Lachend",
+    "Sparks": "Vonken",
+    "Takeaway": "Afhaalmaaltijd",
+    "Restaurant": "Restaurant",
+    "Cup": "Beker",
+    "Trophy": "Trofee",
+    "Warning_circle": "Waarschuwingscirkel",
+    "Star": "Ster",
+    "Sun": "Zon",
+    "Moon": "Maan",
+    "Cake": "Taart",
+    "Handbag": "Handtas",
+    "Umbrella": "Paraplu",
+    "Recycle": "Recycleren",
+    "Stock_level_indicator": "Voorraadniveau-indicator",
+    "Product_inventory_must_be_tracked_to_use_this_functionality_": "Productvoorraad moet worden bijgehouden om deze functionaliteit te gebruiken.",
+    "Style": "Stijl",
+    "Out_of_stock_products_show_Classic_count": "Bij producten die niet op voorraad zijn, wordt het aantal 'Classic' weergegeven.",
+    "Classic_count": "Klassiek tellen",
+    "Bar_count": "Balk tellen",
+    "Bar_indicator_color": "Kleur van de balkindicator",
+    "Standard": "Standaard",
+    "Enable_animation": "Animatie inschakelen",
+    "Low_stock_threshold": "Lage voorraaddrempel",
+    "Show_stock_level_count": "Toon voorraadtelling",
+    "Stock_level_count_info": "Bijvoorbeeld 20 over.",
+    "Show_stock_level_indicator": "Voorraadniveau-indicator weergeven",
+    "Always": "Altijd",
+    "When_stock_level_is_lower_than_low_stock_threshold": "Wanneer de voorraad onder de lage voorraaddrempel ligt",
+    "In_stock_message": "Bericht bij voorraad",
+    "Low_stock_message": "Bericht bij lage voorraad",
+    "Out_of_stock_message": "Bericht bij uitverkocht",
+    "preorder_message": "Bericht voorbestelling",
+    "Narrow": "Smal",
+    "Required": "Vereist",
+    "Input_width": "Invoerbreedte",
+    "Partial": "Gedeeltelijk",
+    "Full": "Volledig",
+    "Show_tags": "Tags weergeven",
+    "Sidebar": "Zijbalk",
+    "The_title_of_the_collection_": "De titel van de collectie.",
+    "Desktop_position": "Desktop positie",
+    "Top_bar": "Bovenbalk",
+    "Enable_filtering": "Filteren inschakelen",
+    "Customize_filters_admin_menus": "[Pas filters aan](\/admin\/menus)",
+    "Enable_sorting": "Sorteren inschakelen",
+    "Required_to_show_the_button": "Vereist om de knop te tonen.",
+    "Shopify_hosted_video": "Door Shopify gehoste video",
+    "Or_embed_video_from_URL": "Of video insluiten vanaf URL",
+    "Embedded_video_info": "Wordt weergegeven wanneer er geen door Shopify gehoste video is geselecteerd.",
+    "Size": "Grootte",
+    "Base_size": "Basislettergrootte",
+    "Size_desktop": "Grootte (bureaublad)",
+    "Bottom_margin": "Ondermarge",
+    "Grid_image_size": "Rasterafbeeldingsgrootte",
+    "Products": "Producten",
+    "Collections": "Collecties",
+    "Enable_collapsible_tab": "Inklapbare tab inschakelen",
+    "Collapsible_tab": "Inklapbare tab",
+    "Collapsible_tabs": "Opvouwbare tabbladen",
+    "Collapsible_tab_info": "Alleen zichtbaar wanneer de inhoud beschikbaar is.",
+    "Custom_icon": "Aangepast pictogram",
+    "Aspect_ratio_of_1_1_recommended": "Aanbevolen beeldverhouding 1:1.",
+    "Open_Close_icon_style": "Stijl voor Openen\/Sluiten pictogram",
+    "Page": "Bladzijde",
+    "Image_style": "Afbeeldingsstijl",
+    "Circle": "Cirkel",
+    "Square": "Vierkant",
+    "Tall": "Lang",
+    "Wide": "Breed",
+    "Testimonial": "Getuigenis",
+    "Text_hover": "Teksthover",
+    "Borders": "Randen",
+    "Buttons": "Knoppen",
+    "Letter_spacing": "Letterafstand",
+    "Normal_case": "Normale weergave",
+    "Lowercase": "Kleine letters",
+    "Uppercase": "Hoofdletters",
+    "Case": "Geval",
+    "Verification_question": "Verificatievraag",
+    "Spacing_top": "Bovenruimte",
+    "Spacing_bottom": "Onderruimte",
+    "Settings": "Instellingen",
+    "Video_settings": "Video-instellingen",
+    "Vendor": "Leverancier",
+    "Show_title": "Titel weergeven",
+    "Maximum_lines": "Maximale lijnen",
+    "Maximum_lines_info": "Instellen op 0 om nooit af te korten.",
+    "Show_price": "Prijs weergeven",
+    "Enable_desktop": "Inschakelen (desktop)",
+    "Enable_mobile": "Inschakelen (mobiel)",
+    "Products_to_show": "Te tonen producten",
+    "Product_per_row_desktop": "Product per rij (desktop)",
+    "Product_per_row_mobile": "Product per rij (mobiel)",
+    "Layout": "Lay-out",
+    "Slider": "Schuif",
+    "Filled": "Gevuld",
+    "Outlined": "Omtrek",
+    "Position": "Positie",
+    "animation": "Animatie",
+    "show_fade": "Toon fade",
+    "Animation_direction": "Animatie richting",
+    "speed": "Snelheid",
+    "space_between_blocks_desktop": "Ruimte tussen blokken (desktop)",
+    "space_between_blocks_mobile": "Ruimte tussen blokken (mobiel)",
+    "rotate": "Roteer",
+    "enable_borders": "Randen inschakelen",
+    "fill": "Vullen",
+    "outline": "Omtrek",
+    "font_size_desktop": "Lettergrootte (desktop)",
+    "font_size_mobile": "Lettergrootte (mobiel)",
+    "height_desktop": "Hoogte (desktop)",
+    "height_mobile": "Hoogte (mobiel)",
+    "section_link": "Sectielink",
+    "optional_link_removed_when_block_link_is_added": "Optioneel. De link wordt verwijderd als er een blok met een link wordt toegevoegd.",
+    "optional_link_removed_when_button_is_added": "Optioneel. Als er een knop wordt toegevoegd, wordt de link verwijderd.",
+    "parallax": "Parallax",
+    "sticky_content": "Kleverige inhoud",
+    "image_overlay": "Beeldoverlay",
+    "image_overlay_opacity": "Ondoorzichtigheid van beeldoverlay",
+    "bottom_spacing": "Onderafstand",
+    "page": "Pagina",
+    "capitalize_text": "Tekst kapitaliseren",
+    "first_button_link": "Link eerste knop",
+    "first_button_label": "Label eerste knop",
+    "second_button_link": "Link tweede knop",
+    "second_button_label": "Label tweede knop",
+    "underlined": "Onderstreept",
+    "button_style": "Knopstijl",
+    "view_all_button_style": "Stijl van de knop 'Alles weergeven'",
+    "parallax_info": "Parallax wordt niet geactiveerd als 'Sectiehoogte' is ingesteld op 'Origineel'.",
+    "Caption_max_width": "Maximale breedte bijschrift",
+    "heading_font_size": "Lettergrootte van de kop",
+    "text_font_size": "Lettergrootte van tekst",
+    "slides": "Dia's",
+    "slide_link": "Dialink",
+    "image_position": "Afbeelding positie",
+    "image_position_desktop": "Afbeeldingpositie (bureaublad)",
+    "image_position_mobile": "Afbeeldingpositie (mobiel)",
+    "video_position": "Video-positie",
+    "modal": "Modaal",
+    "hint_text": "Tip tekst",
+    "Cover_image": "Omslagafbeelding",
+    "Video_alt_text": "Video-alt-tekst",
+    "Video_alt_text_info": "Beschrijf de video voor klanten met behulp van schermlezers.",
+    "Position_on_desktop": "Positie (bureaublad)",
+    "Image_on_desktop": "Afbeelding (bureaublad)",
+    "Maximum_width": "Maximale breedte",
+    "Animation_style": "Animatiestijl",
+    "1600_x_1600px_recommended": "1600 x 1600px aanbevolen.",
+    "Overlay_info_label": "De volgende instellingen zijn alleen van toepassing wanneer tekst over de afbeelding heen wordt gelegd.",
+    "offer": "Aanbod",
+    "discount_code": "Kortingscode",
+    "code": "Code",
+    "code_info": "Code wordt niet gekopieerd in de thema-editor.",
+    "section_heading": "Sectietitel",
+    "drawer": "Lade",
+    "empty_state": "Lege staat",
+    "message": "Bericht",
+    "suggested_collections": "Voorgestelde collecties",
+    "blog_post": "Blogbericht",
+    "Countdown": "Aftellen",
+    "badges": "Insignes",
+    "override_border_radius": "Globale randstijl overschrijven",
+    "override_border_radius_info": "Zet de vierkante randen terug voor deze sectie en negeer de instelling 'Thema-instellingen > Styling > Randen'. Handig bij het weergeven van logo's."
+  }
+}
