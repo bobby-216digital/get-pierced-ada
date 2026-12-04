@@ -123,7 +123,7 @@
                     <img
                       class="theme-img media-ratio--{{ section.settings.image_shape }}"
                       src="{{ media.preview_image | image_url: width: 1445 }}"
-                      alt="{% if media.alt != product.title %}{{ media.alt }}{% endif %}"
+                      alt="{% render 'media-alt', media: media, fallback: product.title %}"
                       width="{{ media.width }}"
                       height="{{ media.height }}"
                       sizes="calc(100vw / 4)"
@@ -159,7 +159,7 @@
                   <img
                     class="theme-img media-ratio--{{ section.settings.image_shape }}"
                     src="{{ media.preview_image | image_url: width: 1445 }}"
-                    alt="{% if media.alt != product.title %}{{ media.alt }}{% endif %}"
+                    alt="{% render 'media-alt', media: media, fallback: product.title %}"
                     width="{{ media.width }}"
                     height="{{ media.height }}"
                     sizes="calc(100vw / 4)"
@@ -204,7 +204,7 @@
                       <img
                         class="theme-img media-ratio--{{ section.settings.image_shape }}"
                         src="{{ media.preview_image | image_url: width: 1445 }}"
-                        alt="{% if media.alt != product.title %}{{ media.alt }}{% endif %}"
+                        alt="{% render 'media-alt', media: media, fallback: product.title %}"
                         width="{{ media.width }}"
                         height="{{ media.height }}"
                         sizes="calc(100vw / 4)"
@@ -248,7 +248,7 @@
                     <img
                       class="theme-img media-ratio--{{ section.settings.image_shape }}"
                       src="{{ media.preview_image | image_url: width: 1445 }}"
-                      alt="{% if media.alt != product.title %}{{ media.alt }}{% endif %}"
+                      alt="{% render 'media-alt', media: media, fallback: product.title %}"
                       width="{{ media.width }}"
                       height="{{ media.height }}"
                       sizes="calc(100vw / 4)"
@@ -285,7 +285,7 @@
                     <img
                         class="theme-img media-ratio--{{ section.settings.image_shape }}"
                         src="{{ media.preview_image | image_url: width: 1445 }}"
-                        alt="{% if media.alt != product.title %}{{ media.alt }}{% endif %}"
+                        alt="{% render 'media-alt', media: media, fallback: product.title %}"
                         width="{{ media.width }}"
                         height="{{ media.height }}"
                         sizes="calc(100vw / 4)"

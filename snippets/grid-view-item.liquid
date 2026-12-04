@@ -180,7 +180,8 @@ class="grid-view-item {{ alignment_class }}{% if settings.gp_quick_add_enabled !
         {% if image_crop %}<div class="aspect-ratio {{ image_crop }}">{% endif %}
           {% if product.media.size > 0 %}
             {% assign image = product.featured_media %}
-            {% assign img_alt = image.alt %}
+            {% capture img_alt %}{% render 'media-alt', media: image, raw: true %}{% endcapture %}
+            {% assign img_alt = img_alt | strip %}
             {% if img_alt == product.title %}
               {% assign img_alt = '' %}
             {% endif %}
@@ -194,7 +195,8 @@ class="grid-view-item {{ alignment_class }}{% if settings.gp_quick_add_enabled !
 
             {% if settings.hover-effect and product.media.size > 1 %}
               {% assign image = product.media[1] %}
-              {% assign img_alt = image.alt %}
+              {% capture img_alt %}{% render 'media-alt', media: image, raw: true %}{% endcapture %}
+              {% assign img_alt = img_alt | strip %}
               {% if img_alt == product.title %}
                 {% assign img_alt = '' %}
               {% endif %}

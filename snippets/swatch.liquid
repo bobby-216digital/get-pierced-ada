@@ -102,7 +102,7 @@
     {% comment %} ============ OPTION LABEL ============ {% endcomment %}
     <div class="option-label-wrapper{% if is_color_swatch or is_category_swatch or show_variant_image %} is-color-label{% endif %}">
       <div>
-        <div class="header label-font">{{ swatch_option.name }}</div>
+        <div class="header label-font" id="OptionLabel-{{ swatch_section_id }}-{{ option_index }}">{{ swatch_option.name }}</div>
         {% if is_color_swatch or is_category_swatch or show_variant_image %}
           <div class="header product-swatch-color-name" data-color-swatch-name-container>
             <span data-color-swatch-name>{{ swatch_option.selected_value | truncate: 22 }}</span>
@@ -124,7 +124,7 @@
     </div>
 
     {% comment %} ============ OPTION VARIANTS (SWATCHES) ============ {% endcomment %}
-    <div class="swatch-items-wrapper">
+    <div class="swatch-items-wrapper" role="radiogroup" aria-labelledby="OptionLabel-{{ swatch_section_id }}-{{ option_index }}">
       {% for value in swatch_option.values %}
         {% liquid
           if hide_out_of_stock_variants and value.available == false
@@ -233,14 +233,13 @@
               <label
                 for="{{ input_id }}" 
                 style="{% if has_swatch_image %}background-image: url({{ bg_img_url }}); background-size: cover; background-position: center center;{% endif %} background-color: {{ bg_color }};"
-                aria-labelledby="{{ input_id }}"
               >
                 <span class="sr-only">{{ value }}</span>
                 <span class="product-swatch-sold-out product-swatch-sold-out-background"></span>
                 <span class="product-swatch-sold-out product-swatch-sold-out-foreground"></span>
               </label>
             {% else %}
-              <label for="{{ input_id }}" aria-labelledby="{{ input_id }}">
+              <label for="{{ input_id }}">
                 {{ value }}
               </label>
             {% endif %}

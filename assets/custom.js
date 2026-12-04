@@ -284,8 +284,8 @@ $(document).on('change click', '.is_gem_size_swatch input, .is_gem_size_swatch l
 });
 
 $(document).on('click', '.qty-btns .qty-btn', function () {
-    $('.qty-btn').removeClass('active');
-    $(this).addClass('active');
+    $('.qty-btn').removeClass('active').attr('aria-pressed', 'false');
+    $(this).addClass('active').attr('aria-pressed', 'true');
     showPairOrColorImage();
 });
 var getHeight =  $('.product-form-block[data-block-id="price"]').height();

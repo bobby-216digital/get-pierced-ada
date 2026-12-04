@@ -35,7 +35,8 @@
                   <div class="fbt-item-checkbox">                
                     <input type="checkbox" class="fbt-checkbox" data-price="{{ prod_bought_together.selected_or_first_available_variant.price | divided_by: 100 }}" id="{{ prod_bought_together.selected_or_first_available_variant.id }}" {% if prod_bought_together.selected_or_first_available_variant.available == true %} checked{% else %} disabled{% endif %}>
                     <label for="{{ prod_bought_together.selected_or_first_available_variant.id }}">
-                      <svg width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.2071 1.03125L5.14876 8.08958L1.94043 4.88125" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      <span class="visually-hidden">{{ prod_bought_together.title | escape }}</span>
+                      <svg aria-hidden="true" focusable="false" width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.2071 1.03125L5.14876 8.08958L1.94043 4.88125" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </label>
                   </div>
                   <div class="fbt-img-wrap">
@@ -82,7 +83,8 @@
                 <div class="fbt-item-checkbox">                
                   <input type="checkbox" class="fbt-checkbox" data-price="{{ block_product.selected_or_first_available_variant.price | divided_by: 100 }}" id="{{ block_product.selected_or_first_available_variant.id }}" {% if block_product.selected_or_first_available_variant.available == true %} checked{% else %} disabled{% endif %}>
                   <label for="{{ block_product.selected_or_first_available_variant.id }}">
-                    <svg width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.2071 1.03125L5.14876 8.08958L1.94043 4.88125" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span class="visually-hidden">{{ block_product.title | escape }}</span>
+                    <svg aria-hidden="true" focusable="false" width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.2071 1.03125L5.14876 8.08958L1.94043 4.88125" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </label>
                 </div>
                 <div class="fbt-img-wrap">

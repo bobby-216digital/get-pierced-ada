@@ -668,6 +668,7 @@ class CollectionFiltersForm extends HTMLElement {
       .getElementById(this.productGridId).innerHTML;
 
     document.getElementById(this.productGridId).innerHTML = innerHTML;
+    this.announceResultsCount();
 
     // Force a scroll to trigger show-on-scroll load in animations
     window.scrollBy(0, 1);
@@ -677,8 +678,28 @@ class CollectionFiltersForm extends HTMLElement {
     document.dispatchEvent(event);
   }
 
+  announceResultsCount() {
+    const count = document.querySelector(`#${this.productGridId} [data-filter-results-count]`);
+    if (!count) return;
+
+    let status = document.getElementById('FilterResultsStatus');
+    if (!status) {
+      status = document.createElement('div');
+      status.id = 'FilterResultsStatus';
+      status.className = 'visually-hidden';
+      status.setAttribute('role', 'status');
+      status.setAttribute('aria-live', 'polite');
+      document.body.appendChild(status);
+    }
+    status.textContent = '';
+    setTimeout(() => {
+      status.textContent = count.textContent.trim();
+    }, 100);
+  }
+
   renderFilters(html) {
     const parsedHTML = new DOMParser().parseFromString(html, 'text/html');
+    const activeElementId = document.activeElement ? document.activeElement.id : '';
   
     // Update only elements with data-filter-update attribute
     const elementsToUpdate = parsedHTML.querySelectorAll('[data-filter-update]');
@@ -689,6 +710,12 @@ class CollectionFiltersForm extends HTMLElement {
         targetElement.innerHTML = newElement.innerHTML;
       }
     });
+
+    // Keep focus on the control that was used, since its markup was just replaced
+    if (activeElementId && document.activeElement && document.activeElement.id !== activeElementId) {
+      const replacement = document.getElementById(activeElementId);
+      if (replacement) replacement.focus();
+    }
   
     this.bindSortByEventListeners();
     this.bindActiveFacetButtonEvents();

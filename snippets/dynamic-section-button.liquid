@@ -7,6 +7,7 @@
   - link (url): Url for the button link.
   - label (string): Button label.
   - aria_label (string): Optional. Aria label for the anchor element.
+  - hidden_text (string): Optional. Visually hidden text appended to the label, to tell apart repeated labels.
   - style (string): Button style. Options are 'filled', 'outlined', 'underlined'.
   - wrapper (boolean): If true, the anchor element will be wrapped in a div (default: true).
   - div_classes (string): Additional classes to add to the wrapper div.
@@ -47,7 +48,7 @@
       {% if aria_label %}aria-label="{{ aria_label }}"{% endif %}
       {% if attributes %}{{ attributes }}{% endif %}
     >
-      {{ label }}
+      {{ label }}{% if hidden_text != blank %}<span class="visually-hidden">: {{ hidden_text | strip_html | escape }}</span>{% endif %}
     </a>
   {% else %}
     <button

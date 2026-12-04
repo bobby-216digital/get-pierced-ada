@@ -754,6 +754,9 @@ class MobileMenu {
       this.toggle(e.detail.forceOpen);
     };
     this.close = () => {
+      const container = document.querySelector('#NavDrawer');
+      const menuButton = document.querySelector('[aria-controls="NavDrawer"]');
+      const focusWasInside = container && container.contains(document.activeElement);
       document.body.classList.remove('js-drawer-open');
       document.body.classList.remove('js-drawer-open-left');
       this.isOpen = false;
@@ -761,13 +764,19 @@ class MobileMenu {
         this.focusTrap.destroy();
         this.focusTrap = null;
       }
+      if (menuButton) {
+        menuButton.setAttribute('aria-expanded', 'false');
+        if (focusWasInside) menuButton.focus();
+      }
     };
     this.open = () => {
       document.body.classList.add('js-drawer-open');
       document.body.classList.add('js-drawer-open-left');
       this.isOpen = true;
       const container = document.querySelector('#NavDrawer');
-      this.focusTrap = new FocusTrap(container);
+      const menuButton = document.querySelector('[aria-controls="NavDrawer"]');
+      if (menuButton) menuButton.setAttribute('aria-expanded', 'true');
+      this.focusTrap = new FocusTrap(container, null, () => this.close());
     };
     this.toggle = (forceOpen = undefined) => {
       if (forceOpen === true) {
@@ -788,7 +797,11 @@ class MobileMenu {
     const toggleButtons = document.querySelectorAll('.mobile-nav__toggle');
     toggleButtons.forEach(button => {
       button.addEventListener('click', function (evt) {
-        evt.currentTarget.parentElement.classList.toggle('mobile-nav--expanded');
+        const toggle = evt.currentTarget;
+        const expanded = toggle.parentElement.classList.toggle('mobile-nav--expanded');
+        toggle.querySelectorAll('button').forEach(btn => btn.setAttribute('aria-expanded', expanded ? 'true' : 'false'));
+        const visibleButton = toggle.querySelector(expanded ? '.mobile-nav__toggle-close' : '.mobile-nav__toggle-open');
+        if (visibleButton) visibleButton.focus();
       });
     });
     this.element.querySelector('.mobile-menu--close-btn').addEventListener('click', e => {
@@ -1232,10 +1245,11 @@ class Header extends Section_Section {
     this.tabindexMobileNav = () => {
       // Mobile menu should not be keyboard-navigable while viewing on desktop.
       const navDrawerLinks = this.element.querySelectorAll('#NavDrawer a, #NavDrawer button');
-      if (window.innerWidth > 767) {
-        navDrawerLinks.forEach(link => link.setAttribute('tabindex', '-1'));
-      } else {
+      const menuButton = this.element.querySelector('.js-drawer-open-left-link');
+      if (menuButton && menuButton.offsetParent !== null) {
         navDrawerLinks.forEach(link => link.removeAttribute('tabindex'));
+      } else {
+        navDrawerLinks.forEach(link => link.setAttribute('tabindex', '-1'));
       }
     };
     this.onWindowResize = () => {

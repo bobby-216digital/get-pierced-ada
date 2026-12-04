@@ -94,7 +94,7 @@
   <div class="ai-gift-bundles__inner">
     <h2 class="ai-gift-bundles__heading">{{ block.settings.heading | escape }}</h2>
     <p class="ai-gift-bundles__subheading">{{ block.settings.subheading | escape }}</p>
-    <div class="ai-gift-bundles__track" id="GiftBundlesTrack-{{ ai_gen_id }}" tabindex="0" aria-label="Gift box bundles">
+    <div class="ai-gift-bundles__track" id="GiftBundlesTrack-{{ ai_gen_id }}" role="region" tabindex="0" aria-label="Gift box bundles">
       {% for i in (1..3) %}
         {% liquid
           assign enabled_key = 'bundle_' | append: i | append: '_enabled'
@@ -128,7 +128,7 @@
     </div>
     <div class="ai-gift-bundles__footer">
       <button class="ai-gift-bundles__nav" type="button" data-direction="previous" aria-label="Show previous bundle">‹</button>
-      {% if block.settings.show_all_link and block.settings.all_link != blank %}<a class="ai-gift-bundles__all" href="{{ block.settings.all_link }}">{{ block.settings.all_label | escape }}</a>{% endif %}
+      {% if block.settings.show_all_link and block.settings.all_link != blank and block.settings.all_label != blank %}<a class="ai-gift-bundles__all" href="{{ block.settings.all_link }}">{{ block.settings.all_label | escape }}</a>{% endif %}
       <button class="ai-gift-bundles__nav" type="button" data-direction="next" aria-label="Show next bundle">›</button>
     </div>
     {% if block.settings.all_collection != blank %}<div class="ai-gift-bundles__footer"><a class="ai-gift-bundles__all-button" href="{{ block.settings.all_collection.url }}">Shop All Gift Bundles</a></div>{% endif %}

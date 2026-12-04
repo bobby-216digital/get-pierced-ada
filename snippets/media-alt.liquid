@@ -1,0 +1,29 @@
+{% comment %}
+  Outputs escaped alt text for a product image.
+
+  Media alt is also used to tag images to variants (e.g. "6mm-gold-pair default_image1"),
+  so when the alt is blank or only holds those tags, fall back to the product title.
+
+  Accepts:
+  - media: the media or image object
+  - fallback (string): text to use when the alt is not descriptive
+  - raw (boolean): output without escaping, for callers that escape it themselves
+{% endcomment %}
+{%- liquid
+  assign media_alt = media.alt | strip
+  assign alt_is_tags = true
+  assign alt_words = media_alt | split: ' '
+  for word in alt_words
+    unless word contains '-' or word contains '_'
+      assign alt_is_tags = false
+    endunless
+  endfor
+  if media_alt == blank or alt_is_tags
+    assign media_alt = fallback | strip
+  endif
+  if raw
+    echo media_alt
+  else
+    echo media_alt | escape
+  endif
+-%}

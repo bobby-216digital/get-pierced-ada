@@ -2,8 +2,10 @@
 {{ 'component-predictive-search.min.css' | asset_url | stylesheet_tag }}
 
 <search-dropdown
+  id="SearchDrawer"
   aria-modal="true"
   role="dialog"
+  aria-label="{{ 'general.search.title' | t }}"
   aria-hidden="true"
   class="search-dropdown popup-shadow"
 >

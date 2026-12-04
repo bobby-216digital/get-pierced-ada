@@ -161,6 +161,11 @@
     border-color: {{ block.settings.secondary_button_border }};
   }
 
+  .ai-rewards-button-{{ ai_gen_id }}:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
   .ai-rewards-button-secondary-{{ ai_gen_id }}:hover {
     background-color: {{ block.settings.secondary_button_bg_hover }};
     border-color: {{ block.settings.secondary_button_border_hover }};

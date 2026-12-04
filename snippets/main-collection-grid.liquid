@@ -57,7 +57,7 @@
     data-wetheme-section-type="template--collection"
     data-wetheme-section-id="{{ section.id }}"
   >
-    
+    <p class="visually-hidden" data-filter-results-count>{{ 'sections.collection_template.product_count' | t: product_count: collection.products.size, count: collection.products_count }}</p>
     
     <div class="collection-style--grid">
       <div class="collection-main-body grid-uniform">

@@ -207,7 +207,13 @@
                           {% if block.settings.second_button_label == blank %}
                             style="z-index:20;"
                           {% endif %}
-                          tabindex="-1"
+                          {%- liquid
+                            assign slide_link_label = block.settings.title | strip_html | strip
+                            if slide_link_label == blank
+                              assign slide_link_label = block.settings.image.alt | strip
+                            endif
+                          -%}
+                          {% if slide_link_label != blank %}aria-label="{{ slide_link_label | escape }}"{% else %}tabindex="-1" aria-hidden="true"{% endif %}
                         ></a>
                       {% endif %}
 

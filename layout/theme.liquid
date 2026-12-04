@@ -334,20 +334,20 @@
     {% endif %}
 
     {% if template == 'index' %}
-      <div id="MainContent" class="homepage-wrapper">
+      <main id="MainContent" class="homepage-wrapper">
     {% elsif template == 'cart' or template contains 'customers/' %}
-      <div id="MainContent" class="main-content page-main--wrapper">
+      <main id="MainContent" class="main-content page-main--wrapper">
     {% else %}
-      <div id="MainContent" class="wrapper main-content page-main--wrapper">
+      <main id="MainContent" class="wrapper main-content page-main--wrapper">
     {% endif %}
 
         {{ content_for_layout }}
-      </div>
+      </main>
   </div>
 {%  unless template contains 'flip-to-win' or template contains 'core-collection-bundle' %}
-  <div class="footer-wrapper">
+  <footer class="footer-wrapper">
     {% sections 'footer-group' %}
-  </div>
+  </footer>
 {%  endunless %}
 
   <script defer type="module" src="{{ 'theme.min.js' | asset_url }}"></script>

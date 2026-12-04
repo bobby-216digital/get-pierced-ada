@@ -180,6 +180,7 @@
                       id="{{ section.id }}-swatch-{{ value.variant.id }}-{{ value | escape }}"
                       class="card-color-swatch-input{% if swatch_option.selected_value == value %} swatch-selected{% endif %}{% unless value.available %} sold-out{% endunless %}"
                       aria-label="{{ swatch_product.title | escape | replace: "|", "" }} | {{ value | escape }}"
+                      aria-pressed="{% if swatch_option.selected_value == value %}true{% else %}false{% endif %}"
                       style="{% if has_swatch_image %}background-image: url({{ bg_img_url }}); background-size: cover; background-position: center center;{% endif %} background-color: {{ bg_color }};"
                     >
                       <span class="swatch-sold-out swatch-sold-out-background"></span>
@@ -238,6 +239,7 @@
               <button
                 data-product-card-swatch-button
                 aria-label="{{ numbered_color_label }}"
+                aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
                 id="{{ section.id }}-swatch-{{ variant.id }}-{{ color | escape }}"
                 class="card-color-swatch-input{% if forloop.first %} swatch-selected{% endif %} card-color-swatch-input--placeholder"
               >

@@ -152,7 +152,7 @@
 
   {% if show_read_more %}
     <div class="blog-btn-wrapper">
-      <a class="btn homepage-section-btn" href="{{ post.url }}">{{ 'blogs.article.read_more' | t }}</a>
+      <a class="btn homepage-section-btn" href="{{ post.url }}">{{ 'blogs.article.read_more' | t }}<span class="visually-hidden">: {{ post.title | escape }}</span></a>
     </div>
   {% endif %}
 </div>

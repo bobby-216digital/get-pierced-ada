@@ -288,7 +288,7 @@
 								{% endif %}
 
 								{% if block.settings.button_text != '' %}
-                  {% render 'dynamic-section-button' with id, id: grid_item_id, link: block.settings.button_link, label: block.settings.button_text, style: section.settings.buttons_style, div_classes: 'info-cols--link--wrapper' %}
+                  {% render 'dynamic-section-button' with id, id: grid_item_id, link: block.settings.button_link, label: block.settings.button_text, hidden_text: block.settings.heading, style: section.settings.buttons_style, div_classes: 'info-cols--link--wrapper' %}
 								{% endif %}
 
 							{% when 'video_and_text' %}
@@ -359,7 +359,7 @@
 								{% endif %}
 
 								{% if block.settings.button_text != '' %}
-                  {% render 'dynamic-section-button' with id, id: grid_item_id, link: block.settings.button_link, label: block.settings.button_text, style: section.settings.buttons_style, div_classes: 'info-cols--link--wrapper' %}
+                  {% render 'dynamic-section-button' with id, id: grid_item_id, link: block.settings.button_link, label: block.settings.button_text, hidden_text: block.settings.heading, style: section.settings.buttons_style, div_classes: 'info-cols--link--wrapper' %}
 								{% endif %}
 
 							{% when 'text' %}
@@ -381,7 +381,7 @@
 								{% endif %}
 
 								{% if block.settings.button_text != '' %}
-                  {% render 'dynamic-section-button' with id, id: grid_item_id, link: block.settings.button_link, label: block.settings.button_text, style: section.settings.buttons_style, div_classes: 'info-cols--link--wrapper' %}
+                  {% render 'dynamic-section-button' with id, id: grid_item_id, link: block.settings.button_link, label: block.settings.button_text, hidden_text: block.settings.heading, style: section.settings.buttons_style, div_classes: 'info-cols--link--wrapper' %}
 								{% endif %}
 
 						{% endcase %}

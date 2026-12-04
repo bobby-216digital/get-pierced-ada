@@ -216,9 +216,9 @@ Testing Cypress integration
           {% else %}
             <a class="site-header__logo-link logo-mobile" href="{{ routes.root_url }}" itemprop="url">{{ shop.name }}</a>
           {% endif %}       
-          <a href="#" class="mobile-menu--close-btn standalone-icon--wrapper" aria-label="{{ 'layout.drawers.close_menu' | t }}" role="button">
+          <button type="button" class="mobile-menu--close-btn standalone-icon--wrapper" aria-label="{{ 'layout.drawers.close_menu' | t }}">
             {% render 'theme-icon' with icon, icon: 'close', iconSize: 20 %}
-          </a>
+          </button>
         </div>
       </div>
 
@@ -291,10 +291,10 @@ Testing Cypress integration
               <div class="mobile-nav__has-sublist">
                 <a href="{{ link.url }}" class="mobile-nav__link">{{ link.title }}</a>
                 <div class="mobile-nav__toggle">
-                  <button type="button" class="icon-fallback-text mobile-nav__toggle-open standalone-icon--wrapper touch-target icon-no-padding" aria-label="{{ 'cart.general.see_more' | t }}">
+                  <button type="button" class="icon-fallback-text mobile-nav__toggle-open standalone-icon--wrapper touch-target icon-no-padding" aria-label="{{ 'cart.general.see_more' | t }}: {{ link.title | escape }}" aria-expanded="false">
                     {% render 'theme-icon', icon: 'chevron_down', iconSize: 16, iconAttributes: 'aria-hidden="true"' %}
                   </button>
-                  <button type="button" class="icon-fallback-text mobile-nav__toggle-close standalone-icon--wrapper touch-target icon-no-padding" aria-label="{{ 'layout.drawers.close_menu' | t }}">
+                  <button type="button" class="icon-fallback-text mobile-nav__toggle-close standalone-icon--wrapper touch-target icon-no-padding" aria-label="{{ 'layout.drawers.close_menu' | t }}: {{ link.title | escape }}" aria-expanded="true">
                     {% render 'theme-icon', icon: 'chevron_up', iconSize: 16, iconAttributes: 'aria-hidden="true"' %}
                   </button>
                 </div>
@@ -309,11 +309,11 @@ Testing Cypress integration
                       <div class="mobile-nav__has-sublist">
                         <a href="{{ sub_link.url }}" class="mobile-nav__link">{{ sub_link.title | escape }}</a>
                         <div class="mobile-nav__toggle">
-                          <button type="button" class="icon-fallback-text mobile-nav__toggle-open standalone-icon--wrapper touch-target icon-no-padding" name="{{ 'cart.general.see_more' | t }}">
+                          <button type="button" class="icon-fallback-text mobile-nav__toggle-open standalone-icon--wrapper touch-target icon-no-padding" name="{{ 'cart.general.see_more' | t }}" aria-label="{{ 'cart.general.see_more' | t }}: {{ sub_link.title | escape }}" aria-expanded="false">
                             {% render 'theme-icon', icon: 'chevron_down', iconSize: 16, iconAttributes: 'aria-hidden="true"' %}
                             <span class="fallback-text">{{ 'cart.general.see_more' | t }}</span>
                           </button>
-                          <button type="button" class="icon-fallback-text mobile-nav__toggle-close standalone-icon--wrapper touch-target icon-no-padding" name="{{ 'layout.drawers.close_menu' | t }}">
+                          <button type="button" class="icon-fallback-text mobile-nav__toggle-close standalone-icon--wrapper touch-target icon-no-padding" name="{{ 'layout.drawers.close_menu' | t }}" aria-label="{{ 'layout.drawers.close_menu' | t }}: {{ sub_link.title | escape }}" aria-expanded="true">
                             {% render 'theme-icon', icon: 'chevron_up', iconSize: 16, iconAttributes: 'aria-hidden="true"' %}
                             <span class="fallback-text">{{ 'layout.drawers.close_menu' | t }}</span>
                           </button>
@@ -402,10 +402,10 @@ Testing Cypress integration
                 <div class="mobile-nav__has-sublist">
                   <a href="{{ link.url }}" class="mobile-nav__link">{{ link.title }}</a>
                   <div class="mobile-nav__toggle">
-                    <button type="button" class="icon-fallback-text mobile-nav__toggle-open standalone-icon--wrapper touch-target icon-no-padding" aria-label="{{ 'cart.general.see_more' | t }}">
+                    <button type="button" class="icon-fallback-text mobile-nav__toggle-open standalone-icon--wrapper touch-target icon-no-padding" aria-label="{{ 'cart.general.see_more' | t }}: {{ link.title | escape }}" aria-expanded="false">
                       {% render 'theme-icon', icon: 'chevron_down', iconSize: 16, iconAttributes: 'aria-hidden="true"' %}
                     </button>
-                    <button type="button" class="icon-fallback-text mobile-nav__toggle-close standalone-icon--wrapper touch-target icon-no-padding" aria-label="{{ 'layout.drawers.close_menu' | t }}">
+                    <button type="button" class="icon-fallback-text mobile-nav__toggle-close standalone-icon--wrapper touch-target icon-no-padding" aria-label="{{ 'layout.drawers.close_menu' | t }}: {{ link.title | escape }}" aria-expanded="true">
                       {% render 'theme-icon', icon: 'chevron_up', iconSize: 16, iconAttributes: 'aria-hidden="true"' %}
                     </button>
                   </div>

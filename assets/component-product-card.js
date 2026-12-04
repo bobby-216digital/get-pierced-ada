@@ -9879,8 +9879,14 @@ handleResize() {
     this.updateLiveRegion(e.currentTarget);
 
     // Update the active button state
-    if (activeButton) activeButton.classList.remove('swatch-selected');
-    if (currentButton) currentButton.classList.add('swatch-selected');
+    if (activeButton) {
+      activeButton.classList.remove('swatch-selected');
+      activeButton.setAttribute('aria-pressed', 'false');
+    }
+    if (currentButton) {
+      currentButton.classList.add('swatch-selected');
+      currentButton.setAttribute('aria-pressed', 'true');
+    }
 
     // Update all links with the new variant url
     cardLinks.forEach((link) => {
@@ -9919,7 +9925,7 @@ handleResize() {
     if (!swatch || !variant) return;
 
     const alt = variant.featured_image?.alt;
-    if (!alt) return;
+    if (!alt || alt.split(' ').every((word) => /[-_]/.test(word))) return;
 
     const productId = swatch.dataset.productId;
     const liveRegion = this.querySelector(`#aria-swatch-live-region-${productId}`);
@@ -9993,10 +9999,9 @@ handleResize() {
 
     if (variant && variant.featured_image) {
       const imgSrc = variant.featured_image.src;
-      const imgAlt = variant.featured_image.alt;
 
       productCardSwatchImage.setAttribute('src', imgSrc);
-      productCardSwatchImage.setAttribute('alt', imgAlt);
+      productCardSwatchImage.setAttribute('alt', '');
       productCardSwatchImage.style.opacity = 1;
       productCardImage.style.opacity = 0;
     } else {

@@ -110,10 +110,25 @@ class PredictiveSearch extends HTMLElement {
       const content = doc.querySelector('.shopify-section');
       if (content) {
         this.renderSearchResults(content.innerHTML);
+        this.announceResults();
       }
     } catch (error) {
       console.error(`Failed to fetch search results:`, error);
     }
+  }
+
+  announceResults() {
+    const message = this.resultsContainer.querySelector('[data-predictive-search-status]');
+    if (!message) return;
+
+    if (!this.statusElement) {
+      this.statusElement = document.createElement('div');
+      this.statusElement.className = 'visually-hidden';
+      this.statusElement.setAttribute('role', 'status');
+      this.statusElement.setAttribute('aria-live', 'polite');
+      this.appendChild(this.statusElement);
+    }
+    this.statusElement.textContent = message.textContent.trim();
   }
 
   renderSearchResults(html) {

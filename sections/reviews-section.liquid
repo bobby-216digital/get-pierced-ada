@@ -3,6 +3,10 @@
   .testimonials-block {
     width: 400px;
 }
+  .{{ section.id }}.slick-arrow:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
   </style>
 <div
   class="wrapper-spacing--v wrapper-spacing--h color-scheme--{{ section.settings.colors }}{% if section.settings.circle_images %} testimonial--circle-images{% endif %} {{ section.settings.class }}"
@@ -21,8 +25,8 @@
           <div class="section-description subdued-text text-link-animated" data-animate data-animate-order="{% if section.settings.title != blank %}2{% else %}1{% endif %}">{{ section.settings.description }}</div>
         {% endif %}
         <div class="slider-counter">
-          <button class="{{ section.id }} slick-arrow slick-prev">{% render 'theme-icon', icon: 'slider_arrow_left' %}</button>
-          <button class="{{ section.id }} slick-arrow slick-next">{% render 'theme-icon', icon: 'slider_arrow_right' %}</button>
+          <button type="button" class="{{ section.id }} slick-arrow slick-prev" aria-label="Previous review">{% render 'theme-icon', icon: 'slider_arrow_left' %}</button>
+          <button type="button" class="{{ section.id }} slick-arrow slick-next" aria-label="Next review">{% render 'theme-icon', icon: 'slider_arrow_right' %}</button>
       </div>
       </div>
     {% endif %}
