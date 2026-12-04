@@ -430,8 +430,12 @@
             <div class="collage-builder__grid-item--inner">
               <div class="collage-builder__content{% unless section.settings.remove_spacing %} block-radius-clip{% endunless %}">
                 {% if block_is_link %}
+                  {%- liquid
+                    assign collage_link_label = block.settings.desktop_image.alt | default: block.settings.mobile_image.alt | default: block.settings.image.alt | strip
+                  -%}
                   <a
                     href="{{ block.settings.url }}"
+                    {% if collage_link_label != blank %}aria-label="{{ collage_link_label | escape }}"{% endif %}
                     data-timer-link
                     data-timer-id="{{ block.id }}"
                     data-animate-hover-zoom
