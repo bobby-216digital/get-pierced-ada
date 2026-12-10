@@ -1176,8 +1176,19 @@ body .pagination--default .active.pagination-number a {
 .facets .mobile .active-facets:has(.js-facet-remove) {
   display: none;
 }
-.facets .facets__price :is(.field__label, .field__currency) {
+.facets .facets__price .field__currency {
 	display: none;
+}
+.facets .facets__price .field__label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
 }
 .facets .facets__price .field__input::placeholder {
 	opacity: 1;

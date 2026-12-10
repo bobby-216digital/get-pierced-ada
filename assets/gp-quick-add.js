@@ -239,6 +239,7 @@
       element('button', { type: 'button', 'data-gp-quantity': '1', 'aria-label': 'Increase quantity' }, '+')
     );
     qtyField.append(stepper);
+    qtyField.append(element('span', { class: 'visually-hidden', role: 'status', 'aria-live': 'polite', 'data-gp-quantity-status': '' }));
     options.append(qtyField);
     createRestock(options);
     const footer = element('div', { class: 'gp-quick-add-footer' });
@@ -253,6 +254,9 @@
       if (!button || busy) return;
       quantity = Math.max(1, quantity + Number(button.dataset.gpQuantity) * quantityLimits().step);
       update();
+      const status = form.querySelector('[data-gp-quantity-status]');
+      const submitButton = form.querySelector('[type="submit"]');
+      if (status) status.textContent = `${product.labels.quantity} ${quantity}${submitButton ? ', ' + submitButton.textContent : ''}`;
     });
     form.addEventListener('submit', submit);
     update();
@@ -397,7 +401,7 @@ if (includedValues.length <= 7) {
     const buttons = new Map(photos.map((photo, index) => {
       const button = element('button', {
         type: 'button', class: 'gp-gallery-thumb',
-        'aria-label': `View photo ${index + 1}: ${photo.alt || product.title}`,
+        'aria-label': `View photo ${index + 1}: ${photoAlt(photo)}`,
         'aria-pressed': 'false'
       });
       button.append(element('img', {
@@ -410,12 +414,12 @@ if (includedValues.length <= 7) {
     function select(photo) {
       active = photo;
       image.src = photo.preview;
-      image.alt = photo.alt || product.title;
+      image.alt = photoAlt(photo);
       image.className = photo.zoom ? 'gp-gallery-product' : '';
       buttons.forEach((button, item) => button.setAttribute('aria-pressed', String(item === photo)));
       if (viewer) {
         viewerImage.src = photo.src;
-        viewerImage.alt = photo.alt || product.title;
+        viewerImage.alt = photoAlt(photo);
         count.textContent = `${ordered.indexOf(photo) + 1} / ${photos.length}`;
       }
     }
@@ -499,6 +503,13 @@ if (includedValues.length <= 7) {
   const possible = (index, value) => product.variants.some(variant => matchesOption(variant, index, value));
   const optionSoldOut = (index, value) => possible(index, value) && !product.variants.some(variant => variant.available && matchesOption(variant, index, value));
   const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  // Product image alt text doubles as variant tags (e.g. "2mm-gold-single gold-2mm-single"); don't read those out.
+  function photoAlt(photo) {
+    const alt = String(photo.alt || '').trim();
+    const words = alt.replace(/\bhide-unless-selected\b/g, '').trim().split(/\s+/).filter(Boolean);
+    return !words.length || words.every(word => /[-_]/.test(word)) ? product.title : alt;
+  }
+
   function quantityLimits() {
     const variant = currentVariant();
     const increment = variant?.increment || 1;

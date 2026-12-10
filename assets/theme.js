@@ -1218,13 +1218,32 @@ class Header extends Section_Section {
         siteNav.classList.add('js');
       }
       this.element.querySelectorAll('.site-nav li a').forEach(anchor => {
-        anchor.addEventListener('focus', function () {
-          const parent = this.parentElement;
-          if (parent) {
-            const ul = parent.querySelector('ul');
-            if (ul) {
-              ul.style.display = 'block';
-            }
+        const parent = anchor.parentElement;
+        const ul = parent && parent.querySelector('ul');
+        if (!ul) return;
+        let skipNextOpen = false;
+        const closeSubmenu = () => {
+          ul.style.display = '';
+          anchor.setAttribute('aria-expanded', 'false');
+        };
+        anchor.setAttribute('aria-expanded', 'false');
+        anchor.addEventListener('focus', () => {
+          if (skipNextOpen) {
+            skipNextOpen = false;
+            return;
+          }
+          ul.style.display = 'block';
+          anchor.setAttribute('aria-expanded', 'true');
+        });
+        parent.addEventListener('focusout', e => {
+          if (!parent.contains(e.relatedTarget)) closeSubmenu();
+        });
+        parent.addEventListener('keydown', e => {
+          if (e.key === 'Escape' && ul.style.display === 'block') {
+            e.stopPropagation();
+            closeSubmenu();
+            skipNextOpen = true;
+            anchor.focus();
           }
         });
       });

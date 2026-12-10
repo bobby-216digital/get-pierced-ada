@@ -136,7 +136,8 @@ Testing Cypress integration
         class="site-header__cart-toggle{% if settings.cart_type == "drawer" %} js-drawer-open-right-link{% endif %}{% if section.settings.cart_count %} cart-count-enabled {{ section.settings.cart-style }}{% endif %}{% if cart.item_count > 0 %} cart-count-visible{% endif %} standalone-icon--wrapper{% if section.settings.show_icons %} header-icons-enabled{% endif %}"
         aria-controls="CartDrawer" 
         aria-expanded="false" 
-        aria-label="{{ 'layout.header.your_cart' | t }}"
+        aria-label="{{ 'layout.header.your_cart' | t }}{% if cart.item_count > 0 %}, {{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %}{% endif %}"
+        data-cart-label="{{ 'layout.header.your_cart' | t }}"
       >
         {% if section.settings.show_icons %}
           {% render 'theme-icon' with icon, icon: section.settings.cart-style %}
@@ -1089,6 +1090,24 @@ Testing Cypress integration
     }
   {% endif %}
 </style>
+
+<script>
+  (() => {
+    const links = document.querySelectorAll('.site-header__cart-toggle, .site-nav__link.js-drawer-open-right-link, .site-nav__link[href="{{ routes.cart_url }}"]');
+    links.forEach((link) => {
+      const count = link.querySelector('[data-cart-count-indicator], .cart-item-count-bubble');
+      if (!count) return;
+      const base = link.dataset.cartLabel || '{{ 'layout.header.your_cart' | t }}';
+      const update = () => {
+        const n = parseInt(count.textContent, 10) || 0;
+        const label = n > 0 ? `${base}, ${n} ${n === 1 ? 'item' : 'items'}` : base;
+        if (link.getAttribute('aria-label') !== label) link.setAttribute('aria-label', label);
+      };
+      update();
+      new MutationObserver(update).observe(count, { childList: true, characterData: true, subtree: true });
+    });
+  })();
+</script>
 
 {% schema %}
 {

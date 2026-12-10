@@ -524,7 +524,27 @@
   {% render 'gp-quick-add-shell' %}
 
   <!-- Rebuy START --> 
-  {% render 'rebuy-extensions' %} 
+  {% render 'rebuy-extensions' %}
+  <script>
+    // The cart drawer app leaves its controls focusable while the drawer is closed (aria-hidden="true").
+    // If Tab lands inside it then, move on to the next control outside it instead.
+    (() => {
+      let backwards = false;
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') backwards = e.shiftKey;
+      }, true);
+      document.addEventListener('focusin', (e) => {
+        const cart = document.getElementById('rebuy-cart');
+        if (!cart || cart.getAttribute('aria-hidden') !== 'true' || !cart.contains(e.target)) return;
+        const focusable = Array.from(document.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+          .filter((el) => !cart.contains(el) && el.tabIndex >= 0 && el.getClientRects().length > 0);
+        const after = focusable.filter((el) => cart.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
+        const before = focusable.filter((el) => cart.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING);
+        const target = backwards ? before[before.length - 1] : (after[0] || focusable[0]);
+        if (target) target.focus();
+      });
+    })();
+  </script> 
   <!-- Rebuy END -->
 
 </body>  

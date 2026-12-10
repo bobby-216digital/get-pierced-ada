@@ -176,10 +176,9 @@
                   <div class="card-color-swatch-input--wrapper 121">
                     <button
                       data-product-card-swatch-button
-                      {% unless value.available %} tabindex="-1"{% endunless %}
                       id="{{ section.id }}-swatch-{{ value.variant.id }}-{{ value | escape }}"
                       class="card-color-swatch-input{% if swatch_option.selected_value == value %} swatch-selected{% endif %}{% unless value.available %} sold-out{% endunless %}"
-                      aria-label="{{ swatch_product.title | escape | replace: "|", "" }} | {{ value | escape }}"
+                      aria-label="{{ swatch_product.title | escape | replace: "|", "" }} | {{ value | escape }}{% unless value.available %} ({{ 'products.product.sold_out' | t }}){% endunless %}"
                       aria-pressed="{% if swatch_option.selected_value == value %}true{% else %}false{% endif %}"
                       style="{% if has_swatch_image %}background-image: url({{ bg_img_url }}); background-size: cover; background-position: center center;{% endif %} background-color: {{ bg_color }};"
                     >
@@ -194,7 +193,7 @@
           {% endfor %}
           {% assign remaining_colors = swatch_option.values.size | minus: swatches_shown %}
           {% if swatches_shown > 0 and remaining_colors > 0 %}
-            <a href="{{ swatch_product.url }}" class="remaining_swatch">+{{ remaining_colors }}</a>
+            <a href="{{ swatch_product.url }}" class="remaining_swatch" aria-label="+{{ remaining_colors }} more: {{ swatch_product.title | escape }}">+{{ remaining_colors }}</a>
           {% endif %}
         </div>
         <div class="swatch-swiper-button--next">

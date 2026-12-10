@@ -66,7 +66,23 @@ if (!customElements.get('quantity-input')) {
       // Adjust the quantity by the adjustment value
       this.adjustQuantity(adjustment);
       // Emit the qty:change event if the value has changed
-      if (previousValue !== this.input.value) eventBus.emit('qty:change', { value: this.input.value, sectionId: this.sectionId });
+      if (previousValue !== this.input.value) {
+        eventBus.emit('qty:change', { value: this.input.value, sectionId: this.sectionId });
+        this.announceQuantity();
+      }
+    }
+
+    announceQuantity() {
+      if (!this.statusElement) {
+        this.statusElement = document.createElement('span');
+        this.statusElement.className = 'visually-hidden';
+        this.statusElement.setAttribute('role', 'status');
+        this.statusElement.setAttribute('aria-live', 'polite');
+        this.appendChild(this.statusElement);
+      }
+      const label = this.querySelector('label');
+      const labelText = label ? label.textContent.trim().replace(/:$/, '') : 'Quantity';
+      this.statusElement.textContent = `${labelText} ${this.input.value}`;
     }
 
     onInput(event) {
