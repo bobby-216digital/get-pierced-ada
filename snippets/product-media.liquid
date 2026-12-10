@@ -382,6 +382,7 @@
                     {% render 'media-alt', media: media, raw: true %}
                   {% endif %}
                 {% endcapture %}
+                {% assign thumbalt = thumbalt | strip | default: product.title %}
 
                 {% render 'responsive-image' with media.preview_image, wrapper_class: 'thumbnail-radius', class: class, alt: thumbalt, default_size: '300x', props: props, blur: false, styles: styles, adaptive_ratio: adapt_ratio %}
               </div>

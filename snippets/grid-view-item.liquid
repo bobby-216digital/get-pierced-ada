@@ -176,7 +176,7 @@ class="grid-view-item {{ alignment_class }}{% if settings.gp_quick_add_enabled !
           </div>{%- comment %}<locksmith-lean:0ac4>{% endcomment -%}{% endunless %}{%- comment %}</locksmith-lean:0ac4>{% endcomment -%}
       {% endif %}
       {% assign col_default_title = product.title | downcase %}
-      <a href="{{ product.url | within: collection }}" title="{{ product.title }}" class="grid__image grid__image__match {% if settings.product-grid == 'natural' %} image-height--natural{% endif %} {%- if col_default_title contains 'multiple colors' -%} col-multi-img{% endif %}" tabindex="-1" data-product-card-link>
+      <a href="{{ product.url | within: collection }}" title="{{ product.title }}" class="grid__image grid__image__match {% if settings.product-grid == 'natural' %} image-height--natural{% endif %} {%- if col_default_title contains 'multiple colors' -%} col-multi-img{% endif %}" tabindex="-1" aria-hidden="true" data-product-card-link>
         {% if image_crop %}<div class="aspect-ratio {{ image_crop }}">{% endif %}
           {% if product.media.size > 0 %}
             {% assign image = product.featured_media %}
