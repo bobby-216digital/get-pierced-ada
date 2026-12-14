@@ -6,7 +6,11 @@
   endif
 %}
 
-<span class="visually-hidden">{{ 'products.general.regular_price' | t }}</span>
+{%- if current_variant.compare_at_price > current_variant.price -%}
+  <span class="visually-hidden">{{ 'products.general.sale_price' | t }}</span>
+{%- else -%}
+  <span class="visually-hidden">{{ 'products.general.regular_price' | t }}</span>
+{%- endif %}
 <span 
   data-product-price id="ProductPrice" itemprop="price"
   content="{{ current_variant.price | divided_by: 100 }}"

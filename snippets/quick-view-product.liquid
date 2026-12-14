@@ -231,7 +231,7 @@
                             endif
                           %}
 
-                          <span class="visually-hidden">{{ 'products.general.sale_price' | t }}</span>
+                          <span class="visually-hidden">{{ 'products.general.regular_price' | t }}</span>
                           {%- comment %}<locksmith-lean:b84c>{% endcomment -%}{% capture var %}{% render 'locksmith-variables', variable: 'hide_price', scope: 'subject', subject: product %}{% endcapture %}{% unless var == 'true' %}{%- comment %}</locksmith-lean:b84c>{% endcomment -%}<p id="ComparePrice" class="compare-at-price sale-price{% if on_sale %} on-sale{% else %} js{% endif %}">
                             <span class="money">{{ variant_compare_at_price }}</span>
                           </p>{%- comment %}<locksmith-lean:101f>{% endcomment -%}{% endunless %}{%- comment %}</locksmith-lean:101f>{% endcomment -%}

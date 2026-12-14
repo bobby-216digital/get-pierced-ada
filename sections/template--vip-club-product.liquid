@@ -230,7 +230,7 @@
                     >
                       <div class="product-price-size--{{ block.settings.price_font }} product-price-group">
                         {% if on_sale %}
-                          <span class="visually-hidden">{{ 'products.general.sale_price' | t }}</span>
+                          <span class="visually-hidden">{{ 'products.general.regular_price' | t }}</span>
                           {%- comment %}<locksmith-lean:3120>{% endcomment -%}{% capture var %}{% render 'locksmith-variables', variable: 'hide_price', scope: 'subject', subject: product %}{% endcapture %}{% unless var == 'true' %}{%- comment %}</locksmith-lean:3120>{% endcomment -%}<p id="ComparePrice" class="compare-at-price sale-price{% if on_sale %} on-sale{% else %} js{% endif %}">
                             <span class="money">{{ variant_compare_at_price }}</span>
                           </p>{%- comment %}<locksmith-lean:7762>{% endcomment -%}{% endunless %}{%- comment %}</locksmith-lean:7762>{% endcomment -%}
