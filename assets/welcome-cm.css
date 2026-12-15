@@ -1,0 +1,575 @@
+/* Welcome CM landing page — scoped to this template only. */
+.wcm {
+  --wcm-black: #1c1c1c;
+  --wcm-text: #3a3a3a;
+  --wcm-muted: #6b6b6b;
+  --wcm-cream: #fcf9f6;
+  --wcm-pink: #ffd4eb;
+  --wcm-berry: #d65e93;
+  --wcm-sale: #9f1111;
+  --wcm-border: #ece8e3;
+  --wcm-heading: var(--font_heading, "Cabinet Grotesk", sans-serif);
+  --wcm-body: var(--font_body, "Satoshi", sans-serif);
+  color: var(--wcm-black);
+  font-family: var(--wcm-body);
+}
+
+.wcm-hero {
+  background: var(--wcm-cream);
+  text-align: center;
+  padding: 20px 20px 8px;
+}
+
+.wcm-eyebrow {
+  font-family: var(--wcm-heading);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--wcm-berry);
+  margin: 0 0 10px;
+}
+
+.wcm-hero__title {
+  font-family: var(--wcm-heading);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  margin: 0 auto 12px;
+  max-width: 16em;
+}
+
+.wcm-hero__offer {
+  display: block;
+  color: var(--wcm-berry);
+  font-size: clamp(36px, 10vw, 64px);
+}
+
+.wcm-hero__rest {
+  display: block;
+  color: var(--wcm-black);
+  font-size: clamp(24px, 6vw, 40px);
+  margin-top: 2px;
+}
+
+.wcm-hero__sub {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--wcm-text);
+  max-width: 32em;
+  margin: 0 auto 12px;
+}
+
+.wcm-steps {
+  list-style: none;
+  counter-reset: wcm-step;
+  max-width: 28em;
+  margin: 16px auto 0;
+  padding: 0;
+  text-align: left;
+}
+
+.wcm-steps li {
+  counter-increment: wcm-step;
+  position: relative;
+  padding: 6px 0 6px 28px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--wcm-text);
+}
+
+.wcm-steps li::before {
+  content: counter(wcm-step);
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--wcm-berry);
+  color: #fff;
+  font-family: var(--wcm-heading);
+  font-weight: 800;
+  font-size: 11px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.wcm-privacy {
+  text-align: center;
+  color: var(--wcm-text);
+  max-width: 32em;
+  margin: 0 auto 20px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.wcm-shop {
+  background: #fff;
+  padding: 24px 20px 56px;
+}
+
+.wcm-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.wcm-kicker {
+  font-family: var(--wcm-heading);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--wcm-berry);
+  text-align: center;
+  margin: 0 0 8px;
+}
+
+.wcm-heading {
+  font-family: var(--wcm-heading);
+  font-weight: 900;
+  font-size: clamp(26px, 6vw, 36px);
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  text-align: center;
+  margin: 0 0 12px;
+  color: var(--wcm-black);
+}
+
+.wcm-lede {
+  text-align: center;
+  color: var(--wcm-text);
+  max-width: 36em;
+  margin: 0 auto 20px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.wcm-group {
+  margin-top: 40px;
+}
+
+.wcm-group:first-of-type {
+  margin-top: 0;
+}
+
+.wcm-group__label {
+  font-family: var(--wcm-heading);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--wcm-berry);
+  margin: 0 0 16px;
+}
+
+.wcm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.wcm-grid--topsellers {
+  grid-template-columns: 1fr 1fr;
+}
+
+.wcm-card {
+  background: var(--wcm-cream);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+}
+
+.wcm-card:focus-visible {
+  outline: 2px solid var(--wcm-black);
+  outline-offset: 3px;
+}
+
+.wcm-card__img {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: var(--wcm-cream);
+  overflow: hidden;
+  padding: 6px;
+}
+
+.wcm-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.wcm-banner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: var(--wcm-berry);
+  color: #fff;
+  font-family: var(--wcm-heading);
+  font-weight: 800;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 7px 8px 6px;
+  z-index: 1;
+}
+
+.wcm-card__body {
+  padding: 4px 12px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.wcm-card__title {
+  font-family: var(--wcm-heading);
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1.25;
+  margin: 0 0 6px;
+  color: var(--wcm-black);
+  text-transform: none;
+}
+
+.wcm-card__note {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--wcm-muted);
+  margin: 0 0 8px;
+}
+
+.wcm-prices {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wcm-price-now {
+  color: var(--wcm-sale);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.wcm-price-was {
+  color: var(--wcm-muted);
+  text-decoration: line-through;
+  font-size: 13px;
+}
+
+.wcm-sale-pill {
+  display: inline-block;
+  margin-top: 8px;
+  background: var(--wcm-sale);
+  color: #fff;
+  font-family: var(--wcm-heading);
+  font-weight: 800;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 7px;
+  width: fit-content;
+}
+
+.wcm-faq {
+  background: #fff;
+  padding: 24px 20px 56px;
+}
+
+.wcm-faq__list {
+  max-width: 720px;
+  margin: 28px auto 0;
+}
+
+.wcm-faq details {
+  border-top: 1px solid var(--wcm-border);
+  padding: 16px 0;
+}
+
+.wcm-faq details:last-of-type {
+  border-bottom: 1px solid var(--wcm-border);
+}
+
+.wcm-faq summary {
+  font-family: var(--wcm-heading);
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.wcm-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.wcm-faq summary::after {
+  content: "+";
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--wcm-muted);
+}
+
+.wcm-faq details[open] summary::after {
+  content: "\2212";
+}
+
+.wcm-faq details p,
+.wcm-faq details .wcm-faq__answer {
+  margin: 10px 0 0;
+  color: var(--wcm-text);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.wcm-legal {
+  max-width: 720px;
+  margin: 28px auto 0;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--wcm-muted);
+}
+
+@media (min-width: 768px) {
+  .wcm-hero {
+    padding: 22px 24px 8px;
+  }
+
+  .wcm-hero__offer {
+    font-size: clamp(36px, 8vw, 56px);
+  }
+
+  .wcm-hero__rest {
+    font-size: clamp(24px, 5vw, 36px);
+  }
+
+  .wcm-hero__sub {
+    font-size: 16px;
+  }
+
+  .wcm-steps li {
+    font-size: 15px;
+    padding: 5px 0 5px 30px;
+  }
+
+  .wcm-shop,
+  .wcm-faq {
+    padding: 24px 24px 80px;
+  }
+
+  .wcm-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .wcm-grid--topsellers {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .wcm-banner {
+    font-size: 10px;
+    padding: 8px 10px 7px;
+  }
+
+  .wcm-card__body {
+    padding: 8px 16px 20px;
+  }
+
+  .wcm-group {
+    margin-top: 48px;
+  }
+}
+
+/* Compact the existing countdown section on this template only. */
+body.template-welcome-cm .section--countdown.wrapper-spacing--v {
+  padding-top: 0;
+  padding-bottom: 8px;
+  margin-top: 0;
+  margin-bottom: 0;
+  background: var(--wcm-cream, #fcf9f6);
+}
+
+body.template-welcome-cm .section--countdown .countdown--overlap,
+body.template-welcome-cm .section--countdown .countdown__image {
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+body.template-welcome-cm .section--countdown h2,
+body.template-welcome-cm .section--countdown .countdown__heading,
+body.template-welcome-cm .section--countdown [class*="heading"] {
+  font-size: 11px !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 800;
+  margin: 0 0 8px !important;
+}
+
+/* Compact the theme countdown on this template only: smaller digits, boxed units, less gap. */
+body.template-welcome-cm [data-wetheme-section-type="countdown"].wrapper-spacing--v,
+body.template-welcome-cm [data-wetheme-section-type="countdown"] {
+  padding-top: 0 !important;
+  padding-bottom: 12px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  background: #fcf9f6;
+}
+
+body.template-welcome-cm .countdown--overlap,
+body.template-welcome-cm .countdown__image,
+body.template-welcome-cm .countdown__desktop-image--original,
+body.template-welcome-cm .countdown__mobile-image--original,
+body.template-welcome-cm .countdown__content-box-wrapper,
+body.template-welcome-cm .countdown__content-box,
+body.template-welcome-cm .countdown__content-box-inner {
+  min-height: 0 !important;
+  height: auto !important;
+  padding-top: 0 !important;
+}
+
+body.template-welcome-cm .countdown__heading,
+body.template-welcome-cm .section--countdown h2.countdown__heading,
+body.template-welcome-cm h2.homepage-sections--title.countdown__heading {
+  font-size: 11px !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  font-weight: 800 !important;
+  margin: 0 0 10px !important;
+  line-height: 1.3 !important;
+  padding: 0 !important;
+}
+
+body.template-welcome-cm .countdown-timer__container {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+}
+
+body.template-welcome-cm .countdown-timer__digit-group-container {
+  background: #fff;
+  border: 1px solid #ece8e3;
+  min-width: 64px;
+  padding: 10px 8px 8px;
+  text-align: center;
+}
+
+body.template-welcome-cm .countdown-timer__digit.h1,
+body.template-welcome-cm .countdown-timer__digit {
+  font-size: 24px !important;
+  line-height: 1 !important;
+  font-weight: 800 !important;
+  display: inline-block;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.template-welcome-cm .countdown-timer__digit-group-container > span {
+  display: block;
+  margin-top: 4px;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1c1c1c;
+}
+
+@media (min-width: 768px) {
+  body.template-welcome-cm .countdown-timer__digit-group-container {
+    min-width: 72px;
+    padding: 12px 10px 10px;
+  }
+  body.template-welcome-cm .countdown-timer__digit.h1,
+  body.template-welcome-cm .countdown-timer__digit {
+    font-size: 28px !important;
+  }
+}
+
+body.template-welcome-cm [data-wetheme-section-type="countdown"],
+body.template-welcome-cm .countdown__content-box,
+body.template-welcome-cm .countdown__content-box-inner,
+body.template-welcome-cm .countdown__heading,
+body.template-welcome-cm h2.countdown__heading {
+  text-align: center !important;
+}
+
+body.template-welcome-cm .countdown-timer__digit,
+body.template-welcome-cm .countdown-timer__digit.h1,
+body.template-welcome-cm .countdown-timer__digit-group {
+  overflow: hidden;
+}
+
+
+/* Fix garbled countdown digits on this template.
+   Theme CSS sets .countdown-timer__digit>div { width: 9px }, which is sized for
+   a small numeral. The h1 class makes the glyphs much larger, so they overflow
+   that 9px slot and stack on top of each other (01 looks overlapped, 00 looks
+   like an infinity mark). Give each digit a real character width and turn off
+   any leftover transform/absolute stacking. */
+body.template-welcome-cm .countdown-timer__digit,
+body.template-welcome-cm .countdown-timer__digit.h1 {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  overflow: visible !important;
+  font-size: 24px !important;
+  line-height: 1 !important;
+  font-weight: 800 !important;
+  letter-spacing: 0 !important;
+  width: auto !important;
+  min-width: 0.7em;
+  height: auto !important;
+  padding: 0 1px !important;
+  margin: 0 !important;
+}
+
+body.template-welcome-cm .countdown-timer__digit > div,
+body.template-welcome-cm .countdown-timer__digit [data-digit],
+body.template-welcome-cm .countdown-timer__digit [data-digit-last] {
+  width: auto !important;
+  min-width: 0.7em;
+  max-width: none !important;
+  height: auto !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  overflow: visible !important;
+  position: static !important;
+  transform: none !important;
+  font-size: 24px !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+}
+
+body.template-welcome-cm .countdown-timer__digit-group {
+  display: flex !important;
+  overflow: visible !important;
+  gap: 0;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  body.template-welcome-cm .countdown-timer__digit,
+  body.template-welcome-cm .countdown-timer__digit.h1,
+  body.template-welcome-cm .countdown-timer__digit > div,
+  body.template-welcome-cm .countdown-timer__digit [data-digit],
+  body.template-welcome-cm .countdown-timer__digit [data-digit-last] {
+    font-size: 28px !important;
+  }
+}
+
+body.template-welcome-cm .countdown-timer__digit.hide,
+body.template-welcome-cm [data-hide-when-zero].hide {
+  display: none !important;
+}
+

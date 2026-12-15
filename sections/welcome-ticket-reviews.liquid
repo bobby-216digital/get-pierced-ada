@@ -1,0 +1,94 @@
+{{ 'welcome-ticket.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign wt_rating_raw = shop.metafields.judgeme.all_reviews_rating.value | default: shop.metafields.judgeme.all_reviews_rating | default: section.settings.reviews_rating | default: '4.81'
+  assign wt_count_raw = shop.metafields.judgeme.all_reviews_count.value | default: shop.metafields.judgeme.all_reviews_count | default: section.settings.reviews_count | default: '4224'
+  assign wt_r = wt_rating_raw | times: 1.0
+  assign wt_c_num = wt_count_raw | times: 1
+  if wt_c_num >= 1000
+    assign wt_thousands = wt_c_num | divided_by: 1000
+    assign wt_rest = wt_c_num | modulo: 1000 | prepend: '000' | slice: -3, 3
+    assign wt_c = wt_thousands | append: ',' | append: wt_rest
+  else
+    assign wt_c = wt_c_num | append: ''
+  endif
+-%}
+
+<section class="wt-reviews-block wt-testimonials" id="wt-reviews" aria-labelledby="wt-reviews-title">
+  <div class="wt-testimonials__in">
+    {%- if section.settings.kicker != blank -%}
+      <p class="wt-reviews-block__kicker">{{ section.settings.kicker | escape }}</p>
+    {%- endif -%}
+    <h2 class="wt-testimonials__rating" id="wt-reviews-title">
+      <span class="wt-testimonials__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+      <b>{{ wt_r }}</b> from {{ wt_c }} reviews
+    </h2>
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="wt-testimonials__list" role="list">
+        {%- for block in section.blocks -%}
+          <li class="wt-testimonial" {{ block.shopify_attributes }}>
+            <div class="wt-testimonial__stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            {%- if block.settings.title != blank -%}
+              <p class="wt-testimonial__title">{{ block.settings.title | escape }}</p>
+            {%- endif -%}
+            <blockquote class="wt-testimonial__quote">{{ block.settings.quote | escape | newline_to_br }}</blockquote>
+            <p class="wt-testimonial__meta">
+              <span class="wt-testimonial__name">{{ block.settings.name | escape }}</span>
+              {%- if block.settings.verified -%}<span class="wt-testimonial__verified">Verified</span>{%- endif -%}
+            </p>
+            {%- if block.settings.product != blank -%}
+              <p class="wt-testimonial__product">{{ block.settings.product | escape }}</p>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CM ticket reviews",
+  "class": "welcome-ticket-reviews-section",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "From our customers"
+    },
+    {
+      "type": "text",
+      "id": "reviews_rating",
+      "label": "Fallback rating",
+      "default": "4.81"
+    },
+    {
+      "type": "text",
+      "id": "reviews_count",
+      "label": "Fallback review count",
+      "default": "4224"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Review title (optional)" },
+        { "type": "textarea", "id": "quote", "label": "Review text (exact Judge.me text)" },
+        { "type": "text", "id": "name", "label": "Reviewer name" },
+        { "type": "checkbox", "id": "verified", "label": "Show Verified", "default": true },
+        { "type": "text", "id": "product", "label": "Product" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "CM ticket reviews" }
+  ]
+}
+{% endschema %}

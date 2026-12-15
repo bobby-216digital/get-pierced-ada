@@ -1,0 +1,261 @@
+{%- comment -%}
+  Welcome Ticket product card.
+  Sale price is computed here as 60% of the product's current lowest variant price (i.e. 40% off).
+  This does not read or write compare_at_price.
+  Variant selectors stay visible. There is exactly one Add to cart button.
+  Image and title open a quick-view modal (JS). The href is the fallback.
+  feature: true renders the product as an educational highlight banner
+  (used for the Flat Back Insertion Tool) instead of a grid card.
+{%- endcomment -%}
+{%- if product != blank -%}
+  {%- liquid
+    assign regular_cents = product.price
+    assign sale_cents = regular_cents | times: 60 | divided_by: 100
+    assign show_from = false
+    if product.price < product.price_max
+      assign show_from = true
+    endif
+    assign all_sold_out = true
+    if product.available
+      assign all_sold_out = false
+    endif
+    assign selected_variant = product.selected_or_first_available_variant
+    assign has_real_options = false
+    for option in product.options_with_values
+      if option.name == 'Title' and option.values.size == 1 and option.values.first == 'Default Title'
+        continue
+      endif
+      assign has_real_options = true
+    endfor
+    assign pairs_flag = false
+    if product.metafields.custom.show_quantity_single_pair.value == true or product.metafields.custom.show_quantity_single_pair.value == 'true'
+      assign pairs_flag = true
+    endif
+    assign has_pack_option = false
+    for option in product.options_with_values
+      assign opt_name_down = option.name | downcase
+      if opt_name_down contains 'single' or opt_name_down contains 'pair' or opt_name_down contains 'pack' or opt_name_down contains 'quantity'
+        assign has_pack_option = true
+      endif
+      for value in option.values
+        assign value_down = value | downcase | strip
+        if value_down == 'pair'
+          assign has_pack_option = true
+        endif
+      endfor
+    endfor
+    if pairs_flag and has_pack_option
+      assign pairs_flag = false
+    endif
+    assign rating_value = product.metafields.reviews.rating.value.rating
+    assign rating_count = product.metafields.reviews.rating_count.value
+  -%}
+
+  {%- capture wt_picker_html -%}
+    {%- if has_real_options or pairs_flag -%}
+      <div class="wt-picker" data-ready="true">
+        {%- if has_real_options -%}
+          {%- for option in product.options_with_values -%}
+            {%- if option.name == 'Title' and option.values.size == 1 and option.values.first == 'Default Title' -%}
+              {%- continue -%}
+            {%- endif -%}
+            {%- assign opt_index = forloop.index0 -%}
+            {%- case opt_index -%}
+              {%- when 0 -%}{%- assign selected_value = selected_variant.option1 -%}
+              {%- when 1 -%}{%- assign selected_value = selected_variant.option2 -%}
+              {%- when 2 -%}{%- assign selected_value = selected_variant.option3 -%}
+              {%- else -%}{%- assign selected_value = '' -%}
+            {%- endcase -%}
+            <fieldset class="wt-opt{% if option.values.size > 6 %} wt-opt--select{% endif %}">
+              <legend>{{ option.name | escape }}</legend>
+              {%- if option.values.size > 6 -%}
+                <select
+                  class="wt-select"
+                  data-option-index="{{ opt_index }}"
+                  aria-label="{{ option.name | escape }}"
+                >
+                  {%- for value in option.values -%}
+                    <option value="{{ value | escape }}"{% if value == selected_value %} selected{% endif %}>{{ value | escape }}</option>
+                  {%- endfor -%}
+                </select>
+              {%- else -%}
+                <div class="wt-swatches" role="group" aria-label="{{ option.name | escape }}">
+                  {%- for value in option.values -%}
+                    <button
+                      type="button"
+                      class="wt-swatch"
+                      data-option-index="{{ opt_index }}"
+                      data-option-value="{{ value | escape }}"
+                      aria-pressed="{% if value == selected_value %}true{% else %}false{% endif %}"
+                    >{{ value | escape }}</button>
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+            </fieldset>
+          {%- endfor -%}
+        {%- endif -%}
+        {%- if pairs_flag -%}
+          <fieldset class="wt-opt wt-opt--pack">
+            <legend>Single or pair</legend>
+            <div class="wt-swatches" role="group" aria-label="Single or pair">
+              <button type="button" class="wt-swatch wt-pack" data-pack="1" aria-pressed="false">Single</button>
+              <button type="button" class="wt-swatch wt-pack" data-pack="2" aria-pressed="true">Pair</button>
+            </div>
+          </fieldset>
+        {%- endif -%}
+        <p class="wt-picker-error" hidden role="status"></p>
+      </div>
+    {%- endif -%}
+    {%- if all_sold_out -%}
+      <button class="wt-add" type="button" disabled>{{ sold_out_label | default: 'Sold out' | escape }}</button>
+    {%- else -%}
+      <button class="wt-add" type="button">{{ add_label | default: 'Add to cart' | escape }}</button>
+    {%- endif -%}
+  {%- endcapture -%}
+
+  {%- capture wt_details_html -%}
+    {%- if product.metafields.custom.details_and_materials != blank -%}
+      {{ product.metafields.custom.details_and_materials | metafield_tag }}
+    {%- endif -%}
+  {%- endcapture -%}
+
+  {%- capture wt_prices_html -%}
+    <div class="wcm-prices">
+      <span class="wcm-price-now">
+        {%- if show_from -%}from {% endif -%}
+        {{ sale_cents | money }}
+      </span>
+      <span class="wcm-price-was">
+        {%- if show_from -%}from {% endif -%}
+        {{ regular_cents | money }}
+      </span>
+    </div>
+    {%- if sale_label != blank -%}
+      <span class="wcm-sale-pill">{{ sale_label | escape }}</span>
+    {%- endif -%}
+  {%- endcapture -%}
+
+  {%- if feature -%}
+    <article class="wt-card wt-feature"{% if pairs_flag %} data-wt-pairs="true"{% endif %}>
+      <div class="wt-feature__media">
+        <a class="wt-qv-open wt-feature__hero" href="{{ product.url }}" data-wt-quick-view aria-label="Quick view: {{ product.title | escape }}">
+          {%- assign wt_hero_img = product.images[1] | default: product.featured_image -%}
+          {%- assign wt_hero_alt = wt_hero_img.alt | default: product.title -%}
+          {%- if wt_hero_img != blank -%}
+            {{ wt_hero_img | image_url: width: 900 | image_tag: loading: 'lazy', alt: wt_hero_alt, class: 'wt-feature__img' }}
+          {%- endif -%}
+        </a>
+      </div>
+      <div class="wt-feature__copy">
+        {%- if feature_kicker != blank -%}<p class="wt-feature__kicker">{{ feature_kicker | escape }}</p>{%- endif -%}
+        <h3 class="wt-feature__title">{{ feature_title | default: product.title | escape }}</h3>
+        {%- if feature_lede != blank -%}<p class="wt-feature__lede">{{ feature_lede | escape }}</p>{%- endif -%}
+        <ul class="wt-feature__bullets">
+          {%- if feature_bullet_1 != blank -%}<li>{{ feature_bullet_1 | escape }}</li>{%- endif -%}
+          {%- if feature_bullet_2 != blank -%}<li>{{ feature_bullet_2 | escape }}</li>{%- endif -%}
+          {%- if feature_bullet_3 != blank -%}<li>{{ feature_bullet_3 | escape }}</li>{%- endif -%}
+        </ul>
+        {%- if rating_value != blank and rating_count != blank -%}
+          <p class="wt-feature__rating"><span class="wt-feature__star" aria-hidden="true">&#9733;</span> <b>{{ rating_value }}</b> from {{ rating_count }} reviews</p>
+        {%- endif -%}
+        <div class="wt-feature__buy">
+          {{ wt_prices_html }}
+          <div class="wt-quick">{{ wt_picker_html }}</div>
+        </div>
+        <a class="wt-feature__more" href="{{ product.url }}" data-wt-details-link>View full details</a>
+      </div>
+      {%- if feature_video != blank -%}
+        {%- comment -%} Same Shopify-hosted video as the flat back product pages. Safari and iPhone take the adaptive HLS stream (starts small), other browsers take the MP4. {%- endcomment -%}
+        {%- assign wt_vsrc = '' -%}
+        {%- assign wt_vhls = '' -%}
+        {%- for src in feature_video.sources -%}
+          {%- if src.format == 'mp4' and wt_vsrc == blank -%}{%- assign wt_vsrc = src -%}{%- endif -%}
+          {%- if src.format == 'm3u8' and wt_vhls == blank -%}{%- assign wt_vhls = src -%}{%- endif -%}
+        {%- endfor -%}
+        {%- if wt_vsrc != blank -%}
+          <div class="wt-feature__video">
+            <div class="wt-feature__video-copy">
+              {%- if feature_video_title != blank -%}<h4 class="wt-feature__video-title">{{ feature_video_title | escape }}</h4>{%- endif -%}
+              {%- if feature_video_note != blank -%}<p class="wt-feature__video-note">{{ feature_video_note | escape }}</p>{%- endif -%}
+            </div>
+            <div class="wt-vid" data-wt-video>
+              <video class="wt-vid__el" controls playsinline loop preload="none" poster="{{ feature_video.preview_image | image_url: width: 840 }}" aria-label="{{ feature_video.alt | default: 'Flat back insertion how-to video' | escape }}">
+                {%- if wt_vhls != blank -%}<source src="{{ wt_vhls.url }}" type="application/x-mpegURL">{%- endif -%}
+                <source src="{{ wt_vsrc.url }}" type="video/mp4">
+              </video>
+              <button type="button" class="wt-vid__play" aria-label="Play the how-to video"><span aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <script>
+            (function () {
+              var box = document.currentScript.previousElementSibling;  // the .wt-feature__video wrapper
+              if (!box) return;
+              var v = box.querySelector('video'), b = box.querySelector('.wt-vid__play');
+              if (!v || !b) return;
+              b.addEventListener('click', function () { v.play(); });
+              v.addEventListener('play', function () { box.classList.add('is-playing'); });
+              v.addEventListener('pause', function () { box.classList.remove('is-playing'); });
+            })();
+          </script>
+        {%- endif -%}
+      {%- endif -%}
+      <ol class="wt-feature__steps">
+        {%- assign wt_step_idx = '3,4,6' | split: ',' -%}
+        {%- for idx in wt_step_idx -%}
+          {%- assign idx_n = idx | plus: 0 -%}
+          {%- assign step_img = product.images[idx_n] -%}
+          {%- assign step_text = '' -%}
+          {%- if forloop.index == 1 -%}{%- assign step_text = feature_step_1 -%}{%- endif -%}
+          {%- if forloop.index == 2 -%}{%- assign step_text = feature_step_2 -%}{%- endif -%}
+          {%- if forloop.index == 3 -%}{%- assign step_text = feature_step_3 -%}{%- endif -%}
+          {%- if step_img != blank and step_text != blank -%}
+            <li class="wt-step">
+              <span class="wt-step__img">{{ step_img | image_url: width: 480 | image_tag: loading: 'lazy', alt: step_text }}</span>
+              <span class="wt-step__num" aria-hidden="true">{{ forloop.index }}</span>
+              <span class="wt-step__text">{{ step_text | escape }}</span>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ol>
+      <script type="application/json" class="wt-product-json">{%- render 'welcome-ticket-json', product: product, pairs_flag: pairs_flag, details_html: wt_details_html -%}</script>
+    </article>
+  {%- else -%}
+    <article class="wt-card"{% if pairs_flag %} data-wt-pairs="true"{% endif %}>
+      <a class="wcm-card wt-qv-open" href="{{ product.url }}" data-wt-quick-view>
+        <div class="wcm-card__img">
+          {%- if show_banner and badge_label != blank -%}
+            <div class="wcm-banner">{{ badge_label | escape }}</div>
+          {%- endif -%}
+          {%- liquid
+            assign card_image = product.featured_image
+            assign variant_image = product.selected_or_first_available_variant.featured_image
+            if variant_image != blank
+              assign card_image = variant_image
+            endif
+            if product.handle == 'birthstone-huggie-hoops-in-titanium'
+              for image in product.images
+                assign iname = image.src | split: '/' | last | downcase
+                if iname contains '8mm' and iname contains 'gold' and iname contains 'huggie'
+                  assign card_image = image
+                  break
+                endif
+              endfor
+            endif
+            assign wcm_alt = card_image.alt | default: product.title
+          -%}
+          {%- if card_image != blank -%}
+            {{ card_image | image_url: width: 800 | image_tag: loading: 'lazy', alt: wcm_alt }}
+          {%- endif -%}
+        </div>
+        <div class="wcm-card__body">
+          <h3 class="wcm-card__title">{{ product.title | escape }}</h3>
+          {{ wt_prices_html }}
+        </div>
+      </a>
+      <div class="wt-quick">
+        {{ wt_picker_html }}
+      </div>
+      <script type="application/json" class="wt-product-json">{%- render 'welcome-ticket-json', product: product, pairs_flag: pairs_flag, details_html: wt_details_html -%}</script>
+    </article>
+  {%- endif -%}
+{%- endif -%}

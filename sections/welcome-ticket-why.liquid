@@ -1,0 +1,125 @@
+{{ 'welcome-ticket.css' | asset_url | stylesheet_tag }}
+
+<section class="wt-why" id="wt-why" aria-labelledby="wt-why-title">
+  <div class="wt-why__in">
+    <div class="wt-why__lead">
+      {%- if section.settings.kicker != blank -%}
+        <p class="wt-why__kicker">{{ section.settings.kicker | escape }}</p>
+      {%- endif -%}
+      <h2 class="wt-why__title" id="wt-why-title">{{ section.settings.headline | escape }}</h2>
+      <p class="wt-why__body">{{ section.settings.body | escape }}</p>
+    </div>
+    <ul class="wt-why__list">
+      <li class="wt-why__item">
+        <span class="wt-why__icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="28" height="28" focusable="false"><path fill="currentColor" d="m438-338 226-226-57-57-169 169-84-84-57 57 141 141Zm42 258q-139-35-229.5-159.5T160-516v-244l320-120 320 120v244q0 152-90.5 276.5T480-80Zm0-84q104-33 172-132t68-220v-189l-240-90-240 90v189q0 121 68 220t172 132Zm0-316Z"/></svg>
+        </span>
+        <div>
+          <h3 class="wt-why__item-title">{{ section.settings.b1_title | escape }}</h3>
+          <p class="wt-why__item-text">{{ section.settings.b1_text | escape }}</p>
+        </div>
+      </li>
+      <li class="wt-why__item">
+        <span class="wt-why__icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="28" height="28" focusable="false"><path fill="currentColor" d="M524-40q-84 0-157.5-32t-128-86.5Q184-213 152-286.5T120-444q0-146 93-257.5T450-840q-18 99 11 193.5T561-481q71 71 165.5 100T920-370q-26 144-138 237T524-40Zm0-80q88 0 163-44t118-121q-86-8-163-43.5T504-425q-61-61-97-138t-43-163q-77 43-120.5 118.5T200-444q0 135 94.5 229.5T524-120Zm-20-305Z"/></svg>
+        </span>
+        <div>
+          <h3 class="wt-why__item-title">{{ section.settings.b2_title | escape }}</h3>
+          <p class="wt-why__item-text">{{ section.settings.b2_text | escape }}</p>
+        </div>
+      </li>
+      <li class="wt-why__item">
+        <span class="wt-why__icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="28" height="28" focusable="false"><path fill="currentColor" d="M160-240q-33 0-56.5-23.5T80-320v-320q0-33 23.5-56.5T160-720h640q33 0 56.5 23.5T880-640v320q0 33-23.5 56.5T800-240H160Zm0-80h640v-320H680v160h-80v-160h-80v160h-80v-160h-80v160h-80v-160H160v320Zm120-160h80-80Zm160 0h80-80Zm160 0h80-80Zm-120 0Z"/></svg>
+        </span>
+        <div>
+          <h3 class="wt-why__item-title">{{ section.settings.b3_title | escape }}</h3>
+          <p class="wt-why__item-text">{{ section.settings.b3_text | escape }}</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CM ticket why GP",
+  "class": "welcome-ticket-why-section",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Why Get Pierced"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Your First Pair. Your New Everyday Favorites."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body",
+      "default": "Meet flat back studs designed for comfortable, poke-free everyday wear. Take 40% off your first order. Your eligible discount applies automatically at checkout."
+    },
+    {
+      "type": "header",
+      "content": "Benefit 1"
+    },
+    {
+      "type": "text",
+      "id": "b1_title",
+      "label": "Title",
+      "default": "Implant-grade titanium"
+    },
+    {
+      "type": "text",
+      "id": "b1_text",
+      "label": "Text",
+      "default": "Our flat back studs are ASTM F-136 titanium that's hypoallergenic and nickel-free."
+    },
+    {
+      "type": "header",
+      "content": "Benefit 2"
+    },
+    {
+      "type": "text",
+      "id": "b2_title",
+      "label": "Title",
+      "default": "Comfortable flat backs"
+    },
+    {
+      "type": "text",
+      "id": "b2_text",
+      "label": "Text",
+      "default": "Smooth and poke-free, so you can sleep in them and forget they're there."
+    },
+    {
+      "type": "header",
+      "content": "Benefit 3"
+    },
+    {
+      "type": "text",
+      "id": "b3_title",
+      "label": "Title",
+      "default": "Two post lengths included"
+    },
+    {
+      "type": "text",
+      "id": "b3_text",
+      "label": "Text",
+      "default": "Every flat back stud comes with 6mm and 8mm posts, so you pick the fit for your ear."
+    }
+  ],
+  "presets": [
+    {
+      "name": "CM ticket why GP"
+    }
+  ]
+}
+{% endschema %}

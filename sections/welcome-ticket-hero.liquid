@@ -1,0 +1,494 @@
+{{ 'welcome-ticket.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign end_date = section.settings.end_date | default: '12/01/2026'
+  assign end_time = section.settings.end_time | default: '20:41:00'
+  assign date_parts = end_date | split: '/'
+  if date_parts.size == 3
+    assign end_iso = date_parts[2] | append: '-' | append: date_parts[0] | append: '-' | append: date_parts[1] | append: 'T' | append: end_time | append: '-07:00'
+  else
+    assign end_iso = '2026-12-01T20:41:00-07:00'
+  endif
+-%}
+
+{%- liquid
+  assign wt_rating_raw = shop.metafields.judgeme.all_reviews_rating.value | default: shop.metafields.judgeme.all_reviews_rating | default: section.settings.reviews_rating | default: '4.81'
+  assign wt_count_raw = shop.metafields.judgeme.all_reviews_count.value | default: shop.metafields.judgeme.all_reviews_count | default: section.settings.reviews_count | default: '4224'
+  assign wt_rating = wt_rating_raw | times: 1.0
+  assign wt_count_num = wt_count_raw | times: 1
+  if wt_count_num >= 1000
+    assign wt_thousands = wt_count_num | divided_by: 1000
+    assign wt_rest = wt_count_num | modulo: 1000 | prepend: '000' | slice: -3, 3
+    assign wt_count_fmt = wt_thousands | append: ',' | append: wt_rest
+  else
+    assign wt_count_fmt = wt_count_num | append: ''
+  endif
+  assign wt_reviews_url = section.settings.reviews_url
+  assign wt_show_reviews = false
+  if section.settings.show_reviews and wt_rating > 0 and wt_count_num > 0
+    assign wt_show_reviews = true
+  endif
+-%}
+
+{%- if section.settings.announce != blank -%}
+  <div class="wt-announce">{{ section.settings.announce | escape }}</div>
+{%- endif -%}
+
+<section
+  class="wt wt-hero"
+  id="wt-offer"
+  data-wt-hero
+  data-wt-end="{{ end_iso | escape }}"
+  data-wt-timer-mode="{{ section.settings.timer_mode | default: 'random' }}"
+>
+  <script type="application/json" data-wt-strings>
+    {
+      "toastFirst": {{ section.settings.toast_first | json }},
+      "toastAgain": {{ section.settings.toast_again | json }},
+      "welcomeBack": {{ section.settings.welcome_back | json }},
+      "tabAwayTitle": {{ section.settings.tab_away_title | json }},
+      "addToCart": {{ section.settings.add_label | json }},
+      "adding": {{ section.settings.adding_label | json }},
+      "added": {{ section.settings.added_label | json }},
+      "soldOut": {{ section.settings.sold_out_label | json }},
+      "chooseOptions": {{ section.settings.choose_options | json }},
+      "addError": {{ section.settings.add_error | json }}
+    }
+  </script>
+
+  <div class="wt-hero-in">
+    <div>
+      {% if section.settings.eyebrow != blank %}
+        <p class="wt-kicker wt-kicker--hero">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+      <div class="wt-ticket-wrap">
+        <div class="wt-ticket" id="wt-ticket" role="img" aria-label="{{ section.settings.ticket_aria | escape }}">
+          <div class="wt-t-main">
+            <div class="wt-t-top"><span>{{ section.settings.ticket_kicker | escape }}</span></div>
+            <div class="wt-big">{{ section.settings.offer_amount | escape }}<sup>{{ section.settings.offer_suffix | escape }}</sup></div>
+            <div class="wt-sub">{{ section.settings.offer_rest | escape }}</div>
+            <div class="wt-punches">
+              <div class="wt-p">
+                <div class="wt-hole" aria-hidden="true">
+                  <span class="wt-hole-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="18" height="18" focusable="false" aria-hidden="true">
+                      <path fill="currentColor" d="M240-80q-33 0-56.5-23.5T160-160v-480q0-33 23.5-56.5T240-720h80q0-66 47-113t113-47q66 0 113 47t47 113h80q33 0 56.5 23.5T800-640v480q0 33-23.5 56.5T720-80H240Zm0-80h480v-480h-80v80q0 17-11.5 28.5T600-520q-17 0-28.5-11.5T560-560v-80H400v80q0 17-11.5 28.5T360-520q-17 0-28.5-11.5T320-560v-80h-80v480Zm160-560h160q0-33-23.5-56.5T480-800q-33 0-56.5 23.5T400-720Z"/>
+                    </svg>
+                  </span>
+                  <i class="wt-chad" aria-hidden="true"></i>
+                </div>
+                <span class="wt-p-label">{{ section.settings.step_1 | escape }}</span>
+              </div>
+              <div class="wt-p">
+                <div class="wt-hole" aria-hidden="true">
+                  <span class="wt-hole-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="18" height="18" focusable="false" aria-hidden="true">
+                      <path fill="currentColor" d="M300-520q-58 0-99-41t-41-99q0-58 41-99t99-41q58 0 99 41t41 99q0 58-41 99t-99 41Zm0-80q25 0 42.5-17.5T360-660q0-25-17.5-42.5T300-720q-25 0-42.5 17.5T240-660q0 25 17.5 42.5T300-600Zm360 440q-58 0-99-41t-41-99q0-58 41-99t99-41q58 0 99 41t41 99q0 58-41 99t-99 41Zm42.5-97.5Q720-275 720-300t-17.5-42.5Q685-360 660-360t-42.5 17.5Q600-325 600-300t17.5 42.5Q635-240 660-240t42.5-17.5ZM177-216q0-17 11-28l528-528q11-11 28-11t28 11q11 11 11 28t-11 28L244-188q-11 11-28 11t-28-11q-11-11-11-28Z"/>
+                    </svg>
+                  </span>
+                  <i class="wt-chad" aria-hidden="true"></i>
+                </div>
+                <span class="wt-p-label">{{ section.settings.step_2 | escape }}</span>
+              </div>
+              <div class="wt-p">
+                <div class="wt-hole" aria-hidden="true">
+                  <span class="wt-hole-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="18" height="18" focusable="false" aria-hidden="true">
+                      <path fill="currentColor" d="M160-160q-33 0-56.5-23.5T80-240v-135q0-11 7-19t18-10q24-8 39.5-29t15.5-47q0-26-15.5-47T105-556q-11-2-18-10t-7-19v-135q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v135q0 11-7 19t-18 10q-24 8-39.5 29T800-480q0 26 15.5 47t39.5 29q11 2 18 10t7 19v135q0 33-23.5 56.5T800-160H160Zm0-80h640v-102q-37-22-58.5-58.5T720-480q0-43 21.5-79.5T800-618v-102H160v102q37 22 58.5 58.5T240-480q0 43-21.5 79.5T160-342v102Zm320-40q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm0-160q17 0 28.5-11.5T520-480q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480q0 17 11.5 28.5T480-440Zm0-160q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Z"/>
+                    </svg>
+                  </span>
+                  <i class="wt-chad" aria-hidden="true"></i>
+                </div>
+                <span class="wt-p-label">{{ section.settings.step_3 | escape }}</span>
+              </div>
+            </div>
+            <div class="wt-stamp">{{ section.settings.stamp | escape | newline_to_br }}</div>
+          </div>
+          <div class="wt-t-stub">
+            <div class="wt-v">{{ section.settings.stub_label | escape }}<small>{{ section.settings.stub_sub | escape }}</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wt-copy">
+      {% if section.settings.heading != blank %}
+        <h1>{{ section.settings.heading | escape }}</h1>
+      {% endif %}
+      {% if wt_show_reviews %}
+        {% if wt_reviews_url != blank %}
+          <a class="wt-reviews" href="{{ wt_reviews_url }}" aria-label="Rated {{ wt_rating }} out of 5 from {{ wt_count_fmt }} reviews">
+        {% else %}
+          <div class="wt-reviews" aria-label="Rated {{ wt_rating }} out of 5 from {{ wt_count_fmt }} reviews">
+        {% endif %}
+          <span class="wt-stars" aria-hidden="true">
+            {%- for i in (1..5) -%}
+              {%- assign wt_unit = i | minus: 1 | times: 1.0 -%}
+              {%- assign wt_fill = wt_rating | minus: wt_unit -%}
+              {%- if wt_fill >= 1 -%}
+                {%- assign wt_pct = 100 -%}
+              {%- elsif wt_fill <= 0 -%}
+                {%- assign wt_pct = 0 -%}
+              {%- else -%}
+                {%- assign wt_pct = wt_fill | times: 100 | round -%}
+              {%- endif -%}
+              <span class="wt-star" style="--wt-star-fill: {{ wt_pct }}%;">
+                <span class="wt-star-empty"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="16" height="16" focusable="false" aria-hidden="true">
+                      <path fill="currentColor" d="M480-269 314-169q-11 7-23 6t-21-8q-9-7-14-17.5t-2-23.5l44-189-147-127q-10-9-12.5-20.5T140-571q4-11 12-18t22-9l194-17 75-178q5-12 15.5-18t21.5-6q11 0 21.5 6t15.5 18l75 178 194 17q14 2 22 9t12 18q4 11 1.5 22.5T809-528L662-401l44 189q3 13-2 23.5T690-171q-9 7-21 8t-23-6L480-269Z"/>
+                    </svg>
+                </span>
+                <span class="wt-star-fill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="16" height="16" focusable="false" aria-hidden="true">
+                      <path fill="currentColor" d="M480-269 314-169q-11 7-23 6t-21-8q-9-7-14-17.5t-2-23.5l44-189-147-127q-10-9-12.5-20.5T140-571q4-11 12-18t22-9l194-17 75-178q5-12 15.5-18t21.5-6q11 0 21.5 6t15.5 18l75 178 194 17q14 2 22 9t12 18q4 11 1.5 22.5T809-528L662-401l44 189q3 13-2 23.5T690-171q-9 7-21 8t-23-6L480-269Z"/>
+                    </svg>
+                </span>
+              </span>
+            {%- endfor -%}
+          </span>
+          <span class="wt-reviews-text"><b>{{ wt_rating }}</b> from {{ wt_count_fmt }} reviews</span>
+        {% if wt_reviews_url != blank %}
+          </a>
+        {% else %}
+          </div>
+        {% endif %}
+      {% endif %}
+      {% if section.settings.lead != blank %}
+        <p class="wt-lead">{{ section.settings.lead | escape }}</p>
+      {% endif %}
+      <div class="wt-timer" aria-live="off">
+        <div class="wt-lbl">{{ section.settings.timer_label | escape | newline_to_br }}</div>
+        <div class="wt-digits" id="wt-digits">
+          <div class="wt-u wt-u-d"><span class="wt-n" data-k="d"><span class="wt-n-val">00</span></span><i>{{ section.settings.label_days | escape }}</i></div>
+          <span class="wt-c wt-c-d" aria-hidden="true">:</span>
+          <div class="wt-u"><span class="wt-n" data-k="h"><span class="wt-n-val">00</span></span><i>{{ section.settings.label_hours | escape }}</i></div>
+          <span class="wt-c" aria-hidden="true">:</span>
+          <div class="wt-u"><span class="wt-n" data-k="m"><span class="wt-n-val">00</span></span><i>{{ section.settings.label_minutes | escape }}</i></div>
+          <span class="wt-c" aria-hidden="true">:</span>
+          <div class="wt-u"><span class="wt-n" data-k="s"><span class="wt-n-val">00</span></span><i>{{ section.settings.label_seconds | escape }}</i></div>
+        </div>
+      </div>
+      {% if section.settings.fine_print != blank %}
+        <p class="wt-fine">{{ section.settings.fine_print | escape }}</p>
+      {% endif %}
+      {% if section.settings.shop_button != blank %}
+        <a class="wt-shop-btn" href="#shop">{{ section.settings.shop_button | escape }}</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<div class="wt-veil" id="wt-veil" role="dialog" aria-modal="true" aria-labelledby="wt-modal-title" hidden>
+  <div class="wt-mini">
+    <button class="wt-mini-close" id="wt-veil-close" type="button" aria-label="Close">&times;</button>
+    {% if section.settings.modal_eyebrow != blank %}
+      <p class="wt-kicker">{{ section.settings.modal_eyebrow | escape }}</p>
+    {% endif %}
+    <h3 id="wt-modal-title">{{ section.settings.modal_heading | escape }}</h3>
+    <p>{{ section.settings.modal_body | escape }}</p>
+    <button class="wt-btn" id="wt-stay" type="button">{{ section.settings.modal_button | escape }}</button>
+  </div>
+</div>
+<div class="wt-toast" id="wt-toast" role="status"></div>
+
+{% schema %}
+{
+  "name": "CM ticket hero",
+  "class": "welcome-ticket-hero-section",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "announce",
+      "label": "Private announcement bar",
+      "default": "Private link · 40% off your first order · applies at checkout"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Private invite"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "You get this ticket once."
+    },
+    {
+      "type": "textarea",
+      "id": "lead",
+      "label": "Lead",
+      "default": "No code to type. Shop this page and 40% comes off your first order at checkout."
+    },
+    {
+      "type": "header",
+      "content": "Reviews"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_reviews",
+      "label": "Show Judge.me review strip",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "reviews_rating",
+      "label": "Fallback rating",
+      "info": "Used only if the Judge.me shop metafield is missing. Live rating comes from shop.metafields.judgeme.all_reviews_rating.",
+      "default": "4.81"
+    },
+    {
+      "type": "text",
+      "id": "reviews_count",
+      "label": "Fallback review count",
+      "info": "Used only if the Judge.me shop metafield is missing. Live count comes from shop.metafields.judgeme.all_reviews_count.",
+      "default": "4224"
+    },
+    {
+      "type": "url",
+      "id": "reviews_url",
+      "label": "Reviews page link",
+      "info": "Optional. Leave blank to keep visitors on this page. The store does not currently have an on-site reviews page."
+    },
+    {
+      "type": "header",
+      "content": "Ticket"
+    },
+    {
+      "type": "text",
+      "id": "ticket_aria",
+      "label": "Ticket accessible label",
+      "default": "One-time ticket: 40% off your first order"
+    },
+    {
+      "type": "text",
+      "id": "ticket_kicker",
+      "label": "Ticket top label",
+      "default": "Admit one"
+    },
+    {
+      "type": "text",
+      "id": "offer_amount",
+      "label": "Offer amount",
+      "default": "40"
+    },
+    {
+      "type": "text",
+      "id": "offer_suffix",
+      "label": "Offer suffix",
+      "default": "%"
+    },
+    {
+      "type": "text",
+      "id": "offer_rest",
+      "label": "Offer rest",
+      "default": "off your first order"
+    },
+    {
+      "type": "text",
+      "id": "step_1",
+      "label": "Step 1",
+      "default": "Shop this page"
+    },
+    {
+      "type": "text",
+      "id": "step_2",
+      "label": "Step 2",
+      "default": "40% comes off at checkout"
+    },
+    {
+      "type": "text",
+      "id": "step_3",
+      "label": "Step 3",
+      "default": "Works one time"
+    },
+    {
+      "type": "text",
+      "id": "stamp",
+      "label": "Stamp text",
+      "default": "Valid\nonce"
+    },
+    {
+      "type": "text",
+      "id": "stub_label",
+      "label": "Stub label",
+      "default": "Admit one"
+    },
+    {
+      "type": "text",
+      "id": "stub_sub",
+      "label": "Stub sublabel",
+      "default": "New customers"
+    },
+    {
+      "type": "header",
+      "content": "Countdown"
+    },
+    {
+      "type": "text",
+      "id": "timer_label",
+      "label": "Timer label",
+      "default": "Ticket\nexpires in"
+    },
+    {
+      "type": "select",
+      "id": "timer_mode",
+      "label": "Countdown mode",
+      "info": "Random gives each visitor their own 3 to 4 hour countdown (saved in their browser; a new random window starts when it ends). Daily resets at midnight Mountain Time for everyone. Rolling gives each visitor their own 24 hours from first view. Fixed counts to the end date and time below; if that has passed it falls back to the daily reset so it never shows expired.",
+      "options": [
+        { "value": "random", "label": "Random 3 to 4 hours per visitor" },
+        { "value": "daily", "label": "Daily reset at midnight MT" },
+        { "value": "rolling", "label": "Rolling 24 hours per visitor" },
+        { "value": "fixed", "label": "Fixed end date (falls back to daily)" }
+      ],
+      "default": "random"
+    },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "End date (MM/DD/YYYY)",
+      "default": "12/01/2026"
+    },
+    {
+      "type": "text",
+      "id": "end_time",
+      "label": "End time (24h, Mountain Time)",
+      "default": "20:41:00"
+    },
+    {
+      "type": "text",
+      "id": "label_days",
+      "label": "Days label",
+      "default": "days"
+    },
+    {
+      "type": "text",
+      "id": "label_hours",
+      "label": "Hours label",
+      "default": "hrs"
+    },
+    {
+      "type": "text",
+      "id": "label_minutes",
+      "label": "Minutes label",
+      "default": "min"
+    },
+    {
+      "type": "text",
+      "id": "label_seconds",
+      "label": "Seconds label",
+      "default": "sec"
+    },
+    {
+      "type": "textarea",
+      "id": "fine_print",
+      "label": "Fine print",
+      "default": "New customers only. One use per customer. Can't be combined with other offers."
+    },
+    {
+      "type": "text",
+      "id": "shop_button",
+      "label": "Shop button (jumps to products)",
+      "default": "Shop the sale"
+    },
+    {
+      "type": "header",
+      "content": "Exit modal and toasts"
+    },
+    {
+      "type": "text",
+      "id": "modal_eyebrow",
+      "label": "Modal eyebrow",
+      "default": "Before you go"
+    },
+    {
+      "type": "text",
+      "id": "modal_heading",
+      "label": "Modal heading",
+      "default": "This ticket only works once."
+    },
+    {
+      "type": "textarea",
+      "id": "modal_body",
+      "label": "Modal body",
+      "default": "This page isn't linked anywhere on our site. If you close it now, you may not be able to get back to your 40% off."
+    },
+    {
+      "type": "text",
+      "id": "modal_button",
+      "label": "Modal button",
+      "default": "Keep shopping"
+    },
+    {
+      "type": "text",
+      "id": "toast_first",
+      "label": "First add toast (HTML allowed in JS)",
+      "default": "Ticket torn. <b>Your 40% is saved for checkout.</b>"
+    },
+    {
+      "type": "text",
+      "id": "toast_again",
+      "label": "Later add toast",
+      "default": "Added. <b>40% comes off at checkout.</b>"
+    },
+    {
+      "type": "text",
+      "id": "welcome_back",
+      "label": "Welcome-back toast",
+      "default": "Welcome back. <b>Your ticket still works.</b>"
+    },
+    {
+      "type": "text",
+      "id": "tab_away_title",
+      "label": "Tab title when the visitor leaves",
+      "default": "Your 40% ticket is still here"
+    },
+    {
+      "type": "header",
+      "content": "Quick add"
+    },
+    {
+      "type": "text",
+      "id": "add_label",
+      "label": "Add to cart label",
+      "default": "Add to cart"
+    },
+    {
+      "type": "text",
+      "id": "adding_label",
+      "label": "Adding label",
+      "default": "Adding…"
+    },
+    {
+      "type": "text",
+      "id": "added_label",
+      "label": "Added label",
+      "default": "Added"
+    },
+    {
+      "type": "text",
+      "id": "sold_out_label",
+      "label": "Sold out label",
+      "default": "Sold out"
+    },
+    {
+      "type": "text",
+      "id": "choose_options",
+      "label": "Choose options message",
+      "default": "Please choose an option."
+    },
+    {
+      "type": "text",
+      "id": "add_error",
+      "label": "Add error message",
+      "default": "Could not add that just now. Please try again."
+    }
+  ],
+  "presets": [
+    {
+      "name": "CM ticket hero"
+    }
+  ]
+}
+{% endschema %}

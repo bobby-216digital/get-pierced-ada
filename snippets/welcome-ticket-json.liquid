@@ -1,0 +1,36 @@
+{%- comment -%}
+  Product data for the ticket quick view and variant image swap.
+  Rendered inside <script type="application/json" class="wt-product-json"> by welcome-ticket-card.
+{%- endcomment -%}
+{
+  "id": {{ product.id | json }},
+  "title": {{ product.title | json }},
+  "url": {{ product.url | json }},
+  "pairs": {% if pairs_flag %}true{% else %}false{% endif %},
+  "description": {% if product.handle == 'birthstone-huggie-hoops-in-titanium' %}""{% else %}{{ product.description | json }}{% endif %},
+  "details": {{ details_html | strip | json }},
+  "rating": {{ product.metafields.reviews.rating.value.rating | json }},
+  "ratingCount": {{ product.metafields.reviews.rating_count.value | json }},
+  "images": [
+    {%- for image in product.images limit: 16 -%}
+      { "src": {{ image | image_url: width: 900 | json }}, "alt": {{ image.alt | default: product.title | json }} }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ],
+  "options": [
+    {%- for option in product.options_with_values -%}
+      { "name": {{ option.name | json }}, "values": {{ option.values | json }} }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ],
+  "variants": [
+    {%- for variant in product.variants -%}
+      {
+        "id": {{ variant.id | json }},
+        "title": {{ variant.title | json }},
+        "available": {{ variant.available | json }},
+        "options": {{ variant.options | json }},
+        "price": {{ variant.price | json }},
+        "image": {% if variant.featured_image != blank %}{{ variant.featured_image | image_url: width: 900 | json }}{% else %}null{% endif %}
+      }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
