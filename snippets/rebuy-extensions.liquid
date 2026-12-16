@@ -519,6 +519,7 @@ v-bind:class="['widget-type-' + config.type.replace('_','-'), 'widget-display-' 
                                 <input
                                     class="checkbox-input rebuy-checkbox"
                                     v-model="product.selected"
+                                    v-bind:aria-label="'Add ' + product.title"
                                     type="checkbox" />
                             </label>
                         </div>
@@ -2295,6 +2296,7 @@ v-bind:class="['widget-type-' + config.type.replace('_','-'), 'widget-display-' 
                                     <input
                                         class="checkbox-input rebuy-checkbox"
                                         v-model="product.selected"
+                                        v-bind:aria-label="'Add ' + product.title"
                                         type="checkbox" />
                                 </label>
                             </div>
@@ -2539,6 +2541,7 @@ v-bind:class="['widget-type-' + config.type.replace('_','-'), 'widget-display-' 
                                     <input
                                         class="checkbox-input rebuy-checkbox"
                                         v-model="product.selected"
+                                        v-bind:aria-label="'Add ' + product.title"
                                         type="checkbox" />
                                 </label>
                             </div>
