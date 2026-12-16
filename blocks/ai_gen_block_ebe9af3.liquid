@@ -53,14 +53,14 @@
     border-radius: {% if block.settings.button_style == 'square' %}0px{% elsif block.settings.button_style == 'subtle' %}4px{% elsif block.settings.button_style == 'rounded' %}8px{% else %}50px{% endif %};
   }
 
-  .ai-two-buttons__button-{{ ai_gen_id }}:focus-visible {
-    outline-offset: 2px;
-  }
-
   .ai-two-buttons__button--primary-{{ ai_gen_id }} {
     background-color: {{ block.settings.button_1_bg_color }};
     color: {{ block.settings.button_1_text_color }};
     border-color: {{ block.settings.button_1_bg_color }};
+  }
+
+  .ai-two-buttons__button-{{ ai_gen_id }}:focus-visible {
+    outline-offset: 2px;
   }
 
   .ai-two-buttons__button--primary-{{ ai_gen_id }}:hover {
