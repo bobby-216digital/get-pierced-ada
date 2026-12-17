@@ -85,6 +85,8 @@
     const open = cart.getAttribute('aria-hidden') === 'false' || (cart.getAttribute('aria-hidden') === null && isVisible(cart));
     document.querySelectorAll('.site-header__cart-toggle, .site-nav__link.js-drawer-open-right-link').forEach((link) => {
       link.setAttribute('aria-expanded', open ? 'true' : 'false');
+      // The theme's own drawer (#CartDrawer) isn't used; point at the drawer that is.
+      link.setAttribute('aria-controls', 'rebuy-cart');
     });
     if (open && (!document.activeElement || document.activeElement === document.body)) {
       const first = cart.querySelector('button, [href], input:not([type="hidden"]), [tabindex]:not([tabindex="-1"])');

@@ -296,7 +296,14 @@ class CollectionFiltersForm extends HTMLElement {
       this.sortByMobile.addEventListener('input', this.stopInputPropagationBound);
     }
 
-    this.querySelector('form').addEventListener('input', this.debouncedOnSubmit);
+    // Checkboxes and sort apply at once; only typed fields (price) wait for the debounce.
+    this.querySelector('form').addEventListener('input', (event) => {
+      if (event.target.type === 'checkbox' || event.target.id === 'sort_by_input') {
+        this.onSubmitHandler(event);
+      } else {
+        this.debouncedOnSubmit(event);
+      }
+    });
     document.querySelector('[data-drawer-open-btn]').addEventListener('click', this.handleDrawerOpen.bind(this));
     document.querySelector('[data-drawer-close-btn]').addEventListener('click', this.handleDrawerClose.bind(this));
     const drawerOverlay = document.querySelector('[data-filtering-drawer-overlay]');
@@ -687,9 +694,6 @@ class CollectionFiltersForm extends HTMLElement {
 
     const status = this.statusElement;
     if (!status) return;
-    status.textContent = '';
-    // Wait until the filter form has re-rendered and focus is back on the control,
-    // otherwise the screen reader drops the message when it reads the refocused control.
     clearTimeout(this.announceTimer);
     this.announceTimer = setTimeout(() => {
       const current = document.querySelector(`#${this.productGridId} [data-filter-results-count]`);
@@ -698,8 +702,11 @@ class CollectionFiltersForm extends HTMLElement {
       document.querySelectorAll(`#${this.productGridId} [aria-live]`).forEach((region) => region.setAttribute('aria-live', 'off'));
       const sortLabel = this.pendingSortLabel;
       this.pendingSortLabel = '';
-      status.textContent = (sortLabel ? `Sorted by ${sortLabel}. ` : '') + current.textContent.trim();
-    }, 600);
+      const message = (sortLabel ? `Sorted by ${sortLabel}. ` : '') + current.textContent.trim();
+      // Clear first so the same count twice in a row is still announced.
+      status.textContent = '';
+      requestAnimationFrame(() => { status.textContent = message; });
+    }, 150);
   }
 
   renderFilters(html) {
@@ -728,7 +735,6 @@ class CollectionFiltersForm extends HTMLElement {
   
     this.bindSortByEventListeners();
     this.bindActiveFacetButtonEvents();
-    this.announceResultsCount();
   }
 
   bindSortByEventListeners() {

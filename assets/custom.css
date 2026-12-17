@@ -5982,3 +5982,11 @@ html.kb-nav .swatch .swatch-items-wrapper .swatch-element.variant-swatch:not(.si
   outline: 2px solid var(--text-color);
   outline-offset: 3px;
 }
+
+/* Hero slide link fills the slider, which clips anything outside it, so draw the focus ring inside */
+.homepage-sections--slideshow-wrapper a.slideshow__link:focus-visible,
+html.kb-nav .homepage-sections--slideshow-wrapper a.slideshow__link:focus {
+  outline: 3px solid var(--text-color);
+  outline-offset: -6px;
+  box-shadow: inset 0 0 0 6px #fff;
+}
