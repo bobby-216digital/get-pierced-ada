@@ -76,7 +76,61 @@
       close(item);
       if (link) link.setAttribute('aria-expanded', 'false');
     }, true);
+
+    // Expose each dropdown's open state on its link (the theme only toggles a class).
+    const syncNav = (li) => {
+      const link = li.querySelector(':scope > a');
+      if (link) link.setAttribute('aria-expanded', li.classList.contains('nav-hover') ? 'true' : 'false');
+    };
+    nav.querySelectorAll('li.site-nav--has-dropdown').forEach(syncNav);
+    new MutationObserver((records) => records.forEach((r) => {
+      if (r.target.matches('li.site-nav--has-dropdown')) syncNav(r.target);
+    })).observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
   }
+
+  /* Pause buttons for content that moves on its own: the scrolling text strip
+     and animated images. An animated image is paused by showing its current frame. */
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const freezeImage = (img) => {
+    if (img.dataset.animatedSrc) return true;
+    if (!img.complete || !img.naturalWidth) return false;
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      canvas.getContext('2d').drawImage(img, 0, 0);
+      const still = canvas.toDataURL('image/jpeg', 0.9);
+      img.dataset.animatedSrc = img.currentSrc || img.src;
+      img.removeAttribute('srcset');
+      img.src = still;
+      return true;
+    } catch (err) {
+      return false;
+    }
+  };
+  const playImage = (img) => {
+    if (!img.dataset.animatedSrc) return;
+    img.src = img.dataset.animatedSrc;
+    delete img.dataset.animatedSrc;
+  };
+  document.querySelectorAll('[data-motion-toggle]').forEach((btn) => {
+    const holder = btn.parentElement;
+    const banner = holder.querySelector('scrolling-banner');
+    const img = holder.querySelector('img');
+    const setPaused = (paused) => {
+      if (banner) banner.classList.toggle('is-paused', paused);
+      if (img && !banner) {
+        if (paused && !freezeImage(img)) return;
+        if (!paused) playImage(img);
+      }
+      btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    };
+    btn.addEventListener('click', () => setPaused(btn.getAttribute('aria-pressed') !== 'true'));
+    if (reduceMotion && img && !banner) {
+      if (img.complete && img.naturalWidth) setPaused(true);
+      else img.addEventListener('load', () => setPaused(true), { once: true });
+    }
+  });
 
   /* Cart drawer app: keep the header cart link's expanded state in step with
      the drawer, and move focus into the drawer when it opens on its own

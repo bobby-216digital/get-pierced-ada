@@ -84,6 +84,7 @@
                 <div class="icon-customer-wrap">
                   <div class="testimonials--star-wrapper inline-icon--wrapper">
                       {% assign star_total = block.settings.stars %}
+                      {% if star_total > 0 %}<span class="visually-hidden">Rated {{ star_total }} out of 5 stars</span>{% endif %}
                       {% for i in (1..star_total) %}
                       {% render 'theme-icon' with icon, icon: 'star-filled-sharp', iconAttributes: 'aria-hidden="true"', iconSize: 17 %}
                       {% endfor %}

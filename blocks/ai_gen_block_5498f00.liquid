@@ -151,6 +151,9 @@
           height="{{ block.settings.image.height }}"
           loading="lazy"
         >
+        {% if block.settings.image.src contains '.gif' %}
+          <button type="button" class="motion-toggle motion-toggle--image" data-motion-toggle aria-pressed="false"><span class="visually-hidden">Pause animation</span></button>
+        {% endif %}
       {% else %}
         <div class="ai-drop-feature__placeholder-{{ ai_gen_id }}">
           {{ 'image' | placeholder_svg_tag }}
