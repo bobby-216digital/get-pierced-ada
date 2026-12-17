@@ -5977,7 +5977,8 @@ html {
 }
 
 /* Show focus on the variant swatch after arrow keys change the selection */
-.swatch .swatch-items-wrapper .swatch-element.variant-swatch:not(.sibling-hover-active) input[type="radio"]:focus-visible + label {
+.swatch .swatch-items-wrapper .swatch-element.variant-swatch:not(.sibling-hover-active) input[type="radio"]:focus-visible + label,
+html.kb-nav .swatch .swatch-items-wrapper .swatch-element.variant-swatch:not(.sibling-hover-active) input[type="radio"]:focus + label {
   outline: 2px solid var(--text-color);
   outline-offset: 3px;
 }

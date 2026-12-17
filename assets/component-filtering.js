@@ -258,14 +258,6 @@ class CollectionFiltersForm extends HTMLElement {
     this.onActiveFilterClick = this.onActiveFilterClick.bind(this);
     this.productGridId = 'CollectionProductGrid';
     this.filterFormsId = 'CollectionFiltersForm';
-    if (!document.getElementById('FilterResultsStatus')) {
-      const status = document.createElement('div');
-      status.id = 'FilterResultsStatus';
-      status.className = 'visually-hidden';
-      status.setAttribute('role', 'status');
-      status.setAttribute('aria-live', 'polite');
-      document.body.appendChild(status);
-    }
     this.searchTemplate = document.querySelector('body.template-search');
     this.collectionTemplate = document.querySelector('body.template-collection');
     this.sections = this.getSections();
@@ -693,7 +685,7 @@ class CollectionFiltersForm extends HTMLElement {
     const count = document.querySelector(`#${this.productGridId} [data-filter-results-count]`);
     if (!count) return;
 
-    const status = document.getElementById('FilterResultsStatus');
+    const status = this.statusElement;
     if (!status) return;
     status.textContent = '';
     // Wait until the filter form has re-rendered and focus is back on the control,
@@ -778,6 +770,19 @@ class CollectionFiltersForm extends HTMLElement {
         section: document.getElementById('main-collection-filters').dataset.id
       }
     ];
+  }
+
+  connectedCallback() {
+    // Keep the status region inside the component (outside the parts that re-render),
+    // so VoiceOver in Safari picks up the result count after sorting or filtering.
+    if (!this.statusElement) {
+      this.statusElement = document.createElement('div');
+      this.statusElement.className = 'visually-hidden';
+      this.statusElement.setAttribute('role', 'status');
+      this.statusElement.setAttribute('aria-live', 'polite');
+      this.statusElement.setAttribute('aria-atomic', 'true');
+      this.appendChild(this.statusElement);
+    }
   }
 
   disconnectedCallback() {

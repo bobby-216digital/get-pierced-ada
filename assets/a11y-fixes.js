@@ -1,4 +1,12 @@
 (() => {
+  /* Track keyboard use, so focus styles still show after a script moves focus
+     (Safari doesn't treat that as :focus-visible). */
+  const root = document.documentElement;
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab' || e.key.startsWith('Arrow') || e.key === ' ' || e.key === 'Enter') root.classList.add('kb-nav');
+  }, true);
+  document.addEventListener('pointerdown', () => root.classList.remove('kb-nav'), true);
+
   const DIALOG_SELECTOR = '.pswp, dialog, [role="dialog"], [aria-modal="true"], #StoreAvailabilityModal, store-availability-drawer';
 
   const isVisible = (el) => !!el && el.isConnected && el.getClientRects().length > 0
