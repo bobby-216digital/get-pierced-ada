@@ -1620,10 +1620,11 @@
           <input type="hidden" name="type" value="article,product,page" />
           <div class="template-title--wrapper">
             {% if search.performed %}
-  {%- assign gpc_term = search.terms | downcase | strip -%}
+  {%- assign gpc_term = search.terms | remove: '*' | downcase | strip -%}
   {%- assign gpc_exact = false -%}
   {%- for item in search.results -%}
-    {%- assign gpc_text = item.title | append: ' ' | append: item.product_type | append: ' ' | append: item.tags | join: ' ' | downcase -%}
+    {%- assign gpc_tags = item.tags | join: ' ' -%}
+    {%- assign gpc_text = item.title | append: ' ' | append: item.product_type | append: ' ' | append: gpc_tags | downcase -%}
     {%- if gpc_text contains gpc_term -%}{%- assign gpc_exact = true -%}{%- break -%}{%- endif -%}
   {%- endfor -%}
   {% if search.results_count == 0 or gpc_exact == false %}
@@ -1998,7 +1999,7 @@
                             assign badge_anim_order_mobile = animate_order_mobile | plus: 2
                           -%}
                           {% if item.object_type == 'product' %}
-                            {% render 'grid-view-item', product: item, collection: null, enable_badges: settings.show_badges, grid_count_desktop: desktop_results_per_row, grid_count_mobile: mobile_results_per_row, loading: loading, badge_anim_order: badge_anim_order, badge_anim_order_ipad: badge_anim_order_ipad, badge_anim_order_mobile: badge_anim_order_mobile, animate: true, animate_order: animate_order, animate_order_ipad: animate_order_ipad, animate_order_mobile: animate_order_mobile %}
+                            {% render 'grid-view-item', product: item, collection: null, title_heading: true, enable_badges: settings.show_badges, grid_count_desktop: desktop_results_per_row, grid_count_mobile: mobile_results_per_row, loading: loading, badge_anim_order: badge_anim_order, badge_anim_order_ipad: badge_anim_order_ipad, badge_anim_order_mobile: badge_anim_order_mobile, animate: true, animate_order: animate_order, animate_order_ipad: animate_order_ipad, animate_order_mobile: animate_order_mobile %}
                           {% else %}
                             <a href="{{ item.url }}" class="grid-item--align-{{ settings.product_card_text_alignment }}">
                               {% if item.image %}

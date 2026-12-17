@@ -37,7 +37,7 @@
     const restore = () => {
       if (isVisible(container) || !isVisible(opener.el)) return;
       const active = document.activeElement;
-      const lost = !active || active === document.body
+      const lost = !active || active === document.body || container.contains(active)
         || (opener.container && !opener.container.contains(active));
       if (lost) opener.el.focus();
     };

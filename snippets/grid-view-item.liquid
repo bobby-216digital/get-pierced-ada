@@ -263,7 +263,7 @@ class="grid-view-item {{ alignment_class }}{% if settings.gp_quick_add_enabled !
 
     <div class="product_title_swatches card_color_swatches_enabled-{{  card_color_swatches_enabled }}">
       {% if settings.show_product_card_title %}
-        <div class="product-grid--title {{ title_font }}">
+        <div class="product-grid--title {{ title_font }}"{% if title_heading %} role="heading" aria-level="2"{% endif %}>
           <a{% unless settings.product_card_text_alignment == 'right' %} class="text-truncate--line"{% endunless %} href="{{ product.url | within: collection }}" data-product-card-link>{% if settings.product_card_max_lines > 0 and settings.product_card_text_alignment == 'right' %}{{ product.title | truncate: truncate_value }}{% else %}{{ product.title }}{% endif %}</a>
         </div>
       {% endif %}

@@ -696,11 +696,16 @@ class CollectionFiltersForm extends HTMLElement {
     const status = document.getElementById('FilterResultsStatus');
     if (!status) return;
     status.textContent = '';
-    const sortLabel = this.pendingSortLabel;
-    this.pendingSortLabel = '';
-    setTimeout(() => {
-      status.textContent = (sortLabel ? `Sorted by ${sortLabel}. ` : '') + count.textContent.trim();
-    }, 100);
+    // Wait until the filter form has re-rendered and focus is back on the control,
+    // otherwise the screen reader drops the message when it reads the refocused control.
+    clearTimeout(this.announceTimer);
+    this.announceTimer = setTimeout(() => {
+      const current = document.querySelector(`#${this.productGridId} [data-filter-results-count]`);
+      if (!current) return;
+      const sortLabel = this.pendingSortLabel;
+      this.pendingSortLabel = '';
+      status.textContent = (sortLabel ? `Sorted by ${sortLabel}. ` : '') + current.textContent.trim();
+    }, 750);
   }
 
   renderFilters(html) {
@@ -725,6 +730,7 @@ class CollectionFiltersForm extends HTMLElement {
   
     this.bindSortByEventListeners();
     this.bindActiveFacetButtonEvents();
+    this.announceResultsCount();
   }
 
   bindSortByEventListeners() {

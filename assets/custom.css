@@ -5977,7 +5977,7 @@ html {
 }
 
 /* Show focus on the variant swatch after arrow keys change the selection */
-.variant-swatch:has(input[type="radio"]:focus-visible) label {
-  outline: 2px solid var(--clr_primary);
-  outline-offset: 2px;
+.swatch .swatch-items-wrapper .swatch-element.variant-swatch:not(.sibling-hover-active) input[type="radio"]:focus-visible + label {
+  outline: 2px solid var(--text-color);
+  outline-offset: 3px;
 }

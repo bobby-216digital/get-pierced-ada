@@ -110,7 +110,10 @@
 <script>
   var $slider = $('.{{ section.id }}.slide-show');
   $slider.on('init reInit afterChange setPosition', function () {
-    $slider.find('.slick-slide, .slick-list, .slick-track').removeAttr('tabindex');
+    // Slick re-applies tabindex after these events fire, so clean up on the next tick.
+    setTimeout(function () {
+      $slider.find('.slick-slide, .slick-list, .slick-track').removeAttr('tabindex');
+    }, 0);
   });
   $slider.slick({
       slidesToShow: {{ section.settings.grid-desktop}},

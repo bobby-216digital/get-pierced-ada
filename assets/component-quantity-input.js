@@ -86,8 +86,13 @@ if (!customElements.get('quantity-input')) {
       const text = `${labelText} ${this.input.value}`;
       this.statusElement.textContent = '';
       clearTimeout(this.announceTimer);
+      clearTimeout(this.clearTimer);
       this.announceTimer = setTimeout(() => {
         this.statusElement.textContent = text;
+        // Clear it again so it isn't read out later, e.g. when a dialog closes.
+        this.clearTimer = setTimeout(() => {
+          this.statusElement.textContent = '';
+        }, 3000);
       }, 100);
     }
 
