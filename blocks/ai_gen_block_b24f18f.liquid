@@ -245,14 +245,19 @@
     justify-content: center;
     transition: all 0.3s ease;
     pointer-events: none;
+    padding: 0;
   }
 
   .ai-ugc-carousel__play-button-{{ ai_gen_id }}.hidden {
     opacity: 0;
-    visibility: hidden;
+  }
+
+  .ai-ugc-carousel__play-button-{{ ai_gen_id }}.hidden:focus-visible {
+    opacity: 1;
   }
 
   .ai-ugc-carousel__play-icon-{{ ai_gen_id }} {
+    display: block;
     width: 0;
     height: 0;
     border-left: 18px solid {{ block.settings.play_button_color }};
@@ -449,9 +454,9 @@
                   <source src="{{ source.url }}" type="{{ source.mime_type }}">
                 {% endfor %}
               </video>
-              <div class="ai-ugc-carousel__play-button-{{ ai_gen_id }}">
-                <div class="ai-ugc-carousel__play-icon-{{ ai_gen_id }}"></div>
-              </div>
+              <button type="button" class="ai-ugc-carousel__play-button-{{ ai_gen_id }}" aria-label="Play video {{ i }}" data-play-label="Play video {{ i }}" data-pause-label="Pause video {{ i }}">
+                <span class="ai-ugc-carousel__play-icon-{{ ai_gen_id }}" aria-hidden="true"></span>
+              </button>
               <button class="ai-ugc-carousel__mute-button-{{ ai_gen_id }}" aria-label="Toggle sound">
                 <svg class="ai-ugc-carousel__mute-icon-{{ ai_gen_id }}" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
@@ -514,6 +519,10 @@
         for (let i = 0; i < slidesToClone; i++) {
           const cloneStart = this.slides[i].cloneNode(true);
           const cloneEnd = this.slides[this.slides.length - 1 - i].cloneNode(true);
+          [cloneStart, cloneEnd].forEach((clone) => {
+            clone.setAttribute('aria-hidden', 'true');
+            clone.querySelectorAll('button').forEach((button) => button.setAttribute('tabindex', '-1'));
+          });
           this.track.appendChild(cloneStart);
           this.track.insertBefore(cloneEnd, this.track.firstChild);
         }
@@ -547,6 +556,7 @@
 
           video.addEventListener('ended', () => {
             playButton.classList.remove('hidden');
+            playButton.setAttribute('aria-label', playButton.dataset.playLabel);
             if (muteButton) muteButton.classList.remove('visible');
           });
         });
@@ -575,12 +585,16 @@
           const otherSlide = this.currentlyPlayingVideo.parentElement;
           const otherButton = otherSlide.querySelector('.ai-ugc-carousel__play-button-{{ ai_gen_id }}');
           const otherMuteButton = otherSlide.querySelector('.ai-ugc-carousel__mute-button-{{ ai_gen_id }}');
-          if (otherButton) otherButton.classList.remove('hidden');
+          if (otherButton) {
+            otherButton.classList.remove('hidden');
+            otherButton.setAttribute('aria-label', otherButton.dataset.playLabel);
+          }
           if (otherMuteButton) otherMuteButton.classList.remove('visible');
         }
 
         video.play();
         playButton.classList.add('hidden');
+        playButton.setAttribute('aria-label', playButton.dataset.pauseLabel);
         if (muteButton) muteButton.classList.add('visible');
         this.currentlyPlayingVideo = video;
       }
@@ -588,6 +602,7 @@
       pauseVideo(video, playButton, muteButton) {
         video.pause();
         playButton.classList.remove('hidden');
+        playButton.setAttribute('aria-label', playButton.dataset.playLabel);
         if (muteButton) muteButton.classList.remove('visible');
         if (this.currentlyPlayingVideo === video) {
           this.currentlyPlayingVideo = null;

@@ -52,6 +52,7 @@ class SearchDropdown extends HTMLElement {
   openDropdown() {
     this.triggerElement = document.activeElement;
     this.setAttribute('aria-hidden', 'false');
+    document.querySelectorAll('[aria-controls="SearchDrawer"]').forEach(button => button.setAttribute('aria-expanded', 'true'));
     this.classList.add('shown-on-scroll');
     document.body.setAttribute('data-search-dropdown-open', 'true');
     document.body.setAttribute('data-search-dropdown-overlay-visible', 'true');
@@ -68,6 +69,7 @@ class SearchDropdown extends HTMLElement {
       this.triggerElement = null;
     }
     this.setAttribute('aria-hidden', 'true');
+    document.querySelectorAll('[aria-controls="SearchDrawer"]').forEach(button => button.setAttribute('aria-expanded', 'false'));
     this.classList.remove('shown-on-scroll');
     document.body.removeAttribute('data-search-dropdown-overlay-visible');
     document.removeEventListener('click', this.handleClickOutside);

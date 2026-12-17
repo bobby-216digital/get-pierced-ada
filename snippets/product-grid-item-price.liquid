@@ -88,17 +88,19 @@
 {% endcapture %}
 
 {% capture product_compare_at_price %}
+  <span class="visually-hidden">{{ 'products.general.regular_price' | t }}</span>
   <span class="money price-line-through sale-price price--compare-at-price">
-    <span class="visually-hidden">{{ 'products.general.regular_price' | t }}</span>
     {{- target_compare_at_price -}}
   </span>
 {% endcapture %}
 
 {% capture product_sale_price %}
+  <span class="visually-hidden">{{ 'products.general.sale_price' | t }}</span>
   <span class="money price--sale-price">{{ target_price }}</span>
 {% endcapture %}
 
 <a href="{{ price_product.url | within: collection }}" data-product-id="{{ price_product.id }}" tabindex="-1">
+  <span class="visually-hidden">{{ price_product.title | escape }}</span>
   {% comment %} On sale {% endcomment %}
   <div class="product-price--sale{% unless on_sale %} hidden{% endunless %}">
     {% if price_product.price_varies and settings.when_card_price_varies == 'show_from_price' %}

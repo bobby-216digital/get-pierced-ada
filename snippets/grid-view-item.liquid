@@ -176,11 +176,12 @@ class="grid-view-item {{ alignment_class }}{% if settings.gp_quick_add_enabled !
           </div>{%- comment %}<locksmith-lean:0ac4>{% endcomment -%}{% endunless %}{%- comment %}</locksmith-lean:0ac4>{% endcomment -%}
       {% endif %}
       {% assign col_default_title = product.title | downcase %}
-      <a href="{{ product.url | within: collection }}" title="{{ product.title }}" class="grid__image grid__image__match {% if settings.product-grid == 'natural' %} image-height--natural{% endif %} {%- if col_default_title contains 'multiple colors' -%} col-multi-img{% endif %}" tabindex="-1" data-product-card-link>
+      <a href="{{ product.url | within: collection }}" title="{{ product.title }}" class="grid__image grid__image__match {% if settings.product-grid == 'natural' %} image-height--natural{% endif %} {%- if col_default_title contains 'multiple colors' -%} col-multi-img{% endif %}" tabindex="-1" aria-hidden="true" data-product-card-link>
         {% if image_crop %}<div class="aspect-ratio {{ image_crop }}">{% endif %}
           {% if product.media.size > 0 %}
             {% assign image = product.featured_media %}
-            {% assign img_alt = image.alt %}
+            {% capture img_alt %}{% render 'media-alt', media: image, raw: true %}{% endcapture %}
+            {% assign img_alt = img_alt | strip %}
             {% if img_alt == product.title %}
               {% assign img_alt = '' %}
             {% endif %}
@@ -194,7 +195,8 @@ class="grid-view-item {{ alignment_class }}{% if settings.gp_quick_add_enabled !
 
             {% if settings.hover-effect and product.media.size > 1 %}
               {% assign image = product.media[1] %}
-              {% assign img_alt = image.alt %}
+              {% capture img_alt %}{% render 'media-alt', media: image, raw: true %}{% endcapture %}
+              {% assign img_alt = img_alt | strip %}
               {% if img_alt == product.title %}
                 {% assign img_alt = '' %}
               {% endif %}
@@ -261,7 +263,7 @@ class="grid-view-item {{ alignment_class }}{% if settings.gp_quick_add_enabled !
 
     <div class="product_title_swatches card_color_swatches_enabled-{{  card_color_swatches_enabled }}">
       {% if settings.show_product_card_title %}
-        <div class="product-grid--title {{ title_font }}">
+        <div class="product-grid--title {{ title_font }}"{% if title_heading %} role="heading" aria-level="2"{% endif %}>
           <a{% unless settings.product_card_text_alignment == 'right' %} class="text-truncate--line"{% endunless %} href="{{ product.url | within: collection }}" data-product-card-link>{% if settings.product_card_max_lines > 0 and settings.product_card_text_alignment == 'right' %}{{ product.title | truncate: truncate_value }}{% else %}{{ product.title }}{% endif %}</a>
         </div>
       {% endif %}

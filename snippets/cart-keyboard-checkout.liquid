@@ -1,0 +1,119 @@
+{% comment %}
+  Keyboard fallback for the cart drawer's checkout.
+
+  The cart drawer app's checkout button is replaced by a shipping-protection widget
+  that keyboard users can't reach or activate. This adds a "Continue to checkout"
+  link next to it that stays visually hidden until it receives keyboard focus, and
+  keeps it in the drawer's Tab loop.
+{% endcomment %}
+
+<style>
+  .cart-keyboard-checkout {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .cart-keyboard-checkout:focus,
+  .cart-keyboard-checkout:focus-visible {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    margin: 12px 0 0;
+    padding: 14px 16px;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    text-align: center;
+    font-weight: 600;
+    text-decoration: none;
+    color: #000;
+    background: #fff;
+    border: 2px solid #000;
+    border-radius: 4px;
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+</style>
+
+<script>
+  (() => {
+    const LINK_CLASS = 'cart-keyboard-checkout';
+    const getCart = () => document.getElementById('rebuy-cart');
+    const isOpen = (cart) => cart && cart.getAttribute('aria-hidden') !== 'true';
+
+    const ensureLink = () => {
+      const cart = getCart();
+      if (!cart) return null;
+      const widget = cart.querySelector('redo-shopify-toggle');
+      if (!widget) return null;
+      let link = cart.querySelector(`.${LINK_CLASS}`);
+      if (!link) {
+        link = document.createElement('a');
+        link.className = LINK_CLASS;
+        link.href = '/checkout';
+        link.textContent = {{ 'Continue to checkout without Checkout+' | json }};
+        widget.insertAdjacentElement('afterend', link);
+      }
+      return link;
+    };
+
+    const focusables = (cart, link) => Array.from(
+      cart.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    ).filter((el) => el !== link && el.tagName !== 'REDO-SHOPIFY-TOGGLE' && el.getClientRects().length > 0);
+
+    // Capture phase on window runs before the drawer app's own focus loop.
+    window.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const cart = getCart();
+      if (!isOpen(cart) || !cart.contains(document.activeElement)) return;
+      const link = ensureLink();
+      if (!link) return;
+      const items = focusables(cart, link);
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      let target = null;
+
+      if (active === link) {
+        target = e.shiftKey ? last : first;
+      } else if (!e.shiftKey && (active === last || active.tagName === 'REDO-SHOPIFY-TOGGLE')) {
+        target = link;
+      } else if (e.shiftKey && active === first) {
+        target = link;
+      }
+
+      if (target) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        target.focus();
+      }
+    }, true);
+
+    // The drawer re-renders its contents; put the link back whenever it goes missing.
+    const start = () => {
+      const cart = getCart();
+      if (!cart) return false;
+      ensureLink();
+      new MutationObserver(() => {
+        if (!cart.querySelector(`.${LINK_CLASS}`)) ensureLink();
+      }).observe(cart, { childList: true, subtree: true });
+      return true;
+    };
+
+    if (!start()) {
+      const finder = new MutationObserver(() => {
+        if (start()) finder.disconnect();
+      });
+      finder.observe(document.body, { childList: true, subtree: true });
+    }
+  })();
+</script>

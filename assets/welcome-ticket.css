@@ -1,0 +1,2623 @@
+/* Welcome Ticket (Admit One) — scoped to this template, plus a few body.template-welcome-ticket rules. */
+.wt {
+  --wt-black: #1c1c1c;
+  --wt-text: #3a3a3a;
+  --wt-muted: #6b6b6b;
+  --wt-cream: #fcf9f6;
+  --wt-pink: #ffd4eb;
+  --wt-berry: #d65e93;
+  --wt-hot: #ff68c2;
+  --wt-peach: #ff9e92;
+  --wt-gold: #ffc371;
+  --wt-sale: #D1082D;
+  --wt-heading: var(--font_heading, "Cabinet Grotesk", sans-serif);
+  --wt-body: var(--font_body, "Satoshi", sans-serif);
+  --ease-ui: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  color: var(--wt-black);
+  font-family: var(--wt-body);
+}
+
+body.template-welcome-ticket {
+  --wt-black: #1c1c1c;
+  --wt-text: #3a3a3a;
+  --wt-muted: #6b6b6b;
+  --wt-cream: #fcf9f6;
+  --wt-pink: #ffd4eb;
+  --wt-berry: #d65e93;
+  --wt-hot: #ff68c2;
+  --wt-peach: #ff9e92;
+  --wt-gold: #ffc371;
+  --wt-sale: #D1082D;
+  --wcm-sale: #D1082D;
+  --wt-heading: var(--font_heading, "Cabinet Grotesk", sans-serif);
+  --wt-body: var(--font_body, "Satoshi", sans-serif);
+  --ease-ui: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+body.template-welcome-ticket .announcement_bar {
+  display: none !important;
+}
+
+body.template-welcome-ticket.wt-veil-open {
+  overflow: hidden;
+}
+
+.wt-announce {
+  background: #1c1c1c;
+  color: #fff;
+  text-align: center;
+  padding: 9px 16px;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.wt-hero {
+  background: var(--wt-cream);
+  padding: 28px 16px 44px;
+  overflow: hidden;
+  position: relative;
+}
+
+.wt-hero-in {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  gap: 28px;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .wt-hero-in {
+    grid-template-columns: 1.35fr 1fr;
+    gap: 56px;
+    padding-top: 8px;
+  }
+}
+
+.wt-kicker {
+  font-family: var(--wt-heading);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--wt-berry);
+  text-align: center;
+  margin: 0 0 14px;
+}
+
+@media (min-width: 900px) {
+  .wt-kicker {
+    text-align: left;
+  }
+}
+
+.wt-ticket-wrap {
+  perspective: 900px;
+}
+
+.wt-ticket {
+  --notch: 14px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 110px;
+  filter: drop-shadow(0 14px 22px rgba(214, 94, 147, 0.28));
+  animation: wt-drop 1s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  transform-origin: 50% 0;
+}
+
+@keyframes wt-drop {
+  0% {
+    transform: translateY(-120%) rotate(-14deg);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) rotate(-2.5deg);
+  }
+}
+
+.wt-t-main,
+.wt-t-stub {
+  background: linear-gradient(115deg, #ff68c2 0%, #ff9e92 55%, #ffc371 100%);
+  color: #fff;
+  position: relative;
+}
+
+.wt-t-main {
+  border-radius: 20px 0 0 20px;
+  padding: 30px 30px 26px;
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+
+.wt-t-stub {
+  border-radius: 0 20px 20px 0;
+  background: linear-gradient(115deg, #ffa98a, #ffc371);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  border-left: 3px dashed rgba(255, 255, 255, 0.75);
+  transform-origin: 0 100%;
+}
+
+.wt-t-stub .wt-v {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--wt-heading);
+  font-weight: 900;
+  font-size: 17px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.wt-t-stub .wt-v small {
+  display: block;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  opacity: 0.9;
+  font-weight: 800;
+}
+
+.wt-ticket.is-torn .wt-t-stub {
+  animation: wt-tear 1.1s cubic-bezier(0.5, 0, 0.7, 0.4) forwards;
+}
+
+@keyframes wt-tear {
+  0% {
+    transform: none;
+  }
+  25% {
+    transform: rotate(4deg) translateX(3px);
+  }
+  100% {
+    transform: translate(70px, 260px) rotate(38deg);
+    opacity: 0;
+  }
+}
+
+.wt-t-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--wt-heading);
+  font-weight: 900;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.95;
+}
+
+.wt-big {
+  font-family: var(--wt-heading);
+  font-weight: 900;
+  line-height: 0.82;
+  letter-spacing: -0.03em;
+  font-size: clamp(88px, 24vw, 148px);
+  margin: 14px 0 6px;
+  color: #fff;
+  -webkit-text-stroke: 3px #ff4fb3;
+  paint-order: stroke fill;
+  text-shadow: 0 4px 0 rgba(214, 94, 147, 0.35);
+}
+
+.wt-big sup {
+  font-size: 0.42em;
+  vertical-align: 0.95em;
+  margin-left: 2px;
+}
+
+.wt-sub {
+  font-family: var(--wt-heading);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(22px, 5.6vw, 34px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.wt-punches {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+  border-top: 2px dotted rgba(255, 255, 255, 0.7);
+  padding-top: 18px;
+}
+
+.wt-p {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  font-size: 11.5px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.wt-hole {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 255, 255, 0.9);
+  position: relative;
+  display: grid;
+  place-items: center;
+  font-family: var(--wt-heading);
+  font-weight: 900;
+  font-size: 13px;
+}
+
+.wt-hole-icon {
+  display: grid;
+  place-items: center;
+  line-height: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.wt-hole-icon svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  color: #fff;
+  transition: color 0.2s ease;
+}
+
+.wt-ticket.is-go .wt-hole-icon,
+.wt-ticket.is-go .wt-hole-icon svg {
+  opacity: 1;
+  animation: none;
+  color: var(--wt-sale);
+}
+.wt-p:nth-child(2) .wt-hole-icon svg {
+  transition-delay: 0.5s;
+}
+.wt-p:nth-child(3) .wt-hole-icon svg {
+  transition-delay: 1s;
+}
+
+.wt-p-label {
+  display: block;
+}
+
+.wt-hole:after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -2px;
+  border-radius: 50%;
+  background: var(--wt-cream);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+  transform: scale(0);
+}
+
+.wt-hole .wt-chad {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #ffb0d8;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wt-ticket.is-go .wt-hole:after {
+  animation: wt-punch 0.28s cubic-bezier(0.3, 1.6, 0.6, 1) forwards;
+}
+
+.wt-ticket.is-go .wt-hole .wt-chad {
+  animation: wt-chad 1s ease-in forwards;
+}
+
+.wt-ticket.is-go .wt-hole span:not(.wt-hole-icon) {
+  animation: wt-hide 0.1s forwards;
+}
+
+.wt-p:nth-child(2) .wt-hole:after,
+.wt-p:nth-child(2) .wt-chad,
+.wt-p:nth-child(2) .wt-hole span:not(.wt-hole-icon) {
+  animation-delay: 0.5s !important;
+}
+
+.wt-p:nth-child(3) .wt-hole:after,
+.wt-p:nth-child(3) .wt-chad,
+.wt-p:nth-child(3) .wt-hole span:not(.wt-hole-icon) {
+  animation-delay: 1s !important;
+}
+
+@keyframes wt-punch {
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes wt-chad {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(14px, 120px) rotate(200deg) scale(0.8);
+  }
+}
+
+@keyframes wt-hide {
+  to {
+    opacity: 0;
+  }
+}
+
+.wt-stamp {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  transform: rotate(-14deg) scale(2.4);
+  opacity: 0;
+  border: 3px solid #1c1c1c;
+  color: #1c1c1c;
+  font-family: var(--wt-heading);
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.55);
+  text-transform: uppercase;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.wt-ticket.is-go .wt-stamp {
+  animation: wt-stamp 0.35s 1.7s cubic-bezier(0.2, 1.6, 0.5, 1) forwards;
+}
+
+@keyframes wt-stamp {
+  to {
+    opacity: 1;
+    transform: rotate(-14deg) scale(1);
+  }
+}
+
+.wt-copy h1 {
+  font-family: var(--wt-heading);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(36px, 8.6vw, 60px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-align: center;
+  margin: 0;
+  color: var(--wt-black);
+}
+
+@media (min-width: 900px) {
+  .wt-copy h1 {
+    text-align: left;
+  }
+}
+
+
+.wt-reviews {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  flex-wrap: wrap;
+  color: var(--wt-black);
+  text-decoration: none;
+}
+
+@media (min-width: 900px) {
+  .wt-reviews {
+    justify-content: flex-start;
+  }
+}
+
+a.wt-reviews:hover .wt-reviews-text,
+a.wt-reviews:focus-visible .wt-reviews-text {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.wt-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.wt-star {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.wt-star svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.wt-star-empty {
+  color: #e4d6ce;
+}
+
+.wt-star-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--wt-star-fill, 0%);
+  overflow: hidden;
+  color: var(--wt-sale);
+}
+
+.wt-reviews-text {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--wt-text);
+  line-height: 1.2;
+}
+
+.wt-reviews-text b {
+  color: var(--wt-black);
+  font-weight: 800;
+}
+.wt-copy .wt-lead {
+  font-size: 15px;
+  color: var(--wt-text);
+  margin: 12px auto 18px;
+  max-width: 30em;
+  text-align: center;
+  line-height: 1.5;
+}
+
+@media (min-width: 900px) {
+  .wt-copy .wt-lead {
+    text-align: left;
+    margin-left: 0;
+  }
+}
+
+.wt-timer {
+  background: #fff;
+  border: 1px solid #1c1c1c;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+@media (min-width: 900px) {
+  .wt-timer {
+    margin: 0;
+  }
+}
+
+.wt-timer .wt-lbl {
+  font-family: var(--wt-heading);
+  font-weight: 900;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: var(--wt-muted);
+}
+
+.wt-digits {
+  display: flex;
+  gap: 4px;
+  font-family: var(--wt-heading);
+  font-weight: 900;
+  font-size: 26px;
+  line-height: 1;
+  perspective: 240px;
+}
+
+.wt-digits .wt-u {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.wt-digits .wt-u i {
+  font-family: var(--wt-body);
+  font-weight: 700;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wt-muted);
+  font-style: normal;
+  margin-top: 3px;
+}
+
+.wt-digits .wt-n {
+  background: #ffd4eb;
+  padding: 6px 8px;
+  min-width: 2.5em;
+  min-height: 38px;
+  height: 38px;
+  width: auto;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  box-sizing: border-box;
+  line-height: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  transform: none;
+}
+
+.wt-digits .wt-n-val {
+  display: block;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transform-origin: 50% 50%;
+  line-height: 1;
+}
+
+.wt-digits .wt-n.is-flip {
+  background: #ffc6e3;
+}
+
+.wt-digits .wt-n.is-flip .wt-n-val {
+  animation: wt-tick 0.45s var(--ease-ui, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+@keyframes wt-tick {
+  0% {
+    transform: translateY(-18%) scaleY(0.85);
+  }
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+.wt-digits .wt-c {
+  padding-top: 5px;
+}
+
+.wt-fine {
+  font-size: 12px;
+  color: var(--wt-muted);
+  margin-top: 10px;
+  text-align: center;
+  line-height: 1.45;
+}
+
+@media (min-width: 900px) {
+  .wt-fine {
+    text-align: left;
+  }
+}
+
+body.template-welcome-ticket .wt-veil {
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 28, 28, 0.72);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 2147483647 !important;
+  isolation: isolate;
+}
+
+body.template-welcome-ticket .wt-veil.is-on {
+  display: flex;
+  animation: wt-fade 0.25s var(--ease-drawer, cubic-bezier(0.32, 0.72, 0, 1));
+}
+
+@keyframes wt-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+body.template-welcome-ticket .wt-mini {
+  --notch: 14px;
+  position: relative;
+  background: #FFF8F3 !important;
+  background-color: #FFF8F3 !important;
+  color: #1c1c1c;
+  max-width: 400px;
+  width: 100%;
+  padding: 36px 32px 28px;
+  text-align: center;
+  border-radius: 18px;
+  font-family: var(--wt-body, "Satoshi", sans-serif);
+  filter: drop-shadow(0 22px 36px rgba(28, 28, 28, 0.38)) drop-shadow(0 0 0 2px #1c1c1c) drop-shadow(0 0 0 6px #ffd4eb);
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+  animation: wt-drop 0.7s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+body.template-welcome-ticket .wt-mini::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: 0;
+  height: 8px;
+  background: linear-gradient(90deg, #ff68c2, #ffd4eb, #ffc371);
+  border-radius: 0 0 6px 6px;
+}
+
+body.template-welcome-ticket .wt-mini-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ffd4eb;
+  color: #1c1c1c;
+  font-family: var(--wt-heading, "Cabinet Grotesk", sans-serif);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.template-welcome-ticket .wt-mini-close:hover {
+  background: #ffc6e3;
+}
+
+body.template-welcome-ticket .wt-mini-close:focus-visible {
+  outline: 2px solid #1c1c1c;
+  outline-offset: 2px;
+}
+
+body.template-welcome-ticket .wt-mini .wt-kicker {
+  text-align: center;
+  color: #d65e93;
+  margin: 8px 0 12px;
+}
+
+body.template-welcome-ticket .wt-mini h3 {
+  font-family: var(--wt-heading, "Cabinet Grotesk", sans-serif);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 30px;
+  line-height: 0.95;
+  margin: 8px 0 0;
+  color: #1c1c1c;
+}
+
+body.template-welcome-ticket .wt-mini p {
+  font-size: 14px;
+  color: #3a3a3a;
+  margin: 10px 0 18px;
+  line-height: 1.45;
+}
+
+body.template-welcome-ticket .wt-mini .wt-btn {
+  background: #ffd4eb !important;
+  color: #1c1c1c !important;
+  border: 2px solid #1c1c1c;
+}
+
+.wt-btn {
+  background: var(--wt-pink);
+  border: 1px solid #1c1c1c;
+  font-family: var(--wt-body);
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  padding: 12px 18px;
+  cursor: pointer;
+  width: 100%;
+  color: var(--wt-black);
+  transition: transform 150ms var(--ease-ui);
+}
+
+.wt-btn:active {
+  transform: scale(0.97);
+}
+
+.wt-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translate(-50%, calc(100% + 40px));
+  background: #1c1c1c;
+  color: #fff;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  border-radius: 40px;
+  z-index: 70;
+  transition: transform 0.4s cubic-bezier(0.2, 1.4, 0.4, 1);
+  white-space: nowrap;
+  max-width: calc(100vw - 24px);
+  text-align: center;
+}
+
+.wt-toast.is-on {
+  transform: translate(-50%, 0);
+}
+
+.wt-toast b {
+  color: var(--wt-pink);
+  font-weight: 700;
+}
+
+/* Quick add on cards */
+.wt-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--wcm-cream, #fcf9f6);
+}
+
+.wt-card .wcm-card {
+  flex: 0 0 auto;
+  background: transparent;
+}
+
+.wt-quick {
+  padding: 0 12px 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.wt-card .wt-add {
+  margin-top: auto;
+}
+
+@media (min-width: 768px) {
+  .wt-quick {
+    padding: 0 16px 18px;
+  }
+}
+
+.wt-add {
+  width: 100%;
+  background: #1c1c1c;
+  color: #fff;
+  border: 1px solid #1c1c1c;
+  font-family: var(--wt-heading);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: transform 150ms var(--ease-ui), background-color 150ms var(--ease-ui);
+}
+
+.wt-add:hover {
+  background: #333;
+}
+
+.wt-add:active {
+  transform: scale(0.97);
+}
+
+.wt-add:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.wt-add:focus-visible,
+.wt-btn:focus-visible,
+.wt-swatch:focus-visible,
+.wt-keep-shopping:focus-visible {
+  outline: 2px solid #1c1c1c;
+  outline-offset: 2px;
+}
+
+.wt-picker {
+  margin-top: 10px;
+  border: 1px solid #ece8e3;
+  background: #fff;
+  padding: 10px;
+}
+
+.wt-picker[hidden] {
+  display: none !important;
+}
+
+.wt-opt {
+  margin: 0 0 10px;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.wt-opt legend {
+  font-family: var(--wt-heading);
+  font-weight: 800;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--wt-muted);
+  margin: 0 0 6px;
+  padding: 0;
+}
+
+.wt-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wt-swatch {
+  appearance: none;
+  background: #fcf9f6;
+  border: 1px solid #1c1c1c;
+  color: #1c1c1c;
+  font-family: var(--wt-body);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 8px;
+  cursor: pointer;
+  line-height: 1.2;
+  transition: transform 120ms var(--ease-ui), background-color 150ms var(--ease-ui);
+}
+
+.wt-swatch[aria-pressed="true"] {
+  background: var(--wt-pink);
+}
+
+.wt-swatch[disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.wt-swatch:active:not([disabled]) {
+  transform: scale(0.93);
+}
+
+.wt-picker-error {
+  color: #D1082D;
+  font-size: 12px;
+  margin: 0 0 8px;
+}
+
+.wt-picker-error[hidden] {
+  display: none !important;
+}
+
+body.template-welcome-ticket cart-drawer .wt-keep-shopping {
+  display: block;
+  width: 100%;
+  margin: 0 0 8px;
+  background: #ffd4eb;
+  color: #1c1c1c;
+  border: 1px solid #1c1c1c;
+  font-family: var(--font_heading, "Cabinet Grotesk", sans-serif);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 12px 16px;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.template-welcome-ticket cart-drawer .wt-keep-shopping:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wt-ticket {
+    animation: none;
+    transform: rotate(-2.5deg);
+  }
+  .wt-hole:after {
+    transform: scale(1);
+  }
+  .wt-hole span:not(.wt-hole-icon) {
+    opacity: 0;
+  }
+  .wt-hole .wt-hole-icon,
+  .wt-hole .wt-hole-icon svg {
+    opacity: 1;
+    color: var(--wt-sale);
+    transition: none;
+  }
+  .wt-stamp {
+    opacity: 1;
+    transform: rotate(-14deg) scale(1);
+  }
+  .wt-chad,
+  .wt-ticket.is-go .wt-hole .wt-chad {
+    display: none;
+    animation: none;
+  }
+  .wt-ticket.is-go .wt-hole:after,
+  .wt-ticket.is-go .wt-stamp,
+  .wt-ticket.is-torn .wt-t-stub,
+  .wt-digits .wt-n.is-flip,
+  .wt-digits .wt-n.is-flip .wt-n-val,
+  body.template-welcome-ticket .wt-veil.is-on,
+  body.template-welcome-ticket .wt-mini {
+    animation: none;
+  }
+  .wt-ticket.is-torn .wt-t-stub {
+    opacity: 0;
+    transform: translate(70px, 260px) rotate(38deg);
+  }
+  .wt-btn,
+  .wt-add,
+  .wt-swatch,
+  .wt-keep-shopping,
+  .wt-toast {
+    transition: none;
+  }
+}
+
+
+body.template-welcome-ticket #rebuy-cart .wt-keep-shopping--rebuy {
+  display: block;
+  width: 100%;
+  margin: 12px 0 10px;
+  background: #ffd4eb;
+  color: #1c1c1c;
+  border: 1px solid #1c1c1c;
+  font-family: var(--font_heading, "Cabinet Grotesk", sans-serif);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 12px 16px;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.template-welcome-ticket #rebuy-cart .wt-keep-shopping--rebuy:active {
+  transform: scale(0.97);
+}
+
+
+/* Bigger shop heading on the ticket page only */
+body.template-welcome-ticket .wcm-heading {
+  font-size: clamp(32px, 7.4vw, 50px);
+}
+
+body.template-welcome-ticket .wcm-group__label {
+  font-size: 13px;
+}
+
+/* Even product rows.
+   Desktop: 3 across (top sellers 3, studs 18, hoops 6).
+   Mobile: studs and hoops 2 across; top sellers 1 across as large featured cards so no row is ever short. */
+body.template-welcome-ticket .wcm-shop .wcm-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+body.template-welcome-ticket .wcm-shop .wcm-grid--topsellers {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+body.template-welcome-ticket .wcm-shop .wcm-grid--topsellers .wcm-card__img {
+  aspect-ratio: 5 / 4;
+}
+
+body.template-welcome-ticket .wcm-shop .wcm-grid--hoops {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 768px) {
+  body.template-welcome-ticket .wcm-shop .wcm-grid,
+  body.template-welcome-ticket .wcm-shop .wcm-grid--topsellers,
+  body.template-welcome-ticket .wcm-shop .wcm-grid--hoops {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-content: stretch;
+  }
+
+  body.template-welcome-ticket .wcm-shop .wcm-grid--topsellers .wcm-card__img {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+/* Visible variant picker + single add button */
+.wt-card .wt-picker {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+a.wt-qv-open {
+  cursor: pointer;
+}
+
+a.wt-qv-open:focus-visible {
+  outline: 2px solid #1c1c1c;
+  outline-offset: 3px;
+}
+
+/* Quick view: ticket-page only */
+body.template-welcome-ticket .wt-qv {
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 28, 28, 0.72);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 2147483646;
+  isolation: isolate;
+}
+
+body.template-welcome-ticket .wt-qv.is-on {
+  display: flex;
+}
+
+body.template-welcome-ticket.wt-qv-open {
+  overflow: hidden;
+}
+
+body.template-welcome-ticket .wt-qv-panel {
+  background: #FFF8F3;
+  color: #1c1c1c;
+  max-width: 1000px;
+  width: 100%;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  position: relative;
+  font-family: var(--wt-body, "Satoshi", sans-serif);
+  box-shadow: 0 22px 36px rgba(28, 28, 28, 0.38);
+}
+
+@media (min-width: 768px) {
+  body.template-welcome-ticket .wt-qv-panel {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    height: min(720px, calc(100vh - 32px));
+    height: min(720px, calc(100dvh - 32px));
+    overflow: hidden;
+  }
+}
+
+body.template-welcome-ticket .wt-qv-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ffd4eb;
+  color: #1c1c1c;
+  font-family: var(--wt-heading, "Cabinet Grotesk", sans-serif);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.template-welcome-ticket .wt-qv-close:focus-visible {
+  outline: 2px solid #1c1c1c;
+  outline-offset: 2px;
+}
+
+/* Photo column: one big image that always fits (contain, never cropped), thumbs underneath. */
+body.template-welcome-ticket .wt-qv-media {
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+body.template-welcome-ticket .wt-qv-stage {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex: 0 1 auto;
+  min-height: 0;
+}
+
+body.template-welcome-ticket .wt-qv-main {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+body.template-welcome-ticket .wt-qv-thumbs {
+  display: flex;
+  flex: none;
+  flex-wrap: nowrap;
+  gap: 6px;
+  padding: 8px 12px 12px;
+  background: #fff;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+body.template-welcome-ticket .wt-qv-thumbs button {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 1px solid #ece8e3;
+  background: #fcf9f6;
+  cursor: pointer;
+}
+
+body.template-welcome-ticket .wt-qv-thumbs button[aria-pressed="true"] {
+  border-color: #1c1c1c;
+  box-shadow: 0 0 0 1px #1c1c1c;
+}
+
+body.template-welcome-ticket .wt-qv-thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Copy column scrolls on its own on desktop; the whole panel scrolls on mobile. */
+body.template-welcome-ticket .wt-qv-copy {
+  padding: 28px 24px 26px;
+  min-width: 0;
+  min-height: 0;
+}
+
+@media (min-width: 768px) {
+  body.template-welcome-ticket .wt-qv-copy {
+    overflow-y: auto;
+    padding: 36px 30px 30px;
+    overscroll-behavior: contain;
+  }
+}
+
+body.template-welcome-ticket .wt-qv-title {
+  font-family: var(--wt-heading, "Cabinet Grotesk", sans-serif);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(22px, 4vw, 30px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 40px 10px 0;
+}
+
+body.template-welcome-ticket .wt-qv-rating {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  color: #3a3a3a;
+}
+
+body.template-welcome-ticket .wt-qv-star {
+  color: #D1082D;
+}
+
+body.template-welcome-ticket .wt-qv-prices {
+  margin: 0 0 14px;
+}
+
+body.template-welcome-ticket .wt-qv-prices .wcm-price-now {
+  font-size: 22px;
+}
+
+body.template-welcome-ticket .wt-qv-desc {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #3a3a3a;
+}
+
+body.template-welcome-ticket .wt-qv-desc p {
+  margin: 0 0 0.6em;
+}
+
+body.template-welcome-ticket .wt-qv-desc a,
+body.template-welcome-ticket .wt-qv-details a {
+  color: #D1082D;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+body.template-welcome-ticket .wt-qv-desc.is-clamped {
+  max-height: 6.2em;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+
+body.template-welcome-ticket .wt-qv-desc-wrap {
+  margin: 0 0 16px;
+}
+
+body.template-welcome-ticket .wt-qv-readmore {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 4px 0 0;
+  font-family: var(--wt-body);
+  font-size: 13px;
+  font-weight: 800;
+  color: #1c1c1c;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+body.template-welcome-ticket .wt-qv-readmore[hidden] {
+  display: none;
+}
+
+body.template-welcome-ticket .wt-qv-copy .wt-quick {
+  padding: 0;
+}
+
+body.template-welcome-ticket .wt-qv-more {
+  display: inline-block;
+  margin: 14px 0 0;
+  font-family: var(--wt-heading, "Cabinet Grotesk", sans-serif);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #1c1c1c;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+body.template-welcome-ticket .wt-qv-details {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #ece8e3;
+}
+
+body.template-welcome-ticket .wt-qv-details-title {
+  font-family: var(--wt-heading, "Cabinet Grotesk", sans-serif);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6b6b6b;
+  margin: 0 0 8px;
+}
+
+body.template-welcome-ticket .wt-qv-details-body {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #3a3a3a;
+}
+
+body.template-welcome-ticket .wt-qv-details-body ul {
+  margin: 0;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+body.template-welcome-ticket .wt-qv-details-body li {
+  margin: 0 0 4px;
+}
+
+body.template-welcome-ticket .wt-qv-details-body p {
+  margin: 0 0 6px;
+}
+
+/* Hide the store quick-add chrome on this page; ticket cards use their own add. */
+body.template-welcome-ticket .gp-quick-add-dialog,
+body.template-welcome-ticket .gp-quick-add-dock {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.template-welcome-ticket .wt-qv.is-on,
+  body.template-welcome-ticket .wt-qv-panel {
+    animation: none;
+  }
+}
+
+
+/* ===================== v4 ===================== */
+
+/* Sale red. welcome-cm.css sets .wcm { --wcm-sale: #9f1111 } on the section itself, which beat the body-level
+   value, so card prices and the 50% OFF pill were still the old dark red. Set it on .wcm here. */
+body.template-welcome-ticket .wcm {
+  --wcm-sale: #D1082D;
+}
+
+body.template-welcome-ticket .wcm-price-now {
+  color: #D1082D;
+}
+
+body.template-welcome-ticket .wcm-sale-pill {
+  background: #D1082D;
+}
+
+/* Bigger ticket and bigger headings */
+.wt-hero {
+  padding: 34px 16px 56px;
+}
+
+.wt-hero-in {
+  max-width: 1240px;
+}
+
+@media (min-width: 900px) {
+  .wt-hero-in {
+    grid-template-columns: 1.5fr 1fr;
+    gap: 52px;
+  }
+}
+
+.wt-ticket {
+  grid-template-columns: minmax(0, 1fr) 124px;
+}
+
+.wt-t-main {
+  padding: 40px 42px 34px;
+}
+
+.wt-big {
+  font-size: clamp(88px, 22vw, 176px);
+}
+
+.wt-sub {
+  font-size: clamp(22px, 5.6vw, 40px);
+}
+
+.wt-punches {
+  margin-top: 30px;
+  padding-top: 22px;
+  gap: 16px;
+}
+
+.wt-p {
+  font-size: 13px;
+  gap: 8px;
+}
+
+.wt-hole {
+  width: 46px;
+  height: 46px;
+}
+
+.wt-hole-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.wt-t-stub .wt-v {
+  font-size: 20px;
+}
+
+.wt-t-stub .wt-v small {
+  font-size: 11px;
+}
+
+.wt-copy h1 {
+  font-size: clamp(42px, 10vw, 72px);
+}
+
+body.template-welcome-ticket .wcm-heading {
+  font-size: clamp(40px, 9vw, 64px);
+}
+
+body.template-welcome-ticket .wcm-group__label {
+  font-size: clamp(18px, 3.4vw, 24px);
+  letter-spacing: 0.12em;
+  margin: 0 0 8px;
+}
+
+@media (max-width: 599px) {
+  .wt-hero {
+    padding: 22px 18px 40px;
+  }
+
+  .wt-ticket {
+    grid-template-columns: minmax(0, 1fr) 54px;
+    --notch: 10px;
+  }
+
+  .wt-t-main {
+    padding: 22px 16px 20px;
+  }
+
+  .wt-big {
+    font-size: clamp(78px, 24vw, 112px);
+  }
+
+  .wt-sub {
+    font-size: clamp(20px, 6vw, 28px);
+  }
+
+  .wt-punches {
+    gap: 6px;
+    margin-top: 20px;
+    padding-top: 16px;
+  }
+
+  .wt-p {
+    font-size: 10px;
+  }
+
+  .wt-hole {
+    width: 36px;
+    height: 36px;
+  }
+
+  .wt-hole-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .wt-t-stub .wt-v {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+  }
+
+  .wt-t-stub .wt-v small {
+    font-size: 8px;
+  }
+
+  .wt-stamp {
+    right: 8px;
+    top: 8px;
+    font-size: 10px;
+    padding: 4px 7px;
+  }
+}
+
+/* Countdown box: fills its column, wraps instead of spilling, never shows an expired state */
+.wt-timer {
+  max-width: none;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px 20px;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  justify-content: center;
+}
+
+.wt-timer .wt-lbl {
+  flex: 0 0 100%;
+  text-align: center;
+  font-size: 11px;
+  white-space: normal;
+}
+
+@media (min-width: 900px) {
+  .wt-timer {
+    justify-content: flex-start;
+  }
+
+  .wt-timer .wt-lbl {
+    flex: 0 0 auto;
+    text-align: left;
+  }
+}
+
+.wt-digits {
+  font-size: 32px;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.wt-digits:not([data-ready]) {
+  visibility: hidden;
+}
+
+.wt-digits .wt-n {
+  min-width: 2.2em;
+  min-height: 52px;
+  height: 52px;
+  padding: 6px 10px;
+}
+
+.wt-digits .wt-u i {
+  font-size: 10px;
+}
+
+.wt-digits .wt-c {
+  padding-top: 8px;
+}
+
+[data-wt-timer-active="random"] .wt-u-d,
+[data-wt-timer-active="random"] .wt-c-d,
+[data-wt-timer-active="daily"] .wt-u-d,
+[data-wt-timer-active="daily"] .wt-c-d,
+[data-wt-timer-active="rolling"] .wt-u-d,
+[data-wt-timer-active="rolling"] .wt-c-d {
+  display: none;
+}
+
+@media (max-width: 380px) {
+  .wt-digits {
+    font-size: 26px;
+    gap: 4px;
+  }
+
+  .wt-digits .wt-n {
+    min-height: 44px;
+    height: 44px;
+    padding: 6px 7px;
+  }
+}
+
+/* Why Get Pierced, under the urgency hero */
+.wt-why {
+  background: #fff;
+  color: #1c1c1c;
+  padding: 48px 16px 24px;
+  font-family: var(--font_body, "Satoshi", sans-serif);
+}
+
+.wt-why__in {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  gap: 28px;
+}
+
+@media (min-width: 900px) {
+  .wt-why__in {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 64px;
+    align-items: center;
+  }
+}
+
+.wt-why__kicker {
+  font-family: var(--font_heading, "Cabinet Grotesk", sans-serif);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #d65e93;
+  margin: 0 0 10px;
+}
+
+.wt-why__title {
+  font-family: var(--font_heading, "Cabinet Grotesk", sans-serif);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(34px, 6.6vw, 60px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+}
+
+.wt-why__body {
+  font-size: 16px;
+  line-height: 1.55;
+  color: #3a3a3a;
+  max-width: 34em;
+  margin: 0;
+}
+
+.wt-why__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.wt-why__item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #fcf9f6;
+  padding: 16px 18px;
+}
+
+.wt-why__icon {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #ffd4eb;
+  color: #D1082D;
+  display: grid;
+  place-items: center;
+}
+
+.wt-why__icon svg {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+.wt-why__item-title {
+  font-family: var(--font_heading, "Cabinet Grotesk", sans-serif);
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1.2;
+  margin: 0 0 4px;
+  text-transform: none;
+}
+
+.wt-why__item-text {
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: #3a3a3a;
+  margin: 0;
+}
+
+/* Benefits line under group headings */
+.wt-benefits {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+
+.wt-benefits li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #3a3a3a;
+  line-height: 1.3;
+}
+
+.wt-benefits svg {
+  flex: none;
+  color: #D1082D;
+}
+
+/* Insertion tool highlight */
+body.template-welcome-ticket .wcm-group--feature {
+  margin-top: 44px;
+}
+
+.wt-card.wt-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: #fff4f9;
+  border: 2px solid #1c1c1c;
+  position: relative;
+  box-shadow: 8px 8px 0 #ffd4eb;
+}
+
+.wt-feature__media {
+  background: #ffe3ef;
+  min-width: 0;
+}
+
+.wt-feature__hero {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.wt-feature__hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+.wt-feature__copy {
+  padding: 24px 22px 22px;
+  min-width: 0;
+}
+
+.wt-feature__kicker {
+  display: inline-block;
+  background: #1c1c1c;
+  color: #fff;
+  font-family: var(--font_heading, "Cabinet Grotesk", sans-serif);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  margin: 0 0 14px;
+}
+
+.wt-feature__title {
+  font-family: var(--font_heading, "Cabinet Grotesk", sans-serif);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(28px, 5.4vw, 44px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+  color: #1c1c1c;
+}
+
+.wt-feature__lede {
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: #3a3a3a;
+  margin: 0 0 14px;
+}
+
+.wt-feature__bullets {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+.wt-feature__bullets li {
+  position: relative;
+  padding: 3px 0 3px 26px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #1c1c1c;
+}
+
+.wt-feature__bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #D1082D;
+}
+
+.wt-feature__bullets li::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  width: 4px;
+  height: 8px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.wt-feature__rating {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  color: #3a3a3a;
+}
+
+.wt-feature__star {
+  color: #D1082D;
+}
+
+.wt-feature__buy {
+  max-width: 340px;
+}
+
+.wt-feature__buy .wcm-prices {
+  margin-bottom: 4px;
+}
+
+.wt-feature__buy .wcm-price-now {
+  font-size: 24px;
+}
+
+.wt-feature__buy .wcm-sale-pill {
+  margin: 0 0 14px;
+}
+
+.wt-feature__buy .wt-quick {
+  padding: 0;
+}
+
+.wt-feature__buy .wt-add {
+  font-size: 13px;
+  padding: 14px 12px;
+}
+
+.wt-feature__more {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: var(--font_heading, "Cabinet Grotesk", sans-serif);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #1c1c1c;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.wt-feature__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0 22px 24px;
+  display: grid;
+  gap: 12px;
+  counter-reset: none;
+}
+
+.wt-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid #ece8e3;
+  padding: 8px;
+}
+
+.wt-step__img {
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #ffe3ef;
+}
+
+.wt-step__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  background: #fff4f9;
+}
+
+.wt-step__num {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  background: #D1082D;
+  color: #fff;
+  font-family: var(--font_heading, "Cabinet Grotesk", sans-serif);
+  font-weight: 900;
+  font-size: 13px;
+}
+
+.wt-step__text {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #1c1c1c;
+}
+
+@media (min-width: 768px) {
+  .wt-card.wt-feature {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+
+  .wt-feature__hero {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 100%;
+  }
+
+  .wt-feature__media {
+    position: relative;
+    min-height: 380px;
+  }
+
+  .wt-feature__hero {
+    position: absolute;
+    inset: 0;
+  }
+
+  .wt-feature__copy {
+    padding: 36px 40px 30px;
+  }
+
+  .wt-feature__steps {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 4px 40px 36px;
+    gap: 16px;
+  }
+
+  .wt-step {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 0 0 12px;
+  }
+
+  .wt-step__img {
+    aspect-ratio: 1 / 1;
+  }
+
+  .wt-step__text {
+    padding: 0 12px;
+  }
+}
+
+
+/* Long option lists (Birth Month, etc.) as a compact dropdown */
+.wt-select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  appearance: auto;
+  background: #fcf9f6;
+  border: 1px solid #1c1c1c;
+  color: #1c1c1c;
+  font-family: var(--wt-body, "Satoshi", sans-serif);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 8px 10px;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.wt-select:focus-visible {
+  outline: 2px solid #1c1c1c;
+  outline-offset: 2px;
+}
+
+/* Full in-page product view (View full details). Stays on the ticket page. */
+body.template-welcome-ticket .wt-qv.is-full .wt-qv-panel {
+  max-width: min(1100px, calc(100vw - 24px));
+  max-height: min(94vh, 980px);
+  width: 100%;
+}
+
+body.template-welcome-ticket .wt-qv.is-full .wt-qv-desc.is-clamped {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+
+body.template-welcome-ticket .wt-qv-more {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+body.template-welcome-ticket .wt-qv-more[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 767px) {
+  body.template-welcome-ticket .wt-qv.is-full .wt-qv-panel {
+    max-height: 100vh;
+    border-radius: 0;
+  }
+}
+
+/* r7: sentence-case kickers (not the ticket wordmark) */
+body.template-welcome-ticket .wt-kicker,
+body.template-welcome-ticket .wcm-kicker,
+body.template-welcome-ticket .wt-why__kicker,
+body.template-welcome-ticket .wt-feature__kicker,
+body.template-welcome-ticket .wcm-group__label,
+body.template-welcome-ticket .wt-mini .wt-kicker {
+  text-transform: none !important;
+  letter-spacing: 0.04em;
+}
+
+/* r7: shop button in the hero */
+.wt-shop-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 18px;
+  background: #1c1c1c;
+  color: #fff;
+  font-family: var(--wt-heading, "Cabinet Grotesk", sans-serif);
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: none;
+  padding: 14px 28px;
+  min-height: 48px;
+  border-radius: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+.wt-shop-btn:hover { background: #333; color: #fff; }
+.wt-shop-btn:focus-visible { outline: 2px solid #1c1c1c; outline-offset: 3px; }
+@media (min-width: 900px) {
+  .wt-shop-btn { width: auto; min-width: 220px; }
+}
+
+/* r7: shrink the mobile ticket so Shop the sale fits the first screen */
+@media (max-width: 599px) {
+  .wt-hero { padding: 12px 16px 24px; }
+  .wt-ticket-wrap { margin: 0 0 8px; }
+  .wt-t-main { padding: 16px 14px 14px; }
+  .wt-big { font-size: clamp(56px, 17vw, 80px); }
+  .wt-sub { font-size: clamp(16px, 4.8vw, 22px); }
+  .wt-punches { margin-top: 12px; padding-top: 10px; gap: 4px; }
+  .wt-p { font-size: 9px; }
+  .wt-hole { width: 28px; height: 28px; }
+  .wt-copy h1 { font-size: clamp(32px, 8vw, 42px); margin-top: 8px; }
+  .wt-lead { margin: 8px 0 10px; font-size: 14px; }
+  .wt-timer { padding: 10px 12px; }
+  .wt-digits { font-size: 26px; }
+  .wt-fine { margin: 8px 0 0; }
+}
+
+/* r7: tighter Why block, now sits below products */
+.wt-why { padding: 28px 16px 32px; }
+.wt-why__title { font-size: clamp(26px, 5.4vw, 40px); margin: 0 0 10px; }
+.wt-why__body { font-size: 15px; line-height: 1.45; }
+.wt-why__item { padding: 12px 14px; gap: 12px; }
+.wt-why__in { gap: 18px; }
+@media (min-width: 900px) {
+  .wt-why { padding: 36px 16px 40px; }
+  .wt-why__in { gap: 40px; }
+}
+
+/* r7: tighter insertion-tool image padding */
+.wt-feature__copy { padding: 18px 18px 16px; }
+.wt-feature__steps { padding: 0 16px 18px; }
+@media (min-width: 768px) {
+  .wt-feature__copy { padding: 28px 32px 22px; }
+  .wt-feature__steps { padding: 0 32px 28px; gap: 12px; }
+}
+.wt-step { padding: 4px; }
+@media (min-width: 768px) {
+  .wt-step { padding: 0 0 8px; }
+}
+
+/* r7: in-page reviews target for the 4.81 rating */
+.wt-reviews-block {
+  margin: 36px 0 8px;
+  padding: 20px 18px;
+  text-align: center;
+  background: #fff4f9;
+  border: 1px solid #ece8e3;
+}
+.wt-reviews-block__kicker {
+  font-family: var(--font_heading, "Cabinet Grotesk", sans-serif);
+  font-weight: 800;
+  font-size: 13px;
+  margin: 0 0 6px;
+  color: #d65e93;
+}
+.wt-reviews-block__rating {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 6px;
+  color: #1c1c1c;
+}
+.wt-reviews-block__rating span { color: #D1082D; }
+.wt-reviews-block__note {
+  margin: 0;
+  font-size: 14px;
+  color: #3a3a3a;
+}
+
+/* r7: ticket-template only — strip catalog nav, keep logo + cart */
+body.template-welcome-ticket .announcement_bar,
+body.template-welcome-ticket .announcement_wrapper,
+body.template-welcome-ticket .site-header__nav,
+body.template-welcome-ticket #top_links_wrapper,
+body.template-welcome-ticket #AccessibleNav,
+body.template-welcome-ticket .hamburger-nav-button,
+body.template-welcome-ticket .js-drawer-open-left-link,
+body.template-welcome-ticket #NavDrawer,
+body.template-welcome-ticket a.search-button,
+body.template-welcome-ticket a.log-in-button,
+body.template-welcome-ticket header a[href*="book-a-piercing"],
+body.template-welcome-ticket .mobile-nav-bar-wrapper a[href*="book-a-piercing"],
+body.template-welcome-ticket header .custom-box-btn,
+body.template-welcome-ticket .site-header .btn.custom-box-btn,
+body.template-welcome-ticket .footer-main .links-footer,
+body.template-welcome-ticket .footer-main .footer-header,
+body.template-welcome-ticket .footer-main .footer-content {
+  display: none !important;
+}
+/* Keep logo + cart; hide leftover empty nav columns in the header grid */
+body.template-welcome-ticket .site-header__wrapper--with-menu .site-header__wrapper__center {
+  display: none;
+}
+/* Mid-dot separators so legal links don't run together */
+body.template-welcome-ticket .footer-bottom .bottom--footer---links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+}
+body.template-welcome-ticket .footer-bottom .bottom--footer---links li {
+  display: inline-flex;
+  align-items: center;
+}
+body.template-welcome-ticket .footer-bottom .bottom--footer---links li:not(:last-child)::after {
+  content: "\00b7";
+  margin: 0 0.55em;
+  color: inherit;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Keep the shop heading (and in-page reviews) clear of the sticky header */
+#shop,
+#wt-reviews {
+  scroll-margin-top: 110px;
+}
+@media (max-width: 599px) {
+  #shop,
+  #wt-reviews {
+    scroll-margin-top: 100px;
+  }
+}
+
+/* r9: larger category headings (Title Case comes from the template setting). Ticket wordmark untouched. */
+body.template-welcome-ticket .wcm-shop .wcm-group__label {
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: 0;
+  margin: 0 0 10px;
+}
+@media (min-width: 768px) {
+  body.template-welcome-ticket .wcm-shop .wcm-group__label {
+    font-size: 36px;
+  }
+}
+
+/* r9: free shipping line under the shop lede */
+body.template-welcome-ticket .wt-shipping-note {
+  margin: -4px 0 22px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1c1c1c;
+}
+
+/* r9: testimonials (replaces the generic reviews strip), placed right after the hero */
+body.template-welcome-ticket .wt-testimonials {
+  margin: 0;
+  padding: 28px 0 30px;
+  background: #fff4f9;
+  border: 0;
+  border-bottom: 1px solid #f1dbe6;
+  text-align: center;
+}
+body.template-welcome-ticket .wt-testimonials__in {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+body.template-welcome-ticket .wt-testimonials__rating {
+  margin: 0 0 16px;
+  font-family: var(--wt-body, inherit);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #1c1c1c;
+}
+body.template-welcome-ticket .wt-testimonials__rating b { font-weight: 800; }
+body.template-welcome-ticket .wt-testimonials__stars {
+  color: #D1082D;
+  letter-spacing: 1px;
+  font-size: 16px;
+  margin-right: 4px;
+}
+body.template-welcome-ticket .wt-testimonials__list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 18px 10px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 82%;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  margin-left: -18px;
+  margin-right: -18px;
+}
+body.template-welcome-ticket .wt-testimonials__list::-webkit-scrollbar { display: none; }
+body.template-welcome-ticket .wt-testimonial {
+  scroll-snap-align: start;
+  background: #fff;
+  border: 1px solid #ece8e3;
+  padding: 18px 16px 16px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+body.template-welcome-ticket .wt-testimonial__stars {
+  color: #D1082D;
+  font-size: 14px;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+body.template-welcome-ticket .wt-testimonial__title {
+  margin: 0;
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1.3;
+  color: #1c1c1c;
+}
+body.template-welcome-ticket .wt-testimonial__quote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #1c1c1c;
+  font-style: normal;
+}
+body.template-welcome-ticket .wt-testimonial__meta {
+  margin: auto 0 0;
+  padding-top: 6px;
+  font-size: 14px;
+  color: #1c1c1c;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+body.template-welcome-ticket .wt-testimonial__name { font-weight: 700; }
+body.template-welcome-ticket .wt-testimonial__verified {
+  font-size: 12px;
+  color: #3a3a3a;
+  border: 1px solid #d9d3cd;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+body.template-welcome-ticket .wt-testimonial__product {
+  margin: 0;
+  font-size: 13px;
+  color: #5a5a5a;
+}
+@media (min-width: 768px) {
+  body.template-welcome-ticket .wt-testimonials { padding: 36px 0 40px; }
+  body.template-welcome-ticket .wt-testimonials__rating { font-size: 24px; margin-bottom: 22px; }
+  body.template-welcome-ticket .wt-testimonials__list {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+    padding: 0;
+    margin-left: 0;
+    margin-right: 0;
+    gap: 16px;
+  }
+}
+
+/* r9: Show More. Mobile shows 6, desktop shows 8, then the button expands the grid in place. */
+@media (max-width: 767px) {
+  body.template-welcome-ticket .wcm-grid--collapsible:not(.is-expanded) > article.wt-card:nth-child(n+7) {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  body.template-welcome-ticket .wcm-grid--collapsible:not(.is-expanded) > article.wt-card:nth-child(n+9) {
+    display: none;
+  }
+}
+body.template-welcome-ticket .wt-show-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 22px 0 4px;
+}
+body.template-welcome-ticket .wt-show-more {
+  appearance: none;
+  background: #fff;
+  color: #1c1c1c;
+  border: 1.5px solid #1c1c1c;
+  font-family: var(--wt-heading, "Cabinet Grotesk", sans-serif);
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  padding: 13px 26px;
+  min-height: 48px;
+  cursor: pointer;
+  border-radius: 0;
+}
+body.template-welcome-ticket .wt-show-more:hover { background: #1c1c1c; color: #fff; }
+body.template-welcome-ticket .wt-show-more:focus-visible { outline: 2px solid #1c1c1c; outline-offset: 3px; }
+body.template-welcome-ticket .wt-show-more[hidden] { display: none; }
+
+/* r9 fixes: rating line stays sentence case ("from"), kicker keeps its pink */
+body.template-welcome-ticket .wt-testimonials__rating {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* r9 fix: center the free shipping line with the shop heading and lede */
+body.template-welcome-ticket .wcm-shop .wt-shipping-note {
+  text-align: center;
+}
+
+/* r9b: typography floor and larger kickers.
+   Measured .wt-shipping-note at 15px on both 390px and 1280px. That size is the
+   minimum for all text on this template. Hero "Private Invite" is ~5x its old 11px.
+   Only selectors that computed below 15px are set to 15px, so larger type is not shrunk. */
+body.template-welcome-ticket .wt-shipping-note {
+  font-size: 15px;
+}
+
+/* Hero label: 5x the previous 11px kicker, headline-level above the ticket. */
+body.template-welcome-ticket .wt-kicker--hero {
+  font-size: 55px;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  text-transform: none;
+  color: var(--wt-berry, #d65e93);
+  margin: 0 0 16px;
+  max-width: 100%;
+}
+
+/* Section kickers: Title Case comes from the settings. Keep them under main headings. */
+body.template-welcome-ticket .wcm-kicker,
+body.template-welcome-ticket .wt-why__kicker,
+body.template-welcome-ticket .wt-feature__kicker,
+body.template-welcome-ticket .wt-reviews-block__kicker,
+body.template-welcome-ticket .wt-modal .wt-kicker,
+body.template-welcome-ticket .wt-mini .wt-kicker {
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  font-weight: 800;
+  text-transform: none !important;
+}
+
+/* 15px floor for ticket-page text that was smaller than the shipping line. */
+body.template-welcome-ticket .wt-announce,
+body.template-welcome-ticket .wt-fine,
+body.template-welcome-ticket .wt-timer .wt-lbl,
+body.template-welcome-ticket .wt-digits .wt-u i,
+body.template-welcome-ticket .wt-p,
+body.template-welcome-ticket .wt-p-label,
+body.template-welcome-ticket .wt-t-top,
+body.template-welcome-ticket .wt-t-stub .wt-v,
+body.template-welcome-ticket .wt-t-stub .wt-v small,
+body.template-welcome-ticket .wt-stamp,
+body.template-welcome-ticket .wt-reviews-text,
+body.template-welcome-ticket .wt-testimonial__name,
+body.template-welcome-ticket .wt-testimonial__verified,
+body.template-welcome-ticket .wt-testimonial__product,
+body.template-welcome-ticket .wt-testimonial__stars,
+body.template-welcome-ticket .wcm-legal,
+body.template-welcome-ticket .wcm-sale-pill,
+body.template-welcome-ticket .wcm-banner,
+body.template-welcome-ticket .wcm-card__title,
+body.template-welcome-ticket .wcm-price-was,
+body.template-welcome-ticket .wt-add,
+body.template-welcome-ticket .wt-swatch,
+body.template-welcome-ticket .wt-opt legend,
+body.template-welcome-ticket .wt-picker-error,
+body.template-welcome-ticket .wt-feature__more,
+body.template-welcome-ticket .wt-feature__rating,
+body.template-welcome-ticket .wt-feature__star,
+body.template-welcome-ticket .wt-step__num,
+body.template-welcome-ticket .wt-step__text,
+body.template-welcome-ticket .wt-why__item-text,
+body.template-welcome-ticket .footer-bottom,
+body.template-welcome-ticket .footer-bottom a,
+body.template-welcome-ticket .footer-bottom .bottom--footer---links,
+body.template-welcome-ticket .footer-bottom .bottom--footer---links li,
+body.template-welcome-ticket .site-header .disclosure,
+body.template-welcome-ticket .site-header .localization,
+body.template-welcome-ticket .site-header .locale-selectors,
+body.template-welcome-ticket .rebuy-cart__progress-bar-prompt,
+body.template-welcome-ticket #rebuy-cart .rebuy-cart__flyout,
+body.template-welcome-ticket #rebuy-cart .rebuy-cart__flyout button,
+body.template-welcome-ticket #rebuy-cart .rebuy-cart__flyout a {
+  font-size: 15px;
+}
+
+/* Layout tweaks so the larger type still fits */
+body.template-welcome-ticket .wt-digits .wt-u i {
+  letter-spacing: 0.04em;
+  margin-top: 4px;
+}
+body.template-welcome-ticket .wt-timer .wt-lbl {
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+}
+body.template-welcome-ticket .wt-t-stub .wt-v {
+  letter-spacing: 0.12em;
+}
+body.template-welcome-ticket .wt-t-stub .wt-v small {
+  letter-spacing: 0.1em;
+  margin-top: 4px;
+}
+body.template-welcome-ticket .wt-t-top {
+  letter-spacing: 0.12em;
+}
+body.template-welcome-ticket .wt-p {
+  line-height: 1.3;
+  gap: 8px;
+}
+body.template-welcome-ticket .wt-add {
+  letter-spacing: 0.06em;
+  padding: 12px 14px;
+  min-height: 48px;
+}
+body.template-welcome-ticket .wt-swatch {
+  letter-spacing: 0.04em;
+  padding: 8px 10px;
+  min-height: 36px;
+}
+body.template-welcome-ticket .wt-opt legend {
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+body.template-welcome-ticket .wcm-sale-pill,
+body.template-welcome-ticket .wcm-banner {
+  letter-spacing: 0.06em;
+  padding: 4px 8px;
+  line-height: 1.2;
+}
+body.template-welcome-ticket .wt-stamp {
+  letter-spacing: 0.08em;
+  padding: 5px 8px;
+}
+body.template-welcome-ticket .wt-testimonial__verified {
+  padding: 2px 8px;
+  line-height: 1.2;
+}
+body.template-welcome-ticket .wt-fine,
+body.template-welcome-ticket .wcm-legal {
+  line-height: 1.45;
+}
+@media (max-width: 599px) {
+  /* Give the vertical stub a little more room for 15px type */
+  body.template-welcome-ticket .wt-ticket {
+    grid-template-columns: minmax(0, 1fr) 72px;
+  }
+  body.template-welcome-ticket .wt-t-stub .wt-v {
+    letter-spacing: 0.08em;
+  }
+}
+
+/* r9b follow-up: remaining type still under the 15px shipping-line floor */
+body.template-welcome-ticket .wt-benefits,
+body.template-welcome-ticket .wt-benefits li,
+body.template-welcome-ticket .wt-benefits span,
+body.template-welcome-ticket .wt-feature__bullets,
+body.template-welcome-ticket .wt-feature__bullets li,
+body.template-welcome-ticket .site-header .localization-form,
+body.template-welcome-ticket .site-header .disclosure__button,
+body.template-welcome-ticket .site-header .disclosure__toggle,
+body.template-welcome-ticket .site-header .right-side,
+body.template-welcome-ticket .site-header .right-side span,
+body.template-welcome-ticket .site-header .right-side button,
+body.template-welcome-ticket .site-header .right-side a {
+  font-size: 15px;
+}
+
+body.template-welcome-ticket .localization-form,
+body.template-welcome-ticket .localization-form .disclosure__button,
+body.template-welcome-ticket .localization-form .disclosure__button span,
+body.template-welcome-ticket #FooterCountryForm,
+body.template-welcome-ticket #FooterCountryForm span,
+body.template-welcome-ticket #FooterCountryForm button {
+  font-size: 15px;
+}
+
+/* Dec 9: hide the sitewide announcement bar on the ticket page only. Covers the live header group markup and the preview header group markup. */
+body.template-welcome-ticket .announcement_bar,
+body.template-welcome-ticket .announcement_wrapper,
+body.template-welcome-ticket [data-wetheme-section-type="announcement-bar"],
+body.template-welcome-ticket [id^="shopify-section-"][id$="__announcement-bar"] {
+  display: none !important;
+}
+
+
+/* Insertion tool how-to video (same product media video as the flat back product pages) */
+.wt-feature__video {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 6px 22px 26px;
+  text-align: center;
+}
+
+.wt-feature__video-title {
+  margin: 0;
+  font-family: var(--font_heading, "Cabinet Grotesk", sans-serif);
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: #1c1c1c;
+}
+
+.wt-feature__video-note {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1c1c1c;
+}
+
+.wt-vid {
+  position: relative;
+  width: min(100%, 280px);
+  aspect-ratio: 9 / 16;
+  background: #1c1c1c;
+  border: 2px solid #1c1c1c;
+  box-shadow: 6px 6px 0 #ffd4eb;
+  overflow: hidden;
+}
+
+.wt-vid__el {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #1c1c1c;
+}
+
+.wt-vid__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 68px;
+  height: 68px;
+  margin: -34px 0 0 -34px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #D1082D;
+  cursor: pointer;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+.wt-vid__play span {
+  width: 0;
+  height: 0;
+  margin-left: 5px;
+  border-style: solid;
+  border-width: 11px 0 11px 18px;
+  border-color: transparent transparent transparent #fff;
+}
+
+.wt-feature__video.is-playing .wt-vid__play {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .wt-feature__video {
+    padding: 6px 40px 32px;
+  }
+}

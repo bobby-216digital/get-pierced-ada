@@ -1,0 +1,16 @@
+{%- comment -%}
+  Ticket session bridge. Loaded on every page of this unpublished theme.
+  It must not render a bar, button, or drawer change unless the visitor
+  already has the welcome-ticket flag (set only when the ticket template loads).
+{%- endcomment -%}
+<script type="application/json" id="wt-bridge-config">
+  {
+    "isTicket": {% if template.suffix == 'welcome-ticket' %}true{% else %}false{% endif %},
+    "isProduct": {% if template.name == 'product' %}true{% else %}false{% endif %},
+    "barText": "Your 40% ticket is still active.",
+    "barLink": "Back to your 40% ticket",
+    "barHref": {{ pages['welcome-ticket'].url | default: '/pages/welcome-ticket' | json }},
+    "keepShopping": "Keep shopping your 40%"
+  }
+</script>
+<script src="{{ 'welcome-ticket.js' | asset_url }}" defer></script>

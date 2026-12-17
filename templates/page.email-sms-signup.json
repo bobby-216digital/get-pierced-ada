@@ -1,1 +1,383 @@
-{"sections":{"17636695876e4da8ad":{"type":"_blocks","settings":{}},"17868645160254a89b":{"type":"apps","blocks":{"rebuy_personalization_engine_rebuy_widget_jLXW6e":{"type":"shopify:\/\/apps\/rebuy-personalization-engine\/blocks\/rebuy-widget\/a26ae9b9-933b-40bf-bbc6-bf1220bbc4dc","disabled":true,"settings":{"enabled":true,"id":"306307","product_id_enabled":true,"collection_id_enabled":false}}},"block_order":["rebuy_personalization_engine_rebuy_widget_jLXW6e"],"settings":{"section_padding_top":0,"section_padding_bottom":0,"include_margins":true}},"main":{"type":"template--page","disabled":true,"settings":{"page_title_enabled":false,"page_width":"content"}},"custom_liquid_aB7wTn":{"type":"custom-liquid","name":"t:sections.advanced-layout--custom-liquid.name","settings":{"title":"join the club","description":"","custom_liquid":"<style>\n  .gp-signup-page {\n    --gp-pink: #D65E93;\n    --gp g-cream: #FFF9F5;\n    --gp-ink: #171717;\n    font-family: inherit;\n    color: var(--gp-ink);\n    background: var(--gp-cream);\n    overflow: hidden;\n  }\n\n  .gp-signup-page * {\n    box-sizing: border-box;\n  }\n\n  .gp-signup-hero {\n    max-width: 1240px;\n    margin: 0 auto;\n    padding: 85px 30px 95px;\n    display: grid;\n    grid-template-columns: 1fr 1fr;\n    align-items: center;\n    gap: 75px;\n  }\n\n  .gp-signup-eyebrow {\n    display: inline-block;\n    background: #FFF0A6;\n    padding: 9px 18px;\n    border-radius: 30px;\n    font-size: 12px;\n    font-weight: 800;\n    letter-spacing: 1.5px;\n    text-transform: uppercase;\n    margin-bottom: 28px;\n  }\n\n  .gp-signup-title {\n    font-family: inherit;\n    font-size: clamp(52px, 6vw, 88px);\n    font-weight: 900;\n    line-height: 0.99;\n    letter-spacing: -3px;\n    margin: 0 0 28px;\n    color: var(--gp-ink);\n  }\n\n  .gp-signup-title span {\n    color: var(--gp-pink);\n  }\n\n  .gp-signup-description {\n    font-size: 19px;\n    line-height: 1.7;\n    max-width: 490px;\n    margin: 0 0 34px;\n  }\n\n  .gp-signup-sparkles {\n    color: var(--gp-pink);\n    font-size: 36px;\n    letter-spacing: 12px;\n  }\n\n  .gp-signup-card {\n    position: relative;\n    background: #F9DCE9;\n    border: 2px solid var(--gp-ink);\n    border-radius: 28px;\n    padding: 50px 38px;\n    box-shadow: 12px 12px 0 var(--gp-ink);\n    text-align: center;\n    min-width: 0;\n  }\n\n  .gp-signup-card-star {\n  position: absolute;\n  top: -30px;\n  right: 25px;\n  color: #D65E93 !important;\n  -webkit-text-fill-color: #D65E93 !important;\n  font-size: 65px;\n  line-height: 1;\n  transform: rotate(15deg);\n}\n\n  .gp-signup-card-title {\n    font-size: 31px;\n    line-height: 1.15;\n    font-weight: 900;\n    margin: 0 0 12px;\n  }\n\n  .gp-signup-card-copy {\n    font-size: 15px;\n    line-height: 1.6;\n    margin: 0 auto 28px;\n    max-width: 340px;\n  }\n\n  .gp-klaviyo-embed {\n    width: 100%;\n    max-width: 430px;\n    margin: 0 auto;\n    min-height: 180px;\n  }\n\n  .gp-signup-perks {\n    background: #fff;\n    padding: 65px 25px 75px;\n    text-align: center;\n  }\n\n  .gp-signup-perks-heading {\n    font-size: clamp(26px, 3vw, 38px);\n    font-weight: 900;\n    margin: 0 0 42px;\n  }\n\n  .gp-signup-perks-grid {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    gap: 30px;\n    max-width: 1050px;\n    margin: 0 auto;\n  }\n\n  .gp-signup-perk-icon {\n    font-size: 38px;\n    color: var(--gp-pink);\n    margin-bottom: 12px;\n  }\n\n  .gp-signup-perk-title {\n    font-size: 18px;\n    font-weight: 800;\n    margin-bottom: 8px;\n  }\n\n  .gp-signup-perk-copy {\n    font-size: 14px;\n    line-height: 1.6;\n    color: #555;\n    max-width: 260px;\n    margin: 0 auto;\n  }\n\n  @media (max-width: 767px) {\n    .gp-signup-hero {\n      grid-template-columns: 1fr;\n      gap: 45px;\n      padding: 55px 22px 70px;\n    }\n\n    .gp-signup-intro {\n      text-align: center;\n    }\n\n    .gp-signup-title {\n      font-size: clamp(49px, 12vw, 70px);\n      letter-spacing: -2px;\n    }\n\n    .gp-signup-description {\n      font-size: 16px;\n      margin-left: auto;\n      margin-right: auto;\n    }\n\n    .gp-signup-card {\n      padding: 45px 20px;\n      box-shadow: 7px 7px 0 var(--gp-ink);\n    }\n\n    .gp-signup-card-title {\n      font-size: 27px;\n    }\n\n    .gp-signup-perks-grid {\n      grid-template-columns: 1fr;\n      gap: 38px;\n    }\n\n    .gp-signup-perks {\n      padding: 55px 22px;\n    }\n  }\n<\/style>\n\n<div class=\"gp-signup-page\">\n  <section class=\"gp-signup-hero\">\n\n    <div class=\"gp-signup-intro\">\n      <div class=\"gp-signup-eyebrow\">\n        Consider This Your Official Invite\n      <\/div>\n\n      <h1 class=\"gp-signup-title\">\n        GOOD EARS.<br>\n        <span>GREAT PERKS.<\/span>\n      <\/h1>\n\n      <p class=\"gp-signup-description\">\n        Your ear stack called. It wants you on the list.\n        Sign up for emails and texts to get first dibs\n        on fresh drops, exclusive deals, and all things\n        Get Pierced Co.\n      <\/p>\n\n      <div class=\"gp-signup-sparkles\" aria-hidden=\"true\">\n       \n      <\/div>\n    <\/div>\n\n    <div class=\"gp-signup-card\">\n      <div class=\"gp-signup-card-star\" aria-hidden=\"true\">\n        ✳\n      <\/div>\n\n      <h2 class=\"gp-signup-card-title\">\n        YOU'RE INVITED. 💌\n      <\/h2>\n\n      <p class=\"gp-signup-card-copy\">\n        All the good stuff, straight to your inbox\n        and phone. Your next favorite stack starts here.\n      <\/p>\n\n      <div class=\"gp-klaviyo-embed\">\n        <div class=\"klaviyo-form-Ui5rcR\"><\/div>\n      <\/div>\n\n    <\/div>\n\n  <\/section>\n\n  <section class=\"gp-signup-perks\">\n    <h2 class=\"gp-signup-perks-heading\">\n      PERKS OF BEING ON THE LIST \n    <\/h2>\n\n    <div class=\"gp-signup-perks-grid\">\n\n      <div>\n        <div class=\"gp-signup-perk-icon\" aria-hidden=\"true\">✦<\/div>\n        <div class=\"gp-signup-perk-title\">FIRST DIBS<\/div>\n        <p class=\"gp-signup-perk-copy\">\n          Be among the first to know about\n          new drops and fresh favorites.\n        <\/p>\n      <\/div>\n\n      <div>\n        <div class=\"gp-signup-perk-icon\" aria-hidden=\"true\">♡<\/div>\n        <div class=\"gp-signup-perk-title\">EXCLUSIVE DEALS<\/div>\n        <p class=\"gp-signup-perk-copy\">\n          Special offers and little surprises\n          worth checking your inbox for.\n        <\/p>\n      <\/div>\n\n      <div>\n        <div class=\"gp-signup-perk-icon\" aria-hidden=\"true\">✳<\/div>\n        <div class=\"gp-signup-perk-title\">STACK INSPO<\/div>\n        <p class=\"gp-signup-perk-copy\">\n          Styling ideas, piercing favorites,\n          and plenty of ear candy.\n        <\/p>\n      <\/div>\n\n    <\/div>\n  <\/section>\n<\/div>","section_width":"content","section_padding_top":60,"section_padding_bottom":60,"colors":"white"}},"slideshow_qhCY7B":{"type":"slideshow","blocks":{"image_gazCLQ":{"type":"image","settings":{"title":"<p>Wanna Get Pierced?<\/p><p>\u2028Let's Do It Right.<br\/><br\/><\/p>","sub_heading":"","sub_heading_icon":false,"text":"Local to southeast Idaho? Save your spot, bring the energy, and leave with the cutest new piercings.","first_button_link":"","first_button_label":"schedule an appointment","second_button_link":"","second_button_label":"","buttons_style":"filled","override_button_colors":false,"button-background":"#e68819","button-text":"#ffffff","image":"shopify:\/\/shop_images\/image_385.png","text_position":"center_left","desktop-sub-heading-size":60,"desktop-caption-heading-size":60,"desktop-caption-body-text-size":20,"mobile_text_position":"center_left","mobile-sub-heading-size":36,"mobile-caption-heading-size":36,"mobile-caption-body-text-size":16,"caption-text":"#1a1a1a","image_overlay":"#242424","image_overlay_opacity":0}}},"block_order":["image_gazCLQ"],"disabled":true,"name":"t:sections.image--slideshow.presets.name","settings":{"class":"","desktop_height":"medium","mobile_height":"extra_large","slide_navigation_style":"none","slide_transition_delay":7,"section_width":"full","section_padding_top":0,"section_padding_bottom":0}},"featured_collection_hr8Weq":{"type":"featured-collection","disabled":true,"name":"t:sections.collection--featured-collection.presets.name","settings":{"class":"","enable_list_view":false,"section_width":"content","title":"","description":"","collection":"hoops","override_button_colors":true,"button_background_color":"#1a1a1a","button_text_color":"#ffffff","show_view_all":false,"buttons_style":"filled","section_padding_top":45,"section_padding_bottom":45,"layout_style":"grid","products_to_show":3,"grid-desktop":4,"grid-mobile":"1","colors":"white"}},"template_product_info_columns_mP8LLU":{"type":"template--product--info-columns","blocks":{"image_and_text_8RQAnn":{"type":"image_and_text","settings":{"image":"shopify:\/\/shop_images\/fi_535234.svg","grid_image_size":"square","heading":"Sleek Vegan Leather","text":"<p>Durability and elegance with a premium feel.<\/p>","button_link":"","button_text":""}},"image_and_text_mF4Jr8":{"type":"image_and_text","settings":{"image":"shopify:\/\/shop_images\/Group_1.svg","grid_image_size":"square","heading":"Luxe Microfiber Suede Interior","text":"<p>Soft-touch suede made for luxury storage.<\/p>","button_link":"","button_text":""}},"image_and_text_KGC4Yy":{"type":"image_and_text","settings":{"image":"shopify:\/\/shop_images\/fi_6820918.svg","grid_image_size":"square","heading":"Travel Ready","text":"<p>Take your stack anywhere without worry.<\/p>","button_link":"","button_text":""}},"image_and_text_niJhx9":{"type":"image_and_text","settings":{"image":"shopify:\/\/shop_images\/fi_6926501.svg","grid_image_size":"square","heading":"Snap Case. Sleek Box","text":"<p>Secure snap, no locks minimalist by design.<\/p>","button_link":"","button_text":""}}},"block_order":["image_and_text_8RQAnn","image_and_text_mF4Jr8","image_and_text_KGC4Yy","image_and_text_niJhx9"],"disabled":true,"name":"t:sections.template--product--info-columns.presets.name","settings":{"class":"","title":"Your jewelry deserves this.","description":"","show_section_buttons":false,"button_1_text":"","button_1_link":"","button_1_style":"underlined","override_button_1_colors":false,"button_1_background_color":"#e68819","button_1_text_color":"#ffffff","button_2_text":"","button_2_link":"","button_2_style":"underlined","override_button_2_colors":false,"button_2_background_color":"#e68819","button_2_text_color":"#ffffff","show_sort_dropdown":false,"sort_label_text":"Sort by","sort_placeholder_text":"Sort by","maximum_width":50,"override_border_radius":false,"buttons_style":"underlined","override_button_colors":false,"button_background_color":"#e68819","button_text_color":"#ffffff","hover_navigation_desktop":"none","columns_per_row":4,"vertical_alignment":"top","text_alignment":"left","text_alignment_mobile":"left","section_direction":"vertical","section_width":"content","section_padding_top":60,"section_padding_bottom":60,"colors":"accent"}},"image_with_text_zQnEt9":{"type":"image-with-text","disabled":true,"name":"t:sections.image--image-with-text.presets.name","settings":{"class":"","choose_design":"none","image":"shopify:\/\/shop_images\/Frame_1171276812_6ea13292-8e56-4757-9bab-caae2cdeeb03.png","layout":"left","show_border":false,"bg_color":"none","show_line":true,"title":"Reserve Your Piercing Spot Today","text":"<p>We’re currently appointment-only to keep things smooth and safe.<\/p>","text_alignment":"left","text_overlapping_image":false,"new_window_url":false,"button_link":"","button_label":"schedule an appointment","buttons_style":"filled","override_button_colors":false,"button_background_color":"#e68819","button_text_color":"#ffffff","section-width":"content","section_padding_top":80,"section_padding_bottom":80,"colors":"light"}},"accordion_with_image_iHL6dC":{"type":"accordion-with-image","blocks":{"accordion_QVbJgb":{"type":"accordion","settings":{"accordion_header":"About us","open_by_default":false,"text":"<p>Place some content here to describe this topic.<\/p>","page":""}},"accordion_xjTJKH":{"type":"accordion","settings":{"accordion_header":"About us","open_by_default":false,"text":"<p>Place some content here to describe this topic.<\/p>","page":""}},"accordion_Kcf949":{"type":"accordion","settings":{"accordion_header":"About us","open_by_default":false,"text":"<p>Place some content here to describe this topic.<\/p>","page":""}}},"block_order":["accordion_QVbJgb","accordion_xjTJKH","accordion_Kcf949"],"disabled":true,"name":"t:sections.product--accordion-with-image.presets.name","settings":{"section_title":"Share your story","section_description":"","faq_icon":"plus_minus","title":"Piercing Frequently asked questions.","text":"You'll find the answers to the questions we get most in the drop-downs below.","link":"","button_text":"","image_position_desktop":"right","image_position_mobile":"top","section_width":"content","section_padding_top":60,"section_padding_bottom":60,"image--background-color":"rgba(0,0,0,0)","image--text-color":"#333333","button_background_color":"#242424","button_text_color":"#ffffff","colors":"light"}},"accordion_tBnpHa":{"type":"accordion","blocks":{"tab_content_PHWJAV":{"type":"tab_content","settings":{"question":"Place your question or heading here","open_by_default":false,"text":"<p>Here you can place an explanation or answer to the question.<\/p>","page":"","show_for_collections":[],"hide_block":false}},"tab_content_jJ3XGW":{"type":"tab_content","settings":{"question":"Place your question or heading here","open_by_default":false,"text":"<p>Here you can place an explanation or answer to the question.<\/p>","page":"","show_for_collections":[],"hide_block":false}},"tab_content_7qEQQa":{"type":"tab_content","settings":{"question":"Place your question or heading here","open_by_default":false,"text":"<p>Here you can place an explanation or answer to the question.<\/p>","page":"","show_for_collections":[],"hide_block":false}}},"block_order":["tab_content_PHWJAV","tab_content_jJ3XGW","tab_content_7qEQQa"],"disabled":true,"name":"t:sections.accordion.presets.name","settings":{"class":"","title":"Frequently asked questions","description":"","faq_icon":"plus_minus","section_width":"narrow","section_padding_top":60,"section_padding_bottom":60,"colors":"white"}}},"order":["17636695876e4da8ad","17868645160254a89b","main","custom_liquid_aB7wTn","slideshow_qhCY7B","featured_collection_hr8Weq","template_product_info_columns_mP8LLU","image_with_text_zQnEt9","accordion_with_image_iHL6dC","accordion_tBnpHa"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "17636695876e4da8ad": {
+      "type": "_blocks",
+      "settings": {}
+    },
+    "17868645160254a89b": {
+      "type": "apps",
+      "blocks": {
+        "rebuy_personalization_engine_rebuy_widget_jLXW6e": {
+          "type": "shopify://apps/rebuy-personalization-engine/blocks/rebuy-widget/a26ae9b9-933b-40bf-bbc6-bf1220bbc4dc",
+          "disabled": true,
+          "settings": {
+            "enabled": true,
+            "id": "306307",
+            "product_id_enabled": true,
+            "collection_id_enabled": false
+          }
+        }
+      },
+      "block_order": [
+        "rebuy_personalization_engine_rebuy_widget_jLXW6e"
+      ],
+      "settings": {
+        "section_padding_top": 0,
+        "section_padding_bottom": 0,
+        "include_margins": true
+      }
+    },
+    "main": {
+      "type": "template--page",
+      "disabled": true,
+      "settings": {
+        "page_title_enabled": false,
+        "page_width": "content"
+      }
+    },
+    "custom_liquid_aB7wTn": {
+      "type": "custom-liquid",
+      "name": "t:sections.advanced-layout--custom-liquid.name",
+      "settings": {
+        "title": "join the club",
+        "description": "",
+        "custom_liquid": "<style>\n  .gp-signup-page {\n    --gp-pink: #D65E93;\n    --gp g-cream: #FFF9F5;\n    --gp-ink: #171717;\n    font-family: inherit;\n    color: var(--gp-ink);\n    background: var(--gp-cream);\n    overflow: hidden;\n  }\n\n  .gp-signup-page * {\n    box-sizing: border-box;\n  }\n\n  .gp-signup-hero {\n    max-width: 1240px;\n    margin: 0 auto;\n    padding: 85px 30px 95px;\n    display: grid;\n    grid-template-columns: 1fr 1fr;\n    align-items: center;\n    gap: 75px;\n  }\n\n  .gp-signup-eyebrow {\n    display: inline-block;\n    background: #FFF0A6;\n    padding: 9px 18px;\n    border-radius: 30px;\n    font-size: 12px;\n    font-weight: 800;\n    letter-spacing: 1.5px;\n    text-transform: uppercase;\n    margin-bottom: 28px;\n  }\n\n  .gp-signup-title {\n    font-family: inherit;\n    font-size: clamp(52px, 6vw, 88px);\n    font-weight: 900;\n    line-height: 0.99;\n    letter-spacing: -3px;\n    margin: 0 0 28px;\n    color: var(--gp-ink);\n  }\n\n  .gp-signup-title span {\n    color: var(--gp-pink);\n  }\n\n  .gp-signup-description {\n    font-size: 19px;\n    line-height: 1.7;\n    max-width: 490px;\n    margin: 0 0 34px;\n  }\n\n  .gp-signup-sparkles {\n    color: var(--gp-pink);\n    font-size: 36px;\n    letter-spacing: 12px;\n  }\n\n  .gp-signup-card {\n    position: relative;\n    background: #F9DCE9;\n    border: 2px solid var(--gp-ink);\n    border-radius: 28px;\n    padding: 50px 38px;\n    box-shadow: 12px 12px 0 var(--gp-ink);\n    text-align: center;\n    min-width: 0;\n  }\n\n  .gp-signup-card-star {\n  position: absolute;\n  top: -30px;\n  right: 25px;\n  color: #D65E93 !important;\n  -webkit-text-fill-color: #D65E93 !important;\n  font-size: 65px;\n  line-height: 1;\n  transform: rotate(15deg);\n}\n\n  .gp-signup-card-title {\n    font-size: 31px;\n    line-height: 1.15;\n    font-weight: 900;\n    margin: 0 0 12px;\n  }\n\n  .gp-signup-card-copy {\n    font-size: 15px;\n    line-height: 1.6;\n    margin: 0 auto 28px;\n    max-width: 340px;\n  }\n\n  .gp-klaviyo-embed {\n    width: 100%;\n    max-width: 430px;\n    margin: 0 auto;\n    min-height: 180px;\n  }\n\n  .gp-signup-perks {\n    background: #fff;\n    padding: 65px 25px 75px;\n    text-align: center;\n  }\n\n  .gp-signup-perks-heading {\n    font-size: clamp(26px, 3vw, 38px);\n    font-weight: 900;\n    margin: 0 0 42px;\n  }\n\n  .gp-signup-perks-grid {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    gap: 30px;\n    max-width: 1050px;\n    margin: 0 auto;\n  }\n\n  .gp-signup-perk-icon {\n    font-size: 38px;\n    color: var(--gp-pink);\n    margin-bottom: 12px;\n  }\n\n  .gp-signup-perk-title {\n    font-size: 18px;\n    font-weight: 800;\n    margin-bottom: 8px;\n  }\n\n  .gp-signup-perk-copy {\n    font-size: 14px;\n    line-height: 1.6;\n    color: #555;\n    max-width: 260px;\n    margin: 0 auto;\n  }\n\n  @media (max-width: 767px) {\n    .gp-signup-hero {\n      grid-template-columns: 1fr;\n      gap: 45px;\n      padding: 55px 22px 70px;\n    }\n\n    .gp-signup-intro {\n      text-align: center;\n    }\n\n    .gp-signup-title {\n      font-size: clamp(49px, 12vw, 70px);\n      letter-spacing: -2px;\n    }\n\n    .gp-signup-description {\n      font-size: 16px;\n      margin-left: auto;\n      margin-right: auto;\n    }\n\n    .gp-signup-card {\n      padding: 45px 20px;\n      box-shadow: 7px 7px 0 var(--gp-ink);\n    }\n\n    .gp-signup-card-title {\n      font-size: 27px;\n    }\n\n    .gp-signup-perks-grid {\n      grid-template-columns: 1fr;\n      gap: 38px;\n    }\n\n    .gp-signup-perks {\n      padding: 55px 22px;\n    }\n  }\n</style>\n\n<div class=\"gp-signup-page\">\n  <section class=\"gp-signup-hero\">\n\n    <div class=\"gp-signup-intro\">\n      <div class=\"gp-signup-eyebrow\">\n        Consider This Your Official Invite\n      </div>\n\n      <h1 class=\"gp-signup-title\">\n        GOOD EARS.<br>\n        <span>GREAT PERKS.</span>\n      </h1>\n\n      <p class=\"gp-signup-description\">\n        Your ear stack called. It wants you on the list.\n        Sign up for emails and texts to get first dibs\n        on fresh drops, exclusive deals, and all things\n        Get Pierced Co.\n      </p>\n\n      <div class=\"gp-signup-sparkles\" aria-hidden=\"true\">\n       \n      </div>\n    </div>\n\n    <div class=\"gp-signup-card\">\n      <div class=\"gp-signup-card-star\" aria-hidden=\"true\">\n        ✳\n      </div>\n\n      <h2 class=\"gp-signup-card-title\">\n        YOU'RE INVITED. 💌\n      </h2>\n\n      <p class=\"gp-signup-card-copy\">\n        All the good stuff, straight to your inbox\n        and phone. Your next favorite stack starts here.\n      </p>\n\n      <div class=\"gp-klaviyo-embed\">\n        <div class=\"klaviyo-form-Ui5rcR\"></div>\n      </div>\n\n    </div>\n\n  </section>\n\n  <section class=\"gp-signup-perks\">\n    <h2 class=\"gp-signup-perks-heading\">\n      PERKS OF BEING ON THE LIST \n    </h2>\n\n    <div class=\"gp-signup-perks-grid\">\n\n      <div>\n        <div class=\"gp-signup-perk-icon\" aria-hidden=\"true\">✦</div>\n        <div class=\"gp-signup-perk-title\">FIRST DIBS</div>\n        <p class=\"gp-signup-perk-copy\">\n          Be among the first to know about\n          new drops and fresh favorites.\n        </p>\n      </div>\n\n      <div>\n        <div class=\"gp-signup-perk-icon\" aria-hidden=\"true\">♡</div>\n        <div class=\"gp-signup-perk-title\">EXCLUSIVE DEALS</div>\n        <p class=\"gp-signup-perk-copy\">\n          Special offers and little surprises\n          worth checking your inbox for.\n        </p>\n      </div>\n\n      <div>\n        <div class=\"gp-signup-perk-icon\" aria-hidden=\"true\">✳</div>\n        <div class=\"gp-signup-perk-title\">STACK INSPO</div>\n        <p class=\"gp-signup-perk-copy\">\n          Styling ideas, piercing favorites,\n          and plenty of ear candy.\n        </p>\n      </div>\n\n    </div>\n  </section>\n</div>",
+        "section_width": "content",
+        "section_padding_top": 60,
+        "section_padding_bottom": 60,
+        "colors": "white"
+      }
+    },
+    "slideshow_qhCY7B": {
+      "type": "slideshow",
+      "blocks": {
+        "image_gazCLQ": {
+          "type": "image",
+          "settings": {
+            "title": "<p>Wanna Get Pierced?</p><p> Let's Do It Right.<br/><br/></p>",
+            "sub_heading": "",
+            "sub_heading_icon": false,
+            "text": "Local to southeast Idaho? Save your spot, bring the energy, and leave with the cutest new piercings.",
+            "first_button_link": "",
+            "first_button_label": "schedule an appointment",
+            "second_button_link": "",
+            "second_button_label": "",
+            "buttons_style": "filled",
+            "override_button_colors": false,
+            "button-background": "#e68819",
+            "button-text": "#ffffff",
+            "image": "shopify://shop_images/image_385.png",
+            "text_position": "center_left",
+            "desktop-sub-heading-size": 60,
+            "desktop-caption-heading-size": 60,
+            "desktop-caption-body-text-size": 20,
+            "mobile_text_position": "center_left",
+            "mobile-sub-heading-size": 36,
+            "mobile-caption-heading-size": 36,
+            "mobile-caption-body-text-size": 16,
+            "caption-text": "#1a1a1a",
+            "image_overlay": "#242424",
+            "image_overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_gazCLQ"
+      ],
+      "disabled": true,
+      "name": "t:sections.image--slideshow.presets.name",
+      "settings": {
+        "class": "",
+        "desktop_height": "medium",
+        "mobile_height": "extra_large",
+        "slide_navigation_style": "none",
+        "slide_transition_delay": 7,
+        "section_width": "full",
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "featured_collection_hr8Weq": {
+      "type": "featured-collection",
+      "disabled": true,
+      "name": "t:sections.collection--featured-collection.presets.name",
+      "settings": {
+        "class": "",
+        "enable_list_view": false,
+        "section_width": "content",
+        "title": "",
+        "description": "",
+        "collection": "hoops",
+        "override_button_colors": true,
+        "button_background_color": "#1a1a1a",
+        "button_text_color": "#ffffff",
+        "show_view_all": false,
+        "buttons_style": "filled",
+        "section_padding_top": 45,
+        "section_padding_bottom": 45,
+        "layout_style": "grid",
+        "products_to_show": 3,
+        "grid-desktop": 4,
+        "grid-mobile": "1",
+        "colors": "white"
+      }
+    },
+    "template_product_info_columns_mP8LLU": {
+      "type": "template--product--info-columns",
+      "blocks": {
+        "image_and_text_8RQAnn": {
+          "type": "image_and_text",
+          "settings": {
+            "image": "shopify://shop_images/fi_535234.svg",
+            "grid_image_size": "square",
+            "heading": "Sleek Vegan Leather",
+            "text": "<p>Durability and elegance with a premium feel.</p>",
+            "button_link": "",
+            "button_text": ""
+          }
+        },
+        "image_and_text_mF4Jr8": {
+          "type": "image_and_text",
+          "settings": {
+            "image": "shopify://shop_images/Group_1.svg",
+            "grid_image_size": "square",
+            "heading": "Luxe Microfiber Suede Interior",
+            "text": "<p>Soft-touch suede made for luxury storage.</p>",
+            "button_link": "",
+            "button_text": ""
+          }
+        },
+        "image_and_text_KGC4Yy": {
+          "type": "image_and_text",
+          "settings": {
+            "image": "shopify://shop_images/fi_6820918.svg",
+            "grid_image_size": "square",
+            "heading": "Travel Ready",
+            "text": "<p>Take your stack anywhere without worry.</p>",
+            "button_link": "",
+            "button_text": ""
+          }
+        },
+        "image_and_text_niJhx9": {
+          "type": "image_and_text",
+          "settings": {
+            "image": "shopify://shop_images/fi_6926501.svg",
+            "grid_image_size": "square",
+            "heading": "Snap Case. Sleek Box",
+            "text": "<p>Secure snap, no locks minimalist by design.</p>",
+            "button_link": "",
+            "button_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_and_text_8RQAnn",
+        "image_and_text_mF4Jr8",
+        "image_and_text_KGC4Yy",
+        "image_and_text_niJhx9"
+      ],
+      "disabled": true,
+      "name": "t:sections.template--product--info-columns.presets.name",
+      "settings": {
+        "class": "",
+        "title": "Your jewelry deserves this.",
+        "description": "",
+        "show_section_buttons": false,
+        "button_1_text": "",
+        "button_1_link": "",
+        "button_1_style": "underlined",
+        "override_button_1_colors": false,
+        "button_1_background_color": "#e68819",
+        "button_1_text_color": "#ffffff",
+        "button_2_text": "",
+        "button_2_link": "",
+        "button_2_style": "underlined",
+        "override_button_2_colors": false,
+        "button_2_background_color": "#e68819",
+        "button_2_text_color": "#ffffff",
+        "show_sort_dropdown": false,
+        "sort_label_text": "Sort by",
+        "sort_placeholder_text": "Sort by",
+        "maximum_width": 50,
+        "override_border_radius": false,
+        "buttons_style": "underlined",
+        "override_button_colors": false,
+        "button_background_color": "#e68819",
+        "button_text_color": "#ffffff",
+        "hover_navigation_desktop": "none",
+        "columns_per_row": 4,
+        "vertical_alignment": "top",
+        "text_alignment": "left",
+        "text_alignment_mobile": "left",
+        "section_direction": "vertical",
+        "section_width": "content",
+        "section_padding_top": 60,
+        "section_padding_bottom": 60,
+        "colors": "accent"
+      }
+    },
+    "image_with_text_zQnEt9": {
+      "type": "image-with-text",
+      "disabled": true,
+      "name": "t:sections.image--image-with-text.presets.name",
+      "settings": {
+        "class": "",
+        "choose_design": "none",
+        "image": "shopify://shop_images/Frame_1171276812_6ea13292-8e56-4757-9bab-caae2cdeeb03.png",
+        "layout": "left",
+        "show_border": false,
+        "bg_color": "none",
+        "show_line": true,
+        "title": "Reserve Your Piercing Spot Today",
+        "text": "<p>We’re currently appointment-only to keep things smooth and safe.</p>",
+        "text_alignment": "left",
+        "text_overlapping_image": false,
+        "new_window_url": false,
+        "button_link": "",
+        "button_label": "schedule an appointment",
+        "buttons_style": "filled",
+        "override_button_colors": false,
+        "button_background_color": "#e68819",
+        "button_text_color": "#ffffff",
+        "section-width": "content",
+        "section_padding_top": 80,
+        "section_padding_bottom": 80,
+        "colors": "light"
+      }
+    },
+    "accordion_with_image_iHL6dC": {
+      "type": "accordion-with-image",
+      "blocks": {
+        "accordion_QVbJgb": {
+          "type": "accordion",
+          "settings": {
+            "accordion_header": "About us",
+            "open_by_default": false,
+            "text": "<p>Place some content here to describe this topic.</p>",
+            "page": ""
+          }
+        },
+        "accordion_xjTJKH": {
+          "type": "accordion",
+          "settings": {
+            "accordion_header": "About us",
+            "open_by_default": false,
+            "text": "<p>Place some content here to describe this topic.</p>",
+            "page": ""
+          }
+        },
+        "accordion_Kcf949": {
+          "type": "accordion",
+          "settings": {
+            "accordion_header": "About us",
+            "open_by_default": false,
+            "text": "<p>Place some content here to describe this topic.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "accordion_QVbJgb",
+        "accordion_xjTJKH",
+        "accordion_Kcf949"
+      ],
+      "disabled": true,
+      "name": "t:sections.product--accordion-with-image.presets.name",
+      "settings": {
+        "section_title": "Share your story",
+        "section_description": "",
+        "faq_icon": "plus_minus",
+        "title": "Piercing Frequently asked questions.",
+        "text": "You'll find the answers to the questions we get most in the drop-downs below.",
+        "link": "",
+        "button_text": "",
+        "image_position_desktop": "right",
+        "image_position_mobile": "top",
+        "section_width": "content",
+        "section_padding_top": 60,
+        "section_padding_bottom": 60,
+        "image--background-color": "rgba(0,0,0,0)",
+        "image--text-color": "#333333",
+        "button_background_color": "#242424",
+        "button_text_color": "#ffffff",
+        "colors": "light"
+      }
+    },
+    "accordion_tBnpHa": {
+      "type": "accordion",
+      "blocks": {
+        "tab_content_PHWJAV": {
+          "type": "tab_content",
+          "settings": {
+            "question": "Place your question or heading here",
+            "open_by_default": false,
+            "text": "<p>Here you can place an explanation or answer to the question.</p>",
+            "page": "",
+            "show_for_collections": [],
+            "hide_block": false
+          }
+        },
+        "tab_content_jJ3XGW": {
+          "type": "tab_content",
+          "settings": {
+            "question": "Place your question or heading here",
+            "open_by_default": false,
+            "text": "<p>Here you can place an explanation or answer to the question.</p>",
+            "page": "",
+            "show_for_collections": [],
+            "hide_block": false
+          }
+        },
+        "tab_content_7qEQQa": {
+          "type": "tab_content",
+          "settings": {
+            "question": "Place your question or heading here",
+            "open_by_default": false,
+            "text": "<p>Here you can place an explanation or answer to the question.</p>",
+            "page": "",
+            "show_for_collections": [],
+            "hide_block": false
+          }
+        }
+      },
+      "block_order": [
+        "tab_content_PHWJAV",
+        "tab_content_jJ3XGW",
+        "tab_content_7qEQQa"
+      ],
+      "disabled": true,
+      "name": "t:sections.accordion.presets.name",
+      "settings": {
+        "class": "",
+        "title": "Frequently asked questions",
+        "description": "",
+        "faq_icon": "plus_minus",
+        "section_width": "narrow",
+        "section_padding_top": 60,
+        "section_padding_bottom": 60,
+        "colors": "white"
+      }
+    }
+  },
+  "order": [
+    "17636695876e4da8ad",
+    "17868645160254a89b",
+    "main",
+    "custom_liquid_aB7wTn",
+    "slideshow_qhCY7B",
+    "featured_collection_hr8Weq",
+    "template_product_info_columns_mP8LLU",
+    "image_with_text_zQnEt9",
+    "accordion_with_image_iHL6dC",
+    "accordion_tBnpHa"
+  ]
+}

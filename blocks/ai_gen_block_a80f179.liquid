@@ -194,7 +194,15 @@
         %}
         <div class="ai-media-carousel__slide-{{ ai_gen_id }}">
           {% if slide_video != blank %}
-{{ slide_video | video_tag: image_size: '1200x', controls: true, autoplay: false, loop: false, muted: false, playsinline: true }}          {% elsif slide_image != blank %}
+{%- capture slide_video_tag -%}{{ slide_video | video_tag: image_size: '1200x', controls: true, autoplay: false, loop: false, muted: false, playsinline: true }}{%- endcapture -%}
+            {%- comment -%} video_tag copies the video's alt text onto the video as aria-label; keep it only on the fallback image. {%- endcomment -%}
+            {%- if slide_video_tag contains ' aria-label="' -%}
+              {%- assign slide_video_label = slide_video_tag | split: ' aria-label="' | last | split: '"' | first -%}
+              {%- assign slide_video_label_attr = ' aria-label="' | append: slide_video_label | append: '"' -%}
+              {%- assign slide_video_tag = slide_video_tag | remove_first: slide_video_label_attr -%}
+            {%- endif -%}
+            {{ slide_video_tag }}
+          {% elsif slide_image != blank %}
             <img src="{{ slide_image | image_url: width: 1200 }}" alt="{{ slide_image.alt | escape }}" loading="lazy" width="{{ slide_image.width }}" height="{{ slide_image.height }}">
           {% else %}
             <div class="ai-media-carousel__placeholder-{{ ai_gen_id }}">{{ 'image' | placeholder_svg_tag }}</div>

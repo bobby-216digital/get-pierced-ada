@@ -82,7 +82,7 @@
                         <label class="collection-filters__label label-font" for="SortBy{{ device }}">{{ 'sections.collection_template.sort_by_label' | t }}</label>
                         <div class="select inline-icon--wrapper dropdown-icon">
                           {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
-                          <select name="sort_by_{{ device }}" class="select__select collection-filters__sort" id="SortBy{{ device }}" aria-describedby="a11y-refresh-page-message">
+                          <select name="sort_by_{{ device }}" class="select__select collection-filters__sort" id="SortBy{{ device }}">
                             {%- for option in collection.sort_options -%}
                               {% comment %} <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected="selected"{% endif %}>{{ option.name | escape }}</option> {% endcomment %}
                               {% if option.value == 'title-ascending' or option.value == 'title-descending' %}

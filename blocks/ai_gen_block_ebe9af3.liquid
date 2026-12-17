@@ -59,6 +59,10 @@
     border-color: {{ block.settings.button_1_bg_color }};
   }
 
+  .ai-two-buttons__button-{{ ai_gen_id }}:focus-visible {
+    outline-offset: 2px;
+  }
+
   .ai-two-buttons__button--primary-{{ ai_gen_id }}:hover {
     background-color: {{ block.settings.button_1_hover_bg_color }};
     color: {{ block.settings.button_1_hover_text_color }};

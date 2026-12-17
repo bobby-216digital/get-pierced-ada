@@ -1,0 +1,231 @@
+{%- comment -%}
+  Private ticket page quiet mode (template suffix welcome-ticket / /pages/welcome-ticket only).
+  Suppresses third-party popups, modals, slide-ins and launcher teasers on this page:
+  Alia (Spin to Win), Smile/Rewards, Klaviyo forms, Shopify Forms, Redo chat,
+  coupon.bestfreecdn.com popups, EcoCart teasers, POWR popups, and other late-injected overlays.
+  Does NOT hide our "Before You Go" exit modal (#wt-veil) or the legally required
+  Shopify cookie/consent banner (#shopify-pc__). Does NOT hide the Rebuy cart drawer.
+  Klaviyo tracking (klaviyo.js, identify, cart events) is not blocked — only forms/popups.
+  Must render BEFORE content_for_header so the guards are in place before the apps start.
+  Home, PDPs and every other template are left alone (no session-flag bleed).
+{%- endcomment -%}
+<script>
+(function () {
+  var on = {% if template.suffix == 'welcome-ticket' %}true{% else %}false{% endif %};
+  if (!on) {
+    try { on = /\/pages\/welcome-ticket\/?$/.test(location.pathname || ''); } catch (e) {}
+  }
+  if (!on) return;
+
+  window.__gpQuiet = true;
+  try { document.documentElement.classList.add('gp-quiet'); } catch (e) {}
+
+  var SRC = /(^|\/\/)(js\.smile\.io\/|platform\.smile\.io\/|cdn\.shopify\.com\/extensions\/[^\/]+\/[^"'?\s]*smile|klaviyo\.com\/onsite\/js\/(signup_forms|in_app_forms|onsite-triggering[^\/.]*)\.[^\/]*\.js|static-forms\.klaviyo\.com\/|a\.klaviyo\.com\/media\/js\/onsite\/|forms\.shopifyapps\.com\/|cdn\.shopify\.com\/extensions\/[^\/]+\/forms-[^\/]+\/assets\/index\.js|backend\.alia-prod\.com\/|[\w.-]*alia-prod\.com\/|[\w.-]*aliapopups\.com\/|chat-widget\.getredo\.com\/|shopify-extension\.getredo\.com\/|coupon\.bestfreecdn\.com\/)/i;
+
+  function blocked(u) { try { return SRC.test(String(u || '')); } catch (e) { return false; } }
+  function nodeUrl(n) {
+    if (!n || n.nodeType !== 1) return '';
+    return n.src || n.href || n.getAttribute('src') || n.getAttribute('href') || '';
+  }
+  function isBlockedNode(n) {
+    if (!n || n.nodeType !== 1) return false;
+    var tag = n.tagName;
+    if (tag !== 'SCRIPT' && tag !== 'LINK' && tag !== 'IFRAME') return false;
+    return blocked(nodeUrl(n));
+  }
+
+  function neutralize(n) {
+    if (!n || n.nodeType !== 1) return;
+    if (isBlockedNode(n)) {
+      try {
+        if (n.tagName === 'SCRIPT') {
+          n.type = 'text/plain';
+          n.setAttribute('type', 'text/plain');
+          try { n.removeAttribute('src'); } catch (e) {}
+        } else {
+          n.setAttribute('data-gp-quiet-blocked', '1');
+          if (n.parentNode) n.parentNode.removeChild(n);
+        }
+      } catch (e) {}
+    }
+    if (n.querySelectorAll) {
+      var kids = n.querySelectorAll('script,iframe,link');
+      for (var i = 0; i < kids.length; i++) neutralize(kids[i]);
+    }
+  }
+
+  /* 1. Dynamically added (and parser-inserted, when we catch them) scripts/frames never run. */
+  ['appendChild', 'insertBefore'].forEach(function (m) {
+    var orig = Node.prototype[m];
+    Node.prototype[m] = function (node) {
+      if (isBlockedNode(node)) { neutralize(node); return node; }
+      var ret = orig.apply(this, arguments);
+      if (node && node.querySelectorAll) neutralize(node);
+      return ret;
+    };
+  });
+  ['append', 'prepend'].forEach(function (m) {
+    var orig = Element.prototype[m];
+    if (!orig) return;
+    Element.prototype[m] = function () {
+      var args = Array.prototype.filter.call(arguments, function (n) { return !isBlockedNode(n); });
+      return orig.apply(this, args);
+    };
+  });
+  var origIAE = Element.prototype.insertAdjacentElement;
+  Element.prototype.insertAdjacentElement = function (pos, el) {
+    if (isBlockedNode(el)) { neutralize(el); return el; }
+    return origIAE.apply(this, arguments);
+  };
+  try {
+    var d = Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype, 'src');
+    if (d && d.set) {
+      Object.defineProperty(HTMLScriptElement.prototype, 'src', {
+        configurable: true, enumerable: d.enumerable, get: d.get,
+        set: function (v) {
+          if (blocked(v)) { this.type = 'text/plain'; this.setAttribute('type', 'text/plain'); }
+          d.set.call(this, v);
+        }
+      });
+    }
+  } catch (e) {}
+
+  /* 2. Their data requests fail, so nothing can render. */
+  if (window.fetch) {
+    var of = window.fetch;
+    window.fetch = function (input) {
+      var u = typeof input === 'string' ? input : (input && input.url);
+      if (blocked(u)) return Promise.reject(new TypeError('blocked on ticket page'));
+      return of.apply(this, arguments);
+    };
+  }
+  var XO = XMLHttpRequest.prototype.open, XS = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.open = function (m, u) { this.__gpBlocked = blocked(u); return XO.apply(this, arguments); };
+  XMLHttpRequest.prototype.send = function () {
+    if (this.__gpBlocked) { var x = this; setTimeout(function () { try { x.dispatchEvent(new Event('error')); } catch (e) {} }, 0); return; }
+    return XS.apply(this, arguments);
+  };
+
+  /* 3. CSS safety net: hide known third-party chrome if it still renders. */
+  var css = 'html.gp-quiet [id^="alia-root"],html.gp-quiet [id*="alia-root"],html.gp-quiet [id^="alia-popup"],html.gp-quiet [id^="alia-launcher"],html.gp-quiet [class*="alia-style"],html.gp-quiet [id^="alia-"][class*="animate-fade"],' +
+    'html.gp-quiet #smile-ui-lite-container,html.gp-quiet #smile-ui-lite-launcher-frame-container,html.gp-quiet #smile-ui-container,html.gp-quiet #smile-shopify-init,html.gp-quiet iframe[id^="smile-"],html.gp-quiet [id^="smile-ui"],html.gp-quiet [id^="smile-lite"],html.gp-quiet #smile-lite-launcher-frame,' +
+    'html.gp-quiet [aria-label="POPUP Form"],html.gp-quiet [aria-label="FLYOUT Form"],html.gp-quiet [class*="klaviyo-form"],html.gp-quiet [id^="klaviyo-form"],html.gp-quiet .klaviyo-form-Full-Page,html.gp-quiet iframe[title*="Klaviyo" i],' +
+    'html.gp-quiet .shopify-forms-popup,html.gp-quiet [id^="shopify-forms"],html.gp-quiet iframe[src*="forms.shopifyapps.com"],' +
+    'html.gp-quiet iframe[src*="getredo.com"],html.gp-quiet iframe[src*="chat-widget.getredo"],html.gp-quiet [id*="redo-chat"],html.gp-quiet [id*="RedoWidget"],html.gp-quiet [class*="redo-chat"],html.gp-quiet [class*="RedoChat"],html.gp-quiet [class*="redo-widget"],html.gp-quiet [id^="redo-"][class],' +
+    'html.gp-quiet [id^="ecocart"],html.gp-quiet [class*="ecocart-popup"],html.gp-quiet [class*="ecocart-tab"],html.gp-quiet [class*="ecocart-launcher"],html.gp-quiet iframe[src*="ecocart"],' +
+    'html.gp-quiet .powr-popup,html.gp-quiet [class*="powr-overlay"],' +
+    'html.gp-quiet iframe[src*="bestfreecdn.com"],html.gp-quiet [id*="coupon-popup"],html.gp-quiet [class*="coupon-popup"],' +
+    'html.gp-quiet .rebuy-modal,html.gp-quiet .rebuy-product-modal,html.gp-quiet .rebuy-popup,html.gp-quiet [class*="rebuy-toast"]' +
+    '{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}';
+  var st = document.createElement('style');
+  st.id = 'gp-quiet-css';
+  st.textContent = css;
+  (document.head || document.documentElement).appendChild(st);
+
+  /* 4. Late injection: hide known popups and unexpected full-viewport overlays.
+        Never hide our exit modal, the Shopify consent banner, or the Rebuy cart drawer. */
+  function closestIdClass(el) {
+    var id = '', cls = '';
+    var n = el;
+    for (var i = 0; n && i < 8; i++) {
+      id += ' ' + (n.id || '');
+      cls += ' ' + ((n.className && n.className.toString) ? n.className.toString() : '');
+      n = n.parentElement;
+    }
+    return (id + ' ' + cls).toLowerCase();
+  }
+  function isAllowed(el) {
+    if (!el || el.nodeType !== 1) return false;
+    if (el.id === 'gp-quiet-css' || el.id === 'wt-veil' || el.id === 'rebuy-cart') return true;
+    var s = closestIdClass(el);
+    if (/shopify-pc|wt-veil|wt-modal|wt-keep-shopping|rebuy-cart|preview-bar|shopify-design-mode/.test(s)) return true;
+    if (/site-header|header-section|navdrawer|mobile-nav|footer-wrapper|announcement|localization-form/.test(s)) return true;
+    return false;
+  }
+  function isKnownHost(el) {
+    if (!el || el.nodeType !== 1) return false;
+    var id = el.id || '';
+    var cls = (el.className && el.className.toString) ? el.className.toString() : '';
+    var src = nodeUrl(el);
+    if (/^alia-root|^alia-popup|^alia-launcher|^smile-ui|^smile-lite|^smile-shopify|^klaviyo-form|^shopify-forms|^redo-|^ecocart/i.test(id)) return true;
+    if (/alia-root|alia-popup|alia-style|smile-ui|klaviyo-form|shopify-forms-popup|redo-chat|redochat|redo-widget|ecocart-popup|ecocart-tab|ecocart-launcher|powr-popup|powr-overlay|rebuy-modal|rebuy-product-modal|rebuy-popup|rebuy-toast/i.test(id + ' ' + cls)) return true;
+    if (el.tagName === 'IFRAME' && /smile\.io|getredo\.com|alia-prod|aliapopups|klaviyo\.com\/onsite|forms\.shopifyapps|bestfreecdn|ecocart/i.test(src)) return true;
+    return false;
+  }
+  function hideEl(el) {
+    if (!el || el.nodeType !== 1 || isAllowed(el)) return;
+    try {
+      el.setAttribute('data-gp-quiet-hidden', '1');
+      el.style.setProperty('display', 'none', 'important');
+      el.style.setProperty('visibility', 'hidden', 'important');
+      el.style.setProperty('opacity', '0', 'important');
+      el.style.setProperty('pointer-events', 'none', 'important');
+      el.setAttribute('aria-hidden', 'true');
+    } catch (e) {}
+  }
+  function maybeRestoreScroll() {
+    try {
+      var veil = document.getElementById('wt-veil');
+      if (veil && !veil.hasAttribute('hidden') && veil.offsetParent !== null) return;
+      if (document.body && document.body.style.overflow === 'hidden') {
+        document.body.style.removeProperty('overflow');
+        document.documentElement.style.removeProperty('overflow');
+      }
+    } catch (e) {}
+  }
+  function isUnexpectedOverlay(el) {
+    if (!el || el.nodeType !== 1 || isAllowed(el) || el === document.body || el === document.documentElement) return false;
+    var st;
+    try { st = window.getComputedStyle(el); } catch (e) { return false; }
+    if (!st || (st.position !== 'fixed' && st.position !== 'absolute')) return false;
+    if (st.display === 'none' || st.visibility === 'hidden' || st.opacity === '0') return false;
+    var r = el.getBoundingClientRect();
+    var vw = window.innerWidth || 0, vh = window.innerHeight || 0;
+    if (vw < 1 || vh < 1) return false;
+    if (r.width < vw * 0.7 || r.height < vh * 0.7) return false;
+    if (r.left > 40 || r.top > 80) return false;
+    var text = '';
+    try { text = (el.innerText || '').replace(/\s+/g, ' ').slice(0, 400); } catch (e) {}
+    if (/SPIN TO WIN|TAP TO SPIN|MYSTERY DISCOUNT|CLAIM YOUR|GET \d+% OFF|SIGN UP (TO|FOR)|JOIN OUR LIST|ENTER YOUR EMAIL|SUBSCRIBE FOR|UNLOCK YOUR/i.test(text)) return true;
+    /* Full-viewport overlay that is not ours — treat as a third-party modal. */
+    var z = parseInt(st.zIndex, 10);
+    return !isNaN(z) && z >= 100;
+  }
+  function sweep(root) {
+    if (!root || root.nodeType !== 1) return;
+    if (isKnownHost(root) || isUnexpectedOverlay(root)) hideEl(root);
+    if (!root.querySelectorAll) return;
+    var nodes;
+    try { nodes = root.querySelectorAll('[id],[class],iframe'); } catch (e) { return; }
+    for (var i = 0; i < nodes.length; i++) {
+      if (isKnownHost(nodes[i])) hideEl(nodes[i]);
+    }
+  }
+  function visit(n) {
+    neutralize(n);
+    sweep(n.nodeType === 1 ? n : (n && n.parentElement));
+    maybeRestoreScroll();
+  }
+
+  var mo = new MutationObserver(function (records) {
+    for (var i = 0; i < records.length; i++) {
+      var added = records[i].addedNodes;
+      for (var j = 0; j < added.length; j++) visit(added[j]);
+    }
+  });
+  try { mo.observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+
+  function tick() {
+    try { sweep(document.body || document.documentElement); maybeRestoreScroll(); } catch (e) {}
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', tick);
+  } else {
+    tick();
+  }
+  setTimeout(tick, 500);
+  setTimeout(tick, 2000);
+  setTimeout(tick, 5000);
+  setTimeout(tick, 12000);
+})();
+</script>

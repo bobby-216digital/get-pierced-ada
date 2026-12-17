@@ -95,6 +95,16 @@
   <!-- Helpers ================================================== -->
   {% render 'social-meta-tags' %}
   <link rel="canonical" href="{{ canonical_url }}"/>
+  {%- if template.suffix == 'welcome-cm' or template.suffix == 'welcome-ticket' -%}
+    <meta name="robots" content="noindex, nofollow">
+  {%- endif -%}
+  {%- if template.suffix == 'welcome-cm' -%}
+    {{ 'welcome-cm.css' | asset_url | stylesheet_tag }}
+  {%- endif -%}
+  {%- if template.suffix == 'welcome-ticket' -%}
+    {{ 'welcome-ticket.css' | asset_url | stylesheet_tag }}
+    {{ 'welcome-cm.css' | asset_url | stylesheet_tag }}
+  {%- endif -%}
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="theme-color" content="rgba({{ settings.color_primary.rgba }})">
 
@@ -217,11 +227,12 @@
   {% endstyle %}
 
   <!-- Header hook for plugins ================================================== -->
+  {% render 'welcome-ticket-quiet' %}
   {{ content_for_header }}
 
   {% render 'posthog-gp' %}
 
-  <script defer src="{{ 'eventBus.js' | asset_url }}"></script>
+ <script src="{{ 'eventBus.js' | asset_url }}"></script>
 
   <script type="text/javascript">
 		window.wetheme = {
@@ -268,7 +279,7 @@
 {% comment %}
   Add the page template as a class for easy page or template specific styling.
 {% endcomment %}
-<body id="{{ page_title | handle }}" class="product-thumb-stop {% if template == 'page.contact' %}contact-page {% endif %}{% if customer %}customer-logged-in {% endif %}template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }}{% unless settings.animations_enabled %} animations-disabled{% endunless %}{% if settings.page_fade_enabled %} page-fade{% endif %}{% if settings.ken_burns_enabled %} hover-zoom-enabled{% endif %}{% if settings.product-grid != 'natural' %} images-aspect-ratio{% endif %} border-radius-{{ settings.border_radius }}">
+<body id="{{ page_title | handle }}" class="product-thumb-stop {% if template == 'page.contact' %}contact-page {% endif %}{% if customer %}customer-logged-in {% endif %}template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }}{% unless settings.animations_enabled %} animations-disabled{% endunless %}{% if settings.page_fade_enabled %} page-fade{% endif %}{% if settings.ken_burns_enabled %} hover-zoom-enabled{% endif %}{% if settings.product-grid != 'natural' %} images-aspect-ratio{% endif %} border-radius-{{ settings.border_radius }}{% if template.suffix == 'welcome-cm' %} template-welcome-cm{% endif %}{% if template.suffix == 'welcome-ticket' %} template-welcome-ticket{% endif %}">
   <a class="btn skip-to-content-link sr-only" href="#MainContent">
     {{ 'general.accessibility.skip_to_content' | t }}
   </a>
@@ -334,25 +345,26 @@
     {% endif %}
 
     {% if template == 'index' %}
-      <div id="MainContent" class="homepage-wrapper">
+      <main id="MainContent" class="homepage-wrapper">
     {% elsif template == 'cart' or template contains 'customers/' %}
-      <div id="MainContent" class="main-content page-main--wrapper">
+      <main id="MainContent" class="main-content page-main--wrapper">
     {% else %}
-      <div id="MainContent" class="wrapper main-content page-main--wrapper">
+      <main id="MainContent" class="wrapper main-content page-main--wrapper">
     {% endif %}
 
         {{ content_for_layout }}
-      </div>
+      </main>
   </div>
 {%  unless template contains 'flip-to-win' or template contains 'core-collection-bundle' %}
-  <div class="footer-wrapper">
+  <footer class="footer-wrapper">
     {% sections 'footer-group' %}
-  </div>
+  </footer>
 {%  endunless %}
 
   <script defer type="module" src="{{ 'theme.min.js' | asset_url }}"></script>
   <script defer src="{{ 'SafeLoadScripts.js' | asset_url }}"></script>
   <script src="{{ 'custom.js' | asset_url }}"></script>
+  <script src="{{ 'a11y-fixes.js' | asset_url }}" defer="defer"></script>
   {% if settings.popup--enable or settings.popup--test-mode %}
     {% render 'popup' %}
     {% if settings.desktop-popup-style == 'fullscreen' %}
@@ -521,12 +533,58 @@
     });
   </script>
 
-  {% render 'gp-quick-add-shell' %}
+  {% render 'welcome-ticket-bridge' %}
+
+  {%- unless template.suffix == 'welcome-ticket' -%}
+    {% render 'gp-quick-add-shell' %}
+  {%- endunless -%}
 
   <!-- Rebuy START --> 
-  {% render 'rebuy-extensions' %} 
+  {% render 'rebuy-extensions' %}
+  <script>
+    // The cart drawer app leaves its controls focusable while the drawer is closed (aria-hidden="true").
+    // If Tab lands inside it then, move on to the next control outside it instead.
+    (() => {
+      let backwards = false;
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') backwards = e.shiftKey;
+      }, true);
+      document.addEventListener('focusin', (e) => {
+        const cart = document.getElementById('rebuy-cart');
+        if (!cart || cart.getAttribute('aria-hidden') !== 'true' || !cart.contains(e.target)) return;
+        const focusable = Array.from(document.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+          .filter((el) => !cart.contains(el) && el.tabIndex >= 0 && el.getClientRects().length > 0);
+        const after = focusable.filter((el) => cart.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
+        const before = focusable.filter((el) => cart.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING);
+        const target = backwards ? before[before.length - 1] : (after[0] || focusable[0]);
+        if (target) target.focus();
+      });
+    })();
+  </script> 
   <!-- Rebuy END -->
+<!-- Pinterest sign-up event for Klaviyo sign-up forms -->
+<script>
+(function () {
+  var PINTEREST_TAG_ID = '2612599531326';
 
+  // Load Pinterest's tag script if the page doesn't have it yet
+  if (!window.pintrk) {
+    !function(e){if(!window.pintrk){window.pintrk=function(){window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var n=window.pintrk;n.queue=[],n.version="3.0";var t=document.createElement("script");t.async=!0,t.src=e;var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
+  }
+  pintrk('load', PINTEREST_TAG_ID);
+  pintrk('page');
+
+  // When any Klaviyo form is submitted, send Pinterest a sign-up event
+  window.addEventListener('klaviyoForms', function (e) {
+    if (!e.detail || e.detail.type !== 'submit') return;
+    var eventId = 'signup-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);
+    pintrk('track', 'signup', { event_id: eventId });
+    // Save the same ID on the Klaviyo profile so a server copy can match it
+    window.klaviyo = window.klaviyo || [];
+    window.klaviyo.push(['identify', { pinterest_signup_event_id: eventId }]);
+  });
+})();
+</script>
 </body>  
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TVNGHJ7B"

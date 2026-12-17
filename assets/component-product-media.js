@@ -19164,6 +19164,14 @@ if (!customElements.get('product-media')) {
         this.mainMediaSwiper?.slideTo(pswp.currIndex, 0);
       });
   
+      // Move focus into the lightbox once it opens so keyboard and screen reader users land in it
+      lightbox.on('openingAnimationEnd', () => {
+        const pswpElement = lightbox.pswp && lightbox.pswp.element;
+        if (!pswpElement) return;
+        const closeButton = pswpElement.querySelector('.pswp__button--close');
+        (closeButton || pswpElement).focus();
+      });
+
       lightbox.init();
     }
 

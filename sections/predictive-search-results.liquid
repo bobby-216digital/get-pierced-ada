@@ -16,6 +16,14 @@
       assign pages_and_articles = predictive_search.resources.pages | concat: predictive_search.resources.articles
     -%}
 
+    <p class="visually-hidden" data-predictive-search-status>
+      {%- if results_count > 0 -%}
+        {{ results_count }} results for "{{ predictive_search.terms | escape }}"
+      {%- else -%}
+        No results for "{{ predictive_search.terms | escape }}"
+      {%- endif -%}
+    </p>
+
     <div class="predictive-search__results wrapper-spacing--h{% if predictive_search.resources.queries.size > 0 and has_main_results %} predictive-search__results--is-grid{% endif %}">
       {% if results_count > 0 %}
         {% if predictive_search.resources.queries.size > 0 %}

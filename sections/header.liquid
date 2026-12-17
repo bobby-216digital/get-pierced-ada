@@ -136,7 +136,8 @@ Testing Cypress integration
         class="site-header__cart-toggle{% if settings.cart_type == "drawer" %} js-drawer-open-right-link{% endif %}{% if section.settings.cart_count %} cart-count-enabled {{ section.settings.cart-style }}{% endif %}{% if cart.item_count > 0 %} cart-count-visible{% endif %} standalone-icon--wrapper{% if section.settings.show_icons %} header-icons-enabled{% endif %}"
         aria-controls="CartDrawer" 
         aria-expanded="false" 
-        aria-label="{{ 'layout.header.your_cart' | t }}"
+        aria-label="{{ 'layout.header.your_cart' | t }}{% if cart.item_count > 0 %}, {{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %}{% endif %}"
+        data-cart-label="{{ 'layout.header.your_cart' | t }}"
       >
         {% if section.settings.show_icons %}
           {% render 'theme-icon' with icon, icon: section.settings.cart-style %}
@@ -216,9 +217,9 @@ Testing Cypress integration
           {% else %}
             <a class="site-header__logo-link logo-mobile" href="{{ routes.root_url }}" itemprop="url">{{ shop.name }}</a>
           {% endif %}       
-          <a href="#" class="mobile-menu--close-btn standalone-icon--wrapper" aria-label="{{ 'layout.drawers.close_menu' | t }}" role="button">
+          <button type="button" class="mobile-menu--close-btn standalone-icon--wrapper" aria-label="{{ 'layout.drawers.close_menu' | t }}">
             {% render 'theme-icon' with icon, icon: 'close', iconSize: 20 %}
-          </a>
+          </button>
         </div>
       </div>
 
@@ -291,10 +292,10 @@ Testing Cypress integration
               <div class="mobile-nav__has-sublist">
                 <a href="{{ link.url }}" class="mobile-nav__link">{{ link.title }}</a>
                 <div class="mobile-nav__toggle">
-                  <button type="button" class="icon-fallback-text mobile-nav__toggle-open standalone-icon--wrapper touch-target icon-no-padding" aria-label="{{ 'cart.general.see_more' | t }}">
+                  <button type="button" class="icon-fallback-text mobile-nav__toggle-open standalone-icon--wrapper touch-target icon-no-padding" aria-label="{{ 'cart.general.see_more' | t }}: {{ link.title | escape }}" aria-expanded="false">
                     {% render 'theme-icon', icon: 'chevron_down', iconSize: 16, iconAttributes: 'aria-hidden="true"' %}
                   </button>
-                  <button type="button" class="icon-fallback-text mobile-nav__toggle-close standalone-icon--wrapper touch-target icon-no-padding" aria-label="{{ 'layout.drawers.close_menu' | t }}">
+                  <button type="button" class="icon-fallback-text mobile-nav__toggle-close standalone-icon--wrapper touch-target icon-no-padding" aria-label="{{ 'layout.drawers.close_menu' | t }}: {{ link.title | escape }}" aria-expanded="true">
                     {% render 'theme-icon', icon: 'chevron_up', iconSize: 16, iconAttributes: 'aria-hidden="true"' %}
                   </button>
                 </div>
@@ -309,11 +310,11 @@ Testing Cypress integration
                       <div class="mobile-nav__has-sublist">
                         <a href="{{ sub_link.url }}" class="mobile-nav__link">{{ sub_link.title | escape }}</a>
                         <div class="mobile-nav__toggle">
-                          <button type="button" class="icon-fallback-text mobile-nav__toggle-open standalone-icon--wrapper touch-target icon-no-padding" name="{{ 'cart.general.see_more' | t }}">
+                          <button type="button" class="icon-fallback-text mobile-nav__toggle-open standalone-icon--wrapper touch-target icon-no-padding" name="{{ 'cart.general.see_more' | t }}" aria-label="{{ 'cart.general.see_more' | t }}: {{ sub_link.title | escape }}" aria-expanded="false">
                             {% render 'theme-icon', icon: 'chevron_down', iconSize: 16, iconAttributes: 'aria-hidden="true"' %}
                             <span class="fallback-text">{{ 'cart.general.see_more' | t }}</span>
                           </button>
-                          <button type="button" class="icon-fallback-text mobile-nav__toggle-close standalone-icon--wrapper touch-target icon-no-padding" name="{{ 'layout.drawers.close_menu' | t }}">
+                          <button type="button" class="icon-fallback-text mobile-nav__toggle-close standalone-icon--wrapper touch-target icon-no-padding" name="{{ 'layout.drawers.close_menu' | t }}" aria-label="{{ 'layout.drawers.close_menu' | t }}: {{ sub_link.title | escape }}" aria-expanded="true">
                             {% render 'theme-icon', icon: 'chevron_up', iconSize: 16, iconAttributes: 'aria-hidden="true"' %}
                             <span class="fallback-text">{{ 'layout.drawers.close_menu' | t }}</span>
                           </button>
@@ -402,10 +403,10 @@ Testing Cypress integration
                 <div class="mobile-nav__has-sublist">
                   <a href="{{ link.url }}" class="mobile-nav__link">{{ link.title }}</a>
                   <div class="mobile-nav__toggle">
-                    <button type="button" class="icon-fallback-text mobile-nav__toggle-open standalone-icon--wrapper touch-target icon-no-padding" aria-label="{{ 'cart.general.see_more' | t }}">
+                    <button type="button" class="icon-fallback-text mobile-nav__toggle-open standalone-icon--wrapper touch-target icon-no-padding" aria-label="{{ 'cart.general.see_more' | t }}: {{ link.title | escape }}" aria-expanded="false">
                       {% render 'theme-icon', icon: 'chevron_down', iconSize: 16, iconAttributes: 'aria-hidden="true"' %}
                     </button>
-                    <button type="button" class="icon-fallback-text mobile-nav__toggle-close standalone-icon--wrapper touch-target icon-no-padding" aria-label="{{ 'layout.drawers.close_menu' | t }}">
+                    <button type="button" class="icon-fallback-text mobile-nav__toggle-close standalone-icon--wrapper touch-target icon-no-padding" aria-label="{{ 'layout.drawers.close_menu' | t }}: {{ link.title | escape }}" aria-expanded="true">
                       {% render 'theme-icon', icon: 'chevron_up', iconSize: 16, iconAttributes: 'aria-hidden="true"' %}
                     </button>
                   </div>
@@ -983,7 +984,7 @@ Testing Cypress integration
                 {{ offers_icon_link }}
               {% endif %}
 
-              <a href="{{ routes.cart_url }}" aria-label="{{ 'layout.cart.title' | t }}" class="{% if settings.cart_type == 'drawer' %}js-drawer-open-right-link {% endif %}site-nav__link{% if section.settings.cart_count %} cart-count-enabled {{ section.settings.cart-style }}{% endif %}{% if cart.item_count > 0 %} cart-count-visible{% endif %} standalone-icon--wrapper{% if section.settings.show_icons %} header-icons-enabled{% endif %}" aria-controls="CartDrawer" aria-expanded="false">
+              <a href="{{ routes.cart_url }}" class="{% if settings.cart_type == 'drawer' %}js-drawer-open-right-link {% endif %}site-nav__link{% if section.settings.cart_count %} cart-count-enabled {{ section.settings.cart-style }}{% endif %}{% if cart.item_count > 0 %} cart-count-visible{% endif %} standalone-icon--wrapper{% if section.settings.show_icons %} header-icons-enabled{% endif %}" aria-controls="CartDrawer" aria-expanded="false">
                 <span class="icon-fallback-text">
                   {% render 'theme-icon' with icon, icon: section.settings.cart-style, iconClasses: 'fa-2x' %}
                   {% if section.settings.cart_count %}
@@ -1089,6 +1090,24 @@ Testing Cypress integration
     }
   {% endif %}
 </style>
+
+<script>
+  (() => {
+    const links = document.querySelectorAll('.site-header__cart-toggle, .site-nav__link.js-drawer-open-right-link, .site-nav__link[href="{{ routes.cart_url }}"]');
+    links.forEach((link) => {
+      const count = link.querySelector('[data-cart-count-indicator], .cart-item-count-bubble');
+      if (!count) return;
+      const base = link.dataset.cartLabel || '{{ 'layout.header.your_cart' | t }}';
+      const update = () => {
+        const n = parseInt(count.textContent, 10) || 0;
+        const label = n > 0 ? `${base}, ${n} ${n === 1 ? 'item' : 'items'}` : base;
+        if (link.getAttribute('aria-label') !== label) link.setAttribute('aria-label', label);
+      };
+      update();
+      new MutationObserver(update).observe(count, { childList: true, characterData: true, subtree: true });
+    });
+  })();
+</script>
 
 {% schema %}
 {

@@ -160,6 +160,9 @@ if (!customElements.get('product-information')) {
       /* ===== Handle changes to the variant ===== */
       if (context.sectionId && context.sectionId !== this.sectionId) return;
 
+      // Remember which option group had focus, so focus can return to it after the options re-render
+      const focusedOptionName = document.activeElement && document.activeElement.type === 'radio' ? document.activeElement.name : '';
+
       // Update the current variant based on the selected options
       this.currentVariant = context.variant;
       this.productFetchUrl = context.fetchURL;
@@ -185,7 +188,8 @@ if (!customElements.get('product-information')) {
       }
 
       // Refocus on the active radio input
-      const activeRadioInput = this.querySelector('input[type="radio"][name^="option-"]:checked');
+      const activeRadioInput = (focusedOptionName && this.querySelector(`input[type="radio"][name="${CSS.escape(focusedOptionName)}"]:checked`))
+        || this.querySelector('input[type="radio"][name^="option-"]:checked');
       if (activeRadioInput && !context.fromSlideChange) {
         activeRadioInput.focus();
       }
@@ -337,7 +341,13 @@ if (!customElements.get('product-information')) {
         const newElement = productInformation.querySelector(`[data-update-id="${currentUpdateId}"]`);
         if (newElement) {
           // Replace the element if it has the data-replace-content attribute, otherwise update the innerHTML
-          newElement.hasAttribute('data-replace-content') ? currentElement.replaceWith(newElement) : currentElement.innerHTML = newElement.innerHTML;
+          if (newElement.hasAttribute('data-replace-content')) {
+            currentElement.replaceWith(newElement);
+          } else if (window.a11yUpdateInPlace) {
+            window.a11yUpdateInPlace(currentElement, newElement);
+          } else {
+            currentElement.innerHTML = newElement.innerHTML;
+          }
         }
       });
     

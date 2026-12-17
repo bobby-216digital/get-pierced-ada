@@ -284,8 +284,8 @@ $(document).on('change click', '.is_gem_size_swatch input, .is_gem_size_swatch l
 });
 
 $(document).on('click', '.qty-btns .qty-btn', function () {
-    $('.qty-btn').removeClass('active');
-    $(this).addClass('active');
+    $('.qty-btn').removeClass('active').attr('aria-pressed', 'false');
+    $(this).addClass('active').attr('aria-pressed', 'true');
     showPairOrColorImage();
 });
 var getHeight =  $('.product-form-block[data-block-id="price"]').height();
@@ -344,17 +344,52 @@ document.addEventListener("DOMContentLoaded", function() {
 
 // PDP page Learn more Button open the Redo app popup 
 document.addEventListener('DOMContentLoaded', () => {
-  const outsideBtn = document.querySelector('.free-return-learn-more');
-  if (outsideBtn) {
-    outsideBtn.addEventListener('click', () => {
-      const host = document.querySelector('redo-shopify-checkbox');
-      if(host){
-        const btn  = host.shadowRoot.querySelector('[data-target="checkbox-root"] button');
-        if (btn) btn.click();
-      }     
+  // Find the open coverage pop-up, which renders inside a shadow root.
+  const findRedoModal = () => {
+    for (const el of document.querySelectorAll('body > *')) {
+      const modal = el.shadowRoot && el.shadowRoot.querySelector('[data-target="redo-modal-container"]');
+      if (modal) return modal;
+    }
+    return null;
+  };
 
-    });
-  } 
+  document.addEventListener('click', (event) => {
+    const outsideBtn = event.target.closest('.free-return-learn-more');
+    if (!outsideBtn) return;
+
+    const host = document.querySelector('redo-shopify-checkbox');
+    const btn = host && host.shadowRoot && host.shadowRoot.querySelector('[data-target="checkbox-root"] button');
+    if (!btn) return;
+    btn.click();
+
+    // The pop-up is removed from the page when it closes, which drops focus to
+    // <body>. Send focus back to Learn More so keyboard users keep their place.
+    let modal = null;
+    let waited = 0;
+    const timer = setInterval(() => {
+      waited += 150;
+      if (!modal) {
+        modal = findRedoModal();
+        if (!modal && waited > 3000) clearInterval(timer);
+        return;
+      }
+      if (!modal.isConnected) {
+        clearInterval(timer);
+        const active = document.activeElement;
+        if (!active || active === document.body) outsideBtn.focus();
+      }
+    }, 150);
+  });
+
+  // Learn More is a span with role="button", so give it button keys.
+  document.addEventListener('keydown', (event) => {
+    const outsideBtn = event.target.closest && event.target.closest('.free-return-learn-more');
+    if (!outsideBtn) return;
+    if (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
+      event.preventDefault();
+      outsideBtn.click();
+    }
+  });
 });
 // jQuery('body').on('click','.klaviyo-close-form', function(){
 //     window.location.reload();

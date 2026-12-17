@@ -956,14 +956,14 @@ Accepts:
         %}
 
         <div class="disclosure-has-popup facets__disclosure js-filter" data-index="{{ forloop.index }}">
-          <div class="facets__summary">
+          <div class="facets__summary" role="button" tabindex="0" aria-expanded="true" aria-controls="FacetsDisplay-{{ forloop.index }}">
             <div data-filter-update="count__bubble-{{ filter.label | escape | handleize }}-{{ forloop.index }}" class="inline-icon--wrapper dropdown-icon">
-              <span>{{ filter.label | escape }}</span>
+              <span id="FacetsLabel-{{ forloop.index }}">{{ filter.label | escape }}</span>
               <span class="count-bubble">{%- if filter.active_values.size > 0 -%}{{ filter.active_values.size }}{%- endif -%}</span>
               {{ icon_caret }}
             </div>
           </div>
-          <div class="facets__display{% if is_filter_swatch %} is-filter-swatch{% endif %}">
+          <div id="FacetsDisplay-{{ forloop.index }}" class="facets__display{% if is_filter_swatch %} is-filter-swatch{% endif %}" role="group" aria-labelledby="FacetsLabel-{{ forloop.index }}">
             <div data-filter-update="facets__selected-{{ filter.label | escape | handleize }}-{{ forloop.index }}" class="facets__header text-inline-link-animated">
               <span class="facets__selected">{{ 'sections.collection_template.filters_selected' | t: count: filter.active_values.size }}</span>
               <a aria-label="{{ 'general.accessibility.clear_all_filters' | t }}" href="{{ filter.url_to_remove }}" class="facets__reset link underlined-link js-facet-remove" >{{ 'sections.collection_template.reset' | t }}</a>
@@ -1081,14 +1081,14 @@ Accepts:
             endif
           %}
           <div class="disclosure-has-popup facets__disclosure js-filter" data-index="{{ forloop.index }}">
-            <div class="facets__summary">
+            <div class="facets__summary" role="button" tabindex="0" aria-expanded="true" aria-controls="FacetsDisplay-{{ forloop.index }}">
               <div data-filter-update="price-count__bubble-{{ filter.label | escape | handleize }}-{{ forloop.index }}" class="inline-icon--wrapper dropdown-icon">
-                <span>{{ filter.label | escape }}</span>
+                <span id="FacetsLabel-{{ forloop.index }}">{{ filter.label | escape }}</span>
                 <span class="count-bubble{%- if filter.min_value.value or filter.max_value.value -%}{{ filter.active_values.size }} count-bubble--dot{% endif %}"></span>
                 {{ icon_caret }}
               </div>
             </div>
-            <div class="facets__display">
+            <div id="FacetsDisplay-{{ forloop.index }}" class="facets__display" role="group" aria-labelledby="FacetsLabel-{{ forloop.index }}">
               <div data-filter-update="price-facets__selected-{{ filter.label | escape | handleize }}-{{ forloop.index }}" class="facets__header text-inline-link-animated">
                 {%- assign max_price_amount = filter.range_max | money | escape -%}
                 <span class="facets__selected">{{ "sections.collection_template.max_price" | t: price: max_price_amount }}</span>
@@ -1101,13 +1101,13 @@ Accepts:
                 %}
 
                 <div class="field field--price">
-                  <label class="field__label" for="Search-In-Modal">{{ 'sections.collection_template.from' | t }}</label>
+                  <label class="field__label" for="Price-Filter-{{ filter.label | escape }}-{{ forloop.index }}-min">{{ 'sections.collection_template.from' | t }}</label>
                   <span class="field__currency">{{ cart.currency.symbol }}</span>
                   <input 
                     class="field__input"
                     data-price-range-min
                     name="{{ min_price_input_name }}"
-                    id="Price-Filter-{{ filter.label | escape }}-{{ forloop.index }}"
+                    id="Price-Filter-{{ filter.label | escape }}-{{ forloop.index }}-min"
                     {%- if filter.min_value.value -%}
                       value="{{ filter.min_value.value | money_without_currency }}"
                     {%- endif -%}
@@ -1120,13 +1120,13 @@ Accepts:
                   </input>
                 </div>
                 <div class="field field--price">
-                  <label class="field__label" for="Search-In-Modal">{{ 'sections.collection_template.to' | t }}</label>
+                  <label class="field__label" for="Price-Filter-{{ filter.label | escape }}-{{ forloop.index }}-max">{{ 'sections.collection_template.to' | t }}</label>
                   <span class="field__currency">{{ cart.currency.symbol }}</span>
                   <input 
                     class="field__input"
                     data-price-range-max
                     name="{{ max_price_input_name }}"
-                    id="Price-Filter-{{ filter.label | escape }}-{{ forloop.index }}"
+                    id="Price-Filter-{{ filter.label | escape }}-{{ forloop.index }}-max"
                     {%- if filter.max_value.value -%}
                       value="{{ filter.max_value.value | money_without_currency }}"
                     {%- endif -%}
@@ -1328,13 +1328,13 @@ Accepts:
                 %}
 
                 <div class="field field--price">
-                  <label class="field__label" for="Search-In-Modal">{{ 'sections.collection_template.from' | t }}</label>
+                  <label class="field__label" for="Mobile-Price-Filter-{{ filter.label | escape }}-{{ forloop.index }}-min">{{ 'sections.collection_template.from' | t }}</label>
                   <span class="field__currency">{{ cart.currency.symbol }}</span>
                   <input 
                     class="field__input"
                     data-price-range-min
                     name="{{ min_price_input_name }}"
-                    id="Mobile-Price-Filter-{{ filter.label | escape }}-{{ forloop.index }}"
+                    id="Mobile-Price-Filter-{{ filter.label | escape }}-{{ forloop.index }}-min"
                     {%- if filter.min_value.value -%}
                       value="{{ filter.min_value.value | money_without_currency }}"
                     {%- endif -%}
@@ -1347,13 +1347,13 @@ Accepts:
                   </input>
                 </div>
                 <div class="field field--price">
-                  <label class="field__label" for="Search-In-Modal">{{ 'sections.collection_template.to' | t }}</label>
+                  <label class="field__label" for="Mobile-Price-Filter-{{ filter.label | escape }}-{{ forloop.index }}-max">{{ 'sections.collection_template.to' | t }}</label>
                   <span class="field__currency">{{ cart.currency.symbol }}</span>
                   <input 
                     class="field__input"
                     data-price-range-max
                     name="{{ max_price_input_name }}"
-                    id="Mobile-Price-Filter-{{ filter.label | escape }}-{{ forloop.index }}"
+                    id="Mobile-Price-Filter-{{ filter.label | escape }}-{{ forloop.index }}-max"
                     {%- if filter.max_value.value -%}
                       value="{{ filter.max_value.value | money_without_currency }}"
                     {%- endif -%}
@@ -1507,7 +1507,7 @@ Accepts:
                       <label class="collection-filters__label label-font facets__heading" for="SortBy{{ device }}">{{ 'sections.collection_template.sort_by_label' | t }}</label>
                       <div class="select inline-icon--wrapper dropdown-icon">
                         {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
-                        <select name="sort_by_{{ device }}" class="select__select collection-filters__sort" id="SortBy{{ device }}" aria-describedby="a11y-refresh-page-message">
+                        <select name="sort_by_{{ device }}" class="select__select collection-filters__sort" id="SortBy{{ device }}">
                           {%- for option in collection.sort_options -%}
                             {% if option.value == 'title-ascending' or option.value == 'title-descending' %}
 

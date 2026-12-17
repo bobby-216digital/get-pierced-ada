@@ -47,7 +47,15 @@ $(function () {
     let $display = $summary.next('.facets__display');
 
     $summary.toggleClass('active');
+    $summary.attr('aria-expanded', $summary.hasClass('active') ? 'true' : 'false');
     $display.stop(true, true).slideToggle();
+  });
+
+  $(document).on('keydown', '.filter-desktop .facets__summary', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      $(this).trigger('click');
+    }
   });
 
   $(document).on('click','.mobile-facets__open', function(){    

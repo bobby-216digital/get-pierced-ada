@@ -296,7 +296,14 @@ class CollectionFiltersForm extends HTMLElement {
       this.sortByMobile.addEventListener('input', this.stopInputPropagationBound);
     }
 
-    this.querySelector('form').addEventListener('input', this.debouncedOnSubmit);
+    // Checkboxes and sort apply at once; only typed fields (price) wait for the debounce.
+    this.querySelector('form').addEventListener('input', (event) => {
+      if (event.target.type === 'checkbox' || event.target.id === 'sort_by_input') {
+        this.onSubmitHandler(event);
+      } else {
+        this.debouncedOnSubmit(event);
+      }
+    });
     document.querySelector('[data-drawer-open-btn]').addEventListener('click', this.handleDrawerOpen.bind(this));
     document.querySelector('[data-drawer-close-btn]').addEventListener('click', this.handleDrawerClose.bind(this));
     const drawerOverlay = document.querySelector('[data-filtering-drawer-overlay]');
@@ -425,6 +432,9 @@ class CollectionFiltersForm extends HTMLElement {
 
     // Update the hidden input
     this.sortByInput.value = newValue;
+
+    const option = event.target.options && event.target.options[event.target.selectedIndex];
+    this.pendingSortLabel = option ? option.textContent.trim() : '';
 
     // Determine which select was changed and update the other accordingly
     if (event.target === this.sortByDesktop) {
@@ -668,6 +678,7 @@ class CollectionFiltersForm extends HTMLElement {
       .getElementById(this.productGridId).innerHTML;
 
     document.getElementById(this.productGridId).innerHTML = innerHTML;
+    this.announceResultsCount();
 
     // Force a scroll to trigger show-on-scroll load in animations
     window.scrollBy(0, 1);
@@ -677,8 +688,30 @@ class CollectionFiltersForm extends HTMLElement {
     document.dispatchEvent(event);
   }
 
+  announceResultsCount() {
+    const count = document.querySelector(`#${this.productGridId} [data-filter-results-count]`);
+    if (!count) return;
+
+    const status = this.statusElement;
+    if (!status) return;
+    clearTimeout(this.announceTimer);
+    this.announceTimer = setTimeout(() => {
+      const current = document.querySelector(`#${this.productGridId} [data-filter-results-count]`);
+      if (!current) return;
+      // The card swatch sliders add their own live regions; keep them quiet so they don't talk over the count.
+      document.querySelectorAll(`#${this.productGridId} [aria-live]`).forEach((region) => region.setAttribute('aria-live', 'off'));
+      const sortLabel = this.pendingSortLabel;
+      this.pendingSortLabel = '';
+      const message = (sortLabel ? `Sorted by ${sortLabel}. ` : '') + current.textContent.trim();
+      // Clear first so the same count twice in a row is still announced.
+      status.textContent = '';
+      requestAnimationFrame(() => { status.textContent = message; });
+    }, 150);
+  }
+
   renderFilters(html) {
     const parsedHTML = new DOMParser().parseFromString(html, 'text/html');
+    const activeElementId = document.activeElement ? document.activeElement.id : '';
   
     // Update only elements with data-filter-update attribute
     const elementsToUpdate = parsedHTML.querySelectorAll('[data-filter-update]');
@@ -686,9 +719,19 @@ class CollectionFiltersForm extends HTMLElement {
       const targetElement = document.querySelector(`[data-filter-update="${newElement.getAttribute('data-filter-update')}"]`);
       if (targetElement) {
         // Only update the inner content, preserving the container and its listeners
-        targetElement.innerHTML = newElement.innerHTML;
+        if (window.a11yUpdateInPlace) {
+          window.a11yUpdateInPlace(targetElement, newElement);
+        } else {
+          targetElement.innerHTML = newElement.innerHTML;
+        }
       }
     });
+
+    // Keep focus on the control that was used, since its markup was just replaced
+    if (activeElementId && document.activeElement && document.activeElement.id !== activeElementId) {
+      const replacement = document.getElementById(activeElementId);
+      if (replacement) replacement.focus();
+    }
   
     this.bindSortByEventListeners();
     this.bindActiveFacetButtonEvents();
@@ -739,6 +782,18 @@ class CollectionFiltersForm extends HTMLElement {
         section: document.getElementById('main-collection-filters').dataset.id
       }
     ];
+  }
+
+  connectedCallback() {
+    // Keep the status region inside the component (outside the parts that re-render),
+    // so VoiceOver in Safari picks up the result count after sorting or filtering.
+    if (!this.statusElement) {
+      this.statusElement = document.createElement('div');
+      this.statusElement.className = 'visually-hidden';
+      this.statusElement.setAttribute('role', 'alert');
+      this.statusElement.setAttribute('aria-live', 'assertive');
+      this.appendChild(this.statusElement);
+    }
   }
 
   disconnectedCallback() {

@@ -33,6 +33,12 @@ class PredictiveSearch extends HTMLElement {
     this.input.addEventListener('keydown', this.handleInputKeyDown);
     this.submitButton.addEventListener('click', this.handleSubmit);
     this.clearButton.addEventListener('click', this.handleClear);
+
+    this.statusElement = document.createElement('div');
+    this.statusElement.className = 'visually-hidden';
+    this.statusElement.setAttribute('role', 'status');
+    this.statusElement.setAttribute('aria-live', 'polite');
+    this.appendChild(this.statusElement);
   }
 
   handleInputChange() {
@@ -110,10 +116,23 @@ class PredictiveSearch extends HTMLElement {
       const content = doc.querySelector('.shopify-section');
       if (content) {
         this.renderSearchResults(content.innerHTML);
+        this.announceResults();
       }
     } catch (error) {
       console.error(`Failed to fetch search results:`, error);
     }
+  }
+
+  announceResults() {
+    const message = this.resultsContainer.querySelector('[data-predictive-search-status]');
+    if (!message || !this.statusElement) return;
+
+    const text = message.textContent.trim();
+    this.statusElement.textContent = '';
+    clearTimeout(this.announceTimer);
+    this.announceTimer = setTimeout(() => {
+      this.statusElement.textContent = text;
+    }, 100);
   }
 
   renderSearchResults(html) {

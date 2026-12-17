@@ -20,6 +20,23 @@
     assign section_link = true
   endif
 
+  assign section_link_label = ''
+  for block in section.blocks
+    if section_link_label == blank and block.settings.title != blank
+      assign section_link_label = block.settings.title | strip_html | strip
+    endif
+  endfor
+  if section_link_label == blank
+    for block in section.blocks
+      if section_link_label == blank and block.settings.image.alt != blank
+        assign section_link_label = block.settings.image.alt | strip
+      endif
+    endfor
+  endif
+  if section_link_label == blank
+    assign section_link_label = section.settings.image_desktop.alt | default: section.settings.image_mobile.alt | strip
+  endif
+
   assign placeholder_classes = 'icon icon--placeholder icon--placeholder--subdued'
   if section.settings.section_width == 'content'
     assign placeholder_classes = placeholder_classes | append: ' block-radius'
@@ -106,7 +123,7 @@
     </div>
 
     {% if section_link %}
-      <a class="image-with-text-overlay__section-link" href="{{ section.settings.section_link }}" style="z-index: 1;"></a>
+      <a class="image-with-text-overlay__section-link" href="{{ section.settings.section_link }}"{% if section_link_label != blank %} aria-label="{{ section_link_label | escape }}"{% endif %} style="z-index: 1;"></a>
     {% endif %}
 
     {% if section.blocks.size > 0 %}

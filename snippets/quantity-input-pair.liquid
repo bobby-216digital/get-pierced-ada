@@ -28,9 +28,9 @@
           <span id="selected-quantity">2</span>
         </p>
 
-        <div class="qty-btns">
-          <button id="single-button" class="btn-single qty-btn" type="button" data-btn-box="single">Single</button>
-          <button id="pair-button" class="btn-pair active qty-btn" type="button" data-btn-box="pair">Pair</button>
+        <div class="qty-btns" role="group" aria-label="{{ 'products.product.quantity' | t }}">
+          <button id="single-button" class="btn-single qty-btn" type="button" data-btn-box="single" aria-pressed="false">Single</button>
+          <button id="pair-button" class="btn-pair active qty-btn" type="button" data-btn-box="pair" aria-pressed="true">Pair</button>
         </div>
       </div>
 
@@ -131,8 +131,8 @@
               console.log('single button clicked');
               $('[data-add-to-cart-text]').text(buttonText);
               $('.nr_quantity_variant [name="minus"]').click();
-              $('.qty-btn').removeClass('active');
-              $(this).addClass('active');
+              $('.qty-btn').removeClass('active').attr('aria-pressed', 'false');
+              $(this).addClass('active').attr('aria-pressed', 'true');
               $('#selected-quantity').text('1');
               updatePrice(false);
             });
@@ -150,8 +150,8 @@
               if ($('input[name="quantity-js"]').val() < 2) {
                 $('.nr_quantity_variant [name="plus"]').click();
               }
-              $('.qty-btn').removeClass('active');
-              $(this).addClass('active');
+              $('.qty-btn').removeClass('active').attr('aria-pressed', 'false');
+              $(this).addClass('active').attr('aria-pressed', 'true');
               $('#selected-quantity').text('2');
               updatePrice(true);
             });

@@ -1,4 +1,4 @@
-<footer
+<div
   class="footer-main {{ section.settings.color_scheme }} flex-full color-scheme--{{ section.settings.color_scheme }} site-footer{% if template contains 'product' %}{% if settings.related_products_enable %}{% else %} product-sticker-stop{% endif %}{% endif %} footer-alignment--{{ section.settings.alignment }}"
   data-wetheme-section-type="footer-main" data-wetheme-section-id="{{ section.id }}"
   style="--footer-heading-font-size: {{ section.settings.heading_font_size }}px;"
@@ -188,7 +188,7 @@
       {% endcase %}
     {% endfor %}
   </div>
-</footer>
+</div>
 
 {% schema %}
 {

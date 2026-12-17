@@ -754,6 +754,9 @@ class MobileMenu {
       this.toggle(e.detail.forceOpen);
     };
     this.close = () => {
+      const container = document.querySelector('#NavDrawer');
+      const menuButton = document.querySelector('[aria-controls="NavDrawer"]');
+      const focusWasInside = container && container.contains(document.activeElement);
       document.body.classList.remove('js-drawer-open');
       document.body.classList.remove('js-drawer-open-left');
       this.isOpen = false;
@@ -761,13 +764,19 @@ class MobileMenu {
         this.focusTrap.destroy();
         this.focusTrap = null;
       }
+      if (menuButton) {
+        menuButton.setAttribute('aria-expanded', 'false');
+        if (focusWasInside) menuButton.focus();
+      }
     };
     this.open = () => {
       document.body.classList.add('js-drawer-open');
       document.body.classList.add('js-drawer-open-left');
       this.isOpen = true;
       const container = document.querySelector('#NavDrawer');
-      this.focusTrap = new FocusTrap(container);
+      const menuButton = document.querySelector('[aria-controls="NavDrawer"]');
+      if (menuButton) menuButton.setAttribute('aria-expanded', 'true');
+      this.focusTrap = new FocusTrap(container, null, () => this.close());
     };
     this.toggle = (forceOpen = undefined) => {
       if (forceOpen === true) {
@@ -788,7 +797,11 @@ class MobileMenu {
     const toggleButtons = document.querySelectorAll('.mobile-nav__toggle');
     toggleButtons.forEach(button => {
       button.addEventListener('click', function (evt) {
-        evt.currentTarget.parentElement.classList.toggle('mobile-nav--expanded');
+        const toggle = evt.currentTarget;
+        const expanded = toggle.parentElement.classList.toggle('mobile-nav--expanded');
+        toggle.querySelectorAll('button').forEach(btn => btn.setAttribute('aria-expanded', expanded ? 'true' : 'false'));
+        const visibleButton = toggle.querySelector(expanded ? '.mobile-nav__toggle-close' : '.mobile-nav__toggle-open');
+        if (visibleButton) visibleButton.focus();
       });
     });
     this.element.querySelector('.mobile-menu--close-btn').addEventListener('click', e => {
@@ -1205,13 +1218,32 @@ class Header extends Section_Section {
         siteNav.classList.add('js');
       }
       this.element.querySelectorAll('.site-nav li a').forEach(anchor => {
-        anchor.addEventListener('focus', function () {
-          const parent = this.parentElement;
-          if (parent) {
-            const ul = parent.querySelector('ul');
-            if (ul) {
-              ul.style.display = 'block';
-            }
+        const parent = anchor.parentElement;
+        const ul = parent && parent.querySelector('ul');
+        if (!ul) return;
+        let skipNextOpen = false;
+        const closeSubmenu = () => {
+          ul.style.display = '';
+          anchor.setAttribute('aria-expanded', 'false');
+        };
+        anchor.setAttribute('aria-expanded', 'false');
+        anchor.addEventListener('focus', () => {
+          if (skipNextOpen) {
+            skipNextOpen = false;
+            return;
+          }
+          ul.style.display = 'block';
+          anchor.setAttribute('aria-expanded', 'true');
+        });
+        parent.addEventListener('focusout', e => {
+          if (!parent.contains(e.relatedTarget)) closeSubmenu();
+        });
+        parent.addEventListener('keydown', e => {
+          if (e.key === 'Escape' && ul.style.display === 'block') {
+            e.stopPropagation();
+            closeSubmenu();
+            skipNextOpen = true;
+            anchor.focus();
           }
         });
       });
@@ -1232,10 +1264,11 @@ class Header extends Section_Section {
     this.tabindexMobileNav = () => {
       // Mobile menu should not be keyboard-navigable while viewing on desktop.
       const navDrawerLinks = this.element.querySelectorAll('#NavDrawer a, #NavDrawer button');
-      if (window.innerWidth > 767) {
-        navDrawerLinks.forEach(link => link.setAttribute('tabindex', '-1'));
-      } else {
+      const menuButton = this.element.querySelector('.js-drawer-open-left-link');
+      if (menuButton && menuButton.offsetParent !== null) {
         navDrawerLinks.forEach(link => link.removeAttribute('tabindex'));
+      } else {
+        navDrawerLinks.forEach(link => link.setAttribute('tabindex', '-1'));
       }
     };
     this.onWindowResize = () => {

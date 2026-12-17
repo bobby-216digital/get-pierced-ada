@@ -1,7 +1,7 @@
 {{ 'section-scrolling-banner.min.css' | asset_url | stylesheet_tag }}
 
 {%- if section.blocks.size > 0 -%}
-  <div class="color-scheme--{{ section.settings.color_scheme }} wrapper-spacing--v{% if section.settings.show_fade %} show-fade{% endif %}{% if request.visual_preview_mode %} section-preview{% else %} show-on-scroll{% endif %} {{ section.settings.class }}" 
+  <div class="motion-toggle-holder color-scheme--{{ section.settings.color_scheme }} wrapper-spacing--v{% if section.settings.show_fade %} show-fade{% endif %}{% if request.visual_preview_mode %} section-preview{% else %} show-on-scroll{% endif %} {{ section.settings.class }}" 
     data-wetheme-section-type="scrolling-banner" 
     data-wetheme-section-id="{{ section.id }}"
     style="--padding-section-top: {{ section.settings.section_padding_top }}px; --padding-section-bottom: {{ section.settings.section_padding_bottom }}px;"
@@ -103,7 +103,8 @@
         </ol>
       {%- endfor -%}
     </scrolling-banner>
-    
+    <button type="button" class="motion-toggle motion-toggle--banner" data-motion-toggle aria-pressed="false"><span class="visually-hidden">Pause scrolling text</span></button>
+
     <safe-load-scripts class="hidden">
       <script src="{{ 'component-scrolling-banner.js' | asset_url }}" type="module" defer="defer" data-flow-load-key="component-scrolling-banner"></script>
     </safe-load-scripts>
