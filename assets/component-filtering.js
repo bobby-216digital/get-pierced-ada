@@ -784,8 +784,8 @@ class CollectionFiltersForm extends HTMLElement {
     if (!this.statusElement) {
       this.statusElement = document.createElement('div');
       this.statusElement.className = 'visually-hidden';
-      this.statusElement.setAttribute('role', 'status');
-      this.statusElement.setAttribute('aria-live', 'polite');
+      this.statusElement.setAttribute('role', 'alert');
+      this.statusElement.setAttribute('aria-live', 'assertive');
       this.appendChild(this.statusElement);
     }
   }
