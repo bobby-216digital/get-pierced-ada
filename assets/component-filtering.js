@@ -699,7 +699,7 @@ class CollectionFiltersForm extends HTMLElement {
       const sortLabel = this.pendingSortLabel;
       this.pendingSortLabel = '';
       status.textContent = (sortLabel ? `Sorted by ${sortLabel}. ` : '') + current.textContent.trim();
-    }, 1000);
+    }, 600);
   }
 
   renderFilters(html) {
@@ -786,7 +786,6 @@ class CollectionFiltersForm extends HTMLElement {
       this.statusElement.className = 'visually-hidden';
       this.statusElement.setAttribute('role', 'status');
       this.statusElement.setAttribute('aria-live', 'polite');
-      this.statusElement.setAttribute('aria-atomic', 'true');
       this.appendChild(this.statusElement);
     }
   }
