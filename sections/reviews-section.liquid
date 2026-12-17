@@ -109,6 +109,9 @@
 </div>
 <script>
   var $slider = $('.{{ section.id }}.slide-show');
+  $slider.on('init reInit afterChange setPosition', function () {
+    $slider.find('.slick-slide, .slick-list, .slick-track').removeAttr('tabindex');
+  });
   $slider.slick({
       slidesToShow: {{ section.settings.grid-desktop}},
       slidesToScroll: 1,

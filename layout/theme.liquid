@@ -364,6 +364,7 @@
   <script defer type="module" src="{{ 'theme.min.js' | asset_url }}"></script>
   <script defer src="{{ 'SafeLoadScripts.js' | asset_url }}"></script>
   <script src="{{ 'custom.js' | asset_url }}"></script>
+  <script src="{{ 'a11y-fixes.js' | asset_url }}" defer="defer"></script>
   {% if settings.popup--enable or settings.popup--test-mode %}
     {% render 'popup' %}
     {% if settings.desktop-popup-style == 'fullscreen' %}

@@ -258,6 +258,14 @@ class CollectionFiltersForm extends HTMLElement {
     this.onActiveFilterClick = this.onActiveFilterClick.bind(this);
     this.productGridId = 'CollectionProductGrid';
     this.filterFormsId = 'CollectionFiltersForm';
+    if (!document.getElementById('FilterResultsStatus')) {
+      const status = document.createElement('div');
+      status.id = 'FilterResultsStatus';
+      status.className = 'visually-hidden';
+      status.setAttribute('role', 'status');
+      status.setAttribute('aria-live', 'polite');
+      document.body.appendChild(status);
+    }
     this.searchTemplate = document.querySelector('body.template-search');
     this.collectionTemplate = document.querySelector('body.template-collection');
     this.sections = this.getSections();
@@ -425,6 +433,9 @@ class CollectionFiltersForm extends HTMLElement {
 
     // Update the hidden input
     this.sortByInput.value = newValue;
+
+    const option = event.target.options && event.target.options[event.target.selectedIndex];
+    this.pendingSortLabel = option ? option.textContent.trim() : '';
 
     // Determine which select was changed and update the other accordingly
     if (event.target === this.sortByDesktop) {
@@ -682,18 +693,13 @@ class CollectionFiltersForm extends HTMLElement {
     const count = document.querySelector(`#${this.productGridId} [data-filter-results-count]`);
     if (!count) return;
 
-    let status = document.getElementById('FilterResultsStatus');
-    if (!status) {
-      status = document.createElement('div');
-      status.id = 'FilterResultsStatus';
-      status.className = 'visually-hidden';
-      status.setAttribute('role', 'status');
-      status.setAttribute('aria-live', 'polite');
-      document.body.appendChild(status);
-    }
+    const status = document.getElementById('FilterResultsStatus');
+    if (!status) return;
     status.textContent = '';
+    const sortLabel = this.pendingSortLabel;
+    this.pendingSortLabel = '';
     setTimeout(() => {
-      status.textContent = count.textContent.trim();
+      status.textContent = (sortLabel ? `Sorted by ${sortLabel}. ` : '') + count.textContent.trim();
     }, 100);
   }
 

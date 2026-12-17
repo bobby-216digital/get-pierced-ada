@@ -212,6 +212,9 @@
                             if slide_link_label == blank
                               assign slide_link_label = block.settings.image.alt | strip
                             endif
+                            if slide_link_label == blank
+                              assign slide_link_label = block.settings.mobile_image.alt | strip
+                            endif
                           -%}
                           {% if slide_link_label != blank %}aria-label="{{ slide_link_label | escape }}"{% else %}tabindex="-1" aria-hidden="true"{% endif %}
                         ></a>

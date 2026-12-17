@@ -28,6 +28,13 @@ if (!customElements.get('quantity-input')) {
 
     connectedCallback() {
       this.attachEventListeners();
+      if (!this.statusElement) {
+        this.statusElement = document.createElement('span');
+        this.statusElement.className = 'visually-hidden';
+        this.statusElement.setAttribute('role', 'status');
+        this.statusElement.setAttribute('aria-live', 'polite');
+        this.appendChild(this.statusElement);
+      }
     }
 
     attachEventListeners() {
@@ -73,16 +80,15 @@ if (!customElements.get('quantity-input')) {
     }
 
     announceQuantity() {
-      if (!this.statusElement) {
-        this.statusElement = document.createElement('span');
-        this.statusElement.className = 'visually-hidden';
-        this.statusElement.setAttribute('role', 'status');
-        this.statusElement.setAttribute('aria-live', 'polite');
-        this.appendChild(this.statusElement);
-      }
+      if (!this.statusElement) return;
       const label = this.querySelector('label');
       const labelText = label ? label.textContent.trim().replace(/:$/, '') : 'Quantity';
-      this.statusElement.textContent = `${labelText} ${this.input.value}`;
+      const text = `${labelText} ${this.input.value}`;
+      this.statusElement.textContent = '';
+      clearTimeout(this.announceTimer);
+      this.announceTimer = setTimeout(() => {
+        this.statusElement.textContent = text;
+      }, 100);
     }
 
     onInput(event) {

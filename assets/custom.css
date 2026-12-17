@@ -2874,7 +2874,15 @@ body .error-page--wrapper .template-title--wrapper .btn {
   padding-block-start: var(--section_v_padding);
 }
 .template-search .template-title--wrapper {
-	display: none;
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
 }
 body.template-search .search--header {
 	margin-bottom: 50px;
@@ -5957,4 +5965,19 @@ body:has(#shopify-section-template--27793789714673__1795106971a91fced6)
 body:has(#shopify-section-template--27793789714673__1795106971a91fced6)
 .back-to-top-button {
   display: none !important;
+}
+/* Keep focused elements clear of the sticky header */
+html {
+  scroll-padding-top: calc(var(--sticky-header-mobile-height, 0px) + 16px);
+}
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: calc(max(var(--sticky-header-desktop-height, 0px), var(--header-height-desktop, 0px)) + 16px);
+  }
+}
+
+/* Show focus on the variant swatch after arrow keys change the selection */
+.variant-swatch:has(input[type="radio"]:focus-visible) label {
+  outline: 2px solid var(--clr_primary);
+  outline-offset: 2px;
 }

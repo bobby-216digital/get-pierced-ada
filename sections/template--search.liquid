@@ -1620,14 +1620,20 @@
           <input type="hidden" name="type" value="article,product,page" />
           <div class="template-title--wrapper">
             {% if search.performed %}
-              {% if search.results_count == 0 %}
-                <h1 class="page--title template-title">{{ 'general.search.no_results_html' | t: terms: search.terms }}</h1>
-              {% else %}
-                <h1 class="page--title template-title">{{ 'general.search.results_for_html' | t: terms: search.terms }}</h1>
-              {% endif %}
-            {% else %}
-              <h1 class="page--title template-title">{{ 'general.search.title' | t }}</h1>
-            {% endif %}
+  {%- assign gpc_term = search.terms | downcase | strip -%}
+  {%- assign gpc_exact = false -%}
+  {%- for item in search.results -%}
+    {%- assign gpc_text = item.title | append: ' ' | append: item.product_type | append: ' ' | append: item.tags | join: ' ' | downcase -%}
+    {%- if gpc_text contains gpc_term -%}{%- assign gpc_exact = true -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+  {% if search.results_count == 0 or gpc_exact == false %}
+    <h1 class="page--title template-title">No matches for "{{ search.terms | escape }}"</h1>
+    <p class="gpc-no-results">Try <a href="/collections/hoops">hoops</a> or <a href="/collections/flat-back-titanium-studs">flat backs</a>. Or check out these favorites:</p>
+  {% else %}
+    <h1 class="page--title template-title">{{ 'general.search.results_for_html' | t: terms: search.terms }}</h1>  {% endif %}
+{% else %}
+  <h1 class="page--title template-title">{{ 'general.search.title' | t }}</h1>
+{% endif %}
           </div>
 
           {% render 'search-bar' %}
