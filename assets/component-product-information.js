@@ -341,7 +341,13 @@ if (!customElements.get('product-information')) {
         const newElement = productInformation.querySelector(`[data-update-id="${currentUpdateId}"]`);
         if (newElement) {
           // Replace the element if it has the data-replace-content attribute, otherwise update the innerHTML
-          newElement.hasAttribute('data-replace-content') ? currentElement.replaceWith(newElement) : currentElement.innerHTML = newElement.innerHTML;
+          if (newElement.hasAttribute('data-replace-content')) {
+            currentElement.replaceWith(newElement);
+          } else if (window.a11yUpdateInPlace) {
+            window.a11yUpdateInPlace(currentElement, newElement);
+          } else {
+            currentElement.innerHTML = newElement.innerHTML;
+          }
         }
       });
     

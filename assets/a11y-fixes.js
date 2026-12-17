@@ -122,4 +122,52 @@
   };
   document.addEventListener('click', keepInView);
   document.addEventListener('keydown', keepInView);
+
+  /* Update a block in place from new markup instead of replacing its innerHTML,
+     so a focused control inside it survives a re-render (screen readers lose
+     their place when the focused element is destroyed). Falls back to
+     innerHTML when the structure has changed. */
+  // Compare content only: skip whitespace, comments and scripts that ran on load.
+  const kids = (n) => [...n.childNodes].filter((c) => !(c.nodeType === 3 && !c.nodeValue.trim())
+    && c.nodeType !== 8 && !(c.nodeName === 'SCRIPT' && c.type !== 'application/json'));
+  const sameShape = (a, b) => {
+    if (a.nodeType !== b.nodeType) return false;
+    if (a.nodeType === 1 && a.tagName !== b.tagName) return false;
+    const ak = kids(a), bk = kids(b);
+    if (ak.length !== bk.length) return false;
+    for (let i = 0; i < ak.length; i++) {
+      if (!sameShape(ak[i], bk[i])) return false;
+    }
+    return true;
+  };
+  const sync = (a, b) => {
+    if (a.nodeType === 3) {
+      if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue;
+      return;
+    }
+    if (a.nodeType !== 1) return;
+    [...a.attributes].forEach((attr) => { if (!b.hasAttribute(attr.name)) a.removeAttribute(attr.name); });
+    [...b.attributes].forEach((attr) => { if (a.getAttribute(attr.name) !== attr.value) a.setAttribute(attr.name, attr.value); });
+    if (a.tagName === 'INPUT') {
+      a.checked = b.hasAttribute('checked');
+      a.disabled = b.hasAttribute('disabled');
+      if (a.type !== 'checkbox' && a.type !== 'radio' && a !== document.activeElement) a.value = b.getAttribute('value') || '';
+    }
+    const ak = kids(a), bk = kids(b);
+    for (let i = 0; i < ak.length; i++) sync(ak[i], bk[i]);
+  };
+  window.a11yUpdateInPlace = (target, source) => {
+    const active = document.activeElement;
+    if (!active || !target.contains(active)) {
+      target.innerHTML = source.innerHTML;
+      return;
+    }
+    const fresh = target.cloneNode(false);
+    fresh.innerHTML = source.innerHTML;
+    if (sameShape(target, fresh)) {
+      sync(target, fresh);
+    } else {
+      target.innerHTML = source.innerHTML;
+    }
+  };
 })();

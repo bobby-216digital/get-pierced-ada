@@ -694,10 +694,12 @@ class CollectionFiltersForm extends HTMLElement {
     this.announceTimer = setTimeout(() => {
       const current = document.querySelector(`#${this.productGridId} [data-filter-results-count]`);
       if (!current) return;
+      // The card swatch sliders add their own live regions; keep them quiet so they don't talk over the count.
+      document.querySelectorAll(`#${this.productGridId} [aria-live]`).forEach((region) => region.setAttribute('aria-live', 'off'));
       const sortLabel = this.pendingSortLabel;
       this.pendingSortLabel = '';
       status.textContent = (sortLabel ? `Sorted by ${sortLabel}. ` : '') + current.textContent.trim();
-    }, 750);
+    }, 1000);
   }
 
   renderFilters(html) {
@@ -710,7 +712,11 @@ class CollectionFiltersForm extends HTMLElement {
       const targetElement = document.querySelector(`[data-filter-update="${newElement.getAttribute('data-filter-update')}"]`);
       if (targetElement) {
         // Only update the inner content, preserving the container and its listeners
-        targetElement.innerHTML = newElement.innerHTML;
+        if (window.a11yUpdateInPlace) {
+          window.a11yUpdateInPlace(targetElement, newElement);
+        } else {
+          targetElement.innerHTML = newElement.innerHTML;
+        }
       }
     });
 
